@@ -242,7 +242,7 @@ test.describe('with reduced motion', () => {
     await ready(page)
     // The headline words are not mid-animation: they sit at their final position.
     const offset = await page
-      .locator('h1 .k-in')
+      .locator('.hero-title .k-in')
       .first()
       .evaluate((el) => {
         const a = el.getBoundingClientRect()
@@ -264,7 +264,7 @@ test('the command palette opens from the keyboard, filters, and jumps to a proje
   await expect(field).toBeFocused()
   await expect(page.locator('.route')).toHaveAttribute('inert', '')
 
-  await field.fill('pharma')
+  await field.fill('pharmadesk')
   await expect(palette.getByRole('option')).toHaveCount(1)
   await page.keyboard.press('Enter')
   await expect(palette).toBeHidden()

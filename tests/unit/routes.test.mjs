@@ -2,11 +2,33 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { SITE, allPaths, canonical, headHtml, jsonLd, metaFor } from '../../src/seo/routes.js'
 import { projects } from '../../src/data/projects.js'
+import { landings } from '../../src/data/landing.js'
+import { publishedPosts } from '../../src/data/posts.js'
 
-test('there is a URL for every page and every project', () => {
+const STATIC = ['/', '/work', '/services', '/solutions', '/pricing', '/faq', '/about', '/contact', '/privacy']
+
+test('there is a URL for every page, landing page and project', () => {
   const paths = allPaths()
-  assert.equal(paths.length, 5 + projects.length)
-  for (const p of ['/', '/work', '/services', '/about', '/contact']) assert.ok(paths.includes(p), p)
+  const blog = publishedPosts().length ? 1 + publishedPosts().length : 0
+  assert.equal(paths.length, STATIC.length + landings.length + projects.length + blog)
+  for (const p of STATIC) assert.ok(paths.includes(p), p)
+  assert.ok(paths.includes('/services/saas-development'))
+  assert.ok(paths.includes('/hire/freelance-developer-ahmedabad'))
+  assert.equal(new Set(paths).size, paths.length)
+})
+
+test('the home page targets the main local query', () => {
+  const m = metaFor('/')
+  assert.match(m.title, /Freelance Developer in Ahmedabad, Gujarat/)
+  assert.match(m.description, /Ahmedabad, Gujarat/)
+})
+
+test('every indexable page has a lastmod date', () => {
+  for (const p of allPaths()) assert.match(metaFor(p).updated, /^\d{4}-\d{2}-\d{2}$/, p)
+})
+
+test('draft articles are not published', () => {
+  for (const p of allPaths()) assert.ok(!p.startsWith('/blog') || publishedPosts().length, p)
 })
 
 test('titles and descriptions are unique and a sensible length', () => {
@@ -39,6 +61,8 @@ test('unknown URLs are "not found": noindex and no canonical', () => {
 test('structured data describes the page and only uses supported types', () => {
   const types = (path) => jsonLd(metaFor(path))['@graph'].map((g) => g['@type'])
   assert.deepEqual(types('/'), ['Person', 'WebSite', 'WebPage'])
+  assert.deepEqual(types('/services/saas-development'), ['Person', 'WebSite', 'BreadcrumbList', 'WebPage', 'Service', 'FAQPage'])
+  assert.deepEqual(types('/faq'), ['Person', 'WebSite', 'BreadcrumbList', 'FAQPage'])
   assert.deepEqual(types('/about'), ['Person', 'WebSite', 'BreadcrumbList', 'ProfilePage'])
   assert.deepEqual(types('/work/tripkoz'), ['Person', 'WebSite', 'BreadcrumbList', 'WebPage', 'CreativeWork'])
   // Client work credits a creator; team work only a contributor.
@@ -46,6 +70,21 @@ test('structured data describes the page and only uses supported types', () => {
   assert.ok(work('/work/tripkoz').creator)
   assert.ok(work('/work/besecure').contributor)
   assert.equal(work('/work/besecure').creator, undefined)
+  // Never ratings or reviews without real, visible reviews behind them.
+  for (const p of allPaths()) assert.doesNotMatch(JSON.stringify(jsonLd(metaFor(p))), /aggregateRating|"Review"/, p)
+})
+
+test('service and solution breadcrumbs go through their hub page', () => {
+  const crumbs = (p) =>
+    jsonLd(metaFor(p))
+      ['@graph'].find((g) => g['@type'] === 'BreadcrumbList')
+      .itemListElement.map((i) => i.item)
+  assert.deepEqual(crumbs('/services/api-development'), [`${SITE}/`, `${SITE}/services`, `${SITE}/services/api-development`])
+  assert.deepEqual(crumbs('/solutions/school-management-software'), [`${SITE}/`, `${SITE}/solutions`, `${SITE}/solutions/school-management-software`])
+})
+
+test('unknown landing pages are not found', () => {
+  for (const p of ['/services/nope', '/hire/x', '/solutions/a/b', '/blog/not-a-post']) assert.equal(metaFor(p).found, false, p)
 })
 
 test('breadcrumbs lead back to the home page', () => {

@@ -4,6 +4,8 @@ import { renderToString } from 'react-dom/server'
 import { StaticRouter } from 'react-router-dom/server'
 import App from './App'
 
+export { preloadRoute } from './App'
+
 export { allPaths, headHtml, metaFor } from './seo/routes'
 
 export function render(url) {

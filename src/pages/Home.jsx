@@ -8,9 +8,10 @@ import Marquee from '../components/Marquee'
 import Verify from '../components/Verify'
 import Contact from '../components/Contact'
 import Island from '../components/ui/Island'
+import InShort from '../components/home/InShort'
 
 // The home page reads like one issue of a magazine:
-// the masthead → the numbers → the work → who I am → what I build and what it costs →
+// the masthead → the numbers → the work → who I am → what I build and what it costs → the quick answers →
 // how a project runs → the tools → how to check all of it → how to start.
 // Deeper detail lives on /work, /services, /about and /contact.
 export default function Home() {
@@ -30,16 +31,19 @@ export default function Home() {
         <ServiceRows num="03" />
       </Island>
       <Island>
-        <Process num="04" />
+        <InShort num="04" />
+      </Island>
+      <Island>
+        <Process num="05" />
       </Island>
       <Island>
         <Marquee />
       </Island>
       <Island>
-        <Verify num="05" />
+        <Verify num="06" />
       </Island>
       <Island>
-        <Contact num="06" />
+        <Contact num="07" />
       </Island>
     </main>
   )

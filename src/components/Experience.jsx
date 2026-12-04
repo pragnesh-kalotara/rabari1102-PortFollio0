@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { ArrowUpRight, Plus } from 'lucide-react'
 import SectionHead from './ui/SectionHead'
 import Reveal from './ui/Reveal'
@@ -34,7 +34,7 @@ export default function Experience() {
             const isOpen = open === i
             return (
               <Reveal as="li" key={e.company} className={`exp ${isOpen ? 'is-open' : ''}`} delay={i * 0.06}>
-                <button className="exp-head" onClick={() => setOpen(isOpen ? -1 : i)} aria-expanded={isOpen}>
+                <button className="exp-head" onClick={() => setOpen(isOpen ? -1 : i)} aria-expanded={isOpen} aria-controls={`exp-${i}`}>
                   <span className="exp-period mono">
                     {e.current && <i className="pulse-dot" />}
                     {e.period}
@@ -49,32 +49,25 @@ export default function Experience() {
                     <Plus size={18} />
                   </motion.span>
                 </button>
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      className="exp-body"
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: 'auto', opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                    >
-                      <div className="exp-body-in">
-                        <ul>
-                          {e.highlights.map((h) => (
-                            <li key={h}>{h}</li>
-                          ))}
-                        </ul>
-                        <div className="chips">
-                          {e.technologies.map((t) => (
-                            <span key={t} className="chip">
-                              {t}
-                            </span>
-                          ))}
-                        </div>
+                {/* Always in the HTML, collapsed with CSS, so every role's detail can be read and indexed. */}
+                <div id={`exp-${i}`} className={`exp-body acc ${isOpen ? 'is-open' : ''}`}>
+                  <div className="acc-in">
+                    <div className="exp-body-in">
+                      <ul>
+                        {e.highlights.map((h) => (
+                          <li key={h}>{h}</li>
+                        ))}
+                      </ul>
+                      <div className="chips">
+                        {e.technologies.map((t) => (
+                          <span key={t} className="chip">
+                            {t}
+                          </span>
+                        ))}
                       </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                    </div>
+                  </div>
+                </div>
               </Reveal>
             )
           })}

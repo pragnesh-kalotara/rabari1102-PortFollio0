@@ -1,5 +1,6 @@
 // kind: 'freelance' = built for my own clients from home.
 //       'team'      = built while employed / leading a team.
+// topic: what the project is, in the words a searcher would use (used in the page title).
 // platform decides which little device frame the cover draws: 'web' | 'phone' | 'desktop' | 'combo'.
 // Only put numbers here that you can back up in a client call.
 //
@@ -20,6 +21,7 @@ export const categories = [
 export const projects = [
   {
     id: 'tripkoz',
+    topic: 'school bus tracking app',
     kind: 'freelance',
     title: 'TripKoz',
     tagline: 'School bus & fleet tracking, with a driver app and a parent app',
@@ -60,6 +62,7 @@ export const projects = [
   },
   {
     id: 'vidyalay',
+    topic: 'school management software',
     kind: 'freelance',
     title: 'Vidyalay',
     tagline: 'School management system for admins, teachers and parents',
@@ -99,6 +102,7 @@ export const projects = [
   },
   {
     id: 'pharmadesk',
+    topic: 'pharmacy billing software',
     kind: 'freelance',
     title: 'PharmaDesk',
     tagline: 'Desktop billing & stock software for Indian medical stores',
@@ -135,6 +139,7 @@ export const projects = [
   },
   {
     id: 'aarav-hospital',
+    topic: 'hospital management software',
     kind: 'freelance',
     title: 'Aarav Hospital',
     tagline: "Hospital management for a children's hospital",
@@ -170,6 +175,7 @@ export const projects = [
   },
   {
     id: 'genzkrp',
+    topic: 'bank automation tool',
     kind: 'freelance',
     title: 'GenzKRP',
     tagline: 'Bulk automation for bank staff on the government Kisan Rin Portal',
@@ -206,6 +212,7 @@ export const projects = [
   },
   {
     id: 'allmarc',
+    topic: '3D industrial website',
     kind: 'freelance',
     title: 'Allmarc Industries',
     tagline: '3D product website for a heavy engineering company',
@@ -241,6 +248,7 @@ export const projects = [
 
   {
     id: 'bazaartop',
+    topic: 'seller leaderboard',
     kind: 'freelance',
     // Shown instead of "Client project" on the case-study page.
     kindLabel: 'Marketplace product · built solo',
@@ -281,6 +289,7 @@ export const projects = [
   },
   {
     id: 'president-hotel',
+    topic: 'hotel website',
     kind: 'freelance',
     title: 'President Hotel & Resort',
     tagline: 'Scroll-driven website for a hotel and a resort in Surendranagar',
@@ -316,6 +325,7 @@ export const projects = [
   },
   {
     id: 'krishna-stone',
+    topic: 'supplier website',
     kind: 'freelance',
     title: 'Krishna Stone Suppliers',
     tagline: 'Catalogue website for a stone supplier in Gujarat',
@@ -353,6 +363,7 @@ export const projects = [
   // Built while employed
   {
     id: 'besecure',
+    topic: 'access governance SaaS',
     kind: 'team',
     title: 'BeSecure',
     tagline: 'Multi-tenant security & access governance platform',
@@ -388,6 +399,7 @@ export const projects = [
   },
   {
     id: 'qfact',
+    topic: 'call centre SaaS',
     kind: 'team',
     title: 'QFACT Platform',
     tagline: 'Microservices SaaS with a Twilio voice call centre',
@@ -422,6 +434,7 @@ export const projects = [
   },
   {
     id: 'hms-enterprise',
+    topic: 'hospital backend',
     kind: 'team',
     title: 'Hospital Management System',
     tagline: 'Modular healthcare backend with strict data integrity',
@@ -452,6 +465,7 @@ export const projects = [
   },
   {
     id: 'telep-eco',
+    topic: 'IoT telemetry',
     kind: 'team',
     title: 'Telep-Eco',
     tagline: 'Real-time IoT telemetry for 5,000+ devices',
@@ -481,6 +495,7 @@ export const projects = [
   },
   {
     id: 'telep-ai',
+    topic: 'AI video analytics',
     kind: 'team',
     title: 'Telep-AI',
     tagline: 'AI video analytics with real-time alerts',
@@ -511,6 +526,7 @@ export const projects = [
   },
   {
     id: 'helpdesk',
+    topic: 'IT helpdesk',
     kind: 'team',
     title: 'Helpdesk System',
     tagline: 'IT ticketing with Slack and Teams integration',
@@ -535,6 +551,7 @@ export const projects = [
   },
   {
     id: 'bap-tool',
+    topic: 'quotation engine',
     kind: 'team',
     title: 'BAP-Tool',
     tagline: 'Quotation engine for manufacturing',

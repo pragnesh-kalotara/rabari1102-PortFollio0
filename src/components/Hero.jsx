@@ -16,7 +16,8 @@ export default function Hero() {
     <section className="hero">
       <div className="container">
         <ul className="hero-meta mono in" style={{ '--d': '0ms' }}>
-          <li>{profile.role}</li>
+          {/* The role is in the H1 below; this slot carries the languages instead of repeating it. */}
+          <li>{profile.languages.replace(' and ', ', ')}</li>
           <li>
             {profile.city}
             {clock && <span className="hero-clock"> · {clock.time} IST</span>}
@@ -29,7 +30,11 @@ export default function Hero() {
           <li className="hero-meta-end">Web · Android · Desktop · Backend</li>
         </ul>
 
-        <Kinetic as="h1" mode="css" text={hero.title} className="hero-title" />
+        {/* No fade-in: on a phone this line is the largest text block, and an element that starts
+            at opacity 0 delays Largest Contentful Paint until its animation ends. */}
+        <h1 className="hero-h1">{hero.h1}</h1>
+
+        <Kinetic as="p" mode="css" text={hero.title} className="hero-title" />
 
         <div className="hero-foot">
           <div className="hero-lede">

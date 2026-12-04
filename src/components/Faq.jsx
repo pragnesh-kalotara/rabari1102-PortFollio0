@@ -1,50 +1,53 @@
 import { useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { Plus } from 'lucide-react'
 import SectionHead from './ui/SectionHead'
 import Reveal from './ui/Reveal'
 import { faqs } from '../data/services'
 
-export default function Faq() {
-  const [open, setOpen] = useState(0)
+// An accordion of questions. Every answer is always in the HTML (collapsed with CSS, see
+// .acc in pages.css), so search engines, answer engines and in-page search can read all of
+// them, not only the one that happens to be open.
+export function FaqList({ items, idPrefix = 'faq', firstOpen = true }) {
+  const [open, setOpen] = useState(firstOpen ? 0 : -1)
   return (
-    <section className="section faq" id="faq">
+    <div className="faq-list">
+      {items.map((f, i) => {
+        const isOpen = open === i
+        const id = `${idPrefix}-${i}`
+        return (
+          <Reveal key={f.q} className={`faq-item ${isOpen ? 'is-open' : ''}`} delay={Math.min(i, 8) * 0.04} y={18}>
+            <h3 className="faq-h">
+              <button id={`${id}-q`} onClick={() => setOpen(isOpen ? -1 : i)} aria-expanded={isOpen} aria-controls={id}>
+                <span className="faq-n mono">{String(i + 1).padStart(2, '0')}</span>
+                <span className="faq-q">{f.q}</span>
+                <motion.span animate={{ rotate: isOpen ? 45 : 0 }} className="faq-icon" aria-hidden="true">
+                  <Plus size={20} />
+                </motion.span>
+              </button>
+            </h3>
+            <div id={id} role="region" aria-labelledby={`${id}-q`} className={`faq-a acc ${isOpen ? 'is-open' : ''}`}>
+              <div className="acc-in">
+                <p>{f.a}</p>
+              </div>
+            </div>
+          </Reveal>
+        )
+      })}
+    </div>
+  )
+}
+
+export default function Faq({ items = faqs, label = 'Questions', title = 'Fair *questions.*', intro, id = 'faq' }) {
+  return (
+    <section className="section faq" id={id}>
       <div className="container faq-grid">
         <SectionHead
-          label="Questions"
-          title={'Fair *questions.*'}
-          intro="The things clients usually ask on the first call, including the awkward ones. If yours is not here, just ask."
+          label={label}
+          title={title}
+          intro={intro ?? 'The things clients usually ask on the first call, including the awkward ones. If yours is not here, just ask.'}
         />
-        <div className="faq-list">
-          {faqs.map((f, i) => {
-            const isOpen = open === i
-            return (
-              <Reveal key={f.q} className={`faq-item ${isOpen ? 'is-open' : ''}`} delay={i * 0.04} y={18}>
-                <button onClick={() => setOpen(isOpen ? -1 : i)} aria-expanded={isOpen} aria-controls={`faq-${i}`}>
-                  <span className="faq-n mono">{String(i + 1).padStart(2, '0')}</span>
-                  <span className="faq-q">{f.q}</span>
-                  <motion.span animate={{ rotate: isOpen ? 45 : 0 }} className="faq-icon">
-                    <Plus size={20} />
-                  </motion.span>
-                </button>
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      id={`faq-${i}`}
-                      className="faq-a"
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: 'auto', opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                    >
-                      <p>{f.a}</p>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </Reveal>
-            )
-          })}
-        </div>
+        <FaqList items={items} idPrefix={id} />
       </div>
     </section>
   )

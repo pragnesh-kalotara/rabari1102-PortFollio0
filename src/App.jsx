@@ -17,7 +17,38 @@ import AboutPage from './pages/AboutPage'
 import ContactPage from './pages/ContactPage'
 import ProjectPage from './pages/ProjectPage'
 import NotFound from './pages/NotFound'
+import { trackContactClicks } from './lib/track'
+import { loadable } from './lib/loadable'
+import { findLink } from './data/landing-links'
 import { getProject } from './data/projects'
+
+// Pages added for search are split into their own files, so the home page and the case studies
+// do not download them. Each one is loaded before render (see preloadRoute).
+const LandingPage = loadable(() => import('./pages/LandingPage'))
+const SolutionsPage = loadable(() => import('./pages/SolutionsPage'))
+const PricingPage = loadable(() => import('./pages/PricingPage'))
+const FaqPage = loadable(() => import('./pages/FaqPage'))
+const PrivacyPage = loadable(() => import('./pages/PrivacyPage'))
+const BlogIndex = loadable(() => import('./pages/BlogPages').then((m) => ({ default: m.BlogIndex })))
+const BlogPost = loadable(() => import('./pages/BlogPages').then((m) => ({ default: m.BlogPost })))
+
+const split = [
+  [/^\/(services|solutions|hire)\/[^/]+$/, LandingPage],
+  [/^\/solutions$/, SolutionsPage],
+  [/^\/pricing$/, PricingPage],
+  [/^\/faq$/, FaqPage],
+  [/^\/privacy$/, PrivacyPage],
+  [/^\/blog$/, BlogIndex],
+  [/^\/blog\/[^/]+$/, BlogPost],
+]
+
+// Loads the code a URL needs. Called by the build before rendering a page and by the browser
+// before attaching to it.
+export function preloadRoute(pathname) {
+  const path = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname
+  const hit = split.find(([re]) => re.test(path))
+  return hit ? hit[1].load() : Promise.resolve()
+}
 
 // Sections that used to live on the one-page home and now have a page of their own.
 // Old links such as thepragnesh.in/#estimate keep working.
@@ -58,8 +89,21 @@ function ScrollManager({ location }) {
 // Downloaded the first time it is opened, so it costs nothing on a normal visit.
 const CommandPalette = lazy(() => import('./components/CommandPalette'))
 
-const NAMES = { '/': 'Home', '/work': 'Work', '/services': 'Services', '/about': 'About', '/contact': 'Contact' }
-const nameOf = (pathname) => NAMES[pathname] || getProject(pathname.replace('/work/', ''))?.title || 'Not found'
+const NAMES = {
+  '/': 'Home',
+  '/work': 'Work',
+  '/services': 'Services',
+  '/solutions': 'Solutions',
+  '/pricing': 'Pricing',
+  '/faq': 'FAQ',
+  '/about': 'About',
+  '/contact': 'Contact',
+  '/privacy': 'Privacy',
+  '/blog': 'Blog',
+}
+// The word shown on the page-change curtain.
+const nameOf = (pathname) =>
+  NAMES[pathname] || findLink(pathname)?.crumb || getProject(pathname.replace('/work/', ''))?.title || (pathname.startsWith('/blog/') ? 'Blog' : 'Not found')
 
 export default function App() {
   const location = useLocation()
@@ -114,6 +158,7 @@ export default function App() {
   }, [])
 
   useSpotlight()
+  useEffect(() => trackContactClicks(), [])
 
   return (
     <MotionConfig reducedMotion="user">
@@ -126,15 +171,26 @@ export default function App() {
       <ScrollManager location={shown} />
       <Nav />
       <div className="route">
-        <Routes location={shown}>
-          <Route path="/" element={<Home />} />
-          <Route path="/work" element={<WorkPage />} />
-          <Route path="/work/:id" element={<ProjectPage />} />
-          <Route path="/services" element={<ServicesPage />} />
-          <Route path="/about" element={<AboutPage />} />
-          <Route path="/contact" element={<ContactPage />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
+        <Suspense fallback={null}>
+          <Routes location={shown}>
+            <Route path="/" element={<Home />} />
+            <Route path="/work" element={<WorkPage />} />
+            <Route path="/work/:id" element={<ProjectPage />} />
+            <Route path="/services" element={<ServicesPage />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/contact" element={<ContactPage />} />
+            <Route path="/pricing" element={<PricingPage />} />
+            <Route path="/faq" element={<FaqPage />} />
+            <Route path="/privacy" element={<PrivacyPage />} />
+            <Route path="/solutions" element={<SolutionsPage />} />
+            <Route path="/services/:slug" element={<LandingPage />} />
+            <Route path="/solutions/:slug" element={<LandingPage />} />
+            <Route path="/hire/:slug" element={<LandingPage />} />
+            <Route path="/blog" element={<BlogIndex />} />
+            <Route path="/blog/:slug" element={<BlogPost />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </Suspense>
       </div>
       {phase && <Curtain key={phase} phase={phase} label={nameOf(location.pathname)} />}
       <Island>
