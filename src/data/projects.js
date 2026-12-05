@@ -4,7 +4,9 @@
 // Only put numbers here that you can back up in a client call.
 //
 // Two optional fields make a project far more convincing. Add them whenever you can:
-//   image:   '/shots/tripkoz.jpg'   a real screenshot in /public (replaces the drawn cover)
+//   image:   '/shots/tripkoz.webp'  a picture in /public/shots (replaces the drawn cover)
+//   imageKind: 'illustration'       set when that picture is an interface preview drawn from the
+//                                   project's own features rather than a screenshot
 //   liveUrl: 'https://…'            a link the visitor can open and click around
 
 export const categories = [
@@ -20,6 +22,7 @@ export const categories = [
 export const projects = [
   {
     id: 'tripkoz',
+    image: '/shots/tripkoz.webp',
     kind: 'freelance',
     title: 'TripKoz',
     tagline: 'School bus & fleet tracking, with a driver app and a parent app',
@@ -34,7 +37,7 @@ export const projects = [
     problem:
       'Schools ran transport on phone calls and WhatsApp groups. Parents never knew where the bus was, drivers had no checklist, and the office had no record of who boarded where.',
     solution:
-      'I built the whole product end to end: a NestJS API with 30+ modules, a Next.js admin dashboard, and one native Android app that switches between Driver and Guardian mode based on the account role. Live GPS flows over Socket.io and subscriptions are billed through Razorpay.',
+      'I built the whole product end to end: a NestJS API with 30+ modules, one Next.js codebase that serves the marketing site, the school dashboard and the platform console, and one native Android app that switches between Driver and Guardian mode based on the account role. Live GPS flows over Socket.io with a Redis adapter, so broadcasts work across several servers, and subscriptions are billed through Razorpay.',
     features: [
       'Route, stop and pickup-point planning with vehicle and driver assignment',
       'Driver mode: pre-trip safety checklist, stop-by-stop passenger manifest, turn-by-turn route, one-tap SOS',
@@ -43,37 +46,39 @@ export const projects = [
       'Inspections, maintenance logs, safety reports and notifications',
       'Multi-organisation SaaS with plans, subscriptions and Razorpay billing',
       'Demo-request funnel and solo-operator onboarding',
+      'Driver and vehicle documents stored on Cloudflare R2; push alerts through Firebase Cloud Messaging',
     ],
     stack: {
-      Web: ['Next.js 15', 'React 19', 'Tailwind CSS 4'],
-      Mobile: ['Kotlin', 'Jetpack Compose', 'Hilt', 'Retrofit', 'Google Maps SDK', 'Baseline Profiles'],
-      Backend: ['NestJS 11', 'TypeScript', 'Prisma 7', 'Socket.io', 'Razorpay'],
-      Data: ['PostgreSQL', 'Redis'],
-      Infra: ['Docker Compose', 'Render'],
+      Web: ['Next.js 15', 'React 19', 'Tailwind CSS 4', 'TanStack Query', 'Leaflet'],
+      Mobile: ['Kotlin', 'Jetpack Compose', 'Hilt', 'Retrofit', 'Google Maps SDK', 'Baseline Profiles', 'Maestro'],
+      Backend: ['NestJS 11', 'TypeScript', 'Prisma 7', 'Socket.io', 'Razorpay', 'Swagger'],
+      Data: ['PostgreSQL', 'Redis', 'Cloudflare R2'],
+      Infra: ['Docker', 'Render'],
     },
     numbers: [
       { value: '689', label: 'automated backend tests' },
-      { value: '33', label: 'API modules' },
+      { value: '30+', label: 'API modules' },
       { value: '2-in-1', label: 'Android app, driver + parent' },
     ],
-    note: 'Audited with typecheck, lint and 53 test suites all green before release.',
+    note: 'Audited with typecheck, lint and 53 test suites all green before release. An iOS version, built with Kotlin Multiplatform from the same Compose code, is in progress.',
   },
   {
     id: 'vidyalay',
+    image: '/shots/vidyalay.webp',
     kind: 'freelance',
     title: 'Vidyalay',
     tagline: 'School management system for admins, teachers and parents',
     sector: 'Education',
     year: '2026',
-    platform: 'web',
+    platform: 'combo',
     accent: '#2F5D50',
     categories: ['saas', 'mobile'],
     summary:
-      'One portal that runs a school: admissions, attendance, fees, exams, timetable, library, transport and parent communication.',
+      'One portal that runs a group of schools: admissions, attendance, fees, exams, timetable, library, transport and parent communication, built for long days on modest PCs and weak internet.',
     problem:
       'The school juggled registers, spreadsheets and three separate apps. Fee reminders went out by hand and report cards took a week every term.',
     solution:
-      'A typed Express + Prisma API that describes itself with OpenAPI, a React 19 admin portal, and an Android app for teachers and parents that is being built against the same API.',
+      'A typed Express + Prisma API whose OpenAPI spec is generated from the live router, so every path, request body and required permission comes from the code itself. A test fails the build if a route is missing from the spec or a signed-in route has no permission check, which keeps parents out of admin data. A React portal with a command palette and Gujarati font support sits on top, and an Android app for teachers and parents is being built against the same API.',
     features: [
       'Students, guardians, staff and admissions with bulk Excel import and export',
       'Daily attendance for students and staff, leave requests and approvals',
@@ -82,23 +87,26 @@ export const projects = [
       'Timetable, homework, e-content, study material and a school calendar',
       'Library, transport routes, gallery, circulars and in-app messaging',
       'Audit log of every change, roles and device sessions',
+      'Online fee payment through a gateway, off by default, with a mock gateway for testing',
     ],
     stack: {
-      Web: ['React 19', 'Tailwind CSS 4', 'Vite'],
-      Mobile: ['Kotlin', 'Jetpack Compose', 'multi-module'],
-      Backend: ['Node.js', 'Express', 'TypeScript', 'Prisma 7', 'OpenAPI'],
+      Web: ['React 19', 'Tailwind CSS 4', 'Vite', 'TanStack Query', 'React Hook Form', 'MSW'],
+      Mobile: ['Kotlin', 'Jetpack Compose', '15 Gradle modules'],
+      Backend: ['Node.js', 'Express', 'TypeScript', 'Prisma 7', 'Zod', 'OpenAPI'],
       Data: ['PostgreSQL'],
-      Infra: ['Docker Compose'],
+      Infra: ['Docker Compose', 'Vitest', 'Supertest'],
     },
     numbers: [
-      { value: '33', label: 'modules in one portal' },
-      { value: '150', label: 'documented API endpoints' },
-      { value: '1', label: 'login for the whole school' },
+      { value: '33', label: 'backend modules in one portal' },
+      { value: '150', label: 'API endpoints mapped' },
+      { value: '38', label: 'backend test files' },
     ],
-    note: 'Android app for teachers and parents is in development.',
+    note: 'The Android app for teachers and parents has its skeleton, design system and network layer done; the feature screens are being built.',
   },
   {
     id: 'pharmadesk',
+    image: '/shots/pharmadesk.webp',
+    imageKind: 'illustration',
     kind: 'freelance',
     title: 'PharmaDesk',
     tagline: 'Desktop billing & stock software for Indian medical stores',
@@ -106,35 +114,37 @@ export const projects = [
     year: '2026',
     platform: 'desktop',
     accent: '#3A6EA5',
-    categories: ['desktop'],
+    categories: ['desktop', 'saas'],
     summary:
-      'A Windows app a chemist can run at the counter: fast GST billing, batch-wise stock, expiry alerts and the records the drug inspector asks for.',
+      'Pharmacy software sold as a service: each medical store installs a Windows app for GST billing, batch-wise stock and expiry alerts, and I run every shop from one web console.',
     problem:
-      'Off-the-shelf pharmacy software was expensive, slow and locked the owner into yearly fees. Expired stock was found only when it was too late.',
+      'Off-the-shelf pharmacy software was expensive, slow and hard to support. Expired stock was found only when it was too late, and the drug inspector’s registers were kept by hand.',
     solution:
-      'An Electron + React app that starts its own local Express API. The screen never talks to the database directly, and Admin and Cashier roles are enforced on the server. GST maths and FEFO allocation live in one shared package used by both sides.',
+      'It began as a single-shop app for one pharmacy and became a SaaS. A Next.js console lets me create pharmacies, manage subscriptions, suspend or reactivate a shop and reset its admin password. Each shop’s Electron app connects to its own database on the server, so no two stores ever share data. GST maths and FEFO allocation live in one shared package used by both sides.',
     features: [
-      'Point-of-sale GST billing with keyboard-first flow',
+      'Point-of-sale GST billing with keyboard-first flow and a UPI QR on every bill',
       'Batch-wise stock with FEFO (first expiry, first out) allocation',
-      'Purchases, suppliers and expiry alerts before stock goes bad',
-      'Schedule H / H1 register for regulated medicines',
-      'Daily, GST and stock reports',
-      'One-click backup and restore of the whole database',
-      'Admin and Cashier roles with JWT on a local-only API',
+      'Purchases, goods receipts, suppliers, shortage book and expiry alerts',
+      'Schedule H / H1 register, GST returns and Tally export',
+      'Cashbook, accounts, stock count and analysis reports',
+      'Backup and restore of the whole database, and auto-update for every installed copy',
+      'Operator console: pharmacies, subscriptions, suspensions and an activity log',
     ],
     stack: {
       Desktop: ['Electron', 'electron-vite', 'React 18', 'TypeScript', 'Tailwind', 'Radix UI', 'TanStack Query'],
-      Backend: ['Express 5', 'Drizzle ORM', 'Zod'],
+      Web: ['Next.js'],
+      Backend: ['Express', 'Drizzle ORM', 'Zod', 'Vercel'],
       Data: ['PostgreSQL', 'Neon', 'PGlite for tests'],
     },
     numbers: [
-      { value: 'GST', label: 'compliant billing' },
-      { value: 'FEFO', label: 'stock allocation' },
-      { value: '0', label: 'yearly licence fee for the owner' },
+      { value: '26', label: 'screens, from billing to GST returns' },
+      { value: '1', label: 'database per pharmacy' },
+      { value: '34', label: 'automated test files' },
     ],
   },
   {
     id: 'aarav-hospital',
+    image: '/shots/aarav-hospital.webp',
     kind: 'freelance',
     title: 'Aarav Hospital',
     tagline: "Hospital management for a children's hospital",
@@ -154,22 +164,24 @@ export const projects = [
       'Doctor screen for vitals, symptoms, history, investigations, diagnosis, Rx, advice and follow-up',
       'Printable prescriptions',
       'Live bed board: vacant, occupied, cleaning, maintenance, with admit, shift and discharge',
-      'IAP immunisation schedule generated from date of birth, with overdue and upcoming doses',
-      'Appointments',
+      'IAP immunisation schedule generated from date of birth, with overdue and upcoming doses and a printable vaccine card',
+      'WhatsApp messages to parents from the hospital’s own number: single messages, broadcasts, a log and retry',
+      'Appointments, certificates and analytics',
     ],
     stack: {
-      Web: ['React', 'Vite'],
-      Backend: ['Node.js', 'Express'],
+      Web: ['React', 'Vite', 'html2pdf'],
+      Backend: ['Node.js', 'Express', 'JWT', 'WhatsApp Cloud API'],
       Data: ['PostgreSQL', 'Neon'],
     },
     numbers: [
+      { value: '25', label: 'screens' },
       { value: '1', label: 'round trip per screen' },
-      { value: '6', label: 'new indexes from the perf pass' },
       { value: 'IAP', label: 'vaccine schedule built in' },
     ],
   },
   {
     id: 'genzkrp',
+    image: '/shots/genzkrp.webp',
     kind: 'freelance',
     title: 'GenzKRP',
     tagline: 'Bulk automation for bank staff on the government Kisan Rin Portal',
@@ -206,6 +218,7 @@ export const projects = [
   },
   {
     id: 'allmarc',
+    image: '/shots/allmarc.webp',
     kind: 'freelance',
     title: 'Allmarc Industries',
     tagline: '3D product website for a heavy engineering company',
@@ -234,13 +247,15 @@ export const projects = [
     },
     numbers: [
       { value: '237', label: 'static pages' },
-      { value: '3D', label: 'equipment viewers' },
+      { value: '150', label: '3D models in interactive viewers' },
       { value: '0', label: 'framework runtime shipped' },
     ],
   },
 
   {
     id: 'bazaartop',
+    image: '/shots/bazaartop.webp',
+    imageKind: 'illustration',
     kind: 'freelance',
     // Shown instead of "Client project" on the case-study page.
     kindLabel: 'Marketplace product · built solo',
@@ -281,6 +296,7 @@ export const projects = [
   },
   {
     id: 'president-hotel',
+    image: '/shots/president-hotel.webp',
     kind: 'freelance',
     title: 'President Hotel & Resort',
     tagline: 'Scroll-driven website for a hotel and a resort in Surendranagar',
@@ -316,6 +332,8 @@ export const projects = [
   },
   {
     id: 'krishna-stone',
+    image: '/shots/krishna-stone.webp',
+    imageKind: 'illustration',
     kind: 'freelance',
     title: 'Krishna Stone Suppliers',
     tagline: 'Catalogue website for a stone supplier in Gujarat',
@@ -349,10 +367,396 @@ export const projects = [
     ],
     note: 'The catalogue entries and photographs are placeholders until the client supplies their own.',
   },
+  {
+    id: 'aapnu-kathiyawad',
+    image: '/shots/aapnu-kathiyawad.webp',
+    kind: 'freelance',
+    title: 'Aapnu Kathiyawad POS',
+    tagline: 'Restaurant point of sale with KOT, a live kitchen screen and QR ordering',
+    sector: 'Restaurant · Hospitality',
+    year: '2026',
+    platform: 'web',
+    accent: '#C8553D',
+    categories: ['saas'],
+    liveUrl: 'https://aapnu-kathiyavadi.vercel.app',
+    summary:
+      'A complete point of sale for one restaurant: billing, kitchen tickets, tables, QR ordering by guests, GST bills and reports, opened in a browser on any phone, tablet or PC in the shop.',
+    problem:
+      'Orders went from waiter to kitchen on paper, guests waited for someone to take their order, and the owner had no clear picture of daily sales or GST.',
+    solution:
+      'A React app on a Node + Express API with PostgreSQL. Live updates run through the database, so the kitchen screen gets a new ticket within a second and every screen reconnects by itself when the Wi-Fi drops. It runs online on Vercel or on one computer in the restaurant that serves every device on the shop Wi-Fi.',
+    features: [
+      'Billing: pick a table, tap dishes, send the KOT, then take cash, UPI, card, split or due payments with discounts',
+      'Live kitchen display with a sound alert, Start → Ready → Served steps and timers that turn red when an order is late',
+      'The waiter’s phone rings with "Food ready · Table 3"',
+      'QR ordering: guests scan the table’s code, order from their own phone without an app or login, and track the order',
+      'Role-based logins for owner, cashier, waiter and kitchen, each seeing only its own screens',
+      'GST invoices with a UPI QR, printed by browser, by the RawBT Android app, or straight to the shop’s LAN thermal printer over ESC/POS',
+      'Reports by day, hour, dish, payment method and GST rate; voids need a reason; CSV export and backups',
+    ],
+    stack: {
+      Web: ['React', 'Vite', 'Tailwind CSS 4', 'React Router'],
+      Backend: ['Node.js', 'Express', 'ESC/POS printing'],
+      Data: ['PostgreSQL', 'Neon'],
+      Infra: ['Vercel'],
+    },
+    numbers: [
+      { value: '14', label: 'screens, from POS to QR menu' },
+      { value: '4', label: 'staff roles' },
+      { value: '3', label: 'ways to print a bill' },
+    ],
+  },
+  {
+    id: 'velocity',
+    image: '/shots/velocity.webp',
+    imageKind: 'illustration',
+    kind: 'freelance',
+    kindLabel: 'Marketplace product · pre-launch',
+    title: 'Velocity',
+    tagline: 'Sponsorship marketplace for athletes, creators, brands and event organisers',
+    sector: 'Sports · Creator economy',
+    year: '2026',
+    platform: 'web',
+    accent: '#3B6FD9',
+    categories: ['saas', 'ai'],
+    summary:
+      'An India-first marketplace where athletes and creators sell packages and logo space, and brands, agencies and event organisers run sponsorship campaigns, with an admin console for operations and finance.',
+    problem:
+      'Sponsorship deals between brands and athletes run on DMs, spreadsheets and trust: no shared contract, no escrow, no record of what was delivered and no clean way to pay many people.',
+    solution:
+      'A Next.js 16 app on PostgreSQL with Prisma, Better Auth and BullMQ jobs. Every deal moves through explicit states: application, negotiation, two-party signing, funding, deliverable approval and publication. Razorpay Route handles marketplace payouts, and refunds require a second person to approve.',
+    features: [
+      'Multiple workspaces per account with 18+ onboarding, verification and a workspace switcher',
+      'Creator marketplace: packages, add-ons, weekly availability, slot search, quotes, checkout and a delivery studio',
+      'Sponsorship campaigns with invitations, shortlists, negotiation and two-party signing',
+      'Logo placements: athletes sell space on a 2D body and apparel selector, brands preview their artwork',
+      'Agencies manage client brands with per-client access grants; event organisers handle accreditation',
+      'Admin console: verifications, payment reconciliation, refunds with separation of duties, payouts, disputes, moderation and audit',
+      'AI drafting with the Claude SDK behind a feature flag',
+    ],
+    stack: {
+      Web: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS 4', 'Radix UI'],
+      Backend: ['Better Auth', 'Hono', 'BullMQ', 'Razorpay Route', 'Anthropic SDK'],
+      Data: ['PostgreSQL 16', 'Prisma 7', 'Redis', 'S3-compatible storage'],
+      Infra: ['Docker', 'Vitest', 'Playwright'],
+    },
+    numbers: [
+      { value: '38/38', label: 'unit and integration tests passing' },
+      { value: '11/11', label: 'end-to-end tests on desktop, Pixel 7 and iPad' },
+      { value: '5', label: 'kinds of user, one account' },
+    ],
+    note: 'Pre-launch: the core flows work end to end. Going live waits on live payment keys and KYC, email, storage and a legal review.',
+  },
+  {
+    id: 'aurra-green',
+    image: '/shots/aurra-green.webp',
+    imageKind: 'illustration',
+    kind: 'freelance',
+    title: 'Aurra Green',
+    tagline: 'Real-estate website with a live 3D walkthrough of every flat',
+    sector: 'Real estate',
+    year: '2026',
+    platform: 'site',
+    accent: '#4E8A5A',
+    categories: ['website'],
+    summary:
+      'A marketing site for a tower of 3 BHK flats in Vasna, Ahmedabad. Buyers pick a floor on the tower and then walk through the flat in 3D, room by room.',
+    problem:
+      'Buyers could not picture a flat from a brochure and a floor plan, and the builder wanted the site to sell the home before a site visit.',
+    solution:
+      'A static site in plain JavaScript modules and Three.js. The camera zooms into the tower, comes in from the street, lands on the balcony and glides through the glass door. Clicking a room walks the camera there through the real doorways, using path-finding over a graph of the rooms.',
+    features: [
+      'Choose your floor: hover the tower render to see each floor as available, booked or sold',
+      'Live 3D walkthrough with furnished, textured interiors and golden-hour lighting',
+      'Camera moves through real doorways between rooms, found by path-finding',
+      'A surrounding city, a dollhouse view and a switch between the two flats on each floor',
+      '2D floor plans, gallery, amenities, specifications, location and WhatsApp enquiry',
+      'No backend: availability is edited in one data block',
+    ],
+    stack: {
+      Web: ['Three.js r160', 'JavaScript (ES modules)', 'HTML', 'CSS'],
+      Infra: ['Static hosting'],
+    },
+    numbers: [
+      { value: '3D', label: 'walkthrough of every flat' },
+      { value: '12', label: 'flats on 6 floors' },
+      { value: '0', label: 'servers to run' },
+    ],
+    note: 'The RERA number and sample availability are placeholders until launch.',
+  },
+  {
+    id: 'vadwala-dham',
+    image: '/shots/vadwala-dham.webp',
+    kind: 'freelance',
+    title: 'Vadwala Mandir, Dudhrej',
+    tagline: 'Bilingual temple website with an admin panel for every section',
+    sector: 'Religious trust',
+    year: '2026',
+    platform: 'web',
+    accent: '#D08A2E',
+    categories: ['website'],
+    summary:
+      'A Gujarati-first website, with English, for Shri Vadwala Mandir at Dudhrej Dham and its trust. The temple team updates every page, from history to festivals to donations, without calling a developer.',
+    problem:
+      'The temple’s history, activities and festival news lived in pamphlets and WhatsApp forwards, and every website change needed a developer.',
+    solution:
+      'A React site on an Express + MongoDB API with images on Cloudinary. Every content type has its own admin screen, from the Acharya Parampara pages to homepage banners and per-page SEO. The project went through a first version, a design prototype and a rebuilt second version, now one monorepo.',
+    features: [
+      'Home, history, Acharya Parampara with a page per guru, activities, festivals, Gaushala, gallery, videos, donate and contact',
+      'Dhaja (temple flag) booking, donation items and payment details for devotees',
+      'Announcements, homepage banners, per-page SEO and a contact inbox',
+      'Admin panel with login, dashboard and an editor for every content type, with image uploads',
+      'Dark and light mode, designed for phones first',
+    ],
+    stack: {
+      Web: ['React', 'Vite', 'React Router'],
+      Backend: ['Node.js', 'Express', 'JWT', 'Cloudinary'],
+      Data: ['MongoDB', 'Mongoose'],
+      Infra: ['Vercel'],
+    },
+    numbers: [
+      { value: '21', label: 'data models' },
+      { value: '19', label: 'API route groups' },
+      { value: '10', label: 'public pages' },
+    ],
+  },
+  {
+    id: 'rect',
+    image: '/shots/rect.webp',
+    imageKind: 'illustration',
+    kind: 'freelance',
+    title: 'RECT',
+    tagline: 'Website and admin system for an education trust',
+    sector: 'Education · NGO',
+    year: '2026',
+    platform: 'web',
+    accent: '#2E6F95',
+    categories: ['website', 'saas'],
+    summary:
+      'A website and content system for the Raika Education Charitable Trust that publishes government exam information, results, announcements and video guides for students.',
+    problem:
+      'Students heard about exams and results late, by word of mouth, and the trust had no safe way to let several volunteers publish updates.',
+    solution:
+      'A Next.js front end on an Express + TypeScript API with MongoDB. Admins get roles with fine-grained permissions and every change lands in an audit log. Logout blacklists the token, HTML is sanitised, and inputs are validated with Zod.',
+    features: [
+      'Government exams and results, each with a list and a detail page',
+      'Announcements, video guides, enquiries and feedback',
+      'Admin roles with fine-grained permissions',
+      'CMS blocks, a media library, SEO entries and site settings',
+      'Audit logs, forgot and reset password, and rate limiting',
+    ],
+    stack: {
+      Web: ['Next.js', 'TypeScript', 'Radix UI', 'TanStack Query', 'React Hook Form'],
+      Backend: ['Express', 'TypeScript', 'Zod', 'Winston'],
+      Data: ['MongoDB', 'Upstash Redis', 'Vercel Blob'],
+      Infra: ['Vercel'],
+    },
+    numbers: [
+      { value: '15', label: 'backend modules' },
+      { value: '16', label: 'data models' },
+      { value: 'RBAC', label: 'permissions for every admin' },
+    ],
+  },
+  {
+    id: 'utkal-samaj',
+    image: '/shots/utkal-samaj.webp',
+    imageKind: 'illustration',
+    kind: 'freelance',
+    title: 'Utkal Sanskritik Seva Samiti',
+    tagline: 'Community portal with member logins, a blood-donor directory and an org chart',
+    sector: 'Community · Non-profit',
+    year: '2026',
+    platform: 'web',
+    accent: '#B0413E',
+    categories: ['website', 'saas'],
+    summary:
+      'A website and member portal for an Odia cultural and social organisation, with events, its units and an interactive organisation chart.',
+    problem:
+      'The organisation’s members, events and blood donors were tracked in registers and group chats, so finding a donor in an emergency took phone calls.',
+    solution:
+      'A Next.js and Material UI front end on an Express + MongoDB API. Members sign in with a one-time code as a second factor, and files upload straight to S3 with presigned URLs.',
+    features: [
+      'Events, gallery, projects, success stories and a page for each unit',
+      'Interactive organisation chart of the team',
+      'Member sign-up with two-factor OTP sign-in, profiles and event registration',
+      'Blood-group directory and blood-donation records',
+      'Admin for content, events, gallery, team, testimonials, donations and a thought of the day',
+    ],
+    stack: {
+      Web: ['Next.js 14', 'React 18', 'Material UI 7', 'Tailwind CSS', 'Framer Motion', 'D3'],
+      Backend: ['Express', 'express-validator', 'AWS S3', 'Cloudinary'],
+      Data: ['MongoDB', 'Mongoose'],
+      Infra: ['Vercel'],
+    },
+    numbers: [
+      { value: '2FA', label: 'OTP sign-in for members' },
+      { value: '4', label: 'units with their own pages' },
+      { value: 'S3', label: 'direct, presigned uploads' },
+    ],
+  },
+  {
+    id: 'ganga-dairy',
+    image: '/shots/ganga-dairy.webp',
+    imageKind: 'illustration',
+    kind: 'freelance',
+    title: 'Ganga Dairy Farm',
+    tagline: 'Direct-to-consumer store for a ghee and dairy brand, with its own back office',
+    sector: 'Food · D2C e-commerce',
+    year: '2026',
+    platform: 'web',
+    accent: '#C99A2E',
+    categories: ['website', 'saas'],
+    summary:
+      'A full online store for a ghee brand: pack-size variants, cart, coupons, checkout and order tracking, plus an admin back office for stock, orders and lab reports.',
+    problem:
+      'A small dairy brand sold through marketplaces that took a large cut and gave it no customer data, and buyers wanted proof of purity before paying.',
+    solution:
+      'A Next.js 14 store and admin in one TypeScript app with Prisma. Every stock change needs a reason and is logged, cancelling an order puts the stock back automatically, and lab reports can be searched by batch.',
+    features: [
+      'Pack sizes from 250 g to 1 kg with instant price, SKU and stock',
+      'Mini cart with a free-shipping progress bar, coupons and COD or online checkout',
+      '7-stage order tracking and a customer account with orders and addresses',
+      'Batch-wise lab report search, Bilona process page, recipes and blog',
+      'Admin dashboard: revenue, orders, average order value, low stock, funnel and top sellers',
+      'Inventory with reasoned adjustments and movement logs; courier tracking',
+    ],
+    stack: {
+      Web: ['Next.js 14', 'TypeScript', 'Tailwind CSS'],
+      Backend: ['Prisma', 'JWT', 'Zod'],
+      Data: ['SQLite'],
+      Infra: ['Vercel'],
+    },
+    numbers: [
+      { value: '26', label: 'database models' },
+      { value: '10', label: 'admin sections' },
+      { value: '7', label: 'order tracking stages' },
+    ],
+    note: 'Online payment is simulated until the client connects a gateway.',
+  },
+  {
+    id: 'vedhasaya',
+    image: '/shots/vedhasaya.webp',
+    imageKind: 'illustration',
+    kind: 'freelance',
+    title: 'Vedhasaya Pain & Spine Center',
+    tagline: 'Appointment booking and clinic website for a pain specialist',
+    sector: 'Healthcare',
+    year: '2026',
+    platform: 'web',
+    accent: '#2F8F8A',
+    categories: ['saas', 'website'],
+    summary:
+      'A clinic website and outpatient booking system for a pain and spine specialist in Ahmedabad, with an admin portal for appointments, availability and content.',
+    problem:
+      'Patients booked by phone during clinic hours, slots got double-booked, and the doctor’s staff kept the diary on paper.',
+    solution:
+      'A MERN app. Patients pick from the next 14 working days and see live availability. Slot times are checked in the Indian time zone on the server, so two people can never take the same slot. The admin sets weekly templates of shifts, slot lengths and breaks, and blocks holidays.',
+    features: [
+      'Doctor profile and a page per treatment: sciatica, back pain, neck pain, frozen shoulder and more',
+      'Slot booking over the next 14 working days, skipping Sundays and holidays',
+      'Booking questionnaire and a confirmation screen listing what to bring',
+      'Admin dashboard with pending, confirmed, completed and cancelled counts',
+      'Weekly availability templates, holiday and slot blocking',
+      'CMS for services, FAQs, testimonials, hero text and SEO',
+    ],
+    stack: {
+      Web: ['React', 'Vite', 'Tailwind CSS 4'],
+      Backend: ['Node.js', 'Express', 'JWT'],
+      Data: ['MongoDB', 'Mongoose'],
+      Infra: ['Vercel'],
+    },
+    numbers: [
+      { value: '14', label: 'days of bookable slots' },
+      { value: '0', label: 'double bookings, checked in IST on the server' },
+      { value: '5', label: 'treatment pages' },
+    ],
+  },
+  {
+    id: 'business-websites',
+    image: '/shots/business-websites.webp',
+    imageKind: 'illustration',
+    kind: 'freelance',
+    kindLabel: 'Client websites · built solo',
+    title: 'More business websites',
+    tagline: 'Jewellers, a hospital, a salon and a wedding invitation',
+    sector: 'Retail · Healthcare · Beauty',
+    year: '2026',
+    platform: 'site',
+    accent: '#A8744F',
+    categories: ['website'],
+    summary:
+      'Smaller sites for local businesses: three jewellers, a maternity hospital, a ladies’ salon and an animated wedding invitation with a personal link for every guest.',
+    problem:
+      'Each business needed to look trustworthy online and turn visitors into WhatsApp or phone enquiries, quickly and on a small budget.',
+    solution:
+      'The right size of build for each one. Bhawani Jewellers in Palghar got a Next.js site with an admin panel, a live gold-rate widget and, in its second version, customer login, cart and wishlist. The others are fast React sites, and the wedding invitation is plain HTML with a page that generates a personalised link for each guest.',
+    features: [
+      'Bhawani Jewellers, Palghar: live 24K / 22K gold rates, collections, enquiries and an admin panel for products, rates and blog',
+      'Bhavani Jewellers, Surendranagar, and Somnath Jewellers, Talala: brand sites for gold, silver and diamond collections',
+      'Upasana Hospital, Surendranagar: maternity and women’s healthcare services, doctors and facilities',
+      'Bellerizza Ladies Salon, Ahmedabad: hair, makeup, bridal and skin services with a gallery',
+      'Dhara & Pranjal: an animated wedding invitation with music and a personal link for each guest',
+    ],
+    stack: {
+      Web: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'shadcn/ui', 'Framer Motion'],
+      Backend: ['Prisma', 'JWT (jose)', 'sharp'],
+      Data: ['MongoDB', 'PostgreSQL'],
+      Infra: ['Vercel'],
+    },
+    numbers: [
+      { value: '6', label: 'sites for local businesses' },
+      { value: '1', label: 'with a full admin panel' },
+      { value: 'Live', label: 'gold rates on the jeweller’s home page' },
+    ],
+    note: 'Some of these sites started from a generated design and were then customised by hand.',
+  },
+  {
+    id: 'experiments',
+    image: '/shots/experiments.webp',
+    imageKind: 'illustration',
+    kind: 'freelance',
+    kindLabel: 'Personal projects · open source',
+    title: 'Experiments & open source',
+    tagline: 'AI pipelines, IoT telemetry, a call-centre backend and small tools',
+    sector: 'Personal · Open source',
+    year: '2026',
+    platform: 'web',
+    accent: '#6B5CA5',
+    categories: ['ai', 'iot', 'saas'],
+    summary:
+      'Smaller projects I build to try ideas end to end: an AI document pipeline, an IoT telemetry platform, an AI call-centre backend, a desk booking system and a family photo cloud.',
+    problem:
+      'Client work rarely lets me try a new architecture from a blank page, so I build reference versions of the systems I care about in my own time.',
+    solution:
+      'Each one is small and honest about its size: a working reference implementation with Docker, tests where it matters, and a README that explains the design. None of them is presented as a production system.',
+    features: [
+      'DataPilot: OCR and GPT-4o extraction from PDFs and invoices, validated against JSON schemas with per-field confidence scores',
+      'TelemetryOS: MQTT → Kafka → rule engine and anomaly detection → TimescaleDB, with live WebSocket alerts',
+      'VoxDesk: Twilio calls with live transcription, GPT-4o call summaries and automatic support tickets',
+      'Co-working booking: desks and rooms where PostgreSQL itself refuses overlapping bookings',
+      'Family Storage: a private photo and video cloud on Google Drive, with a separate folder for each family member',
+      'An automated video channel: Gemini script, ElevenLabs voice, MoviePy video and scheduled upload',
+    ],
+    stack: {
+      Backend: ['NestJS', 'Node.js', 'Express', 'BullMQ', 'Kafka', 'MQTT', 'Twilio'],
+      AI: ['OpenAI', 'Gemini', 'ElevenLabs', 'Deepgram'],
+      Data: ['PostgreSQL', 'TimescaleDB', 'MongoDB', 'Redis'],
+      Web: ['Next.js', 'React'],
+      Infra: ['Docker', 'GitHub Actions', 'Vercel'],
+    },
+    numbers: [
+      { value: '6', label: 'reference projects' },
+      { value: '0', label: 'double bookings, enforced by the database' },
+      { value: 'Docker', label: 'one command to run each' },
+    ],
+    note: 'These are reference implementations, from a few hundred to about two thousand lines each, not load-tested production systems.',
+  },
 
   // Built while employed
   {
     id: 'besecure',
+    image: '/shots/besecure.webp',
+    imageKind: 'illustration',
     kind: 'team',
     title: 'BeSecure',
     tagline: 'Multi-tenant security & access governance platform',
@@ -388,6 +792,8 @@ export const projects = [
   },
   {
     id: 'qfact',
+    image: '/shots/qfact.webp',
+    imageKind: 'illustration',
     kind: 'team',
     title: 'QFACT Platform',
     tagline: 'Microservices SaaS with a Twilio voice call centre',
@@ -422,6 +828,8 @@ export const projects = [
   },
   {
     id: 'hms-enterprise',
+    image: '/shots/hms-enterprise.webp',
+    imageKind: 'illustration',
     kind: 'team',
     title: 'Hospital Management System',
     tagline: 'Modular healthcare backend with strict data integrity',
@@ -452,6 +860,8 @@ export const projects = [
   },
   {
     id: 'telep-eco',
+    image: '/shots/telep-eco.webp',
+    imageKind: 'illustration',
     kind: 'team',
     title: 'Telep-Eco',
     tagline: 'Real-time IoT telemetry for 5,000+ devices',
@@ -481,6 +891,8 @@ export const projects = [
   },
   {
     id: 'telep-ai',
+    image: '/shots/telep-ai.webp',
+    imageKind: 'illustration',
     kind: 'team',
     title: 'Telep-AI',
     tagline: 'AI video analytics with real-time alerts',
@@ -511,6 +923,8 @@ export const projects = [
   },
   {
     id: 'helpdesk',
+    image: '/shots/helpdesk.webp',
+    imageKind: 'illustration',
     kind: 'team',
     title: 'Helpdesk System',
     tagline: 'IT ticketing with Slack and Teams integration',
@@ -535,6 +949,8 @@ export const projects = [
   },
   {
     id: 'bap-tool',
+    image: '/shots/bap-tool.webp',
+    imageKind: 'illustration',
     kind: 'team',
     title: 'BAP-Tool',
     tagline: 'Quotation engine for manufacturing',

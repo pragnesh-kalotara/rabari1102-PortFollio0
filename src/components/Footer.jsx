@@ -34,7 +34,8 @@ const cols = [
 ]
 
 // The last page of the edition: one more invitation in the biggest type on the site, the email
-// address as a link you cannot miss, then the small print and the name as a wordmark.
+// address as a link you cannot miss, then the links and the small print. (The giant name
+// wordmark belongs to the home page's opening only; the inner pages do not repeat it.)
 export default function Footer() {
   const clock = useClock(profile.timezone)
   // The home page and /contact already end on the contact form, so the invitation is not repeated.
@@ -91,10 +92,6 @@ export default function Footer() {
           </nav>
         </div>
       </div>
-
-      <Link to="/" className="footer-mark" aria-label={`${profile.name}, home`}>
-        <span aria-hidden="true">Pragnesh</span>
-      </Link>
 
       <div className="container footer-bottom mono">
         <span suppressHydrationWarning>

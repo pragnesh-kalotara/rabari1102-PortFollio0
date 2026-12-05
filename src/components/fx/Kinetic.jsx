@@ -75,8 +75,8 @@ export default function Kinetic({ text, as = 'h2', className = '', mode = 'scrol
         <motion.span
           className={`k-in ${accent ? 'is-accent' : ''}`}
           variants={{
-            hidden: { y: '112%' },
-            show: { y: '0%', transition: { delay: delay + i * stagger, duration: 0.55, ease: EASE } },
+            hidden: { y: '80%', opacity: 0, filter: 'blur(12px)' },
+            show: { y: '0%', opacity: 1, filter: 'blur(0px)', transition: { delay: delay + i * stagger * 1.4, duration: 0.95, ease: EASE } },
           }}
         >
           {body}

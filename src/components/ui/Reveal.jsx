@@ -11,8 +11,9 @@ export default function Reveal({ children, className = '', delay = 0, y = 24, as
   const Tag = motion[as]
 
   useScrollReveal(ref, controls, {
-    hidden: { opacity: 0, y },
-    shown: { opacity: 1, y: 0, transition: { duration: 0.5, delay, ease: EASE } },
+    // Out of a blur, like the scenes on the home page.
+    hidden: { opacity: 0, y, filter: 'blur(10px)' },
+    shown: { opacity: 1, y: 0, filter: 'blur(0px)', transition: { duration: 0.85, delay, ease: EASE } },
     margin: '0px 0px -60px 0px',
   })
 

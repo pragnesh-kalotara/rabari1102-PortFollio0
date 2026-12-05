@@ -1,0 +1,609 @@
+/* ==========================================================================
+   CINEMATIC PAGES: the look of the home film carried onto every inner page.
+   Loaded last, so it re-grades the editorial layout without rewriting it:
+   - one dark palette with the home's ember red as the accent,
+   - Anton for display type (set in capitals), Oswald for the secondary lines,
+   - an ember glow, a vignette and film grain behind every page,
+   - headings and reveals that rise out of a blur, like the home scenes,
+   - a page transition that cuts to black and flashes the next page's name.
+   ========================================================================== */
+
+:root {
+  --bg: #0a0808;
+  --bg-2: #0d0909;
+  --surface: #140c0a;
+  --surface-2: #22130f;
+
+  --text: #f5ede0;
+  --text-2: #cdbcaa;
+  --text-3: #9b7765;
+
+  --line: rgba(245, 237, 224, 0.12);
+  --line-2: rgba(245, 237, 224, 0.22);
+
+  /* The brand palette, from the PK logo. Rough share of the screen: obsidian and burgundy 60%,
+     red and orange 25%, ivory 10%, champagne gold 5%. */
+  --signature-red: #e83220; /* brand, display type, accents (4.6:1 on the page) */
+  --energy-orange: #ff6a00; /* motion, hover, energy trails */
+  --champagne: #d4a66a; /* premium details, timeline, highlights */
+  --ivory: #f5ede0; /* logo, headings, buttons, text */
+  --burgundy: #420e0a; /* atmospheric gradients */
+  --obsidian: #0a0808; /* the page */
+  --bronze: #9b7765; /* secondary text, decorative details */
+
+  --accent: #e83220;
+  --accent-strong: #e83220;
+  --accent-deep: #b8261a;
+  --accent-soft: rgba(232, 50, 32, 0.14);
+  --on-accent: #0a0808;
+  --grad: linear-gradient(100deg, #ff6a00, #e83220 70%);
+  --grad-text: linear-gradient(#e83220, #e83220);
+  --glow: rgba(232, 50, 32, 0.1);
+  --gold: #d4a66a;
+
+  --cover-bg: #150c0a;
+  --mock-bg: #170f0c;
+
+  --f-head: 'Anton', 'Oswald', Impact, 'Arial Narrow', sans-serif;
+  --f-sub: 'Oswald', 'Arial Narrow', sans-serif;
+  /* the old serif-italic accent font becomes the cinema's secondary face */
+  --f-serif: 'Oswald', 'Arial Narrow', sans-serif;
+  --c-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+html,
+body {
+  background: var(--bg);
+}
+
+/* No browser scrollbar: the scene rail and the reading progress stand in for it. Scrolling by
+   wheel, touch, keys and the rail itself is unchanged. */
+html {
+  scrollbar-width: none;
+}
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+}
+
+/* The editorial page grid is gone: the cinema has no rules on the wall. */
+.gridlines {
+  display: none;
+}
+
+/* ── The room behind every inner page ──────────────────────────────────── */
+/* Two ember glows drift slowly in the dark, framed by a vignette, under the film grain. */
+
+.cine-ambient {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.cine-ambient::before,
+.cine-ambient::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(40px);
+}
+
+.cine-ambient::before {
+  width: 70vmax;
+  height: 70vmax;
+  left: -18vmax;
+  top: -30vmax;
+  background: radial-gradient(circle, rgba(232, 50, 32, 0.3), rgba(143, 22, 12, 0.12) 45%, transparent 70%);
+  animation: amb-drift-a 22s ease-in-out infinite alternate;
+}
+
+.cine-ambient::after {
+  width: 60vmax;
+  height: 60vmax;
+  right: -20vmax;
+  bottom: -32vmax;
+  background: radial-gradient(circle, rgba(255, 122, 60, 0.18), rgba(120, 30, 12, 0.08) 50%, transparent 70%);
+  animation: amb-drift-b 28s ease-in-out infinite alternate;
+}
+
+.cine-ambient i {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 45%, transparent 45%, rgba(0, 0, 0, 0.7) 100%);
+}
+
+@keyframes amb-drift-a {
+  to {
+    transform: translate(14vw, 10vh) scale(1.12);
+  }
+}
+
+@keyframes amb-drift-b {
+  to {
+    transform: translate(-12vw, -8vh) scale(0.92);
+  }
+}
+
+.grain {
+  opacity: 0.07;
+  animation: grain-shift 0.9s steps(4) infinite;
+}
+
+@keyframes grain-shift {
+  25% {
+    transform: translate(-1.5%, 1%);
+  }
+  50% {
+    transform: translate(1%, -1.5%);
+  }
+  75% {
+    transform: translate(-1%, -0.5%);
+  }
+}
+
+/* ── Display type ──────────────────────────────────────────────────────── */
+
+.page-title,
+.section-title,
+.contact-title,
+.pp-title,
+.notfound-title,
+.service-main > h2,
+.pp-cta h2,
+.footer-title,
+.show-title,
+.bigrow-title,
+.srow-title,
+.irow-title,
+.marquee-item {
+  font-family: var(--f-head);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.004em;
+  line-height: 0.94;
+}
+
+.page-title {
+  font-size: clamp(3rem, 10.5vw, 10.5rem);
+  line-height: 1;
+  margin-left: 0;
+  text-shadow: 0 0 60px rgba(232, 50, 32, 0.18);
+}
+
+.section-title,
+.contact-title {
+  font-size: clamp(2.4rem, 6.4vw, 6.2rem);
+}
+
+.pp-title {
+  line-height: 0.9;
+}
+
+/* Numbers and big figures read as the home's gold dates. */
+.fact dd,
+.show-nums dd,
+.proc-n {
+  font-family: var(--f-head);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+/* Lines that are sentences, not titles, stay readable in Oswald. */
+.mf-text,
+.footer-line,
+.footer-mail,
+.proc-step h3,
+.proc-pay b,
+.mobile-link {
+  font-family: var(--f-sub);
+  font-weight: 500;
+  letter-spacing: 0.005em;
+}
+
+.logo-name {
+  font-family: var(--f-sub);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* The accent words: not italic any more, but lit, like the red name on the home page. */
+.k-in em,
+.grad-text {
+  font-family: inherit;
+  font-size: 1em;
+  line-height: inherit;
+  font-style: normal;
+  color: var(--accent);
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  text-shadow:
+    0 0 0.35em rgba(232, 50, 32, 0.45),
+    0 0 1.2em rgba(232, 50, 32, 0.2);
+  padding-right: 0;
+  margin-right: 0;
+}
+
+/* Accent words inside any other heading: same face as the heading, upright, in its own colour. */
+:is(h1, h2, h3, h4) em {
+  font-family: inherit;
+  font-style: normal;
+}
+
+/* Small labels take the home's spaced-out captions. */
+.page-bar,
+.page-label,
+.crumbs {
+  font-family: var(--f-sub);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.24em;
+  font-size: 0.72rem;
+}
+
+.page-head {
+  border-bottom-color: var(--line);
+}
+
+.page-bar {
+  border-bottom-color: var(--line);
+}
+
+/* ── Motion: out of the blur ───────────────────────────────────────────── */
+
+/* The page title: each word rises out of a blur, one after another. */
+.kinetic.is-css .k-in {
+  animation: k-cine 1.05s var(--c-ease) both;
+  animation-delay: calc(var(--i) * 90ms + 120ms);
+}
+
+@keyframes k-cine {
+  from {
+    opacity: 0;
+    transform: translateY(70%) scale(1.04);
+    filter: blur(14px);
+  }
+  60% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+
+/* The masks around each word let the blur breathe instead of cutting it square. */
+.page-title .k-word {
+  overflow: visible;
+}
+
+/* Elements marked "in" (crumbs, intros, case-study heads) fade up out of a softer blur. */
+.in {
+  animation: in-cine 1s var(--c-ease) both;
+  animation-delay: var(--d, 0ms);
+}
+
+@keyframes in-cine {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+    filter: blur(8px);
+  }
+}
+
+/* A thin line of light draws across under each inner page's head. */
+.page-head::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent) 30%, #ffd2a8 50%, var(--accent) 70%, transparent);
+  transform-origin: 0 50%;
+  animation: light-draw 1.6s var(--c-ease) 0.5s both;
+  box-shadow: 0 0 12px rgba(232, 50, 32, 0.6);
+}
+
+@keyframes light-draw {
+  from {
+    transform: scaleX(0);
+    opacity: 1;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 0.55;
+  }
+}
+
+/* ── Surfaces ──────────────────────────────────────────────────────────── */
+
+/* Cards and panels glow faintly at the edge, like the screens on the home stage. */
+[data-spot],
+.pp-cover,
+.svc-card,
+.irow {
+  transition:
+    box-shadow 0.4s var(--c-ease),
+    border-color 0.4s var(--c-ease),
+    transform 0.4s var(--c-ease);
+}
+
+.irow:hover {
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+/* ── Footer: the closing credits ───────────────────────────────────────── */
+
+.footer {
+  background: linear-gradient(to bottom, transparent, rgba(66, 14, 10, 0.35));
+  border-top-color: var(--line);
+}
+
+/* ── Page transition: the shutter cut ──────────────────────────────────────
+   Six red shutters rise one after another and close over the page like a film gate; the slate
+   names the destination and its scene, the name rises letter by letter in huge black type, and a
+   bar runs along the bottom. Then the name lifts away and the shutters open upward in the same
+   order. Timings match COVER_MS (760) and REVEAL_MS (900) in components/fx/Curtain.jsx. */
+
+.curtain {
+  --shut: cubic-bezier(0.76, 0, 0.24, 1);
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  display: block;
+  pointer-events: none;
+  color: #0a0808;
+}
+
+.curtain__shutters {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+}
+
+.curtain__shutters i {
+  display: block;
+  /* a hairline seam between shutters, and a slightly different red on every other one */
+  box-shadow: inset -1px 0 0 rgba(0, 0, 0, 0.28);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.08), transparent 30%, rgba(0, 0, 0, 0.18)),
+    #e83220;
+  animation: shutter-close 0.56s var(--shut) calc(var(--i) * 40ms) both;
+}
+
+.curtain__shutters i:nth-child(even) {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.06), transparent 30%, rgba(0, 0, 0, 0.2)),
+    #de2f19;
+}
+
+.curtain.is-reveal .curtain__shutters i {
+  animation: shutter-open 0.62s var(--shut) calc(0.16s + var(--i) * 40ms) both;
+}
+
+@keyframes shutter-close {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes shutter-open {
+  from {
+    clip-path: inset(0);
+  }
+  to {
+    clip-path: inset(0 0 100% 0);
+  }
+}
+
+/* the card that rides on the shutters: slate, ghost number, name, bar */
+.curtain__card {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  padding: clamp(1rem, 3vw, 2.4rem);
+  animation: shutter-close 0.56s var(--shut) 0.1s both;
+}
+
+.curtain.is-reveal .curtain__card {
+  animation: shutter-open 0.62s var(--shut) 0.24s both;
+}
+
+.curtain__slate {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid rgba(10, 8, 8, 0.35);
+  font-family: var(--c-cond, 'Oswald', sans-serif);
+  font-size: clamp(0.68rem, 0.9vw, 0.82rem);
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  animation: curtain-fade 0.4s ease-out 0.34s both;
+}
+
+.curtain__ghost {
+  align-self: center;
+  justify-self: end;
+  font-family: var(--c-display, 'Anton', sans-serif);
+  font-size: clamp(8rem, 30vw, 26rem);
+  line-height: 0.8;
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(10, 8, 8, 0.3);
+  animation: curtain-ghost 0.9s var(--c-ease) 0.3s both;
+}
+
+.curtain__name {
+  grid-row: 3;
+  display: flex;
+  margin: 0;
+  overflow: clip;
+  padding-top: 0.08em;
+  font-family: var(--c-display, 'Anton', sans-serif);
+  font-weight: 400;
+  /* huge for a page name, shrinking so a long project name still fits on one line */
+  font-size: min(16vw, 15rem, calc(150vw / var(--len)));
+  line-height: 0.86;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.curtain__name span {
+  display: inline-block;
+  animation: curtain-letter 0.6s var(--c-ease) calc(0.3s + var(--i) * 28ms) both;
+}
+
+.curtain.is-reveal .curtain__name span {
+  animation: curtain-letter-out 0.4s cubic-bezier(0.7, 0, 0.84, 0) calc(var(--i) * 14ms) both;
+}
+
+.curtain__bar {
+  grid-row: 4;
+  display: block;
+  height: 3px;
+  margin-top: clamp(0.8rem, 2vw, 1.4rem);
+  background: #0a0808;
+  transform-origin: left;
+  animation: curtain-bar 0.9s var(--c-ease) 0.2s both;
+}
+
+.curtain.is-reveal :is(.curtain__slate, .curtain__ghost, .curtain__bar) {
+  animation: none;
+}
+
+@keyframes curtain-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes curtain-ghost {
+  from {
+    opacity: 0;
+    translate: 6% 0;
+  }
+}
+
+@keyframes curtain-letter {
+  from {
+    translate: 0 105%;
+  }
+}
+
+@keyframes curtain-letter-out {
+  to {
+    translate: 0 -105%;
+  }
+}
+
+@keyframes curtain-bar {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* ── Phones ────────────────────────────────────────────────────────────── */
+
+@media (max-width: 700px) {
+  .page-title {
+    font-size: clamp(2.6rem, 14vw, 4.5rem);
+  }
+}
+
+/* ── Reduced motion: the same look, standing still ─────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .cine-ambient::before,
+  .cine-ambient::after,
+  .grain,
+  .kinetic.is-css .k-in,
+  .in,
+  .page-head::after,
+  .curtain *,
+  .curtain__shutters i {
+    animation: none !important;
+  }
+}
+
+/* a project picture drawn from its features (not a screenshot) says so, on its own page */
+.cover-note {
+  position: absolute;
+  right: 0.8rem;
+  bottom: 0.8rem;
+  padding: 0.3rem 0.6rem;
+  border-radius: 99px;
+  background: rgba(0, 0, 0, 0.7);
+  font-family: var(--f-sub, sans-serif);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #f5ede0;
+}
+
+/* ---- the PK mark beside the name in the header ---------------------------------------------- */
+.logo {
+  display: grid;
+  grid-template-columns: max-content auto;
+  grid-template-rows: auto auto;
+  column-gap: 0.7rem;
+  row-gap: 3px;
+  align-items: center;
+}
+.logo-mark {
+  grid-row: 1 / span 2;
+  width: 3.1rem;
+  min-width: 3.1rem;
+  height: auto;
+  aspect-ratio: 910 / 560;
+  color: #f5ede0;
+  overflow: visible;
+  transition: transform 0.5s var(--c-ease, cubic-bezier(0.2, 0.8, 0.2, 1));
+}
+.logo:hover .logo-mark,
+.logo:focus-visible .logo-mark {
+  transform: rotate(-4deg) scale(1.06);
+}
+.logo-name,
+.logo-role {
+  grid-column: 2;
+}
+@media (max-width: 560px) {
+  .logo-mark {
+    width: 2.5rem;
+    min-width: 2.5rem;
+  }
+  .logo {
+    column-gap: 0.5rem;
+  }
+}
+@media (max-width: 420px) {
+  .logo-mark {
+    width: 2.1rem;
+    min-width: 2.1rem;
+  }
+  .logo-name {
+    font-size: 1.08rem;
+  }
+  .logo-role {
+    font-size: 0.5rem;
+  }
+}
+/* the narrowest phones: the burger keeps its bars, the word goes, so nothing is pushed off screen */
+@media (max-width: 380px) {
+  .burger-word {
+    display: none;
+  }
+}

@@ -864,10 +864,16 @@ a:hover > .round-arrow {
   inset: 0;
   border-radius: inherit;
   border: 1.5px solid var(--wa-ring);
-  animation: fab-ring 2.6s ease-out infinite;
+  /* three calm pulses after the page loads, then still: a ring that pulses forever reads as a blink */
+  opacity: 0;
+  animation: fab-ring 2.6s ease-out 1.5s 3 backwards;
 }
 
 @keyframes fab-ring {
+  from {
+    transform: none;
+    opacity: 1;
+  }
   to {
     transform: scale(1.25, 1.6);
     opacity: 0;

@@ -60,11 +60,18 @@ const CommandPalette = lazy(() => import('./components/CommandPalette'))
 
 const NAMES = { '/': 'Home', '/work': 'Work', '/services': 'Services', '/about': 'About', '/contact': 'Contact' }
 const nameOf = (pathname) => NAMES[pathname] || getProject(pathname.replace('/work/', ''))?.title || 'Not found'
+// The slate on the page-change shutter: main pages are numbered scenes, a project is a case study.
+const ORDER = Object.keys(NAMES)
+const sceneOf = (pathname) => {
+  const n = ORDER.indexOf(pathname)
+  if (n >= 0) return `Scene ${String(n + 1).padStart(2, '0')} / ${String(ORDER.length).padStart(2, '0')}`
+  return getProject(pathname.replace('/work/', '')) ? 'Case study' : 'Lost reel'
+}
 
 export default function App() {
   const location = useLocation()
 
-  // Page changes go through a curtain: cover the old page, swap, lift off the new one.
+  // Page changes go through a shutter (fx/Curtain): close over the old page, swap, open on the new one.
   // `shown` is the page currently rendered; it lags `location` by the length of the cover.
   // Visitors who ask for reduced motion, and same-page #anchor jumps, swap at once.
   const [shown, setShown] = useState(location)
@@ -115,6 +122,9 @@ export default function App() {
 
   useSpotlight()
 
+  // The home page is a film that ends on its own closing shot, so it has no site footer.
+  const isHome = shown.pathname === '/'
+
   return (
     <MotionConfig reducedMotion="user">
       <Seo />
@@ -136,23 +146,24 @@ export default function App() {
           <Route path="*" element={<NotFound />} />
         </Routes>
       </div>
-      {phase && <Curtain key={phase} phase={phase} label={nameOf(location.pathname)} />}
-      <Island>
-        <Footer />
-      </Island>
+      {phase && <Curtain key={phase} phase={phase} label={nameOf(location.pathname)} scene={sceneOf(location.pathname)} />}
+      {!isHome && (
+        <Island>
+          <Footer />
+        </Island>
+      )}
       <WhatsAppFab />
       {paletteLoaded && (
         <Suspense fallback={null}>
           <CommandPalette open={palette} onClose={() => setPalette(false)} />
         </Suspense>
       )}
-      <div className="gridlines" aria-hidden="true">
-        <i />
-        <i />
-        <i />
-        <i />
-        <i />
-      </div>
+      {/* The home page draws its own scenes; every other page stands in the same dark room. */}
+      {!isHome && (
+        <div className="cine-ambient" aria-hidden="true">
+          <i />
+        </div>
+      )}
       <div className="grain" aria-hidden="true" />
     </MotionConfig>
   )

@@ -1,37 +1,44 @@
-import { motion } from 'framer-motion'
+// The cut between pages: a shutter, like a film gate closing and opening.
+//   cover   six red shutters rise from the bottom one after another (left to right) and close
+//           over the old page; the slate along the top says where you are going and which scene
+//           that is, a big outlined scene number ghosts in, and the destination's name rises
+//           letter by letter in huge black type while a bar runs along the bottom.
+//   reveal  a beat later, with the new page already in place underneath, the name lifts away
+//           and the shutters open upward in the same order, uncovering the new page.
+// App.jsx decides when; this only draws it. Pure CSS animation, restarted per phase (App keys
+// the component on the phase). phase: 'cover' | 'reveal'.
+export const COVER_MS = 760
+export const REVEAL_MS = 900
 
-// The curtain that crosses the screen between pages: a panel with a curved leading edge rises to
-// cover the old page, shows where you are going, then lifts off the new one.
-// App.jsx decides when; this only draws it. phase: 'cover' | 'reveal'.
-const EASE = [0.76, 0, 0.24, 1]
+const SHUTTERS = 6
 
-// The curve is an SVG path whose bulge flattens as the panel settles.
-const coverPath = { from: 'M0 100 Q50 100 100 100 L100 100 L0 100 Z', mid: 'M0 100 Q50 0 100 100 L100 100 L0 100 Z', to: 'M0 0 Q50 0 100 0 L100 100 L0 100 Z' }
-const revealPath = { mid: 'M0 0 Q50 0 100 0 L100 0 Q50 100 0 0 Z', to: 'M0 0 Q50 0 100 0 L100 0 Q50 0 0 0 Z' }
-
-export const COVER_MS = 520
-export const REVEAL_MS = 620
-
-export default function Curtain({ phase, label }) {
-  const covering = phase === 'cover'
+export default function Curtain({ phase, label, scene }) {
+  // Long project names shrink to fit one line; short page names stay huge.
+  const len = Math.max(4, label.length)
   return (
-    <div className="curtain" aria-hidden="true">
-      <svg viewBox="0 0 100 100" preserveAspectRatio="none">
-        <motion.path
-          initial={{ d: covering ? coverPath.from : coverPath.to }}
-          animate={{ d: covering ? [coverPath.from, coverPath.mid, coverPath.to] : [coverPath.to, revealPath.mid, revealPath.to] }}
-          transition={{ duration: (covering ? COVER_MS : REVEAL_MS) / 1000, ease: EASE, times: [0, 0.5, 1] }}
-        />
-      </svg>
-      <motion.p
-        className="curtain-label"
-        initial={{ opacity: covering ? 0 : 1, y: covering ? 30 : 0 }}
-        animate={{ opacity: covering ? 1 : 0, y: covering ? 0 : -40 }}
-        transition={{ duration: covering ? 0.4 : 0.3, delay: covering ? 0.18 : 0, ease: [0.22, 1, 0.36, 1] }}
-      >
-        <i />
-        {label}
-      </motion.p>
+    <div className={`curtain is-${phase}`} aria-hidden="true" style={{ '--len': len }}>
+      <div className="curtain__shutters">
+        {Array.from({ length: SHUTTERS }, (_, i) => (
+          <i key={i} style={{ '--i': i }} />
+        ))}
+      </div>
+      <div className="curtain__card">
+        <p className="curtain__slate">
+          <span>Pragnesh Kalotara</span>
+          <span>{scene}</span>
+        </p>
+        {scene.startsWith('Scene') && (
+          <span className="curtain__ghost">{scene.slice(6, 8)}</span>
+        )}
+        <p className="curtain__name">
+          {[...label].map((ch, i) => (
+            <span key={i} style={{ '--i': i }}>
+              {ch === ' ' ? ' ' : ch}
+            </span>
+          ))}
+        </p>
+        <span className="curtain__bar" />
+      </div>
     </div>
   )
 }

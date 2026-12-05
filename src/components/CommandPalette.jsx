@@ -1,18 +1,16 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowUpRight, Calculator, CornerDownLeft, FileText, Home, Mail, Moon, Search, Sun, User, Wrench } from 'lucide-react'
+import { ArrowUpRight, Calculator, CornerDownLeft, FileText, Home, Mail, Search, User, Wrench } from 'lucide-react'
 import { WhatsappIcon } from './ui/Icons'
 import { projects } from '../data/projects'
 import { profile } from '../data/site'
-import { useTheme } from '../lib/hooks'
 
 // Ctrl / ⌘ + K: jump to any page or project, or run a quick action, from the keyboard.
 // Opened from the search button in the header too. A proper dialog: focus is trapped in the
 // input, arrow keys move through the list, Enter runs, Escape closes and restores focus.
 export default function CommandPalette({ open, onClose }) {
   const navigate = useNavigate()
-  const [theme, toggleTheme] = useTheme()
   const [query, setQuery] = useState('')
   const [index, setIndex] = useState(0)
   const input = useRef(null)
@@ -30,13 +28,12 @@ export default function CommandPalette({ open, onClose }) {
       { group: 'Pages', label: 'About', icon: User, run: go('/about') },
       { group: 'Pages', label: 'Contact', icon: Mail, run: go('/contact') },
       ...projects.map((p) => ({ group: 'Projects', label: p.title, hint: p.tagline, icon: ArrowUpRight, run: go(`/work/${p.id}`) })),
-      { group: 'Actions', label: theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme', icon: theme === 'dark' ? Sun : Moon, run: toggleTheme },
       { group: 'Actions', label: 'Message on WhatsApp', icon: WhatsappIcon, run: out(`https://wa.me/${profile.whatsapp}`) },
       { group: 'Actions', label: 'Send an email', hint: profile.email, icon: Mail, run: () => (window.location.href = `mailto:${profile.email}`) },
       { group: 'Actions', label: 'Open the CV', icon: FileText, run: out(profile.resume) },
     ]
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [theme])
+  }, [])
 
   const q = query.trim().toLowerCase()
   const shown = q ? items.filter((it) => `${it.label} ${it.hint || ''} ${it.group}`.toLowerCase().includes(q)) : items
@@ -46,14 +43,26 @@ export default function CommandPalette({ open, onClose }) {
   useEffect(() => {
     if (!open) return
     opener.current = document.activeElement
-    setQuery('')
     const behind = document.querySelectorAll('.route, .footer, header.nav, [data-behind-menu]')
     behind.forEach((el) => el.setAttribute('inert', ''))
     document.body.style.overflow = 'hidden'
-    requestAnimationFrame(() => input.current?.focus())
+    // Focus the field at once (it is in the DOM by now), and again next frame in case the
+    // opening animation was still attaching it.
+    input.current?.focus()
+    const raf = requestAnimationFrame(() => input.current?.focus())
+    // Escape closes the palette wherever focus happens to be, even in the instant before the
+    // field has taken it.
+    const onEsc = (e) => {
+      if (e.key === 'Escape') onClose()
+    }
+    window.addEventListener('keydown', onEsc)
     return () => {
+      cancelAnimationFrame(raf)
+      window.removeEventListener('keydown', onEsc)
       behind.forEach((el) => el.removeAttribute('inert'))
       document.body.style.overflow = ''
+      // Start clean next time, so the last search never flashes up when it reopens.
+      setQuery('')
       opener.current?.focus?.()
     }
   }, [open])
@@ -69,8 +78,7 @@ export default function CommandPalette({ open, onClose }) {
   }
 
   const onKey = (e) => {
-    if (e.key === 'Escape') onClose()
-    else if (e.key === 'ArrowDown') {
+    if (e.key === 'ArrowDown') {
       e.preventDefault()
       setIndex((i) => (i + 1) % Math.max(1, shown.length))
     } else if (e.key === 'ArrowUp') {

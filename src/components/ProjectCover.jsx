@@ -7,7 +7,17 @@ export default function ProjectCover({ project, large = false }) {
   return (
     <div className={`cover is-${project.platform} ${large ? 'is-large' : ''} ${project.image ? 'has-image' : ''}`} style={{ '--c': project.accent }}>
       {project.image ? (
-        <img src={project.image} alt={`${project.title} screenshot`} loading="lazy" />
+        <>
+          <img
+            src={project.image}
+            alt={project.imageKind === 'illustration' ? `${project.title}: interface preview drawn from the project's features` : `${project.title} screenshot`}
+            width="1280"
+            height="800"
+            loading="lazy"
+            decoding="async"
+          />
+          {large && project.imageKind === 'illustration' && <span className="cover-note">Interface preview</span>}
+        </>
       ) : (
         <>
           <span className="cover-glow" aria-hidden="true" />

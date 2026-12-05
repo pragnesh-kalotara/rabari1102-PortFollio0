@@ -1,45 +1,73 @@
-import Hero from '../components/Hero'
-import Facts from '../components/home/Facts'
-import Showcase from '../components/home/Showcase'
-import Manifesto from '../components/home/Manifesto'
-import ServiceRows from '../components/home/ServiceRows'
-import Process from '../components/Process'
-import Marquee from '../components/Marquee'
-import Verify from '../components/Verify'
-import Contact from '../components/Contact'
+import { useRef } from 'react'
+import CineHero from '../components/cine/CineHero'
+import CineUniverse from '../components/cine/CineUniverse'
+import CineJourney from '../components/cine/CineJourney'
+import CineProjects from '../components/cine/CineProjects'
+import CineAbout from '../components/cine/CineAbout'
+import CineServices from '../components/cine/CineServices'
+import CineDeal from '../components/cine/CineDeal'
+import CineFinale from '../components/cine/CineFinale'
 import Island from '../components/ui/Island'
+import { useActiveScene, useSceneScroll } from '../lib/cine'
 
-// The home page reads like one issue of a magazine:
-// the masthead → the numbers → the work → who I am → what I build and what it costs →
-// how a project runs → the tools → how to check all of it → how to start.
-// Deeper detail lives on /work, /services, /about and /contact.
+// The home page is a short film in eight scenes: the opening → the creative universe → a journey
+// through time → the projects → who I am → what I build → how we work → the closing shot. One scroll controller
+// (useSceneScroll) feeds every scene its progress, and the rail on the right lets anyone jump
+// straight to a scene without sitting through the ones before it.
+const SCENES = [
+  { id: 'opening', name: 'Opening' },
+  { id: 'universe', name: 'Creative universe' },
+  { id: 'journey', name: 'Journey' },
+  { id: 'projects', name: 'Projects' },
+  { id: 'who', name: 'Who I am' },
+  { id: 'capabilities', name: 'What I build' },
+  { id: 'how', name: 'How we work' },
+  { id: 'finale', name: 'Let’s build' },
+]
+
 export default function Home() {
+  const main = useRef(null)
+  useSceneScroll(main)
+  const active = useActiveScene(main)
+
   return (
-    <main id="main">
-      <Hero />
+    <main ref={main} id="main" className="cine">
+      <nav className="cine-rail" aria-label="Scenes">
+        <p className="cine-rail__now" aria-hidden="true">
+          <b>{String(active + 1).padStart(2, '0')}</b> / {String(SCENES.length).padStart(2, '0')}
+          <span>{SCENES[active].name}</span>
+        </p>
+        <ol>
+          {SCENES.map((s, i) => (
+            <li key={s.id}>
+              <a href={`#${s.id}`} aria-current={active === i ? 'step' : undefined}>
+                <span className="sr-only">{s.name}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+      <CineHero />
       <Island>
-        <Facts />
+        <CineUniverse />
       </Island>
       <Island>
-        <Showcase />
+        <CineJourney />
       </Island>
       <Island>
-        <Manifesto num="02" />
+        <CineProjects />
       </Island>
       <Island>
-        <ServiceRows num="03" />
+        <CineAbout />
       </Island>
       <Island>
-        <Process num="04" />
+        <CineServices />
       </Island>
       <Island>
-        <Marquee />
+        <CineDeal />
       </Island>
       <Island>
-        <Verify num="05" />
-      </Island>
-      <Island>
-        <Contact num="06" />
+        <CineFinale />
       </Island>
     </main>
   )
