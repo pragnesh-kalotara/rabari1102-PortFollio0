@@ -1139,6 +1139,18 @@
 }
 
 @media (max-width: 900px) {
+  /* The stops are a plain list here, so they are on screen from the start rather than waiting
+     for the scene to be a third in view (which left the screen empty below the title). */
+  .cine-journey:not(.is-live) .cine-journey__deck li {
+    opacity: 1;
+    translate: none;
+  }
+  /* the five words wrap along one line instead of standing in a narrow column */
+  .cine-journey__rail-words {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1rem;
+  }
   .cine-journey__stage {
     aspect-ratio: auto;
     margin-top: 2rem;

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
 import { services } from '../../data/services'
@@ -10,7 +10,8 @@ import { useRevealed } from '../../lib/cine'
 // network lights up), the client's problem, what they get, the stack and the price. A light runs
 // round the open panel's edge, a spotlight follows the pointer, and the deck moves on by itself
 // every few seconds until someone points at it. Pointing at, clicking or tabbing to a panel opens
-// it. Below 1100px the deck becomes an accordion and stops advancing on its own.
+// it. Below 1100px the deck becomes an accordion and stops advancing on its own: a tap opens or
+// closes a panel, and the tapped row stays where it was on screen while the others fold away.
 const inr = (n) => `₹${n.toLocaleString('en-IN')}`
 
 const Bars = ({ n = 7 }) => (
@@ -147,6 +148,8 @@ export default function CineServices() {
   const [pick, setPick] = useState(0)
   const [hold, setHold] = useState(false)
   const [auto, setAuto] = useState(false)
+  const [narrow, setNarrow] = useState(false)
+  const anchor = useRef(null)
 
   // The deck advances by itself only on wide screens, with motion allowed, while on screen.
   useEffect(() => {
@@ -156,6 +159,35 @@ export default function CineServices() {
     mq.addEventListener?.('change', set)
     return () => mq.removeEventListener?.('change', set)
   }, [])
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 1100px)')
+    const set = () => {
+      setNarrow(mq.matches)
+      // the wide deck always shows one open panel
+      if (!mq.matches) setPick((p) => (p < 0 ? 0 : p))
+    }
+    set()
+    mq.addEventListener?.('change', set)
+    return () => mq.removeEventListener?.('change', set)
+  }, [])
+
+  // Accordion: when a panel above the tapped one folds away, the page would jump up. Keep the
+  // tapped row at the same height on screen instead.
+  useLayoutEffect(() => {
+    const a = anchor.current
+    anchor.current = null
+    if (!a) return
+    const moved = a.el.getBoundingClientRect().top - a.top
+    if (Math.abs(moved) > 1) window.scrollBy({ top: moved, behavior: 'instant' })
+  }, [pick])
+
+  const choose = (i, e) => {
+    if (!narrow) return setPick(i)
+    const el = e.currentTarget
+    anchor.current = { el, top: el.getBoundingClientRect().top }
+    setPick((p) => (p === i ? -1 : i))
+  }
+
   const running = auto && live && !hold
   useEffect(() => {
     if (!running) return
@@ -170,7 +202,13 @@ export default function CineServices() {
   }
 
   return (
-    <section ref={section} id="capabilities" data-scene="What I build" className={`cine-services ${live ? 'is-live' : ''}`} aria-labelledby="capabilities-title">
+    <section
+      ref={section}
+      id="capabilities"
+      data-scene="What I build"
+      className={`cine-services ${live ? 'is-live' : ''}`}
+      aria-labelledby="capabilities-title"
+    >
       <header className="cs-head">
         <p className="cine-over">Scene 06 · Capabilities</p>
         <h2 id="capabilities-title">
@@ -194,11 +232,11 @@ export default function CineServices() {
               key={s.id}
               className={`cs-panel cs-panel--${s.id} ${on ? 'is-on' : ''}`}
               style={{ '--i': i }}
-              onPointerEnter={() => setPick(i)}
+              onPointerEnter={(e) => e.pointerType === 'mouse' && !narrow && setPick(i)}
               onPointerMove={spot}
             >
               <h3 className="cs-panel__head">
-                <button type="button" aria-expanded={on} aria-controls={`cs-body-${s.id}`} onClick={() => setPick(i)} onFocus={() => setPick(i)}>
+                <button type="button" aria-expanded={on} aria-controls={`cs-body-${s.id}`} onClick={(e) => choose(i, e)} onFocus={() => !narrow && setPick(i)}>
                   <span className="cs-n" aria-hidden="true">
                     0{i + 1}
                   </span>

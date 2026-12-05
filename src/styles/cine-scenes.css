@@ -1610,6 +1610,10 @@
   .ca-facts {
     grid-template-columns: repeat(2, 1fr);
     gap: 0.6rem;
+    /* clear of the "full story" button above it: the desktop rule's bottom offset would pull it
+       up over the button, since the row is in the flow here */
+    bottom: auto;
+    margin-top: 1.75rem;
   }
   .ca-facts dd {
     font-size: 0.62rem;
@@ -1654,12 +1658,15 @@
     font-size: clamp(1.2rem, 4vw, 1.6rem);
     animation: none;
   }
-  .cs-panel:not(.is-on) .cs-panel__head button::after {
+  .cs-panel .cs-panel__head button::after {
     content: '+';
     margin-left: auto;
     font-family: var(--c-display);
     font-size: 1.4rem;
     color: var(--c-red);
+  }
+  .cs-panel.is-on .cs-panel__head button::after {
+    content: '−';
   }
   .cs-ghost {
     display: none;
