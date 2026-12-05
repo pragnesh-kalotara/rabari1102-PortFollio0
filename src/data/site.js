@@ -29,6 +29,9 @@ export const profile = {
 
 // The hero. Wrap the accent words in *asterisks*; "\n" starts a new line on wide screens.
 export const hero = {
+  // The page's H1: what I do and where, in the words people search with. The big sentence below it
+  // is the creative tagline and is deliberately not the H1.
+  h1: 'Freelance full-stack, web & app developer in Ahmedabad, Gujarat',
   title: 'I turn ambitious\nideas into\n*real* *products.*',
   sub: 'Web applications, Android apps, desktop software and the backends behind them. I design, build and launch the whole product myself, so one person is accountable from the first call to the day it goes live.',
 }

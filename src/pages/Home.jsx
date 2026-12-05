@@ -8,12 +8,14 @@ import CineServices from '../components/cine/CineServices'
 import CineDeal from '../components/cine/CineDeal'
 import CineFinale from '../components/cine/CineFinale'
 import Island from '../components/ui/Island'
+import InShort from '../components/home/InShort'
 import { useActiveScene, useSceneScroll } from '../lib/cine'
 
 // The home page is a short film in eight scenes: the opening → the creative universe → a journey
 // through time → the projects → who I am → what I build → how we work → the closing shot. One scroll controller
 // (useSceneScroll) feeds every scene its progress, and the rail on the right lets anyone jump
-// straight to a scene without sitting through the ones before it.
+// straight to a scene without sitting through the ones before it. Before the closing shot, a plain
+// section of quick answers (not a scene) gives readers and search assistants the facts in brief.
 const SCENES = [
   { id: 'opening', name: 'Opening' },
   { id: 'universe', name: 'Creative universe' },
@@ -65,6 +67,9 @@ export default function Home() {
       </Island>
       <Island>
         <CineDeal />
+      </Island>
+      <Island>
+        <InShort num="07" />
       </Island>
       <Island>
         <CineFinale />

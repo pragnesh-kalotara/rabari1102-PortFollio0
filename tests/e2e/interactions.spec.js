@@ -259,7 +259,7 @@ test('the command palette opens from the keyboard, filters, and jumps to a proje
   await expect(field).toBeFocused()
   await expect(page.locator('.route')).toHaveAttribute('inert', '')
 
-  await field.fill('pharma')
+  await field.fill('pharmadesk')
   await expect(palette.getByRole('option')).toHaveCount(1)
   await page.keyboard.press('Enter')
   await expect(palette).toBeHidden()

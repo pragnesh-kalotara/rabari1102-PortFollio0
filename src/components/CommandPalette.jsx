@@ -5,6 +5,7 @@ import { ArrowUpRight, Calculator, CornerDownLeft, FileText, Home, Mail, Search,
 import { WhatsappIcon } from './ui/Icons'
 import { projects } from '../data/projects'
 import { profile } from '../data/site'
+import { landingPath, landingLinks as landings } from '../data/landing-links'
 
 // Ctrl / ⌘ + K: jump to any page or project, or run a quick action, from the keyboard.
 // Opened from the search button in the header too. A proper dialog: focus is trapped in the
@@ -24,7 +25,10 @@ export default function CommandPalette({ open, onClose }) {
       { group: 'Pages', label: 'Home', icon: Home, run: go('/') },
       { group: 'Pages', label: 'Work', hint: `${projects.length} projects`, icon: ArrowUpRight, run: go('/work') },
       { group: 'Pages', label: 'Services & pricing', icon: Wrench, run: go('/services') },
-      { group: 'Pages', label: 'Rough estimate', icon: Calculator, run: go('/services#estimate') },
+      { group: 'Pages', label: 'Pricing', icon: Calculator, run: go('/pricing') },
+      { group: 'Pages', label: 'Rough estimate', icon: Calculator, run: go('/pricing#estimate') },
+      { group: 'Pages', label: 'FAQ', icon: FileText, run: go('/faq') },
+      ...landings.map((l) => ({ group: 'Services & industries', label: l.crumb, hint: l.label, icon: Wrench, run: go(landingPath(l)) })),
       { group: 'Pages', label: 'About', icon: User, run: go('/about') },
       { group: 'Pages', label: 'Contact', icon: Mail, run: go('/contact') },
       ...projects.map((p) => ({ group: 'Projects', label: p.title, hint: p.tagline, icon: ArrowUpRight, run: go(`/work/${p.id}`) })),

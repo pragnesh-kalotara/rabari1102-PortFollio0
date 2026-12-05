@@ -3,7 +3,12 @@ import react from '@vitejs/plugin-react'
 
 export default defineConfig({
   plugins: [react()],
+  // Lets the browser bundle agree with the server render on whether draft articles exist
+  // (see src/data/posts.js). Empty unless a preview build sets SHOW_DRAFTS=1.
+  define: { 'process.env.SHOW_DRAFTS': JSON.stringify(process.env.SHOW_DRAFTS || '') },
   build: {
+    // Read by scripts/prerender.mjs to preload the chunk of a page that lives in its own file.
+    manifest: true,
     rollupOptions: {
       output: {
         // Libraries change far less often than the site's own code. Keeping them in their own

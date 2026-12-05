@@ -9,6 +9,7 @@ import CountUp, { inr } from './ui/CountUp'
 import { estimator, payment } from '../data/services'
 import { estimate, milestones } from '../lib/estimate'
 import { setPendingBrief } from '../lib/brief'
+import { track } from '../lib/track'
 
 export default function Estimator() {
   const navigate = useNavigate()
@@ -27,6 +28,7 @@ export default function Estimator() {
       chosen.map((e) => e.label).join(', ') || 'none'
     }\n- Range shown: ${inr(result.low)} – ${inr(result.high)}, ${result.weeksLow}–${result.weeksHigh} weeks\n\nAbout my project:\n`
     setPendingBrief({ brief, type: t.label })
+    track('cost_estimator_complete', { project_type: t.id, size: s.id })
     const here = document.getElementById('contact')
     if (here) here.scrollIntoView({ behavior: 'smooth' })
     else navigate('/contact#contact')
