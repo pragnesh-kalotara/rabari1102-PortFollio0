@@ -4,6 +4,26 @@ import Kinetic from './fx/Kinetic'
 import { WhatsappIcon } from './ui/Icons'
 import { profile } from '../data/site'
 import { useClock } from '../lib/hooks'
+import { blogLive, landingPath, landingsIn } from '../data/landing-links'
+
+// A plain index of every service, industry and hiring page, so each is linked from every page
+// (no orphans) with its own descriptive anchor text.
+const index = [
+  { title: 'Services', links: landingsIn('services').map((l) => ({ to: landingPath(l), label: l.crumb })) },
+  {
+    title: 'Industries',
+    links: [...landingsIn('solutions').map((l) => ({ to: landingPath(l), label: l.crumb })), { to: '/solutions', label: 'All industries' }],
+  },
+  {
+    title: 'Hire & info',
+    links: [
+      ...landingsIn('hire').map((l) => ({ to: landingPath(l), label: l.crumb })),
+      { to: '/faq', label: 'FAQ' },
+      ...(blogLive ? [{ to: '/blog', label: 'Blog' }] : []),
+      { to: '/privacy', label: 'Privacy policy' },
+    ],
+  },
+]
 
 const cols = [
   {
@@ -11,7 +31,8 @@ const cols = [
     links: [
       { to: '/work', label: 'Work' },
       { to: '/services', label: 'Services' },
-      { to: '/services#estimate', label: 'Estimate' },
+      { to: '/pricing', label: 'Pricing' },
+      { to: '/pricing#estimate', label: 'Estimate' },
       { to: '/about', label: 'About' },
       { to: '/contact', label: 'Contact' },
     ],
@@ -34,7 +55,8 @@ const cols = [
 ]
 
 // The last page of the edition: one more invitation in the biggest type on the site, the email
-// address as a link you cannot miss, then the small print and the name as a wordmark.
+// address as a link you cannot miss, then the links and the small print. (The giant name
+// wordmark belongs to the home page's opening only; the inner pages do not repeat it.)
 export default function Footer() {
   const clock = useClock(profile.timezone)
   // The home page and /contact already end on the contact form, so the invitation is not repeated.
@@ -90,11 +112,22 @@ export default function Footer() {
             ))}
           </nav>
         </div>
-      </div>
 
-      <Link to="/" className="footer-mark" aria-label={`${profile.name}, home`}>
-        <span aria-hidden="true">Pragnesh</span>
-      </Link>
+        <nav className="footer-index" aria-label="All services and industries">
+          {index.map((c) => (
+            <div key={c.title}>
+              <p className="mono">{c.title}</p>
+              <ul>
+                {c.links.map((l) => (
+                  <li key={l.to}>
+                    <Link to={l.to}>{l.label}</Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </nav>
+      </div>
 
       <div className="container footer-bottom mono">
         <span suppressHydrationWarning>

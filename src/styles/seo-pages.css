@@ -1,0 +1,413 @@
+/* ── Pages added for search: landing pages, pricing, FAQ, blog, privacy ─────────────────
+   Built from the same tokens and rules as the rest of the edition. Most of the look comes from
+   existing classes (group-label, related, next, chips, service-gets); this file only adds the
+   layout those pages need. */
+
+/* Home H1: the plain statement of what I do and where, set as a dateline above the tagline.
+   Set in the body font, which is preloaded: in the mono font (not preloaded) it was repainted
+   when that font arrived and became a late Largest Contentful Paint on phones. */
+.hero-h1 {
+  margin-top: 14px;
+  font-family: var(--f-body, inherit);
+  font-size: 0.86rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+
+/* Accordions (FAQ, experience): every answer stays in the HTML; closed ones collapse to zero
+   height and are hidden from assistive tech and the tab order with visibility. */
+.acc {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    grid-template-rows 0.4s var(--ease),
+    opacity 0.3s,
+    visibility 0s 0.4s;
+}
+
+.acc.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    grid-template-rows 0.4s var(--ease),
+    opacity 0.3s,
+    visibility 0s;
+}
+
+.acc > .acc-in {
+  min-height: 0;
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .acc,
+  .acc.is-open {
+    transition: none;
+  }
+}
+
+.faq-h {
+  margin: 0;
+  font: inherit;
+}
+
+/* "In short" answer block at the top of a landing page. */
+.lp-short {
+  padding-bottom: 0;
+}
+
+.lp-short-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(28px, 4vw, 64px);
+  align-items: start;
+}
+
+.lp-answer {
+  font-family: var(--f-head);
+  font-size: clamp(1.45rem, 2.4vw, 2.2rem);
+  line-height: 1.2;
+  letter-spacing: -0.012em;
+  text-wrap: pretty;
+}
+
+.lp-facts {
+  display: grid;
+  border-top: 1px solid var(--line-2);
+}
+
+.lp-facts > div {
+  display: grid;
+  grid-template-columns: 11ch minmax(0, 1fr);
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.lp-facts dt {
+  color: var(--text-3);
+}
+
+.lp-facts dd {
+  margin: 0;
+}
+
+.lp-two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(28px, 4vw, 64px);
+}
+
+.lp-problems {
+  display: grid;
+  gap: 12px;
+}
+
+.lp-problems li {
+  position: relative;
+  padding-left: 22px;
+  color: var(--text-2);
+  line-height: 1.45;
+}
+
+.lp-problems li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.7em;
+  width: 10px;
+  height: 1.5px;
+  background: var(--accent);
+}
+
+.lp-caps {
+  margin-bottom: clamp(36px, 5vw, 64px);
+}
+
+.lp-steps {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin-bottom: clamp(36px, 5vw, 64px);
+}
+
+.lp-terms p {
+  color: var(--text-2);
+}
+
+.lp-terms a,
+.prose a,
+.fineprint a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--line-2);
+}
+
+.lp-terms a:hover,
+.prose a:hover,
+.fineprint a:hover {
+  text-decoration-color: currentColor;
+}
+
+/* Home: the quick answers and the way into every service. */
+.in-short-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(28px, 4vw, 72px);
+}
+
+.in-short-qa > div {
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+}
+
+.in-short-qa dt {
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: clamp(1.1rem, 1.6vw, 1.3rem);
+  letter-spacing: -0.02em;
+}
+
+.in-short-qa dd {
+  margin: 6px 0 0;
+  color: var(--text-2);
+  max-width: 60ch;
+}
+
+.in-short-links {
+  display: grid;
+  gap: 26px;
+  align-content: start;
+}
+
+.in-short-links .mono,
+.footer-index .mono {
+  margin-bottom: 8px;
+  color: var(--text-3);
+}
+
+.in-short-links ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 18px;
+}
+
+/* Footer index of every service and industry. */
+.footer-index {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  padding: clamp(28px, 3vw, 44px) 0 clamp(32px, 4vw, 56px);
+  border-top: 1px solid var(--line);
+}
+
+.lp-fit {
+  padding-bottom: 0;
+}
+
+.footer-index a {
+  display: inline-block;
+  padding: 4px 0;
+  color: var(--text-2);
+  transition: color 0.18s;
+}
+
+.footer-index a:hover {
+  color: var(--text);
+}
+
+/* Project page: links to the services it proves. */
+.pp-services {
+  margin-top: 8px;
+}
+
+.pp-services .chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Tables: pricing and articles. Scroll sideways on a phone instead of breaking the page. */
+.table-wrap {
+  overflow-x: auto;
+  margin: 0 0 18px;
+  border-top: 1px solid var(--line-2);
+}
+
+.price-table {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+  font-size: 0.97rem;
+}
+
+.price-table th,
+.price-table td {
+  padding: 14px 12px 14px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.price-table thead th {
+  font-family: var(--f-mono);
+  font-weight: 400;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.price-table tbody th {
+  font-weight: 600;
+}
+
+.price-table tbody th a {
+  border-bottom: 1px solid var(--line-2);
+}
+
+.price-table td {
+  color: var(--text-2);
+}
+
+/* FAQ page */
+.faq-toc {
+  padding-top: clamp(24px, 3vw, 40px);
+  padding-bottom: 0;
+}
+
+.faq-toc .chip:hover {
+  color: var(--text);
+  border-color: var(--text);
+}
+
+.faq-group {
+  padding-top: clamp(28px, 4vw, 56px);
+  padding-bottom: 0;
+}
+
+/* Long-form text: articles and the privacy policy. */
+.prose {
+  max-width: 70ch;
+  color: var(--text-2);
+  line-height: 1.65;
+}
+
+.prose h2 {
+  margin: 2.2em 0 0.6em;
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: clamp(1.3rem, 2vw, 1.6rem);
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  color: var(--text);
+  scroll-margin-top: 96px;
+}
+
+.prose h2:first-child {
+  margin-top: 0;
+}
+
+.prose p,
+.prose ul,
+.prose ol {
+  margin: 0 0 1.1em;
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 1.3em;
+}
+
+.prose ul {
+  list-style: disc;
+}
+
+.prose ol {
+  list-style: decimal;
+}
+
+.prose li + li {
+  margin-top: 0.4em;
+}
+
+.prose strong {
+  color: var(--text);
+}
+
+.post-note {
+  padding: 16px 18px;
+  border-left: 2px solid var(--accent);
+  background: var(--accent-soft);
+  color: var(--text);
+}
+
+.post-code {
+  overflow-x: auto;
+  padding: 16px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-family: var(--f-mono);
+  font-size: 0.88rem;
+}
+
+.post-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+  gap: clamp(28px, 4vw, 64px);
+}
+
+.post-side {
+  display: grid;
+  gap: 18px;
+  align-content: start;
+  color: var(--text-3);
+}
+
+.post-toc ol {
+  display: grid;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.post-toc a:hover {
+  color: var(--text);
+}
+
+@media (max-width: 1100px) {
+  .lp-steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .lp-short-grid,
+  .lp-two,
+  .in-short-grid,
+  .post-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-index {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lp-steps {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .footer-index {
+    grid-template-columns: 1fr;
+  }
+
+  .lp-facts > div {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}

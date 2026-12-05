@@ -11,14 +11,23 @@ const pad = (n) => String(n).padStart(2, '0')
 // screens the same picture sits inside the row instead.
 export default function WorkIndex({ items, start = 0 }) {
   const list = useRef(null)
+  // The floating pictures are lazy images inside hidden cards, so the browser would only start
+  // fetching one when its row is first hovered and the card would appear empty. As soon as a
+  // mouse enters the list, all of them start loading.
+  const warmed = useRef(false)
+  const warm = (e) => {
+    if (warmed.current || e.pointerType !== 'mouse') return
+    warmed.current = true
+    list.current.querySelectorAll('.irow-cover img').forEach((img) => (img.loading = 'eager'))
+  }
   const onMove = (e) => {
     if (e.pointerType !== 'mouse') return
-    list.current.style.setProperty('--px', `${e.clientX}px`)
-    list.current.style.setProperty('--py', `${e.clientY}px`)
+    list.current.style.setProperty('--cx', `${e.clientX}px`)
+    list.current.style.setProperty('--cy', `${e.clientY}px`)
   }
 
   return (
-    <ul className="index" ref={list} onPointerMove={onMove}>
+    <ul className="index" ref={list} onPointerEnter={warm} onPointerMove={onMove}>
       {items.map((p, i) => (
         <li key={p.id}>
           <Link to={`/work/${p.id}`} className="irow" style={{ '--c': p.accent }}>

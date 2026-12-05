@@ -2,7 +2,19 @@ import { expect } from '@playwright/test'
 import { allPaths, metaFor } from '../../src/seo/routes.js'
 
 export const paths = allPaths()
-export const mainPaths = ['/', '/work', '/work/tripkoz', '/services', '/about', '/contact']
+export const mainPaths = [
+  '/',
+  '/work',
+  '/work/tripkoz',
+  '/services',
+  '/about',
+  '/contact',
+  '/services/saas-development',
+  '/solutions',
+  '/pricing',
+  '/faq',
+  '/privacy',
+]
 export { metaFor }
 
 // Collects anything the page logs as an error, so a test can assert there was none.

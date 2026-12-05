@@ -1,10 +1,21 @@
 export const experience = [
   {
+    company: 'Pelicans Technologies',
+    role: 'Team Lead & Full-Stack Developer',
+    period: '1 Oct 2026 – Present',
+    location: 'Ahmedabad',
+    current: true,
+    badges: ['Current role'],
+    // TODO(Pragnesh): confirm the job title, and add highlights and technologies once you can share them.
+    highlights: ['Joined Pelicans Technologies on 1 October 2026.'],
+    technologies: [],
+  },
+  {
     company: 'Binstellar Technologies',
     role: 'Team Lead & Full-Stack Developer (NestJS / React)',
-    period: '15 Jan 2026 – Present',
+    period: '15 Jan 2026 – 30 Sep 2026',
     location: 'Hybrid',
-    current: true,
+    current: false,
     badges: ['Team Lead', 'Full-Stack', 'Access Governance', 'RBAC Architecture'],
     highlights: [
       'Serving as Team Lead & Full-Stack Developer, directing engineering design, code reviews, and architectural strategy for enterprise multi-tenant B2B applications.',

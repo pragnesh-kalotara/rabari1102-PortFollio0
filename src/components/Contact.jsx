@@ -9,6 +9,7 @@ import { GithubIcon, LinkedinIcon, WhatsappIcon } from './ui/Icons'
 import { profile } from '../data/site'
 import { LIMITS, onPendingBrief, takePendingBrief, validateBrief } from '../lib/brief'
 import { useClock } from '../lib/hooks'
+import { track } from '../lib/track'
 
 const types = ['Website', 'Web app / SaaS', 'Mobile app', 'Desktop software', 'API / backend', 'AI feature', 'Not sure yet']
 const budgets = ['Under ₹50k', '₹50k – 1.5L', '₹1.5L – 5L', '₹5L +', "Let's discuss"]
@@ -88,6 +89,7 @@ export default function Contact({ num, title = 'Have an idea worth building?\nLe
 
     if (!FORM_KEY) {
       window.open(`https://wa.me/${profile.whatsapp}?text=${encodeURIComponent(briefText())}`, '_blank', 'noopener')
+      track('contact_form_submit', { channel: 'whatsapp', project_type: form.type || 'unset' })
       setStatus('whatsapp')
       return
     }
@@ -113,6 +115,7 @@ export default function Contact({ num, title = 'Have an idea worth building?\nLe
       })
       const data = await res.json()
       if (!res.ok || !data.success) throw new Error('rejected')
+      track('contact_form_submit', { channel: 'email', project_type: form.type || 'unset' })
       setStatus('ok')
       setForm(EMPTY)
     } catch {

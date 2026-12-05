@@ -34,7 +34,7 @@ test('landscape phone: the hero still shows the headline and both buttons', asyn
 test('touch targets in the header are at least 44px on a phone', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/')
-  for (const name of ['Open menu', /Switch (to|colour)/]) {
+  for (const name of ['Open menu', 'Search']) {
     const box = await page.getByRole('button', { name }).boundingBox()
     expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(44)
   }

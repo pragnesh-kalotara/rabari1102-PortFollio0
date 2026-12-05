@@ -1,0 +1,106 @@
+#,planned_date,cluster,working_title,links_to,goal,status,editorial_note
+1,2026-12-07,Pricing & cost,How much does a website cost in Ahmedabad in 2026,/pricing,customer acquisition,draft written (src/data/posts.js),Pragnesh to review and add first-hand detail before publishing
+2,2026-12-08,Hiring,How to hire a freelance developer in Ahmedabad,/hire/freelance-developer-ahmedabad,customer acquisition,idea,Pragnesh to review and add first-hand detail before publishing
+3,2026-12-09,Building products,How to build a startup MVP in 6 weeks,/services/web-application-development,authority / expertise,idea,Pragnesh to review and add first-hand detail before publishing
+4,2026-12-10,Industry: healthcare,How to build hospital management software,/solutions/hospital-management-software,customer acquisition,idea,Pragnesh to review and add first-hand detail before publishing
+5,2026-12-14,Industry: pharmacy & retail,Pharmacy management software development guide,/solutions/pharmacy-management-software,customer acquisition,draft written (src/data/posts.js),Pragnesh to review and add first-hand detail before publishing
+6,2026-12-15,Industry: education & transport,School management software development guide,/solutions/school-management-software,customer acquisition,idea,Pragnesh to review and add first-hand detail before publishing
+7,2026-12-16,AI & automation,How to automate business operations using AI,/services/ai-development,authority / expertise,idea,Pragnesh to review and add first-hand detail before publishing
+8,2026-12-17,Backend & engineering,Idempotent Razorpay webhooks: crediting a payment exactly once,/services/api-development,authority / expertise,idea,Pragnesh to review and add first-hand detail before publishing
+9,2026-12-21,Local & Gujarat,Software for Gujarat businesses: common requests and costs,/hire/freelance-developer-ahmedabad,customer acquisition,idea,Pragnesh to review and add first-hand detail before publishing
+10,2026-12-22,Case studies,TripKoz case study: school bus tracking end to end,/work,authority / expertise,idea,Pragnesh to review and add first-hand detail before publishing
+11,2026-12-23,Tools & technology choices,React vs Next.js for a business website,/services/web-application-development,authority / expertise,idea,Pragnesh to review and add first-hand detail before publishing
+12,2026-12-24,After launch,How to maintain a website after launch,/faq,authority / expertise,idea,Pragnesh to review and add first-hand detail before publishing
+13,2026-12-28,Pricing & cost,Mobile app development cost in India: what moves the price,/pricing,customer acquisition,idea,Pragnesh to review and add first-hand detail before publishing
+14,2026-12-29,Hiring,How to choose a software developer: a 10-point checklist,/hire/freelance-developer-ahmedabad,customer acquisition,idea,Pragnesh to review and add first-hand detail before publishing
+15,2026-12-30,Building products,How to plan an e-commerce website,/services/web-application-development,authority / expertise,idea,Pragnesh to review and add first-hand detail before publishing
+16,2026-12-31,Industry: healthcare,OPD queue software: what clinics actually need,/solutions/hospital-management-software,customer acquisition,idea,Pragnesh to review and add first-hand detail before publishing
+17,2027-01-04,Industry: pharmacy & retail,FEFO stock allocation explained for pharmacy owners,/solutions/pharmacy-management-software,customer acquisition,idea,Pragnesh to review and add first-hand detail before publishing
+18,2027-01-05,Industry: education & transport,How school bus tracking applications work,/solutions/school-management-software,customer acquisition,idea,Pragnesh to review and add first-hand detail before publishing
+19,2027-01-06,AI & automation,Where AI saves time in a small business (and where it does not),/services/ai-development,authority / expertise,idea,Pragnesh to review and add first-hand detail before publishing
+20,2027-01-07,Backend & engineering,Multi-tenant SaaS: isolating customer data,/services/api-development,authority / expertise,idea,Pragnesh to review and add first-hand detail before publishing
+21,2027-01-11,Local & Gujarat,Taking a family business in Gujarat online,/hire/freelance-developer-ahmedabad,customer acquisition,idea,Pragnesh to review and add first-hand detail before publishing
+22,2027-01-12,Case studies,"Vidyalay case study: 33 modules, one login",/work,authority / expertise,idea,Pragnesh to review and add first-hand detail before publishing
+23,2027-01-13,Tools & technology choices,Native Android vs React Native: an honest comparison,/services/web-application-development,authority / expertise,idea,Pragnesh to review and add first-hand detail before publishing
+24,2027-01-14,After launch,What happens in the first 30 days after launch,/faq,authority / expertise,idea,Pragnesh to review and add first-hand detail before publishing
+25,2027-01-18,Pricing & cost,SaaS MVP cost: a line-by-line breakdown,/pricing,customer acquisition,idea,Pragnesh to review and add first-hand detail before publishing
+26,2027-01-19,Hiring,Freelancer vs development agency,/hire/freelance-developer-ahmedabad,customer acquisition,draft written (src/data/posts.js),Pragnesh to review and add first-hand detail before publishing
+27,2027-01-20,Building products,How to plan a mobile app before talking to a developer,/services/web-application-development,authority / expertise,idea,Pragnesh to review and add first-hand detail before publishing
+28,2027-01-21,Industry: healthcare,Building an immunisation schedule into a children’s hospital app,/solutions/hospital-management-software,customer acquisition,idea,Pragnesh to review and add first-hand detail before publishing
+29,2027-01-25,Industry: pharmacy & retail,GST billing software: what must be right,/solutions/pharmacy-management-software,customer acquisition,idea,Pragnesh to review and add first-hand detail before publishing
+30,2027-01-26,Industry: education & transport,Live GPS tracking with Socket.io: an architecture walkthrough,/solutions/school-management-software,customer acquisition,idea,Pragnesh to review and add first-hand detail before publishing
+31,2027-01-27,AI & automation,RAG chatbot on your own documents: costs and limits,/services/ai-development,authority / expertise,idea,Pragnesh to review and add first-hand detail before publishing
+32,2027-01-28,Backend & engineering,Role-based access control with explicit deny,/services/api-development,authority / expertise,idea,Pragnesh to review and add first-hand detail before publishing
+33,2027-02-01,Local & Gujarat,Website checklist for hotels and resorts,/hire/freelance-developer-ahmedabad,customer acquisition,idea,Pragnesh to review and add first-hand detail before publishing
+34,2027-02-02,Case studies,PharmaDesk case study: billing that catches expiry,/work,authority / expertise,idea,Pragnesh to review and add first-hand detail before publishing
+35,2027-02-03,Tools & technology choices,Electron vs a web app for office software,/services/web-application-development,authority / expertise,idea,Pragnesh to review and add first-hand detail before publishing
+36,2027-02-04,After launch,Backups: what to ask your developer,/faq,authority / expertise,idea,Pragnesh to review and add first-hand detail before publishing
+37,2027-02-08,Pricing & cost,How much does desktop billing software cost?,/pricing,customer acquisition,idea,Pragnesh to review and add first-hand detail before publishing
+38,2027-02-09,Hiring,How to hire a developer without Upwork,/hire/freelance-developer-ahmedabad,customer acquisition,idea,Pragnesh to review and add first-hand detail before publishing
+39,2027-02-10,Building products,Website project requirements: a fill-in template,/services/web-application-development,authority / expertise,idea,Pragnesh to review and add first-hand detail before publishing
+40,2027-02-11,Industry: healthcare,Why a hospital app was slow: database location matters,/solutions/hospital-management-software,customer acquisition,idea,Pragnesh to review and add first-hand detail before publishing
+41,2027-02-15,Industry: pharmacy & retail,Schedule H register in software,/solutions/pharmacy-management-software,customer acquisition,idea,Pragnesh to review and add first-hand detail before publishing
+42,2027-02-16,Industry: education & transport,Fee management software for schools,/solutions/school-management-software,customer acquisition,idea,Pragnesh to review and add first-hand detail before publishing
+43,2027-02-17,AI & automation,Automating data entry on government portals,/services/ai-development,authority / expertise,idea,Pragnesh to review and add first-hand detail before publishing
+44,2027-02-18,Backend & engineering,"Real-time IoT ingestion with MQTT for 5,000 devices",/services/api-development,authority / expertise,idea,Pragnesh to review and add first-hand detail before publishing
+45,2027-02-22,Local & Gujarat,Catalogue websites for building-material suppliers,/hire/freelance-developer-ahmedabad,customer acquisition,idea,Pragnesh to review and add first-hand detail before publishing
+46,2027-02-23,Case studies,"Aarav Hospital case study: OPD, beds and vaccines",/work,authority / expertise,idea,Pragnesh to review and add first-hand detail before publishing
+47,2027-02-24,Tools & technology choices,PostgreSQL vs MongoDB for business software,/services/web-application-development,authority / expertise,idea,Pragnesh to review and add first-hand detail before publishing
+48,2027-02-25,After launch,Monitoring a small SaaS on a budget,/faq,authority / expertise,idea,Pragnesh to review and add first-hand detail before publishing
+49,2027-03-01,Pricing & cost,What is the cost of building an ERP for a small business?,/pricing,customer acquisition,idea,Pragnesh to review and add first-hand detail before publishing
+50,2027-03-02,Hiring,Questions to ask before hiring a React developer,/hire/freelance-developer-ahmedabad,customer acquisition,idea,Pragnesh to review and add first-hand detail before publishing
+51,2027-03-03,Building products,Mobile app feature checklist for a first version,/services/web-application-development,authority / expertise,idea,Pragnesh to review and add first-hand detail before publishing
+52,2027-03-04,Industry: healthcare,Patient data access control for small hospitals,/solutions/hospital-management-software,customer acquisition,idea,Pragnesh to review and add first-hand detail before publishing
+53,2027-03-08,Industry: pharmacy & retail,Offline-first billing software for shops,/solutions/pharmacy-management-software,customer acquisition,idea,Pragnesh to review and add first-hand detail before publishing
+54,2027-03-09,Industry: education & transport,Report cards in software: from a week to a click,/solutions/school-management-software,customer acquisition,idea,Pragnesh to review and add first-hand detail before publishing
+55,2027-03-10,AI & automation,AI agents for small business: a realistic view,/services/ai-development,authority / expertise,idea,Pragnesh to review and add first-hand detail before publishing
+56,2027-03-11,Backend & engineering,Twilio Voice call centre integration notes,/services/api-development,authority / expertise,idea,Pragnesh to review and add first-hand detail before publishing
+57,2027-03-15,Local & Gujarat,Bank branch automation: lessons from GenzKRP,/hire/freelance-developer-ahmedabad,customer acquisition,idea,Pragnesh to review and add first-hand detail before publishing
+58,2027-03-16,Case studies,BazaarTop case study: a paid leaderboard that never double-credits,/work,authority / expertise,idea,Pragnesh to review and add first-hand detail before publishing
+59,2027-03-17,Tools & technology choices,Firebase or your own backend?,/services/web-application-development,authority / expertise,idea,Pragnesh to review and add first-hand detail before publishing
+60,2027-03-18,After launch,Updating dependencies without breaking production,/faq,authority / expertise,idea,Pragnesh to review and add first-hand detail before publishing
+61,2027-03-22,Pricing & cost,"Why two developers quote ₹50,000 and ₹5,00,000 for the same app",/pricing,customer acquisition,idea,Pragnesh to review and add first-hand detail before publishing
+62,2027-03-23,Hiring,How to check a freelancer is real before paying,/hire/freelance-developer-ahmedabad,customer acquisition,idea,Pragnesh to review and add first-hand detail before publishing
+63,2027-03-24,Building products,Custom software vs ready-made software,/services/web-application-development,authority / expertise,idea,Pragnesh to review and add first-hand detail before publishing
+64,2027-03-25,Industry: pharmacy & retail,POS software for small retailers: build or buy?,/solutions/pharmacy-management-software,customer acquisition,idea,Pragnesh to review and add first-hand detail before publishing
+65,2027-03-29,Industry: education & transport,Fleet management software for small operators,/solutions/school-management-software,customer acquisition,idea,Pragnesh to review and add first-hand detail before publishing
+66,2027-03-30,AI & automation,How I use AI in development without shipping code I have not read,/services/ai-development,authority / expertise,idea,Pragnesh to review and add first-hand detail before publishing
+67,2027-03-31,Backend & engineering,Prerendering a React site for SEO without changing framework,/services/api-development,authority / expertise,idea,Pragnesh to review and add first-hand detail before publishing
+68,2027-04-01,Local & Gujarat,Digital tools for schools in Gujarat,/hire/freelance-developer-ahmedabad,customer acquisition,idea,Pragnesh to review and add first-hand detail before publishing
+69,2027-04-05,Case studies,Allmarc case study: 237 static pages with 3D,/work,authority / expertise,idea,Pragnesh to review and add first-hand detail before publishing
+70,2027-04-06,Tools & technology choices,Hosting a small business app in India: options and costs,/services/web-application-development,authority / expertise,idea,Pragnesh to review and add first-hand detail before publishing
+71,2027-04-07,After launch,When to rebuild instead of patch,/faq,authority / expertise,idea,Pragnesh to review and add first-hand detail before publishing
+72,2027-04-08,Pricing & cost,Fixed price vs hourly: which protects you better?,/pricing,customer acquisition,idea,Pragnesh to review and add first-hand detail before publishing
+73,2027-04-12,Hiring,How to protect your source code when hiring developers,/hire/freelance-developer-ahmedabad,customer acquisition,idea,Pragnesh to review and add first-hand detail before publishing
+74,2027-04-13,Building products,How to modernise legacy business software,/services/web-application-development,authority / expertise,idea,Pragnesh to review and add first-hand detail before publishing
+75,2027-04-14,Industry: education & transport,"Driver apps: checklists, manifests and SOS",/solutions/school-management-software,customer acquisition,idea,Pragnesh to review and add first-hand detail before publishing
+76,2027-04-15,AI & automation,Document extraction with AI: accuracy and review,/services/ai-development,authority / expertise,idea,Pragnesh to review and add first-hand detail before publishing
+77,2027-04-19,Backend & engineering,Testing a NestJS API with 689 tests,/services/api-development,authority / expertise,idea,Pragnesh to review and add first-hand detail before publishing
+78,2027-04-20,Case studies,President Hotel case study: a site with no build step,/work,authority / expertise,idea,Pragnesh to review and add first-hand detail before publishing
+79,2027-04-21,Tools & technology choices,Static site vs CMS for a small company,/services/web-application-development,authority / expertise,idea,Pragnesh to review and add first-hand detail before publishing
+80,2027-04-22,After launch,Handing over a project to an in-house team,/faq,authority / expertise,idea,Pragnesh to review and add first-hand detail before publishing
+81,2027-04-26,Pricing & cost,How to reduce custom software development costs,/pricing,customer acquisition,idea,Pragnesh to review and add first-hand detail before publishing
+82,2027-04-27,Hiring,Milestone payments: a template you can copy,/hire/freelance-developer-ahmedabad,customer acquisition,idea,Pragnesh to review and add first-hand detail before publishing
+83,2027-04-28,Building products,Website redesign checklist that keeps your Google traffic,/services/web-application-development,authority / expertise,idea,Pragnesh to review and add first-hand detail before publishing
+84,2027-04-29,Backend & engineering,Electron app with a local API: why the UI never touches the database,/services/api-development,authority / expertise,idea,Pragnesh to review and add first-hand detail before publishing
+85,2027-05-03,Case studies,Krishna Stone case study: a zero-maintenance catalogue site,/work,authority / expertise,idea,Pragnesh to review and add first-hand detail before publishing
+86,2027-05-04,Tools & technology choices,Razorpay vs Stripe for Indian and international payments,/services/web-application-development,authority / expertise,idea,Pragnesh to review and add first-hand detail before publishing
+87,2027-05-05,Pricing & cost,"The real yearly cost of running a small SaaS (hosting, email, payments)",/pricing,customer acquisition,idea,Pragnesh to review and add first-hand detail before publishing
+88,2027-05-06,Hiring,What a good software quote looks like (with an example),/hire/freelance-developer-ahmedabad,customer acquisition,idea,Pragnesh to review and add first-hand detail before publishing
+89,2027-05-10,Building products,How to build a secure mobile application,/services/web-application-development,authority / expertise,idea,Pragnesh to review and add first-hand detail before publishing
+90,2027-05-11,Backend & engineering,Auto-update for desktop apps,/services/api-development,authority / expertise,idea,Pragnesh to review and add first-hand detail before publishing
+91,2027-05-12,Case studies,GenzKRP case study: a paid desktop tool with licensing,/work,authority / expertise,idea,Pragnesh to review and add first-hand detail before publishing
+92,2027-05-13,Tools & technology choices,When to use WebSockets,/services/web-application-development,authority / expertise,idea,Pragnesh to review and add first-hand detail before publishing
+93,2027-05-17,Pricing & cost,Website maintenance cost: what a care plan should include,/pricing,customer acquisition,idea,Pragnesh to review and add first-hand detail before publishing
+94,2027-05-18,Hiring,White-label development: how agencies and freelancers work together,/hire/freelance-developer-ahmedabad,customer acquisition,idea,Pragnesh to review and add first-hand detail before publishing
+95,2027-05-19,Building products,Web app or mobile app: which should you build first?,/services/web-application-development,authority / expertise,idea,Pragnesh to review and add first-hand detail before publishing
+96,2027-05-20,Backend & engineering,Choosing PostgreSQL for business software,/services/api-development,authority / expertise,idea,Pragnesh to review and add first-hand detail before publishing
+97,2027-05-24,Tools & technology choices,Choosing a tech stack you can hire for later,/services/web-application-development,authority / expertise,idea,Pragnesh to review and add first-hand detail before publishing
+98,2027-05-25,Hiring,"Hiring a remote developer from India: time zones, payments, contracts",/hire/freelance-developer-ahmedabad,customer acquisition,idea,Pragnesh to review and add first-hand detail before publishing
+99,2027-05-26,Building products,How interactive 3D websites work,/services/web-application-development,authority / expertise,idea,Pragnesh to review and add first-hand detail before publishing
+100,2027-05-27,Tools & technology choices,Progressive web apps: when they are enough,/services/web-application-development,authority / expertise,idea,Pragnesh to review and add first-hand detail before publishing
+101,2027-05-31,Hiring,Red flags in a developer proposal,/hire/freelance-developer-ahmedabad,customer acquisition,idea,Pragnesh to review and add first-hand detail before publishing
+102,2027-06-01,Building products,When a 3D website is worth it,/services/web-application-development,authority / expertise,idea,Pragnesh to review and add first-hand detail before publishing
+103,2027-06-02,Tools & technology choices,Data residency for Indian clients: picking a region,/services/web-application-development,authority / expertise,idea,Pragnesh to review and add first-hand detail before publishing
+104,2027-06-03,Building products,How to write a software brief in one page,/services/web-application-development,authority / expertise,idea,Pragnesh to review and add first-hand detail before publishing
+105,backlog,Building products,What to expect in weekly demos,/services/web-application-development,authority / expertise,idea,Pragnesh to review and add first-hand detail before publishing

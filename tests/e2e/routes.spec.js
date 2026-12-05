@@ -24,12 +24,13 @@ for (const path of paths) {
 }
 
 test('the HTML itself carries the content and metadata, before any JavaScript', async ({ request }) => {
-  for (const path of ['/', '/work/pharmadesk', '/services', '/about']) {
+  for (const path of ['/', '/work/pharmadesk', '/services', '/about', '/services/saas-development', '/faq']) {
     const html = await (await request.get(path)).text()
     const meta = metaFor(path)
     expect(html, path).toContain(`<link rel="canonical" href="https://thepragnesh.in${path === '/' ? '/' : path}" />`)
     expect(html, path).toContain('application/ld+json')
-    expect(html, path).toMatch(/<h1[^>]*aria-label="[^"]{5,}"/)
+    // One real heading with words in it (the home H1 is plain text; inner pages use aria-label).
+    expect(html, path).toMatch(/<h1[^>]*(aria-label="[^"]{5,}"|>[^<]{5,})/)
     expect(html.length, `${path} should be real HTML, not an empty shell`).toBeGreaterThan(20_000)
     expect(html, path).toContain(meta.description.replace(/&/g, '&amp;').replace(/"/g, '&quot;'))
   }
@@ -55,7 +56,8 @@ test('a trailing slash redirects to the clean URL', async ({ request }) => {
 test('robots.txt and the sitemap list the real pages', async ({ request }) => {
   const robots = await (await request.get('/robots.txt')).text()
   expect(robots).toContain('Sitemap: https://thepragnesh.in/sitemap.xml')
-  expect(robots).not.toMatch(/Disallow: \/\s*$/m)
+  // Commented-out lines (the optional AI-training opt-out) do not count.
+  expect(robots).not.toMatch(/^Disallow: \/\s*$/m)
 
   const sitemap = await (await request.get('/sitemap.xml')).text()
   for (const path of paths) expect(sitemap).toContain(`<loc>https://thepragnesh.in${path === '/' ? '/' : path}</loc>`)
@@ -83,4 +85,46 @@ test('every internal link on every main page points at a page that exists', asyn
     expect(response.status(), href).toBe(200)
   }
   expect(seen.size).toBeGreaterThan(15)
+})
+
+test('every FAQ answer is in the HTML, not only the open one', async ({ request, page }) => {
+  const { allFaqs } = await import('../../src/data/faq.js')
+  const html = await (await request.get('/faq')).text()
+  const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/'/g, '&#x27;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+  for (const f of allFaqs) expect(html, f.q).toContain(esc(f.a))
+
+  // Closed answers are hidden from people and assistive tech until their question is opened.
+  await page.goto('/faq')
+  await ready(page)
+  const first = page.locator('.faq-item').first()
+  await expect(first.locator('.faq-a')).toBeHidden()
+  await first.getByRole('button').click()
+  await expect(first.locator('.faq-a')).toBeVisible()
+  await expect(first.getByRole('button')).toHaveAttribute('aria-expanded', 'true')
+})
+
+test('landing pages link to the work that proves them', async ({ page }) => {
+  await page.goto('/solutions/pharmacy-management-software')
+  await ready(page)
+  await page
+    .getByRole('link', { name: /PharmaDesk/ })
+    .first()
+    .click()
+  await expect(page).toHaveURL(/\/work\/pharmadesk$/)
+  await expect(page.getByRole('link', { name: /Pharmacy software/ })).toBeVisible()
+})
+
+test('a page in its own chunk opens by in-app navigation and updates the head', async ({ page }) => {
+  const errors = watchErrors(page)
+  await page.goto('/')
+  await ready(page)
+  await page
+    .locator('#in-short')
+    .getByRole('link', { name: /SaaS development/ })
+    .click()
+  await expect(page).toHaveURL(/\/services\/saas-development$/)
+  await expect(page.locator('h1')).toHaveAttribute('aria-label', /Your SaaS product/)
+  await expect(page).toHaveTitle(metaFor('/services/saas-development').title)
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://thepragnesh.in/services/saas-development')
+  expect(errors, errors.join('\n')).toEqual([])
 })

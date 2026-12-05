@@ -7,10 +7,12 @@ React 18 + Vite + React Router + Framer Motion. Every page is prerendered to rea
 ```bash
 npm install
 npm run dev        # develop at localhost:5173
-npm run build      # sitemap → build → prerender every page + 404 into dist/
+npm run build      # sitemap + llms.txt → build → prerender every page + 404 → SEO check (fails on errors)
 npm run preview    # serve dist/ the way production does (clean URLs, real 404) at localhost:4173
-npm test           # 25 unit tests
-npm run test:e2e   # 74 browser tests (run `npm run build` first)
+npm test           # 38 unit tests
+npm run test:e2e   # 106 browser tests (run `npm run build` first)
+npm run check:seo  # re-run the SEO check on dist/
+npm run indexnow   # list URLs changed since the last IndexNow submission (add -- --send after a deploy)
 ```
 
 ## Pages
@@ -23,6 +25,12 @@ npm run test:e2e   # 74 browser tests (run `npm run build` first)
 | `/services` | `src/pages/ServicesPage.jsx` |
 | `/about` | `src/pages/AboutPage.jsx` |
 | `/contact` | `src/pages/ContactPage.jsx` |
+| `/services/<slug>`, `/solutions/<slug>`, `/hire/<slug>` | `src/pages/LandingPage.jsx` (data: `src/data/landing.js`) |
+| `/solutions` | `src/pages/SolutionsPage.jsx` |
+| `/pricing` | `src/pages/PricingPage.jsx` |
+| `/faq` | `src/pages/FaqPage.jsx` (data: `src/data/faq.js`) |
+| `/privacy` | `src/pages/PrivacyPage.jsx` |
+| `/blog`, `/blog/<slug>` | `src/pages/BlogPages.jsx` (data: `src/data/posts.js`; built only once an article is published) |
 
 To add a page: add the route in `src/App.jsx` and its title and description in `src/seo/routes.js`. The sitemap, the prerender step and the `<head>` all follow from that one file.
 
@@ -36,7 +44,10 @@ All content lives in `src/data`, so you rarely need to touch a component.
 | `src/data/projects.js` | Every project, and which four are featured on the home page |
 | `src/data/services.js` | Services and prices, the receipts, estimator maths, process, payment split, FAQ, toolbox |
 | `src/data/experience.js` | Job history |
-| `src/seo/routes.js` | Page titles, descriptions and structured data |
+| `src/data/landing.js` | The 15 service, industry and hire pages (keep `src/data/landing-links.js` in step; a unit test checks it) |
+| `src/data/faq.js` | The FAQ page |
+| `src/data/posts.js` | Articles. Every article starts as `status: 'draft'` and is not built; preview with `SHOW_DRAFTS=1 npm run dev`, publish by setting `status: 'published'` and a date, then set `blogLive = true` in `landing-links.js` |
+| `src/seo/routes.js` | Page titles, descriptions, `updated` dates (sitemap lastmod) and structured data |
 
 ## Four things that make the site more trustworthy (only you can add them)
 
@@ -58,3 +69,5 @@ Set `VITE_WEB3FORMS_KEY` in Vercel (free key from web3forms.com) to receive the 
 ## Reports
 
 `docs/portfolio-audit.md` · `docs/design-system.md` · `docs/seo-audit.md` · `docs/performance-report.md` · `docs/qa-report.md`
+
+SEO, AEO and AI-search work (2026-12): start at [`docs/seo/README.md`](docs/seo/README.md). The owner's to-do list is [`docs/seo/MANUAL-ACTIONS-REQUIRED.md`](docs/seo/MANUAL-ACTIONS-REQUIRED.md).

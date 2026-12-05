@@ -7,6 +7,7 @@ import Reveal from '../components/ui/Reveal'
 import Kinetic from '../components/fx/Kinetic'
 import NotFound from './NotFound'
 import { getProject, projects, relatedProjects } from '../data/projects'
+import { landingPath, landingsForProject } from '../data/landing-links'
 
 const platformLabel = { site: 'Website', web: 'Web app', desktop: 'Desktop app', phone: 'Mobile app', combo: 'Web + Android app' }
 
@@ -171,6 +172,25 @@ function ProjectView({ project }) {
                     </span>
                   </Link>
                 </Reveal>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {landingsForProject(project.id).length > 0 && (
+          <section className="pp-related" aria-labelledby="services-h">
+            <h2 className="group-label mono" id="services-h">
+              <b>Need something like this?</b>
+              <span className="rule" aria-hidden="true" />
+              <span>related services</span>
+            </h2>
+            <ul className="chips pp-services">
+              {landingsForProject(project.id).map((l) => (
+                <li key={landingPath(l)}>
+                  <Link to={landingPath(l)} className="chip">
+                    {l.crumb} <ArrowUpRight size={13} />
+                  </Link>
+                </li>
               ))}
             </ul>
           </section>

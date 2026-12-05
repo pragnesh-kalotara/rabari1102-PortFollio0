@@ -8,7 +8,7 @@ test('the main navigation reaches every page and marks the current one', async (
   const nav = page.getByRole('navigation', { name: 'Main' })
 
   for (const [label, url, heading] of [
-    ['Work', '/work', /Sixteen products/],
+    ['Work', '/work', /Twenty-six projects/],
     ['Services', '/services', /One person/],
     ['About', '/about', /Backend at the core/],
     ['Contact', '/contact', /Have an idea worth building/],
@@ -20,11 +20,10 @@ test('the main navigation reaches every page and marks the current one', async (
     await expect(page).toHaveTitle(/Pragnesh Kalotara/)
   }
 
-  await page
-    .getByRole('link', { name: /Pragnesh Kalotara, home/ })
-    .first()
-    .click()
+  // The logo in the header goes home (the footer no longer repeats the name as a link).
+  await page.locator('header').getByRole('link', { name: /Pragnesh Kalotara/ }).first().click()
   await expect(page).toHaveURL('/')
+  await expect(page.locator('footer .footer-mark')).toHaveCount(0)
   expect(errors, errors.join('\n')).toEqual([])
 })
 
@@ -81,30 +80,23 @@ test.describe('phone menu', () => {
   })
 })
 
-test('the theme switch works, is remembered, and follows the system until used', async ({ browser }) => {
-  // A visitor whose system is set to light sees the light theme first.
+test('every page is shot in the one dark, cinematic look', async ({ browser }) => {
+  // Even a visitor whose system is light, with an old saved "light" choice, gets the dark film.
   const light = await browser.newContext({ colorScheme: 'light' })
-  const p1 = await light.newPage()
-  await p1.goto('/')
-  await expect(p1.locator('html')).toHaveAttribute('data-theme', 'light')
-  await light.close()
-
-  const dark = await browser.newContext({ colorScheme: 'dark' })
-  const page = await dark.newPage()
+  await light.addInitScript(() => localStorage.setItem('theme', 'light'))
+  const page = await light.newPage()
+  for (const path of ['/', '/work', '/services']) {
+    await page.goto(path)
+    await ready(page)
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
+  }
+  await expect(page.getByRole('button', { name: /Switch to (light|dark) theme/ })).toHaveCount(0)
+  // Inner pages stand in the dark room with its ember glow; the home page draws its own scenes.
+  await expect(page.locator('.cine-ambient')).toHaveCount(1)
   await page.goto('/')
   await ready(page)
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
-
-  await page.getByRole('button', { name: 'Switch to light theme' }).click()
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')
-  await expect(page.getByRole('button', { name: 'Switch to dark theme' })).toBeVisible()
-
-  // Remembered on the next page and after a reload, even though the system says dark.
-  await page.goto('/services')
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')
-  await page.reload()
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')
-  await dark.close()
+  await expect(page.locator('.cine-ambient')).toHaveCount(0)
+  await light.close()
 })
 
 test('the work page filter narrows the list', async ({ page }) => {
@@ -113,17 +105,17 @@ test('the work page filter narrows the list', async ({ page }) => {
   // Two indexes: client work first, then projects built inside teams.
   const cards = page.locator('.index').nth(0).locator('.irow')
   const rows = page.locator('.index').nth(1).locator('.irow')
-  await expect(cards).toHaveCount(9)
+  await expect(cards).toHaveCount(19)
   await expect(rows).toHaveCount(7)
 
   await page.getByRole('button', { name: /Desktop software/ }).click()
   await expect(page.getByRole('button', { name: /Desktop software/ })).toHaveAttribute('aria-pressed', 'true')
   await expect(cards).toHaveCount(2)
   await expect(rows).toHaveCount(1)
-  await expect(page.getByRole('status')).toContainText('Showing 3 of 16 projects')
+  await expect(page.getByRole('status')).toContainText('Showing 3 of 26 projects')
 
   await page.getByRole('button', { name: /Everything/ }).click()
-  await expect(cards).toHaveCount(9)
+  await expect(cards).toHaveCount(19)
 
   await cards.first().click()
   await expect(page).toHaveURL(/\/work\/tripkoz$/)
@@ -225,8 +217,11 @@ test.describe('without JavaScript', () => {
     // Nothing that normally fades in on scroll is left invisible.
     const hidden = await page.locator('[data-rv]').evaluateAll((els) => els.filter((el) => getComputedStyle(el).opacity !== '1').length)
     expect(hidden).toBe(0)
-    await expect(page.getByRole('heading', { name: "Don't trust me. Verify me." })).toBeVisible()
-    await expect(page.getByText('Never 100% upfront')).toBeVisible()
+    // The scenes whose entrances need JavaScript are shown in their finished state instead.
+    await expect(page.getByRole('heading', { name: 'A journey through time' })).toBeVisible()
+    await expect(page.locator('.cine-tile').first()).toHaveCSS('opacity', '1')
+    await expect(page.locator('.cp-card').first()).toHaveCSS('opacity', '1')
+    await expect(page.locator('.cine-finale__word')).toHaveCSS('opacity', '1')
 
     await page.goto('/services')
     await expect(page.getByRole('heading', { name: 'Web apps & SaaS' })).toBeVisible()
@@ -240,9 +235,9 @@ test.describe('with reduced motion', () => {
   test('content is in place straight away and the backdrop holds still', async ({ page }) => {
     await page.goto('/')
     await ready(page)
-    // The headline words are not mid-animation: they sit at their final position.
+    // The headline letters are not mid-animation: they sit at their final position.
     const offset = await page
-      .locator('h1 .k-in')
+      .locator('h1 .cine-letter')
       .first()
       .evaluate((el) => {
         const a = el.getBoundingClientRect()
@@ -264,7 +259,7 @@ test('the command palette opens from the keyboard, filters, and jumps to a proje
   await expect(field).toBeFocused()
   await expect(page.locator('.route')).toHaveAttribute('inert', '')
 
-  await field.fill('pharma')
+  await field.fill('pharmadesk')
   await expect(palette.getByRole('option')).toHaveCount(1)
   await page.keyboard.press('Enter')
   await expect(palette).toBeHidden()
@@ -290,30 +285,37 @@ test('moving between pages plays the curtain and lands on the new page', async (
   expect(await page.evaluate(() => window.scrollY)).toBe(0)
 })
 
-test('the home page shows the selected work, the live links and the process strip', async ({ page }) => {
+test('the home scenes: every tool tile arrives at once and twelve projects stand on stage', async ({ page }) => {
   await page.goto('/')
   await ready(page)
-  await expect(page.locator('.show')).toHaveCount(4)
-  const live = page.locator('.show .tlink.is-live')
-  await expect(live.first()).toHaveAttribute('href', /^https:\/\//)
 
-  // On a wide screen the process section pins and its strip travels sideways with the scroll.
-  const track = page.locator('.proc-track')
-  await page.locator('#process').scrollIntoViewIfNeeded()
-  await page.evaluate(() => {
-    const el = document.getElementById('process')
-    window.scrollTo(0, el.offsetTop + el.offsetHeight - window.innerHeight - 10)
-  })
-  await expect.poll(() => track.evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).m41)).toBeLessThan(-300)
-  await expect(page.getByText('Three milestones, never all upfront')).toBeInViewport()
+  // Before the universe is on screen its tiles wait; once it is, they all arrive together.
+  await expect(page.locator('#universe')).not.toHaveClass(/is-live/)
+  await page.locator('#universe').scrollIntoViewIfNeeded()
+  await expect(page.locator('#universe')).toHaveClass(/is-live/)
+  await expect(page.locator('.cine-tile')).toHaveCount(14)
+
+  const cards = page.locator('.cp-deck a')
+  await expect(cards).toHaveCount(12)
+  await expect(cards.first()).toHaveAttribute('href', '/work/tripkoz')
+  await page.getByRole('link', { name: /Browse all \d+ projects/ }).click()
+  await expect(page).toHaveURL('/work')
 })
 
-test('the statement inks in as it is scrolled', async ({ page }) => {
+test('the journey: the pointer drives the clock and the buttons work without it', async ({ page }) => {
   await page.goto('/')
   await ready(page)
-  const off = page.locator('.mf-w.is-off')
-  await expect.poll(() => off.count()).toBeGreaterThan(10)
-  await page.locator('.mf-side').scrollIntoViewIfNeeded()
-  await page.mouse.wheel(0, 400)
-  await expect.poll(() => off.count()).toBe(0)
+  const stage = page.locator('.cine-journey__stage')
+  await stage.scrollIntoViewIfNeeded()
+
+  // Aim at the far left of the rail: the first stop lights up.
+  const box = await stage.boundingBox()
+  await page.mouse.move(box.x + box.width * 0.1, box.y + box.height * 0.3)
+  await expect(page.locator('.jr-card').first()).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.locator('.jr-card.is-on')).toContainText('TUVOC')
+
+  // Keyboard: focusing the last stop moves the hand there too.
+  await page.locator('.jr-card').last().focus()
+  await expect(page.locator('.jr-card').last()).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.locator('.jr-card.is-on')).toContainText('Freelance')
 })

@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowUpRight, Moon, Search, Sun } from 'lucide-react'
+import { ArrowUpRight, Search } from 'lucide-react'
 import { profile } from '../data/site'
 import { projects } from '../data/projects'
-import { useClock, useMounted, useTheme } from '../lib/hooks'
+import LogoMark from './LogoMark'
+import { useClock } from '../lib/hooks'
 
 const links = [
   { to: '/work', label: 'Work' },
@@ -14,27 +15,6 @@ const links = [
 ]
 
 const isActive = (pathname, to) => pathname === to || pathname.startsWith(`${to}/`)
-
-function ThemeToggle() {
-  const [theme, toggle] = useTheme()
-  const mounted = useMounted()
-  const next = theme === 'dark' ? 'light' : 'dark'
-  return (
-    <button className="icon-btn theme-toggle" onClick={toggle} aria-label={mounted ? `Switch to ${next} theme` : 'Switch colour theme'}>
-      <AnimatePresence mode="wait" initial={false}>
-        <motion.span
-          key={theme}
-          initial={{ rotate: -90, scale: 0, opacity: 0 }}
-          animate={{ rotate: 0, scale: 1, opacity: 1 }}
-          exit={{ rotate: 90, scale: 0, opacity: 0 }}
-          transition={{ duration: 0.2 }}
-        >
-          {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
-        </motion.span>
-      </AnimatePresence>
-    </button>
-  )
-}
 
 export default function Nav() {
   const [open, setOpen] = useState(false)
@@ -106,6 +86,7 @@ export default function Nav() {
     <header ref={header} className={`nav ${scrolled ? 'is-scrolled' : ''} ${hidden && !open ? 'is-hidden' : ''} ${open ? 'is-open' : ''}`}>
       <div className="nav-inner">
         <Link to="/" className="logo">
+          <LogoMark className="logo-mark" />
           <span className="logo-name">
             {profile.name}
             <span className="sr-only">, home</span>
@@ -145,7 +126,6 @@ export default function Nav() {
             <span>Search</span>
             <kbd aria-hidden="true">Ctrl K</kbd>
           </button>
-          <ThemeToggle />
           <Link to="/contact" className="nav-cta">
             <i className="signal-dot" aria-hidden="true" /> Start a project
           </Link>

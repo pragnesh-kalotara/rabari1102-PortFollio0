@@ -22,10 +22,16 @@ export const profile = {
   // Optional: a real photo of you (put the file in /public and set e.g. '/pragnesh.jpg').
   // A face is the single strongest trust signal on a freelancer site. Leave '' to hide it.
   photo: '',
+  // Optional: a full-length cut-out of you (PNG with a transparent background, in /public, e.g.
+  // '/pragnesh-cutout.png'). It replaces the drawn silhouette in every scene of the home page.
+  cutout: '/pragnesh-cutout.webp',
 }
 
 // The hero. Wrap the accent words in *asterisks*; "\n" starts a new line on wide screens.
 export const hero = {
+  // The page's H1: what I do and where, in the words people search with. The big sentence below it
+  // is the creative tagline and is deliberately not the H1.
+  h1: 'Freelance full-stack, web & app developer in Ahmedabad, Gujarat',
   title: 'I turn ambitious\nideas into\n*real* *products.*',
   sub: 'Web applications, Android apps, desktop software and the backends behind them. I design, build and launch the whole product myself, so one person is accountable from the first call to the day it goes live.',
 }
@@ -33,7 +39,7 @@ export const hero = {
 // The credibility strip under the hero. Every number here comes from the project and
 // experience data below it in this folder. Only keep figures you can back up on a call.
 export const heroFacts = [
-  { value: '16', label: 'products shipped across web, mobile and desktop' },
+  { value: '26', label: 'projects built across web, mobile and desktop' },
   { value: '3.8 yrs', label: 'building production software, team lead since 2025' },
   { value: '6', label: 'developers led across backend, frontend and mobile' },
   { value: '5,000+', label: 'live IoT devices on a platform I architected' },
@@ -72,7 +78,7 @@ export const verifyChecks = [
   {
     key: 'linkedin',
     title: 'My work history, with dates',
-    text: 'Four companies since January 2023, the last two as team lead. Colleagues and employers are right there to ask.',
+    text: 'Five companies since January 2023, as a team lead since 2025. Colleagues and employers are right there to ask.',
     cta: 'Open LinkedIn',
   },
   {

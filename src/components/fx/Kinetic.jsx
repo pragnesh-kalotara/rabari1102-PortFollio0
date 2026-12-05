@@ -55,10 +55,17 @@ export default function Kinetic({ text, as = 'h2', className = '', mode = 'scrol
       </span>
     ))
 
+  // aria-label names a heading, but is ignored on plain elements such as <p>. Those get the
+  // sentence as visually hidden text instead, so screen readers still hear it once.
+  const isHeading = /^h[1-6]$/.test(as)
+  const label = isHeading ? { 'aria-label': plain(text) } : {}
+  const srText = isHeading ? null : <span className="sr-only">{plain(text)}</span>
+
   if (mode === 'css') {
     const Tag = as
     return (
-      <Tag className={`kinetic is-css ${className}`} aria-label={plain(text)}>
+      <Tag className={`kinetic is-css ${className}`} {...label}>
+        {srText}
         {words((body, i, accent) => (
           <span className={`k-in ${accent ? 'is-accent' : ''}`} style={{ '--i': i }}>
             {body}
@@ -70,13 +77,14 @@ export default function Kinetic({ text, as = 'h2', className = '', mode = 'scrol
 
   const Tag = motion[as]
   return (
-    <Tag ref={ref} className={`kinetic ${className}`} aria-label={plain(text)} initial={false} animate={controls}>
+    <Tag ref={ref} className={`kinetic ${className}`} {...label} initial={false} animate={controls}>
+      {srText}
       {words((body, i, accent) => (
         <motion.span
           className={`k-in ${accent ? 'is-accent' : ''}`}
           variants={{
-            hidden: { y: '112%' },
-            show: { y: '0%', transition: { delay: delay + i * stagger, duration: 0.55, ease: EASE } },
+            hidden: { y: '80%', opacity: 0, filter: 'blur(12px)' },
+            show: { y: '0%', opacity: 1, filter: 'blur(0px)', transition: { delay: delay + i * stagger * 1.4, duration: 0.95, ease: EASE } },
           }}
         >
           {body}

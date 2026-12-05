@@ -4,6 +4,7 @@ import Reveal from './ui/Reveal'
 import { inr } from './ui/CountUp'
 import { services } from '../data/services'
 import { getProject } from '../data/projects'
+import { serviceLanding } from '../data/landing-links'
 
 const serviceIcons = { web: LayoutDashboard, mobile: Smartphone, desktop: AppWindow, website: Globe, backend: Server, ai: Sparkles }
 
@@ -25,6 +26,11 @@ export default function ServiceList() {
               </h2>
               <p className="service-problem">{s.problem}</p>
               <p>{s.blurb}</p>
+              <p>
+                <Link to={serviceLanding[s.id]} className="tlink">
+                  More about {s.title.toLowerCase()} <ArrowUpRight size={14} />
+                </Link>
+              </p>
 
               <div className="service-cols">
                 <div>
