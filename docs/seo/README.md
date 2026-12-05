@@ -2,6 +2,8 @@
 
 Written 2026-12-04 alongside the code changes on branch `claude/kind-wright-ow2qlk`. Everything here describes what is in the repository and what was measured in this environment. If something could not be checked, the document says so.
 
+> **Newer:** the 2026-12-05 audit of the whole site (fixes, tests, Lighthouse before and after, deployment) is in [`../portfolio-audit/`](../portfolio-audit/MASTER-AUDIT.md).
+
 ## Start here
 
 | If you want to… | Read |

@@ -1,5 +1,7 @@
 # Manual actions required
 
+> **Newer list:** the 2026-12 portfolio audit's [MANUAL-ACTIONS-REQUIRED.md](../portfolio-audit/MANUAL-ACTIONS-REQUIRED.md) covers deployment, the paused project sites, the form key and search engines, and replaces this list where they overlap.
+
 These need the owner's knowledge, accounts or decision. **None of them was done automatically.** They are ordered by impact.
 
 ## 1. Confirm facts before deploying (about 30 minutes)
@@ -46,7 +48,7 @@ The new pages were written from the repository's data. Confirm the items below, 
 - [ ] Ask clients for a **written testimonial** with permission to publish their name and company. Add them to `testimonials` in `src/data/site.js` exactly as given.
 
   **Do not add `Review` or `aggregateRating` markup.** The build check will fail if you do; that guard needs a deliberate code change.
-- [ ] Ask clients whose live sites you built (Allmarc, President Hotel, Krishna Stone, BazaarTop, TripKoz) for a "Website by Pragnesh Kalotara" credit link. Only with their agreement.
+- [ ] Ask clients whose live sites you built (Allmarc, President Hotel, Krishna Stone, TripKoz; BazaarTop is his own product, not a client's) for a "Website by Pragnesh Kalotara" credit link. Only with their agreement.
 
 ## 5. Content (weekly, from week 2)
 
@@ -64,7 +66,7 @@ The new pages were written from the repository's data. Confirm the items below, 
 
 - [ ] **Analytics:** Vercel Web Analytics (cookie-less) or GA4 (update the privacy page and consent first). See [CONVERSION-TRACKING-REPORT.md](CONVERSION-TRACKING-REPORT.md).
 - [ ] **AI training crawlers:** keep them allowed (default), or uncomment the opt-out in `public/robots.txt`. See [AI-CRAWLER-AUDIT.md](AI-CRAWLER-AUDIT.md).
-- [ ] **Security:** schedule the `react-router-dom` v7 upgrade (npm audit), and test a CSP in report-only mode. See [SECURITY-TEST-REPORT.md](SECURITY-TEST-REPORT.md).
+- [x] **Security:** done in the 2026-12 audit: `react-router-dom` 7 (npm audit 0) and a Content-Security-Policy. See [../portfolio-audit/SECURITY-AUDIT.md](../portfolio-audit/SECURITY-AUDIT.md).
 
 ## 7. Monthly
 

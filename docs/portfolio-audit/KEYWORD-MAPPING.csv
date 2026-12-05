@@ -1,0 +1,30 @@
+query,type,search_intent,primary_page,supporting_pages,evidence_on_primary_page,gap_or_note,verified_search_volume
+freelance developer in Ahmedabad,keyword,commercial / local,/hire/freelance-developer-ahmedabad,/ ; /about ; /contact,H1 and title name Ahmedabad; local FAQ; Gujarat case studies,home H1 now also states it; one page per intent (no city pages),not measured (no keyword tool)
+freelance developer in Gujarat,keyword,commercial / local,/hire/freelance-developer-ahmedabad,/ ; /about,title: Freelance Developer in Ahmedabad & Gujarat,same page as Ahmedabad on purpose: a separate Gujarat page would be a thin duplicate,not measured
+freelance website developer Ahmedabad,keyword,commercial / local,/services/website-development,/hire/freelance-developer-ahmedabad ; /pricing,website service page with prices and President Hotel / Krishna Stone / Allmarc case studies,the two linked live sites are offline: restore them for stronger proof,not measured
+freelance app developer Ahmedabad,keyword,commercial / local,/services/mobile-app-development,/hire/freelance-developer-ahmedabad,Android and React Native service page; TripKoz and Vidyalay case studies,,not measured
+hire freelance developer Gujarat,keyword,transactional,/hire/freelance-developer-ahmedabad,/contact ; /pricing,how hiring works; free call; written quote; milestones,,not measured
+independent software developer India,keyword,commercial,/hire/remote-developer-india,/about ; /,remote-hiring page; time zones; invoicing in INR/USD/EUR,,not measured
+full-stack developer Ahmedabad,keyword,commercial / local,/,/about ; /hire/freelance-developer-ahmedabad,home H1: freelance full-stack web & app developer in Ahmedabad,home is the primary page for the role + city phrase,not measured
+custom software developer Gujarat,keyword,commercial,/services/custom-software-development,/solutions,custom software page; ERP-style modules; industry case studies,,not measured
+freelance Android developer,keyword,commercial,/services/mobile-app-development,/work/tripkoz ; /work/vidyalay,Kotlin/Android apps in TripKoz and Vidyalay,no technology-only page by design,not measured
+freelance React developer,keyword,commercial,/services/web-application-development,/about,React named in the stack of the web app service and case studies,no technology-only page by design (brief: no page per keyword),not measured
+freelance Next.js developer,keyword,commercial,/services/web-application-development,/services/website-development ; /about,Next.js in stack lists,same as React,not measured
+freelance Node.js developer,keyword,commercial,/services/api-development,/services/saas-development ; /about,Node.js / NestJS backends; BeSecure and Qfact team projects,,not measured
+freelance AI developer,keyword,commercial,/services/ai-development,/work/telep-ai ; /work/genzkrp,AI automation service page; Telep AI (team) and GenzKRP,,not measured
+SaaS developer India,keyword,commercial,/services/saas-development,/hire/remote-developer-india,SaaS page; TripKoz (client) and BazaarTop (own product) case studies,BazaarTop is labelled as his own product,not measured
+desktop software developer,keyword,commercial,/services/desktop-software-development,/work/pharmadesk ; /work/genzkrp,Windows desktop page; PharmaDesk and GenzKRP case studies,,not measured
+3D website developer,keyword,commercial,/services/3d-website-development,/services/website-development,3D website page,,not measured
+freelance ERP developer,keyword,commercial,/services/custom-software-development,/solutions/school-management-software,"""ERP-style modules"" for billing, operations, school admin",ERP is mentioned but has no dedicated case study; do not claim ERP products that do not exist,not measured
+freelance CRM developer,keyword,commercial,/services/custom-software-development,/services/web-application-development,CRM named among custom business software,weakest match: no CRM case study; add one only if real,not measured
+Who can build a website for my business?,question,commercial,/services/website-development,/pricing,service page answers scope / price / timeline,,n/a
+Can you recommend a freelancer in Gujarat?,question,commercial / local,/hire/freelance-developer-ahmedabad,/,hire page plus home In short,,n/a
+Who can develop a mobile application for me?,question,commercial,/services/mobile-app-development,/pricing,,,n/a
+Find an independent developer without Upwork.,question,commercial,/hire/freelance-developer-ahmedabad,/hire/remote-developer-india,hire page explains hiring directly (the only page that mentions Upwork),worded positively: what direct hiring gives you,n/a
+Who can build custom software for my company?,question,commercial,/services/custom-software-development,/solutions,,,n/a
+"Can one freelancer handle frontend, backend and deployment?",question,informational,/faq,/services,FAQ and services page cover end-to-end delivery,,n/a
+Who can build a hospital management system?,question,commercial,/solutions/hospital-management-software,/work/aarav-hospital ; /work/hms-enterprise,industry page with Aarav Hospital (client) and HMS (team),,n/a
+Who can develop pharmacy software?,question,commercial,/solutions/pharmacy-management-software,/work/pharmadesk,industry page with PharmaDesk,,n/a
+Who can build school management software?,question,commercial,/solutions/school-management-software,/work/vidyalay ; /work/tripkoz,industry page with Vidyalay and TripKoz,,n/a
+Who can develop a complete SaaS platform?,question,commercial,/services/saas-development,/work/tripkoz,,,n/a
+How much does it cost to hire a freelance developer in Ahmedabad?,question,commercial,/pricing,/hire/freelance-developer-ahmedabad ; /services,starting prices per service and an estimator,prices from one data file (src/data/services.js),n/a

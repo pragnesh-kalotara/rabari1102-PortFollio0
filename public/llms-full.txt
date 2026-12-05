@@ -1,6 +1,6 @@
 # Pragnesh Kalotara
 
-> Independent full-stack software developer in Ahmedabad, Gujarat, India. Builds business websites, web applications and SaaS, Android apps, Windows desktop software, backends/APIs and AI automation for clients in India and abroad. 3.8 years of production experience, team lead since 2025, 26 shipped products.
+> Independent full-stack software developer in Ahmedabad, Gujarat, India. Builds business websites, web applications and SaaS, Android apps, Windows desktop software, backends/APIs and AI automation for clients in India and abroad. 3.8 years of production experience, team lead since 2025. 26 projects on this site: 16 built for clients, 3 of his own products and experiments, 7 built inside product companies.
 
 - Location: Ahmedabad, Gujarat, India (IST, UTC+5:30). Works remotely with clients worldwide; no offices elsewhere.
 - Hire directly: free 30-minute call, fixed written quote within 48 hours, payment 30% / 40% / 30% by milestone, code in the client's GitHub from day one.

@@ -14,7 +14,7 @@ Every fact below comes from `src/data/site.js` and `src/data/projects.js`.
 | Headline | Freelance full-stack developer in Ahmedabad, Gujarat · Web, mobile, SaaS, desktop & AI automation |
 | Location | Ahmedabad, Gujarat, India (IST) |
 | Experience | 3.8 years in production, team lead since 2025 |
-| Proof | 16 shipped products: 9 client projects built solo, 7 as part of a team |
+| Proof | 26 projects on the site: 16 built solo for clients, 3 of his own products and experiments, 7 built inside product companies (updated 2026-12-05, see `docs/portfolio-audit/PROJECT-PORTFOLIO-AUDIT.md`) |
 | Languages | English, Hindi, Gujarati |
 | Website | https://www.thepragnesh.in |
 | Contact | +91 74360 61528 · pkb110201@gmail.com |
@@ -27,7 +27,7 @@ Every fact below comes from `src/data/site.js` and `src/data/projects.js`.
 > Freelance full-stack developer in Ahmedabad, Gujarat. I build websites, apps, SaaS and business software. thepragnesh.in
 
 **Short (about 50 words: Twine, Contra, Upwork overview):**
-> I'm Pragnesh Kalotara, an independent full-stack developer in Ahmedabad, Gujarat. I build business websites, web apps and SaaS, Android apps, Windows desktop software, APIs and AI automation. I've shipped 16 products, including school bus tracking, pharmacy billing and hospital software. Fixed quotes, milestone payments, and the code is yours. thepragnesh.in
+> I'm Pragnesh Kalotara, an independent full-stack developer in Ahmedabad, Gujarat. I build business websites, web apps and SaaS, Android apps, Windows desktop software, APIs and AI automation. I've built software for 16 clients, including school bus tracking, school management, pharmacy billing and hospital software. Fixed quotes, milestone payments, and the code is yours. thepragnesh.in
 
 **LinkedIn headline (≤220 characters):**
 > Freelance Full-Stack Developer in Ahmedabad, Gujarat | Websites, Web & Mobile Apps, SaaS, Desktop Software & AI Automation | Node.js · NestJS · React · Next.js · Kotlin | thepragnesh.in
@@ -40,7 +40,7 @@ Every fact below comes from `src/data/site.js` and `src/data/projects.js`.
 > • Windows desktop software such as billing and POS
 > • backends, APIs, integrations and AI automation
 >
-> Recent client work, built alone: TripKoz (school bus tracking, web + Android), Vidyalay (school management), PharmaDesk (pharmacy billing), Aarav Hospital (hospital management) and BazaarTop. In teams, I've worked as engineer and team lead on enterprise SaaS, IoT telemetry and AI video analytics.
+> Recent client work, built alone: TripKoz (school bus tracking, web + Android), Vidyalay (school management), PharmaDesk (pharmacy billing) and Aarav Hospital (hospital management). In teams, I've worked as engineer and team lead on enterprise SaaS, IoT telemetry and AI video analytics.
 >
 > How I work: a free 30-minute call, a fixed written quote, payment in three milestones, and the code in your GitHub from day one.
 >

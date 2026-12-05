@@ -657,12 +657,20 @@
   .cine-hero {
     --fs: min(18vw, 40svh);
   }
+  /* The name hangs a fixed distance below the header (its centre 0.55 of its size plus 6rem
+     down), so the whole name fits on the first screen and the heading and buttons, pinned to the
+     bottom of the hero, start below its panels instead of across them. */
   .cine-name {
-    top: 44%;
+    top: calc(var(--fs) * 0.55 + 6rem);
   }
-  /* follow the name up, so the overline sits above it instead of across it */
+  /* the overline sits just under the header, above the name instead of across it, and the
+     panels' overshoot is kept short (as on a phone) so the cream panel never sits behind the
+     cream words */
   .cine-welcome {
-    top: calc(44% - var(--fs) * 0.43 - 1.6rem);
+    top: 4.1rem;
+  }
+  .cine-letter.is-panel::before {
+    inset: -0.12em -0.015em -0.2em;
   }
   .cine-chip,
   .cine-arrows,

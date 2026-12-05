@@ -24,7 +24,9 @@ export function estimate(config, { type, size, extras }) {
     chosen,
     base,
     mid,
-    low: nice(mid * 0.85),
+    // Never below the type's base, which is the "from" price published on /services and /pricing:
+    // a range that starts under the advertised price would contradict it.
+    low: Math.max(t.base, nice(mid * 0.85)),
     high: nice(mid * 1.2),
     agency: nice(mid * config.agencyMultiplier),
     weeksLow: Math.max(1, Math.round(weeks * 0.85)),

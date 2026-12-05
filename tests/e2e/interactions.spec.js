@@ -165,6 +165,32 @@ test('the estimator recalculates and carries its draft to the contact form', asy
   await expect(page.getByRole('button', { name: 'Mobile app', exact: true })).toHaveAttribute('aria-pressed', 'true')
 })
 
+test('on a phone the estimate is current before it is scrolled into view, and Reset restores the opening draft', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/services')
+  await ready(page)
+  const price = page.locator('.est-price')
+  const reset = page.getByRole('button', { name: 'Reset choices' })
+  await expect(reset).toBeDisabled()
+
+  await page.getByRole('button', { name: 'Website', exact: true }).click()
+  await page.getByRole('button', { name: /^Small/ }).click()
+  // The price sits below the choices on a phone. Its text (what a screen reader announces from
+  // the live region) must already be the new figure, not the opening one.
+  await expect(price).not.toBeInViewport()
+  await expect.poll(() => price.textContent()).toContain('₹35,000')
+  expect(await price.textContent()).toContain('₹50,000')
+
+  await expect(reset).toBeEnabled()
+  await reset.click()
+  await expect(page.getByRole('button', { name: 'Web app / SaaS' })).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.getByRole('button', { name: /^Medium/ })).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.getByRole('button', { name: 'Login & user roles' })).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.getByRole('button', { name: 'Online payments' })).toHaveAttribute('aria-pressed', 'false')
+  await expect.poll(() => price.textContent()).toContain('₹1,15,000')
+  await expect(reset).toBeDisabled()
+})
+
 test('the contact form explains what is missing and never claims success on its own', async ({ page }) => {
   await page.goto('/contact')
   await ready(page)

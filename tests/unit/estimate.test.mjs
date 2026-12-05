@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { estimate, milestones, nice } from '../../src/lib/estimate.js'
-import { estimator, payment } from '../../src/data/services.js'
+import { estimator, payment, services } from '../../src/data/services.js'
 
 test('nice() rounds to the nearest 5,000', () => {
   assert.equal(nice(112400), 110000)
@@ -32,6 +32,18 @@ test('every combination gives a sane range', () => {
         assert.equal(r.low % 5000, 0)
         assert.equal(r.high % 5000, 0)
       }
+    }
+  }
+})
+
+test('the estimator never quotes below the "from" price advertised for the same kind of project', () => {
+  for (const t of estimator.types) {
+    const advertised = services.find((s) => s.id === t.id)
+    assert.ok(advertised, `a service with the id "${t.id}" advertises a starting price`)
+    assert.equal(t.base, advertised.from, `${t.id}: estimator base equals the advertised "from" price`)
+    for (const s of estimator.sizes) {
+      const r = estimate(estimator, { type: t.id, size: s.id, extras: [] })
+      assert.ok(r.low >= advertised.from, `${t.id}/${s.id}: lowest figure ${r.low} must not be under "from ${advertised.from}"`)
     }
   }
 })

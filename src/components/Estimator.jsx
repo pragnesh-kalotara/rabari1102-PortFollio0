@@ -11,11 +11,20 @@ import { estimate, milestones } from '../lib/estimate'
 import { setPendingBrief } from '../lib/brief'
 import { track } from '../lib/track'
 
+// The draft the estimator opens with, and returns to on "Reset choices".
+const START = { type: 'web', size: 'm', extras: ['auth', 'admin'] }
+
 export default function Estimator() {
   const navigate = useNavigate()
-  const [type, setType] = useState('web')
-  const [size, setSize] = useState('m')
-  const [extras, setExtras] = useState(['auth', 'admin'])
+  const [type, setType] = useState(START.type)
+  const [size, setSize] = useState(START.size)
+  const [extras, setExtras] = useState(START.extras)
+  const changed = type !== START.type || size !== START.size || extras.join() !== START.extras.join()
+  const reset = () => {
+    setType(START.type)
+    setSize(START.size)
+    setExtras(START.extras)
+  }
 
   const result = useMemo(() => estimate(estimator, { type, size, extras }), [type, size, extras])
   const { type: t, size: s, available, chosen } = result
@@ -112,8 +121,12 @@ export default function Estimator() {
               </div>
             </fieldset>
 
+            <button type="button" className="est-reset mono" onClick={reset} disabled={!changed}>
+              Reset choices
+            </button>
+
             <div className="est-compare">
-              <p className="mono est-compare-title">The same scope, two quotes</p>
+              <p className="mono est-compare-title">The same scope, two quotes (the agency figure is my estimate)</p>
               <div className="est-bar-row">
                 <span className="mono">Typical agency</span>
                 <div className="est-bar">

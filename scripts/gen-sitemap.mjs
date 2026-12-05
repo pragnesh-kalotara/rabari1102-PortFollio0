@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url'
 import { SITE, abs, allPaths, metaFor } from '../src/seo/routes.js'
 import { profile } from '../src/data/site.js'
 import { services } from '../src/data/services.js'
-import { groupOf, projects } from '../src/data/projects.js'
+import { groupCounts, groupOf, projects } from '../src/data/projects.js'
 import { landingPath, landings, landingsIn } from '../src/data/landing.js'
 import { allFaqs } from '../src/data/faq.js'
 import { publishedPosts } from '../src/data/posts.js'
@@ -78,7 +78,7 @@ const link = (path) => `[${metaFor(path).title.split(' | ')[0]}](${abs(path)})`
 
 const summary = `# ${profile.name}
 
-> Independent full-stack software developer in Ahmedabad, Gujarat, India. Builds business websites, web applications and SaaS, Android apps, Windows desktop software, backends/APIs and AI automation for clients in India and abroad. ${profile.yearsExperience} years of production experience, team lead since 2025, ${projects.length} shipped products.
+> Independent full-stack software developer in Ahmedabad, Gujarat, India. Builds business websites, web applications and SaaS, Android apps, Windows desktop software, backends/APIs and AI automation for clients in India and abroad. ${profile.yearsExperience} years of production experience, team lead since 2025. ${projects.length} projects on this site: ${groupCounts.client} built for clients, ${groupCounts.own} of his own products and experiments, ${groupCounts.team} built inside product companies.
 
 - Location: Ahmedabad, Gujarat, India (IST, UTC+5:30). Works remotely with clients worldwide; no offices elsewhere.
 - Hire directly: free 30-minute call, fixed written quote within 48 hours, payment 30% / 40% / 30% by milestone, code in the client's GitHub from day one.

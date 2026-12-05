@@ -14,7 +14,13 @@ export default function CountUp({ to, format = inr, duration = 1.2 }) {
   const from = useRef(0)
 
   useEffect(() => {
-    if (!inView) return
+    // Off screen, the number still follows `to` (the estimator's price changes while it sits
+    // below the choices on a phone, and screen readers read it from there); the count-up from
+    // zero waits until it is seen, because `from` stays where it was.
+    if (!inView) {
+      setValue(to)
+      return
+    }
     setStarted(true)
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       from.current = to

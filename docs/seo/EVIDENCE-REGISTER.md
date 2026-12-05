@@ -9,8 +9,8 @@ Every factual claim the site makes publicly, and where it comes from. If a claim
 | Name, city (Ahmedabad), languages, phone, email, LinkedIn, GitHub | `src/data/site.js` → `profile` | original site | owner (pre-existing) |
 | 3.8 years of experience | `site.js` → `yearsExperience` | original site | owner; goes stale |
 | Team lead roles | `src/data/experience.js` | original site | owner (pre-existing) |
-| 16 shipped products: 9 solo client projects, 7 team | `src/data/projects.js` (`kind`) | original site | count computed from data |
-| Live client sites (tripkoz.com, bazaartop.in, krishnastonesupplyers.in, presidenthotel.vercel.app) | `projects.js` → `liveUrl` | original site | links present; live status not checked from here (network blocked) |
+| 26 projects: 16 solo client projects, 3 own products and experiments, 7 team (was "16 shipped products" before 2026-12-05) | `src/data/projects.js` (`kind`, `own`; `groupCounts`) | original site, regrouped in the 2026-12-05 audit | count computed from data |
+| Live client sites (tripkoz.com, bazaartop.in, krishnastonesupplyers.in, presidenthotel.vercel.app, aapnu-kathiyavadi.vercel.app) | `projects.js` → `liveUrl` / `offlineUrl` | original site | checked 2026-12-05: all five down (402 paused, one 404), so the site no longer links to them; see `docs/portfolio-audit/ROUTE-TEST-REPORT.md` |
 | Starting prices and timelines per service | `src/data/services.js` → `from`, `weeks` | original site | landing, pricing, FAQ, JSON-LD and llms.txt all read the same values; unit test checks the landing prices |
 | Payment 30/40/30 by milestone, 30 days free fixes, optional care plan, code in client's GitHub, fixed quote in 48 h, free 30-min call | `services.js` (`payment`, `process`, `faqs`) | original site | pre-existing |
 | Invoices in INR / USD / EUR | `site.js`, `services.js` FAQ | original site | pre-existing |

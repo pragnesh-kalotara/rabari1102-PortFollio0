@@ -9,8 +9,8 @@ npm install
 npm run dev        # develop at localhost:5173
 npm run build      # sitemap + llms.txt → build → prerender every page + 404 → SEO check (fails on errors)
 npm run preview    # serve dist/ the way production does (clean URLs, real 404) at localhost:4173
-npm test           # 38 unit tests
-npm run test:e2e   # 106 browser tests (run `npm run build` first)
+npm test           # 44 unit tests
+npm run test:e2e   # 107 browser tests (run `npm run build` first)
 npm run check:seo  # re-run the SEO check on dist/
 npm run indexnow   # list URLs changed since the last IndexNow submission (add -- --send after a deploy)
 ```
@@ -71,3 +71,5 @@ Set `VITE_WEB3FORMS_KEY` in Vercel (free key from web3forms.com) to receive the 
 `docs/portfolio-audit.md` · `docs/design-system.md` · `docs/seo-audit.md` · `docs/performance-report.md` · `docs/qa-report.md`
 
 SEO, AEO and AI-search work (2026-12): start at [`docs/seo/README.md`](docs/seo/README.md). The owner's to-do list is [`docs/seo/MANUAL-ACTIONS-REQUIRED.md`](docs/seo/MANUAL-ACTIONS-REQUIRED.md).
+
+Full audit, fixes and test results (2026-12-05): start at [`docs/portfolio-audit/MASTER-AUDIT.md`](docs/portfolio-audit/MASTER-AUDIT.md). Deployment and the owner's current to-do list: [`docs/portfolio-audit/MANUAL-ACTIONS-REQUIRED.md`](docs/portfolio-audit/MANUAL-ACTIONS-REQUIRED.md). Node.js 20 or newer is required.

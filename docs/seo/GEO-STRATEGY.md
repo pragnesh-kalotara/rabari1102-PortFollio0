@@ -37,7 +37,7 @@ A search for the name found **no** results about Pragnesh (see COMPETITOR-ANALYS
 
 1. **LinkedIn and GitHub:** same headline, same entity sentence, link to thepragnesh.in.
 2. **Profiles on 3–5 platforms that rank for local queries:** Twine, Contra, Upwork, Clutch/GoodFirms. Each must link back.
-3. **Client-side corroboration.** Ask clients whose live sites he built (Allmarc, President Hotel, Krishna Stone, BazaarTop, TripKoz) whether they will add a "Website by Pragnesh Kalotara" credit or a short testimonial. Only with their permission.
+3. **Client-side corroboration.** Ask clients whose live sites he built (Allmarc, President Hotel, Krishna Stone, TripKoz; BazaarTop is his own product, not a client's) whether they will add a "Website by Pragnesh Kalotara" credit or a short testimonial. Only with their permission.
 4. **Technical write-ups** on dev.to or Hashnode with a canonical link to the site's blog (once posts are published).
 
 ## Measuring

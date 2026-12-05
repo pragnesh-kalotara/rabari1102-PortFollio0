@@ -4,7 +4,7 @@
 
 ```
 /                                   home: H1 + tagline, work, services, quick answers, FAQ, contact
-├── /work                           16 case studies (9 client projects built solo, 7 team projects)
+├── /work                           26 case studies (16 client, 3 own products and experiments, 7 team)
 │   └── /work/<id>
 ├── /services                       overview and prices
 │   └── /services/<slug>            9 service landing pages
@@ -97,4 +97,4 @@ The site makes no claim that cannot be traced to the repository or to the owner.
 **Missing (owner action):**
 - A photo
 - Real testimonials with client permission
-- Links to live client sites where clients agree (some are already linked: TripKoz, BazaarTop, Krishna Stone, President Hotel)
+- Links to live client sites where clients agree (TripKoz, Krishna Stone and President Hotel were linked; all were offline on 2026-12-05, so the links are hidden until the sites return)

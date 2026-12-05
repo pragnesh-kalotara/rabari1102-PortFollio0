@@ -10,7 +10,7 @@
 | --- | --- | --- |
 | LinkedIn profile + Featured section | Add thepragnesh.in and 2–3 case studies | Entity corroboration; seen by buyers |
 | GitHub profile README + pinned repos | Link to the site; add a link to the site in public repos' READMEs where relevant | Entity corroboration; developer audience |
-| Client sites he built | Ask clients (Allmarc, President Hotel, Krishna Stone, BazaarTop, TripKoz) for a footer credit "Website by Pragnesh Kalotara" linking to the case study. **Only with their permission**, and `rel="nofollow"` is fine. | Relevant, real, local links |
+| Client sites he built | Ask clients (Allmarc, President Hotel, Krishna Stone, TripKoz; BazaarTop is his own product, not a client's) for a footer credit "Website by Pragnesh Kalotara" linking to the case study. **Only with their permission**, and `rel="nofollow"` is fine. | Relevant, real, local links |
 | Former employers / team projects | Ask if a team page or case study can credit him (Binstellar, Qfact, Rapidise) | Only if they agree; do not push confidential details |
 
 ## Tier 2: profiles that rank for local queries (weeks 2–8)
