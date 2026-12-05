@@ -9,7 +9,7 @@
 3. Google shows a `TXT` record (`google-site-verification=…`). Add it at the DNS provider for thepragnesh.in. If DNS is managed in Vercel, the path is Vercel → Domains → thepragnesh.in → DNS Records → Add → TXT, name `@`.
 4. Wait for DNS (minutes to a few hours), then click **Verify**.
 
-**No DNS access?** Use a **URL-prefix** property for `https://thepragnesh.in/` with the **HTML tag** method. Add the `<meta name="google-site-verification" …>` tag to `index.html` inside `<head>`, outside the `<!--seo-->` block, then deploy and verify. Tell the developer which method was used so the tag is not removed later.
+**No DNS access?** Use a **URL-prefix** property for `https://www.thepragnesh.in/` with the **HTML tag** method. Add the `<meta name="google-site-verification" …>` tag to `index.html` inside `<head>`, outside the `<!--seo-->` block, then deploy and verify. Tell the developer which method was used so the tag is not removed later.
 
 ## 2. Submit the sitemap
 

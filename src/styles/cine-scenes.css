@@ -1764,10 +1764,10 @@
 
 /* the name rises behind him as he arrives */
 .cine-hero .cine-letter {
-  animation-delay: calc(1.45s + var(--i) * 70ms);
+  animation-delay: calc(1.1s + var(--i) * 70ms);
 }
 .cine-hero .cine-letter.is-panel::before {
-  animation: hero-panel 0.9s cubic-bezier(0.7, 0, 0.2, 1) calc(1.35s + var(--i) * 70ms) both;
+  animation: hero-panel 0.9s cubic-bezier(0.7, 0, 0.2, 1) calc(1s + var(--i) * 70ms) both;
 }
 @keyframes hero-panel {
   from {
@@ -1795,8 +1795,10 @@
 .cine-hero .cine-dots i {
   animation-delay: calc(3.2s + var(--i) * 20ms);
 }
+/* The heading, the pitch and the two buttons are the content: they arrive with the name, not
+   after the decorative labels, so nobody waits for the film to reach the words. */
 .cine-hero .cine-hero__foot {
-  animation-delay: 3.3s;
+  animation-delay: 1.9s;
 }
 
 /* hold the first frame while the opening titles play or the figure is still decoding */
@@ -1837,6 +1839,25 @@ html.hero-wait .cine-hero *::after {
   gap: 0.55rem;
   max-width: 36ch;
 }
+.cine-hero__h1 {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0;
+  font-family: var(--f-sub, inherit);
+  font-size: clamp(1.02rem, 1.3vw, 1.22rem);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--c-ink);
+  text-wrap: balance;
+}
+.cine-hero__h1-name {
+  font-family: var(--c-cond);
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--c-red);
+}
 .cine-hero__pitch {
   margin: 0;
   font-family: var(--f-sub, inherit);
@@ -1870,6 +1891,14 @@ html.hero-wait .cine-hero *::after {
     text-align: center;
     justify-items: center;
   }
+  .cine-hero__h1 {
+    max-width: 30ch;
+    font-size: 0.98rem;
+    justify-items: center;
+  }
+  .cine-hero__h1-name {
+    font-size: 0.62rem;
+  }
   .cine-hero__pitch {
     max-width: 34ch;
     font-size: 0.95rem;
@@ -1877,6 +1906,13 @@ html.hero-wait .cine-hero *::after {
   .cine-hero__open {
     font-size: 0.62rem;
     letter-spacing: 0.14em;
+  }
+}
+@media (max-width: 360px) {
+  /* keeps the availability line on one row, so the green dot stays beside its words */
+  .cine-hero__open {
+    font-size: 0.56rem;
+    letter-spacing: 0.06em;
   }
 }
 

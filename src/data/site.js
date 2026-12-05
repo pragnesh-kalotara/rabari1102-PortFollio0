@@ -1,3 +1,5 @@
+import { groupCounts, projects } from './projects.js'
+
 // Everything personal lives here, so updating the site never means hunting through components.
 export const profile = {
   name: 'Pragnesh Kalotara',
@@ -39,7 +41,8 @@ export const hero = {
 // The credibility strip under the hero. Every number here comes from the project and
 // experience data below it in this folder. Only keep figures you can back up on a call.
 export const heroFacts = [
-  { value: '26', label: 'projects built across web, mobile and desktop' },
+  // Counted from projects.js: client work, own products / experiments and team builds together.
+  { value: String(projects.length), label: `projects across web, mobile and desktop, ${groupCounts.client} of them for clients` },
   { value: '3.8 yrs', label: 'building production software, team lead since 2025' },
   { value: '6', label: 'developers led across backend, frontend and mobile' },
   { value: '5,000+', label: 'live IoT devices on a platform I architected' },

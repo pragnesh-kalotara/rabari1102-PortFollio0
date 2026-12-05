@@ -102,20 +102,29 @@ test('every page is shot in the one dark, cinematic look', async ({ browser }) =
 test('the work page filter narrows the list', async ({ page }) => {
   await page.goto('/work')
   await ready(page)
-  // Two indexes: client work first, then projects built inside teams.
+  // Three indexes: client work, then own products and experiments, then projects built inside teams.
   const cards = page.locator('.index').nth(0).locator('.irow')
-  const rows = page.locator('.index').nth(1).locator('.irow')
-  await expect(cards).toHaveCount(19)
+  const own = page.locator('.index').nth(1).locator('.irow')
+  const rows = page.locator('.index').nth(2).locator('.irow')
+  await expect(cards).toHaveCount(16)
+  await expect(own).toHaveCount(3)
   await expect(rows).toHaveCount(7)
+  await expect(page.getByRole('heading', { name: /Own products/ })).toBeVisible()
 
   await page.getByRole('button', { name: /Desktop software/ }).click()
   await expect(page.getByRole('button', { name: /Desktop software/ })).toHaveAttribute('aria-pressed', 'true')
-  await expect(cards).toHaveCount(2)
-  await expect(rows).toHaveCount(1)
+  await expect(page.locator('.irow')).toHaveCount(3)
   await expect(page.getByRole('status')).toContainText('Showing 3 of 26 projects')
 
+  // A project in two categories appears under both filters (TripKoz is SaaS, mobile and IoT).
+  await page.getByRole('button', { name: /IoT/ }).click()
+  await expect(page.locator('.irow', { hasText: 'TripKoz' })).toHaveCount(1)
+  await page.getByRole('button', { name: /Mobile apps/ }).click()
+  await expect(page.locator('.irow', { hasText: 'TripKoz' })).toHaveCount(1)
+
   await page.getByRole('button', { name: /Everything/ }).click()
-  await expect(cards).toHaveCount(19)
+  await expect(page.locator('.irow')).toHaveCount(26)
+  await expect(cards).toHaveCount(16)
 
   await cards.first().click()
   await expect(page).toHaveURL(/\/work\/tripkoz$/)
@@ -130,7 +139,7 @@ test('a case study links to related projects, the next project and back to the l
   await page.getByRole('navigation', { name: 'More projects' }).getByRole('link', { name: /Next/ }).click()
   await expect(page).toHaveURL(/\/work\/vidyalay$/)
   await expect(page).toHaveTitle(/Vidyalay/)
-  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://thepragnesh.in/work/vidyalay')
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://www.thepragnesh.in/work/vidyalay')
 })
 
 test('the estimator recalculates and carries its draft to the contact form', async ({ page }) => {
@@ -237,7 +246,7 @@ test.describe('with reduced motion', () => {
     await ready(page)
     // The headline letters are not mid-animation: they sit at their final position.
     const offset = await page
-      .locator('h1 .cine-letter')
+      .locator('.cine-name .cine-letter')
       .first()
       .evaluate((el) => {
         const a = el.getBoundingClientRect()
@@ -270,6 +279,14 @@ test('the command palette opens from the keyboard, filters, and jumps to a proje
   const button = page.getByRole('button', { name: 'Search' })
   await button.click()
   await expect(palette).toBeVisible()
+  // It finds projects by what they are built with and by industry, word by word, and says so when nothing matches.
+  await field.fill('kotlin')
+  await expect(palette.getByRole('option', { name: /TripKoz/ })).toBeVisible()
+  await field.fill('pharmacy desktop')
+  await expect(palette.getByRole('option', { name: /PharmaDesk/ })).toBeVisible()
+  await field.fill('zzqqxx')
+  await expect(palette.getByRole('option')).toHaveCount(0)
+  await field.fill('')
   await page.keyboard.press('Escape')
   await expect(palette).toBeHidden()
   await expect(button).toBeFocused()

@@ -5,66 +5,66 @@
 - Location: Ahmedabad, Gujarat, India (IST, UTC+5:30). Works remotely with clients worldwide; no offices elsewhere.
 - Hire directly: free 30-minute call, fixed written quote within 48 hours, payment 30% / 40% / 30% by milestone, code in the client's GitHub from day one.
 - Languages: English, Hindi and Gujarati. Invoices in INR, USD or EUR.
-- Contact: pkb110201@gmail.com · +91 74360 61528 (phone and WhatsApp) · https://thepragnesh.in/contact
+- Contact: pkb110201@gmail.com · +91 74360 61528 (phone and WhatsApp) · https://www.thepragnesh.in/contact
 - Profiles: https://www.linkedin.com/in/pragnesh-kalotara-23870116a · https://github.com/rabari1102
 
 ## Main pages
-- [Freelance Developer in Ahmedabad, Gujarat](https://thepragnesh.in/)
-- [About Pragnesh Kalotara: full-stack developer in Ahmedabad](https://thepragnesh.in/about)
-- [Software development services & prices](https://thepragnesh.in/services)
-- [Website & app development cost in India](https://thepragnesh.in/pricing)
-- [Portfolio: 26 shipped software projects](https://thepragnesh.in/work)
-- [FAQ: hiring a freelance developer](https://thepragnesh.in/faq)
-- [Contact: discuss your project](https://thepragnesh.in/contact)
+- [Freelance Developer in Ahmedabad, Gujarat](https://www.thepragnesh.in/)
+- [About Pragnesh Kalotara: full-stack developer in Ahmedabad](https://www.thepragnesh.in/about)
+- [Software development services & prices](https://www.thepragnesh.in/services)
+- [Website & app development cost in India](https://www.thepragnesh.in/pricing)
+- [Portfolio: 26 software projects & case studies](https://www.thepragnesh.in/work)
+- [FAQ: hiring a freelance developer](https://www.thepragnesh.in/faq)
+- [Contact: discuss your project](https://www.thepragnesh.in/contact)
 
 ## Services
-- [Website Developer in Ahmedabad: Fast, SEO-Ready Sites](https://thepragnesh.in/services/website-development): from ₹15,000
-- [3D Website Developer: Interactive Three.js Product Sites](https://thepragnesh.in/services/3d-website-development)
-- [Web Application Developer: Dashboards, Portals & CRMs](https://thepragnesh.in/services/web-application-development): from ₹60,000
-- [SaaS Developer India: Build Your SaaS Product or MVP](https://thepragnesh.in/services/saas-development): from ₹60,000
-- [Freelance Mobile App Developer: Android & Cross-Platform](https://thepragnesh.in/services/mobile-app-development): from ₹80,000
-- [Desktop Software Developer: Windows Billing & Offline Apps](https://thepragnesh.in/services/desktop-software-development): from ₹50,000
-- [Custom Software Developer in Ahmedabad for Small Business](https://thepragnesh.in/services/custom-software-development): from ₹50,000
-- [Backend & API Developer: Node.js, NestJS, Integrations](https://thepragnesh.in/services/api-development): from ₹40,000
-- [AI Automation Developer: Chatbots, RAG & Workflow Tools](https://thepragnesh.in/services/ai-development): from ₹25,000
+- [Website Developer in Ahmedabad: Fast, SEO-Ready Sites](https://www.thepragnesh.in/services/website-development): from ₹15,000
+- [3D Website Developer: Interactive Three.js Product Sites](https://www.thepragnesh.in/services/3d-website-development)
+- [Web Application Developer: Dashboards, Portals & CRMs](https://www.thepragnesh.in/services/web-application-development): from ₹60,000
+- [SaaS Developer India: Build Your SaaS Product or MVP](https://www.thepragnesh.in/services/saas-development): from ₹60,000
+- [Freelance Mobile App Developer: Android & Cross-Platform](https://www.thepragnesh.in/services/mobile-app-development): from ₹80,000
+- [Desktop Software Developer: Windows Billing & Offline Apps](https://www.thepragnesh.in/services/desktop-software-development): from ₹50,000
+- [Custom Software Developer in Ahmedabad for Small Business](https://www.thepragnesh.in/services/custom-software-development): from ₹50,000
+- [Backend & API Developer: Node.js, NestJS, Integrations](https://www.thepragnesh.in/services/api-development): from ₹40,000
+- [AI Automation Developer: Chatbots, RAG & Workflow Tools](https://www.thepragnesh.in/services/ai-development): from ₹25,000
 
 ## Industry solutions
-- [Hospital Management Software Developer](https://thepragnesh.in/solutions/hospital-management-software)
-- [Pharmacy Billing Software Developer](https://thepragnesh.in/solutions/pharmacy-management-software)
-- [School Management Software Developer](https://thepragnesh.in/solutions/school-management-software)
-- [School Bus Tracking App Developer](https://thepragnesh.in/solutions/school-bus-tracking-software)
+- [Hospital Management Software Developer](https://www.thepragnesh.in/solutions/hospital-management-software)
+- [Pharmacy Billing Software Developer](https://www.thepragnesh.in/solutions/pharmacy-management-software)
+- [School Management Software Developer](https://www.thepragnesh.in/solutions/school-management-software)
+- [School Bus Tracking App Developer](https://www.thepragnesh.in/solutions/school-bus-tracking-software)
 
 ## Hiring
-- [Freelance Developer in Ahmedabad & Gujarat](https://thepragnesh.in/hire/freelance-developer-ahmedabad)
-- [Hire a Remote Full-Stack Developer from India](https://thepragnesh.in/hire/remote-developer-india)
+- [Freelance Developer in Ahmedabad & Gujarat](https://www.thepragnesh.in/hire/freelance-developer-ahmedabad)
+- [Hire a Remote Full-Stack Developer from India](https://www.thepragnesh.in/hire/remote-developer-india)
 
 ## Case studies
-- [TripKoz](https://thepragnesh.in/work/tripkoz): School bus & fleet tracking, with a driver app and a parent app (client project, built solo)
-- [Vidyalay](https://thepragnesh.in/work/vidyalay): School management system for admins, teachers and parents (client project, built solo)
-- [PharmaDesk](https://thepragnesh.in/work/pharmadesk): Desktop billing & stock software for Indian medical stores (client project, built solo)
-- [Aarav Hospital](https://thepragnesh.in/work/aarav-hospital): Hospital management for a children's hospital (client project, built solo)
-- [GenzKRP](https://thepragnesh.in/work/genzkrp): Bulk automation for bank staff on the government Kisan Rin Portal (client project, built solo)
-- [Allmarc Industries](https://thepragnesh.in/work/allmarc): 3D product website for a heavy engineering company (client project, built solo)
-- [BazaarTop](https://thepragnesh.in/work/bazaartop): Paid featured-product leaderboard for Indian online sellers (client project, built solo)
-- [President Hotel & Resort](https://thepragnesh.in/work/president-hotel): Scroll-driven website for a hotel and a resort in Surendranagar (client project, built solo)
-- [Krishna Stone Suppliers](https://thepragnesh.in/work/krishna-stone): Catalogue website for a stone supplier in Gujarat (client project, built solo)
-- [Aapnu Kathiyawad POS](https://thepragnesh.in/work/aapnu-kathiyawad): Restaurant point of sale with KOT, a live kitchen screen and QR ordering (client project, built solo)
-- [Velocity](https://thepragnesh.in/work/velocity): Sponsorship marketplace for athletes, creators, brands and event organisers (client project, built solo)
-- [Aurra Green](https://thepragnesh.in/work/aurra-green): Real-estate website with a live 3D walkthrough of every flat (client project, built solo)
-- [Vadwala Mandir, Dudhrej](https://thepragnesh.in/work/vadwala-dham): Bilingual temple website with an admin panel for every section (client project, built solo)
-- [RECT](https://thepragnesh.in/work/rect): Website and admin system for an education trust (client project, built solo)
-- [Utkal Sanskritik Seva Samiti](https://thepragnesh.in/work/utkal-samaj): Community portal with member logins, a blood-donor directory and an org chart (client project, built solo)
-- [Ganga Dairy Farm](https://thepragnesh.in/work/ganga-dairy): Direct-to-consumer store for a ghee and dairy brand, with its own back office (client project, built solo)
-- [Vedhasaya Pain & Spine Center](https://thepragnesh.in/work/vedhasaya): Appointment booking and clinic website for a pain specialist (client project, built solo)
-- [More business websites](https://thepragnesh.in/work/business-websites): Jewellers, a hospital, a salon and a wedding invitation (client project, built solo)
-- [Experiments & open source](https://thepragnesh.in/work/experiments): AI pipelines, IoT telemetry, a call-centre backend and small tools (client project, built solo)
-- [BeSecure](https://thepragnesh.in/work/besecure): Multi-tenant security & access governance platform (team project, my part described)
-- [QFACT Platform](https://thepragnesh.in/work/qfact): Microservices SaaS with a Twilio voice call centre (team project, my part described)
-- [Hospital Management System](https://thepragnesh.in/work/hms-enterprise): Modular healthcare backend with strict data integrity (team project, my part described)
-- [Telep-Eco](https://thepragnesh.in/work/telep-eco): Real-time IoT telemetry for 5,000+ devices (team project, my part described)
-- [Telep-AI](https://thepragnesh.in/work/telep-ai): AI video analytics with real-time alerts (team project, my part described)
-- [Helpdesk System](https://thepragnesh.in/work/helpdesk): IT ticketing with Slack and Teams integration (team project, my part described)
-- [BAP-Tool](https://thepragnesh.in/work/bap-tool): Quotation engine for manufacturing (team project, my part described)
+- [TripKoz](https://www.thepragnesh.in/work/tripkoz): School bus & fleet tracking, with a driver app and a parent app (client project, built solo)
+- [Vidyalay](https://www.thepragnesh.in/work/vidyalay): School management system for admins, teachers and parents (client project, built solo)
+- [PharmaDesk](https://www.thepragnesh.in/work/pharmadesk): Desktop billing & stock software for Indian medical stores (client project, built solo)
+- [Aarav Hospital](https://www.thepragnesh.in/work/aarav-hospital): Hospital management for a children's hospital (client project, built solo)
+- [GenzKRP](https://www.thepragnesh.in/work/genzkrp): Bulk automation for bank staff on the government Kisan Rin Portal (client project, built solo)
+- [Allmarc Industries](https://www.thepragnesh.in/work/allmarc): 3D product website for a heavy engineering company (client project, built solo)
+- [BazaarTop](https://www.thepragnesh.in/work/bazaartop): Paid featured-product leaderboard for Indian online sellers (client project, built solo)
+- [President Hotel & Resort](https://www.thepragnesh.in/work/president-hotel): Scroll-driven website for a hotel and a resort in Surendranagar (client project, built solo)
+- [Krishna Stone Suppliers](https://www.thepragnesh.in/work/krishna-stone): Catalogue website for a stone supplier in Gujarat (client project, built solo)
+- [Aapnu Kathiyawad POS](https://www.thepragnesh.in/work/aapnu-kathiyawad): Restaurant point of sale with KOT, a live kitchen screen and QR ordering (client project, built solo)
+- [Velocity](https://www.thepragnesh.in/work/velocity): Sponsorship marketplace for athletes, creators, brands and event organisers (client project, built solo)
+- [Aurra Green](https://www.thepragnesh.in/work/aurra-green): Real-estate website with a live 3D walkthrough of every flat (client project, built solo)
+- [Vadwala Mandir, Dudhrej](https://www.thepragnesh.in/work/vadwala-dham): Bilingual temple website with an admin panel for every section (client project, built solo)
+- [RECT](https://www.thepragnesh.in/work/rect): Website and admin system for an education trust (client project, built solo)
+- [Utkal Sanskritik Seva Samiti](https://www.thepragnesh.in/work/utkal-samaj): Community portal with member logins, a blood-donor directory and an org chart (client project, built solo)
+- [Ganga Dairy Farm](https://www.thepragnesh.in/work/ganga-dairy): Direct-to-consumer store for a ghee and dairy brand, with its own back office (client project, built solo)
+- [Vedhasaya Pain & Spine Center](https://www.thepragnesh.in/work/vedhasaya): Appointment booking and clinic website for a pain specialist (client project, built solo)
+- [More business websites](https://www.thepragnesh.in/work/business-websites): Jewellers, a hospital, a salon and a wedding invitation (client project, built solo)
+- [Experiments & open source](https://www.thepragnesh.in/work/experiments): AI pipelines, IoT telemetry, a call-centre backend and small tools (client project, built solo)
+- [BeSecure](https://www.thepragnesh.in/work/besecure): Multi-tenant security & access governance platform (team project, my part described)
+- [QFACT Platform](https://www.thepragnesh.in/work/qfact): Microservices SaaS with a Twilio voice call centre (team project, my part described)
+- [Hospital Management System](https://www.thepragnesh.in/work/hms-enterprise): Modular healthcare backend with strict data integrity (team project, my part described)
+- [Telep-Eco](https://www.thepragnesh.in/work/telep-eco): Real-time IoT telemetry for 5,000+ devices (team project, my part described)
+- [Telep-AI](https://www.thepragnesh.in/work/telep-ai): AI video analytics with real-time alerts (team project, my part described)
+- [Helpdesk System](https://www.thepragnesh.in/work/helpdesk): IT ticketing with Slack and Teams integration (team project, my part described)
+- [BAP-Tool](https://www.thepragnesh.in/work/bap-tool): Quotation engine for manufacturing (team project, my part described)
 
 ## Optional
-- [Full text version](https://thepragnesh.in/llms-full.txt)
+- [Full text version](https://www.thepragnesh.in/llms-full.txt)

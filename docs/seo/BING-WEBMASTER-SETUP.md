@@ -8,15 +8,15 @@
 
 1. Go to https://www.bing.com/webmasters.
 2. **Easiest route:** if Google Search Console is verified first, choose **Import from Google Search Console**. Bing then verifies the site and imports the sitemap.
-3. **Otherwise:** add `https://thepragnesh.in` and verify with a DNS `CNAME`/`TXT` record or a meta tag. The meta-tag rule is the same as for Google: put it in `index.html` outside the `<!--seo-->` block.
-4. **Sitemaps** → submit `https://thepragnesh.in/sitemap.xml`.
+3. **Otherwise:** add `https://www.thepragnesh.in` and verify with a DNS `CNAME`/`TXT` record or a meta tag. The meta-tag rule is the same as for Google: put it in `index.html` outside the `<!--seo-->` block.
+4. **Sitemaps** → submit `https://www.thepragnesh.in/sitemap.xml`.
 
 ## 2. IndexNow (already built into the repository)
 
 IndexNow tells participating engines that a URL changed: Bing, Yandex, Seznam, Naver and others. Google does not use it. Sources: https://www.indexnow.org/documentation and https://www.indexnow.org/faq.
 
 **Already in place:**
-- **Key file:** `public/87bd93ecde097dc3da81501612bc9aa3.txt`. It is served at `https://thepragnesh.in/87bd93ecde097dc3da81501612bc9aa3.txt` and contains the key. It is public by design.
+- **Key file:** `public/87bd93ecde097dc3da81501612bc9aa3.txt`. It is served at `https://www.thepragnesh.in/87bd93ecde097dc3da81501612bc9aa3.txt` and contains the key. It is public by design.
 - **Script:** `scripts/indexnow.mjs`.
 
 **After each production deploy:**

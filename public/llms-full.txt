@@ -5,69 +5,69 @@
 - Location: Ahmedabad, Gujarat, India (IST, UTC+5:30). Works remotely with clients worldwide; no offices elsewhere.
 - Hire directly: free 30-minute call, fixed written quote within 48 hours, payment 30% / 40% / 30% by milestone, code in the client's GitHub from day one.
 - Languages: English, Hindi and Gujarati. Invoices in INR, USD or EUR.
-- Contact: pkb110201@gmail.com · +91 74360 61528 (phone and WhatsApp) · https://thepragnesh.in/contact
+- Contact: pkb110201@gmail.com · +91 74360 61528 (phone and WhatsApp) · https://www.thepragnesh.in/contact
 - Profiles: https://www.linkedin.com/in/pragnesh-kalotara-23870116a · https://github.com/rabari1102
 
 ## Main pages
-- [Freelance Developer in Ahmedabad, Gujarat](https://thepragnesh.in/)
-- [About Pragnesh Kalotara: full-stack developer in Ahmedabad](https://thepragnesh.in/about)
-- [Software development services & prices](https://thepragnesh.in/services)
-- [Website & app development cost in India](https://thepragnesh.in/pricing)
-- [Portfolio: 26 shipped software projects](https://thepragnesh.in/work)
-- [FAQ: hiring a freelance developer](https://thepragnesh.in/faq)
-- [Contact: discuss your project](https://thepragnesh.in/contact)
+- [Freelance Developer in Ahmedabad, Gujarat](https://www.thepragnesh.in/)
+- [About Pragnesh Kalotara: full-stack developer in Ahmedabad](https://www.thepragnesh.in/about)
+- [Software development services & prices](https://www.thepragnesh.in/services)
+- [Website & app development cost in India](https://www.thepragnesh.in/pricing)
+- [Portfolio: 26 software projects & case studies](https://www.thepragnesh.in/work)
+- [FAQ: hiring a freelance developer](https://www.thepragnesh.in/faq)
+- [Contact: discuss your project](https://www.thepragnesh.in/contact)
 
 ## Services
-- [Website Developer in Ahmedabad: Fast, SEO-Ready Sites](https://thepragnesh.in/services/website-development): from ₹15,000
-- [3D Website Developer: Interactive Three.js Product Sites](https://thepragnesh.in/services/3d-website-development)
-- [Web Application Developer: Dashboards, Portals & CRMs](https://thepragnesh.in/services/web-application-development): from ₹60,000
-- [SaaS Developer India: Build Your SaaS Product or MVP](https://thepragnesh.in/services/saas-development): from ₹60,000
-- [Freelance Mobile App Developer: Android & Cross-Platform](https://thepragnesh.in/services/mobile-app-development): from ₹80,000
-- [Desktop Software Developer: Windows Billing & Offline Apps](https://thepragnesh.in/services/desktop-software-development): from ₹50,000
-- [Custom Software Developer in Ahmedabad for Small Business](https://thepragnesh.in/services/custom-software-development): from ₹50,000
-- [Backend & API Developer: Node.js, NestJS, Integrations](https://thepragnesh.in/services/api-development): from ₹40,000
-- [AI Automation Developer: Chatbots, RAG & Workflow Tools](https://thepragnesh.in/services/ai-development): from ₹25,000
+- [Website Developer in Ahmedabad: Fast, SEO-Ready Sites](https://www.thepragnesh.in/services/website-development): from ₹15,000
+- [3D Website Developer: Interactive Three.js Product Sites](https://www.thepragnesh.in/services/3d-website-development)
+- [Web Application Developer: Dashboards, Portals & CRMs](https://www.thepragnesh.in/services/web-application-development): from ₹60,000
+- [SaaS Developer India: Build Your SaaS Product or MVP](https://www.thepragnesh.in/services/saas-development): from ₹60,000
+- [Freelance Mobile App Developer: Android & Cross-Platform](https://www.thepragnesh.in/services/mobile-app-development): from ₹80,000
+- [Desktop Software Developer: Windows Billing & Offline Apps](https://www.thepragnesh.in/services/desktop-software-development): from ₹50,000
+- [Custom Software Developer in Ahmedabad for Small Business](https://www.thepragnesh.in/services/custom-software-development): from ₹50,000
+- [Backend & API Developer: Node.js, NestJS, Integrations](https://www.thepragnesh.in/services/api-development): from ₹40,000
+- [AI Automation Developer: Chatbots, RAG & Workflow Tools](https://www.thepragnesh.in/services/ai-development): from ₹25,000
 
 ## Industry solutions
-- [Hospital Management Software Developer](https://thepragnesh.in/solutions/hospital-management-software)
-- [Pharmacy Billing Software Developer](https://thepragnesh.in/solutions/pharmacy-management-software)
-- [School Management Software Developer](https://thepragnesh.in/solutions/school-management-software)
-- [School Bus Tracking App Developer](https://thepragnesh.in/solutions/school-bus-tracking-software)
+- [Hospital Management Software Developer](https://www.thepragnesh.in/solutions/hospital-management-software)
+- [Pharmacy Billing Software Developer](https://www.thepragnesh.in/solutions/pharmacy-management-software)
+- [School Management Software Developer](https://www.thepragnesh.in/solutions/school-management-software)
+- [School Bus Tracking App Developer](https://www.thepragnesh.in/solutions/school-bus-tracking-software)
 
 ## Hiring
-- [Freelance Developer in Ahmedabad & Gujarat](https://thepragnesh.in/hire/freelance-developer-ahmedabad)
-- [Hire a Remote Full-Stack Developer from India](https://thepragnesh.in/hire/remote-developer-india)
+- [Freelance Developer in Ahmedabad & Gujarat](https://www.thepragnesh.in/hire/freelance-developer-ahmedabad)
+- [Hire a Remote Full-Stack Developer from India](https://www.thepragnesh.in/hire/remote-developer-india)
 
 ## Case studies
-- [TripKoz](https://thepragnesh.in/work/tripkoz): School bus & fleet tracking, with a driver app and a parent app (client project, built solo)
-- [Vidyalay](https://thepragnesh.in/work/vidyalay): School management system for admins, teachers and parents (client project, built solo)
-- [PharmaDesk](https://thepragnesh.in/work/pharmadesk): Desktop billing & stock software for Indian medical stores (client project, built solo)
-- [Aarav Hospital](https://thepragnesh.in/work/aarav-hospital): Hospital management for a children's hospital (client project, built solo)
-- [GenzKRP](https://thepragnesh.in/work/genzkrp): Bulk automation for bank staff on the government Kisan Rin Portal (client project, built solo)
-- [Allmarc Industries](https://thepragnesh.in/work/allmarc): 3D product website for a heavy engineering company (client project, built solo)
-- [BazaarTop](https://thepragnesh.in/work/bazaartop): Paid featured-product leaderboard for Indian online sellers (client project, built solo)
-- [President Hotel & Resort](https://thepragnesh.in/work/president-hotel): Scroll-driven website for a hotel and a resort in Surendranagar (client project, built solo)
-- [Krishna Stone Suppliers](https://thepragnesh.in/work/krishna-stone): Catalogue website for a stone supplier in Gujarat (client project, built solo)
-- [Aapnu Kathiyawad POS](https://thepragnesh.in/work/aapnu-kathiyawad): Restaurant point of sale with KOT, a live kitchen screen and QR ordering (client project, built solo)
-- [Velocity](https://thepragnesh.in/work/velocity): Sponsorship marketplace for athletes, creators, brands and event organisers (client project, built solo)
-- [Aurra Green](https://thepragnesh.in/work/aurra-green): Real-estate website with a live 3D walkthrough of every flat (client project, built solo)
-- [Vadwala Mandir, Dudhrej](https://thepragnesh.in/work/vadwala-dham): Bilingual temple website with an admin panel for every section (client project, built solo)
-- [RECT](https://thepragnesh.in/work/rect): Website and admin system for an education trust (client project, built solo)
-- [Utkal Sanskritik Seva Samiti](https://thepragnesh.in/work/utkal-samaj): Community portal with member logins, a blood-donor directory and an org chart (client project, built solo)
-- [Ganga Dairy Farm](https://thepragnesh.in/work/ganga-dairy): Direct-to-consumer store for a ghee and dairy brand, with its own back office (client project, built solo)
-- [Vedhasaya Pain & Spine Center](https://thepragnesh.in/work/vedhasaya): Appointment booking and clinic website for a pain specialist (client project, built solo)
-- [More business websites](https://thepragnesh.in/work/business-websites): Jewellers, a hospital, a salon and a wedding invitation (client project, built solo)
-- [Experiments & open source](https://thepragnesh.in/work/experiments): AI pipelines, IoT telemetry, a call-centre backend and small tools (client project, built solo)
-- [BeSecure](https://thepragnesh.in/work/besecure): Multi-tenant security & access governance platform (team project, my part described)
-- [QFACT Platform](https://thepragnesh.in/work/qfact): Microservices SaaS with a Twilio voice call centre (team project, my part described)
-- [Hospital Management System](https://thepragnesh.in/work/hms-enterprise): Modular healthcare backend with strict data integrity (team project, my part described)
-- [Telep-Eco](https://thepragnesh.in/work/telep-eco): Real-time IoT telemetry for 5,000+ devices (team project, my part described)
-- [Telep-AI](https://thepragnesh.in/work/telep-ai): AI video analytics with real-time alerts (team project, my part described)
-- [Helpdesk System](https://thepragnesh.in/work/helpdesk): IT ticketing with Slack and Teams integration (team project, my part described)
-- [BAP-Tool](https://thepragnesh.in/work/bap-tool): Quotation engine for manufacturing (team project, my part described)
+- [TripKoz](https://www.thepragnesh.in/work/tripkoz): School bus & fleet tracking, with a driver app and a parent app (client project, built solo)
+- [Vidyalay](https://www.thepragnesh.in/work/vidyalay): School management system for admins, teachers and parents (client project, built solo)
+- [PharmaDesk](https://www.thepragnesh.in/work/pharmadesk): Desktop billing & stock software for Indian medical stores (client project, built solo)
+- [Aarav Hospital](https://www.thepragnesh.in/work/aarav-hospital): Hospital management for a children's hospital (client project, built solo)
+- [GenzKRP](https://www.thepragnesh.in/work/genzkrp): Bulk automation for bank staff on the government Kisan Rin Portal (client project, built solo)
+- [Allmarc Industries](https://www.thepragnesh.in/work/allmarc): 3D product website for a heavy engineering company (client project, built solo)
+- [BazaarTop](https://www.thepragnesh.in/work/bazaartop): Paid featured-product leaderboard for Indian online sellers (client project, built solo)
+- [President Hotel & Resort](https://www.thepragnesh.in/work/president-hotel): Scroll-driven website for a hotel and a resort in Surendranagar (client project, built solo)
+- [Krishna Stone Suppliers](https://www.thepragnesh.in/work/krishna-stone): Catalogue website for a stone supplier in Gujarat (client project, built solo)
+- [Aapnu Kathiyawad POS](https://www.thepragnesh.in/work/aapnu-kathiyawad): Restaurant point of sale with KOT, a live kitchen screen and QR ordering (client project, built solo)
+- [Velocity](https://www.thepragnesh.in/work/velocity): Sponsorship marketplace for athletes, creators, brands and event organisers (client project, built solo)
+- [Aurra Green](https://www.thepragnesh.in/work/aurra-green): Real-estate website with a live 3D walkthrough of every flat (client project, built solo)
+- [Vadwala Mandir, Dudhrej](https://www.thepragnesh.in/work/vadwala-dham): Bilingual temple website with an admin panel for every section (client project, built solo)
+- [RECT](https://www.thepragnesh.in/work/rect): Website and admin system for an education trust (client project, built solo)
+- [Utkal Sanskritik Seva Samiti](https://www.thepragnesh.in/work/utkal-samaj): Community portal with member logins, a blood-donor directory and an org chart (client project, built solo)
+- [Ganga Dairy Farm](https://www.thepragnesh.in/work/ganga-dairy): Direct-to-consumer store for a ghee and dairy brand, with its own back office (client project, built solo)
+- [Vedhasaya Pain & Spine Center](https://www.thepragnesh.in/work/vedhasaya): Appointment booking and clinic website for a pain specialist (client project, built solo)
+- [More business websites](https://www.thepragnesh.in/work/business-websites): Jewellers, a hospital, a salon and a wedding invitation (client project, built solo)
+- [Experiments & open source](https://www.thepragnesh.in/work/experiments): AI pipelines, IoT telemetry, a call-centre backend and small tools (client project, built solo)
+- [BeSecure](https://www.thepragnesh.in/work/besecure): Multi-tenant security & access governance platform (team project, my part described)
+- [QFACT Platform](https://www.thepragnesh.in/work/qfact): Microservices SaaS with a Twilio voice call centre (team project, my part described)
+- [Hospital Management System](https://www.thepragnesh.in/work/hms-enterprise): Modular healthcare backend with strict data integrity (team project, my part described)
+- [Telep-Eco](https://www.thepragnesh.in/work/telep-eco): Real-time IoT telemetry for 5,000+ devices (team project, my part described)
+- [Telep-AI](https://www.thepragnesh.in/work/telep-ai): AI video analytics with real-time alerts (team project, my part described)
+- [Helpdesk System](https://www.thepragnesh.in/work/helpdesk): IT ticketing with Slack and Teams integration (team project, my part described)
+- [BAP-Tool](https://www.thepragnesh.in/work/bap-tool): Quotation engine for manufacturing (team project, my part described)
 
 ## Optional
-- [Full text version](https://thepragnesh.in/llms-full.txt)
+- [Full text version](https://www.thepragnesh.in/llms-full.txt)
 
 ---
 
@@ -81,7 +81,7 @@
 - APIs & backend: from ₹40,000, typically 3–6 weeks. The engine behind your app: APIs, auth, roles, queues, real-time, third-party integrations.
 - AI features & automation: from ₹25,000, typically 1–4 weeks. Chatbots on your own data, document reading, smart search, and scripts that kill repetitive work.
 
-## Website development (https://thepragnesh.in/services/website-development)
+## Website development (https://www.thepragnesh.in/services/website-development)
 Pragnesh Kalotara builds business websites as an independent developer in Ahmedabad, Gujarat. A small company site starts at ₹15,000 and usually takes one to three weeks. Recent examples are a hotel and resort website, a stone supplier catalogue and a 237-page 3D industrial site.
 
 What the client gets:
@@ -109,7 +109,7 @@ A: Yes, if you need to. Content can live in one simple file or a lightweight CMS
 Q: Do you redesign existing websites?
 A: Yes. I start by checking what the current site does well (pages that already rank, links other sites point to) and keep those URLs or redirect them, so a redesign does not lose search traffic.
 
-## 3D websites (https://thepragnesh.in/services/3d-website-development)
+## 3D websites (https://www.thepragnesh.in/services/3d-website-development)
 Pragnesh Kalotara builds interactive 3D websites with Three.js, GSAP and Lenis. His work for Allmarc Industries combines 3D viewers of industrial equipment with 237 statically generated, search-friendly pages. 3D work is quoted per project after a free call.
 
 What the client gets:
@@ -132,7 +132,7 @@ A: I work from models you already have (CAD exports, GLB or OBJ files) and prepa
 Q: Will it work on phones?
 A: Yes. Scenes are tested on phone widths, and anything too heavy for a low-end phone is swapped for an image or a short video.
 
-## Web app development (https://thepragnesh.in/services/web-application-development)
+## Web app development (https://www.thepragnesh.in/services/web-application-development)
 Pragnesh Kalotara is a freelance full-stack developer in Ahmedabad who builds custom web applications in React, Next.js, NestJS and PostgreSQL. A first version starts at ₹60,000 and usually takes four to eight weeks. Shipped examples include school management, hospital management and fleet tracking software.
 
 What the client gets:
@@ -157,7 +157,7 @@ A: Usually React or Next.js for the screens, Node.js with NestJS or Express for 
 Q: Can you work on an existing application?
 A: Yes. I start with a short paid audit, tell you honestly what is worth keeping, then quote the rest.
 
-## SaaS development (https://thepragnesh.in/services/saas-development)
+## SaaS development (https://www.thepragnesh.in/services/saas-development)
 Pragnesh Kalotara builds SaaS products and MVPs as an independent developer in India. He has shipped TripKoz (school bus and fleet tracking SaaS with Razorpay subscriptions), BazaarTop (a paid marketplace) and GenzKRP (a desktop tool licensed per user). A first SaaS version starts at ₹60,000.
 
 What the client gets:
@@ -182,7 +182,7 @@ A: Most first versions take four to eight weeks. You see a live link every week,
 Q: Do you take equity instead of payment?
 A: I work on a fixed quote paid in milestones: 30% to start, 40% at the halfway demo and 30% on launch.
 
-## Mobile app development (https://thepragnesh.in/services/mobile-app-development)
+## Mobile app development (https://www.thepragnesh.in/services/mobile-app-development)
 Pragnesh Kalotara is a freelance mobile app developer in Ahmedabad. His shipped mobile work is native Android in Kotlin and Jetpack Compose, such as the TripKoz driver and parent app with live GPS. For apps that must run on both Android and iOS he uses React Native. A mobile app starts at ₹80,000.
 
 What the client gets:
@@ -209,7 +209,7 @@ A: Yes, by building an app that uses the same backend. Wrapping a website in an 
 Q: Who publishes the app on the Play Store?
 A: It is published under your own Google Play developer account. I handle the build, signing and listing, and you keep full ownership.
 
-## Desktop software (https://thepragnesh.in/services/desktop-software-development)
+## Desktop software (https://www.thepragnesh.in/services/desktop-software-development)
 Pragnesh Kalotara builds custom Windows desktop software with Electron and Java. Examples are PharmaDesk, GST billing and batch-wise stock software for medical stores, and GenzKRP, a paid bulk-automation tool for bank staff. Desktop software starts at ₹50,000 and works offline.
 
 What the client gets:
@@ -234,7 +234,7 @@ A: A small desktop app starts at ₹50,000. Billing with GST, stock with batches
 Q: Is there a yearly licence fee?
 A: Not to me. You pay for the build; the software is yours. An optional care plan covers updates and support if you want it.
 
-## Custom software (https://thepragnesh.in/services/custom-software-development)
+## Custom software (https://www.thepragnesh.in/services/custom-software-development)
 Pragnesh Kalotara is an independent custom software developer in Ahmedabad, Gujarat. He builds operations software for schools, clinics, pharmacies, transport operators and bank branches, as web apps, Windows desktop apps or Android apps. Prices start at ₹50,000 for desktop and ₹60,000 for web software.
 
 What the client gets:
@@ -259,7 +259,7 @@ A: Yes, as focused modules rather than a giant system: start with the two or thr
 Q: Who owns custom software after development?
 A: You own the source code, the repository and every account (server, domain, store listing, payment gateway). The code is in your GitHub from the first week.
 
-## API & backend (https://thepragnesh.in/services/api-development)
+## API & backend (https://www.thepragnesh.in/services/api-development)
 Pragnesh Kalotara is a backend and API developer working mainly in Node.js, NestJS and PostgreSQL. He has architected a real-time IoT platform for 5,000+ devices, a Twilio voice call centre and a multi-tenant access-control engine. Backend work starts at ₹40,000.
 
 What the client gets:
@@ -281,7 +281,7 @@ A: Usually, yes, if the other system has an API or a reliable export. I have int
 Q: Do you only build backends, or the frontend too?
 A: Both. Backend is my core, and I build the React, Next.js, Android or desktop app on top of it, so one person is accountable for the whole product.
 
-## AI & automation (https://thepragnesh.in/services/ai-development)
+## AI & automation (https://www.thepragnesh.in/services/ai-development)
 Pragnesh Kalotara builds AI features and business automation: chat and search over a company’s own documents (RAG), document reading and extraction, and tools that replace repetitive data entry. His GenzKRP tool lets bank staff process government portal records in bulk from Excel. AI and automation work starts at ₹25,000.
 
 What the client gets:
@@ -305,7 +305,7 @@ A: AI tools help with boilerplate and first drafts of tests. I design the system
 Q: Is my data sent to an AI company?
 A: Only if the feature needs it and you agree. I tell you which provider is used, what is sent and whether a self-hosted model is an option for sensitive data.
 
-## Hospital software (https://thepragnesh.in/solutions/hospital-management-software)
+## Hospital software (https://www.thepragnesh.in/solutions/hospital-management-software)
 Pragnesh Kalotara builds custom hospital and clinic management software. He built the Aarav Hospital system for a children’s hospital (OPD queue, consultations, printable prescriptions, live bed board and the IAP vaccination schedule) and worked on an enterprise hospital management backend as part of a team.
 
 What the client gets:
@@ -327,7 +327,7 @@ A: A relational database (PostgreSQL) for consistent records, a server that enfo
 Q: Is patient data kept private?
 A: Access is role-based and enforced on the server, so a doctor sees only their own patients. Hosting is in your own account. Specific legal compliance (for example under India’s DPDP Act) should be confirmed with your own adviser; I build the technical controls it requires.
 
-## Pharmacy software (https://thepragnesh.in/solutions/pharmacy-management-software)
+## Pharmacy software (https://www.thepragnesh.in/solutions/pharmacy-management-software)
 Pragnesh Kalotara built PharmaDesk, desktop billing and stock software for Indian medical stores. It does keyboard-first GST billing, batch-wise stock with FEFO allocation, expiry alerts, a Schedule H / H1 register, reports and one-click backup, with Admin and Cashier roles. Custom pharmacy software starts at ₹50,000.
 
 What the client gets:
@@ -349,7 +349,7 @@ A: Start with a free call where you show me your current billing and stock proce
 Q: Does it work without internet?
 A: Yes. PharmaDesk runs on the counter PC and keeps working offline.
 
-## School software (https://thepragnesh.in/solutions/school-management-software)
+## School software (https://www.thepragnesh.in/solutions/school-management-software)
 Pragnesh Kalotara built Vidyalay, a school management system with 33 modules and 150 documented API endpoints: admissions, attendance, fees with online payments, exams and report cards, timetable, library, transport and messaging. An Android app for teachers and parents is in development. School software starts at ₹60,000.
 
 What the client gets:
@@ -371,7 +371,7 @@ A: Yes, and it is usually the better choice. Most schools start with students, a
 Q: Can parents use it on their phones?
 A: Yes. The portal works on any phone browser, and a native Android app for teachers and parents is being built on the same API.
 
-## Bus & fleet tracking (https://thepragnesh.in/solutions/school-bus-tracking-software)
+## Bus & fleet tracking (https://www.thepragnesh.in/solutions/school-bus-tracking-software)
 Pragnesh Kalotara built TripKoz, a school bus and fleet tracking SaaS (tripkoz.com). It has a NestJS API with 33 modules, a Next.js admin dashboard and one Android app that switches between Driver and Guardian mode. Live GPS flows over Socket.io in real time, and subscriptions are billed through Razorpay.
 
 What the client gets:
@@ -393,9 +393,9 @@ Q: Do we need GPS hardware in every bus?
 A: No. TripKoz uses the driver’s Android phone. Dedicated GPS devices can usually be connected if you already have them; I have built device ingestion over MQTT before.
 
 Q: Can we use TripKoz itself instead of custom software?
-A: Yes, TripKoz is a live product at tripkoz.com. If you need something different, the same experience can be built around your own process.
+A: Yes, TripKoz is a finished product (tripkoz.com), and I can walk you through it on a call. If you need something different, the same experience can be built around your own process.
 
-## Freelance developer in Ahmedabad (https://thepragnesh.in/hire/freelance-developer-ahmedabad)
+## Freelance developer in Ahmedabad (https://www.thepragnesh.in/hire/freelance-developer-ahmedabad)
 Pragnesh Kalotara is a freelance full-stack developer based in Ahmedabad, Gujarat, with 3.8 years of production experience and team-lead experience since 2025. You can hire him directly, without Upwork or an agency, for websites, web applications, Android apps, Windows desktop software and backends. The first 30-minute call is free.
 
 What the client gets:
@@ -422,7 +422,7 @@ A: Yes. You contact me directly by email, phone or WhatsApp, agree a written quo
 Q: Do you work only with clients in Ahmedabad?
 A: No. I work with clients across Gujarat (Gandhinagar, Surat, Vadodara, Rajkot and smaller towns), the rest of India and abroad, all remotely by video call.
 
-## Remote developer from India (https://thepragnesh.in/hire/remote-developer-india)
+## Remote developer from India (https://www.thepragnesh.in/hire/remote-developer-india)
 Pragnesh Kalotara is an independent full-stack developer in Ahmedabad, India, who works remotely with clients abroad. He quotes and invoices in USD, EUR or INR, overlaps with UK and EU mornings and US evenings, and works in English. Projects run on a fixed quote, weekly demos and milestone payments.
 
 What the client gets:
@@ -450,132 +450,132 @@ Q: Do you have an office abroad?
 A: No. I work remotely from Ahmedabad, India, and say so up front.
 
 ## Projects
-### TripKoz (https://thepragnesh.in/work/tripkoz)
-Client project, built solo. Transport · Education, 2026. Live: https://www.tripkoz.com
+### TripKoz (https://www.thepragnesh.in/work/tripkoz)
+Client project, built solo. Transport · Education, 2026.
 A full SaaS for schools and fleet operators: plan routes and stops, assign drivers and vehicles, and let parents watch the bus arrive on a live map.
 Stack: Next.js 15, React 19, Tailwind CSS 4, TanStack Query, Leaflet, Kotlin, Jetpack Compose, Hilt, Retrofit, Google Maps SDK, Baseline Profiles, Maestro, NestJS 11, TypeScript, Prisma 7, Socket.io, Razorpay, Swagger, PostgreSQL, Redis, Cloudflare R2, Docker, Render
 
-### Vidyalay (https://thepragnesh.in/work/vidyalay)
+### Vidyalay (https://www.thepragnesh.in/work/vidyalay)
 Client project, built solo. Education, 2026.
 One portal that runs a group of schools: admissions, attendance, fees, exams, timetable, library, transport and parent communication, built for long days on modest PCs and weak internet.
 Stack: React 19, Tailwind CSS 4, Vite, TanStack Query, React Hook Form, MSW, Kotlin, Jetpack Compose, 15 Gradle modules, Node.js, Express, TypeScript, Prisma 7, Zod, OpenAPI, PostgreSQL, Docker Compose, Vitest, Supertest
 
-### PharmaDesk (https://thepragnesh.in/work/pharmadesk)
+### PharmaDesk (https://www.thepragnesh.in/work/pharmadesk)
 Client project, built solo. Retail · Healthcare, 2026.
 Pharmacy software sold as a service: each medical store installs a Windows app for GST billing, batch-wise stock and expiry alerts, and I run every shop from one web console.
 Stack: Electron, electron-vite, React 18, TypeScript, Tailwind, Radix UI, TanStack Query, Next.js, Express, Drizzle ORM, Zod, Vercel, PostgreSQL, Neon, PGlite for tests
 
-### Aarav Hospital (https://thepragnesh.in/work/aarav-hospital)
+### Aarav Hospital (https://www.thepragnesh.in/work/aarav-hospital)
 Client project, built solo. Healthcare, 2026.
 Reception, OPD queue, doctor consultations, prescriptions, beds and the full child vaccination schedule, in one fast and simple app.
 Stack: React, Vite, html2pdf, Node.js, Express, JWT, WhatsApp Cloud API, PostgreSQL, Neon
 
-### GenzKRP (https://thepragnesh.in/work/genzkrp)
+### GenzKRP (https://www.thepragnesh.in/work/genzkrp)
 Client project, built solo. Banking · Agriculture, 2026.
 A paid Windows tool that lets bank branch staff upload, approve and download KCC crop loans and interest claims in bulk from Excel, instead of one at a time.
 Stack: Java, FlatLaf, Apache POI, SQLite, JNA, Node.js, Express, Vercel, React, Vite, PostgreSQL, Neon
 
-### Allmarc Industries (https://thepragnesh.in/work/allmarc)
+### Allmarc Industries (https://www.thepragnesh.in/work/allmarc)
 Client project, built solo. Oil & gas · Civil engineering, 2026.
 A fast, cinematic website with interactive 3D models of industrial equipment, generated into hundreds of SEO-ready static pages.
 Stack: Three.js, GSAP, Lenis, HTML/CSS, Node.js, Cheerio, custom static generator, Vercel
 
-### BazaarTop (https://thepragnesh.in/work/bazaartop)
-Client project, built solo. Marketplace · Advertising, 2026. Live: https://www.bazaartop.in
+### BazaarTop (https://www.thepragnesh.in/work/bazaartop)
+Own product or experiment, built solo (not client work). Marketplace · Advertising, 2026.
 A directory where sellers on Instagram, WhatsApp or their own store list a product and pay to rank higher. Shoppers browse the board and buy directly from the seller.
 Stack: Next.js 15, React 19, Tailwind CSS 4, NestJS 11, TypeScript, Prisma 6, Razorpay, PostgreSQL 16, Vercel, npm workspaces
 
-### President Hotel & Resort (https://thepragnesh.in/work/president-hotel)
-Client project, built solo. Hospitality, 2026. Live: https://presidenthotel.vercel.app
+### President Hotel & Resort (https://www.thepragnesh.in/work/president-hotel)
+Client project, built solo. Hospitality, 2026.
 An eight-page website for two properties, a city hotel and a highway resort, with rooms, dining, weddings and events, and booking enquiries that go straight to WhatsApp.
 Stack: HTML, CSS, JavaScript, Lenis, Vercel
 
-### Krishna Stone Suppliers (https://thepragnesh.in/work/krishna-stone)
-Client project, built solo. Construction materials, 2026. Live: https://krishnastonesupplyers.in
+### Krishna Stone Suppliers (https://www.thepragnesh.in/work/krishna-stone)
+Client project, built solo. Construction materials, 2026.
 A fast static site with a materials catalogue, applications, a gallery and a quote request that hands the enquiry to WhatsApp, phone or email.
 Stack: Next.js 16, React 19, TypeScript, Tailwind CSS 4, Motion, Static export, Vercel
 
-### Aapnu Kathiyawad POS (https://thepragnesh.in/work/aapnu-kathiyawad)
-Client project, built solo. Restaurant · Hospitality, 2026. Live: https://aapnu-kathiyavadi.vercel.app
+### Aapnu Kathiyawad POS (https://www.thepragnesh.in/work/aapnu-kathiyawad)
+Client project, built solo. Restaurant · Hospitality, 2026.
 A complete point of sale for one restaurant: billing, kitchen tickets, tables, QR ordering by guests, GST bills and reports, opened in a browser on any phone, tablet or PC in the shop.
 Stack: React, Vite, Tailwind CSS 4, React Router, Node.js, Express, ESC/POS printing, PostgreSQL, Neon, Vercel
 
-### Velocity (https://thepragnesh.in/work/velocity)
-Client project, built solo. Sports · Creator economy, 2026.
+### Velocity (https://www.thepragnesh.in/work/velocity)
+Own product or experiment, built solo (not client work). Sports · Creator economy, 2026.
 An India-first marketplace where athletes and creators sell packages and logo space, and brands, agencies and event organisers run sponsorship campaigns, with an admin console for operations and finance.
 Stack: Next.js 16, React 19, TypeScript, Tailwind CSS 4, Radix UI, Better Auth, Hono, BullMQ, Razorpay Route, Anthropic SDK, PostgreSQL 16, Prisma 7, Redis, S3-compatible storage, Docker, Vitest, Playwright
 
-### Aurra Green (https://thepragnesh.in/work/aurra-green)
+### Aurra Green (https://www.thepragnesh.in/work/aurra-green)
 Client project, built solo. Real estate, 2026.
 A marketing site for a tower of 3 BHK flats in Vasna, Ahmedabad. Buyers pick a floor on the tower and then walk through the flat in 3D, room by room.
 Stack: Three.js r160, JavaScript (ES modules), HTML, CSS, Static hosting
 
-### Vadwala Mandir, Dudhrej (https://thepragnesh.in/work/vadwala-dham)
+### Vadwala Mandir, Dudhrej (https://www.thepragnesh.in/work/vadwala-dham)
 Client project, built solo. Religious trust, 2026.
 A Gujarati-first website, with English, for Shri Vadwala Mandir at Dudhrej Dham and its trust. The temple team updates every page, from history to festivals to donations, without calling a developer.
 Stack: React, Vite, React Router, Node.js, Express, JWT, Cloudinary, MongoDB, Mongoose, Vercel
 
-### RECT (https://thepragnesh.in/work/rect)
+### RECT (https://www.thepragnesh.in/work/rect)
 Client project, built solo. Education · NGO, 2026.
 A website and content system for the Raika Education Charitable Trust that publishes government exam information, results, announcements and video guides for students.
 Stack: Next.js, TypeScript, Radix UI, TanStack Query, React Hook Form, Express, TypeScript, Zod, Winston, MongoDB, Upstash Redis, Vercel Blob, Vercel
 
-### Utkal Sanskritik Seva Samiti (https://thepragnesh.in/work/utkal-samaj)
+### Utkal Sanskritik Seva Samiti (https://www.thepragnesh.in/work/utkal-samaj)
 Client project, built solo. Community · Non-profit, 2026.
 A website and member portal for an Odia cultural and social organisation, with events, its units and an interactive organisation chart.
 Stack: Next.js 14, React 18, Material UI 7, Tailwind CSS, Framer Motion, D3, Express, express-validator, AWS S3, Cloudinary, MongoDB, Mongoose, Vercel
 
-### Ganga Dairy Farm (https://thepragnesh.in/work/ganga-dairy)
+### Ganga Dairy Farm (https://www.thepragnesh.in/work/ganga-dairy)
 Client project, built solo. Food · D2C e-commerce, 2026.
 A full online store for a ghee brand: pack-size variants, cart, coupons, checkout and order tracking, plus an admin back office for stock, orders and lab reports.
 Stack: Next.js 14, TypeScript, Tailwind CSS, Prisma, JWT, Zod, SQLite, Vercel
 
-### Vedhasaya Pain & Spine Center (https://thepragnesh.in/work/vedhasaya)
+### Vedhasaya Pain & Spine Center (https://www.thepragnesh.in/work/vedhasaya)
 Client project, built solo. Healthcare, 2026.
 A clinic website and outpatient booking system for a pain and spine specialist in Ahmedabad, with an admin portal for appointments, availability and content.
 Stack: React, Vite, Tailwind CSS 4, Node.js, Express, JWT, MongoDB, Mongoose, Vercel
 
-### More business websites (https://thepragnesh.in/work/business-websites)
+### More business websites (https://www.thepragnesh.in/work/business-websites)
 Client project, built solo. Retail · Healthcare · Beauty, 2026.
 Smaller sites for local businesses: three jewellers, a maternity hospital, a ladies’ salon and an animated wedding invitation with a personal link for every guest.
 Stack: Next.js, React, TypeScript, Tailwind CSS, shadcn/ui, Framer Motion, Prisma, JWT (jose), sharp, MongoDB, PostgreSQL, Vercel
 
-### Experiments & open source (https://thepragnesh.in/work/experiments)
-Client project, built solo. Personal · Open source, 2026.
+### Experiments & open source (https://www.thepragnesh.in/work/experiments)
+Own product or experiment, built solo (not client work). Personal · Open source, 2026.
 Smaller projects I build to try ideas end to end: an AI document pipeline, an IoT telemetry platform, an AI call-centre backend, a desk booking system and a family photo cloud.
 Stack: NestJS, Node.js, Express, BullMQ, Kafka, MQTT, Twilio, OpenAI, Gemini, ElevenLabs, Deepgram, PostgreSQL, TimescaleDB, MongoDB, Redis, Next.js, React, Docker, GitHub Actions, Vercel
 
-### BeSecure (https://thepragnesh.in/work/besecure)
+### BeSecure (https://www.thepragnesh.in/work/besecure)
 Built inside a team as engineer / team lead; confidential details left out. Enterprise B2B · Binstellar, 2026.
 An enterprise IAM platform: fine-grained permissions, explicit-deny rules and strict tenant isolation across 30+ backend modules.
 Stack: React, Vite, Redux Toolkit, PrimeReact, Tailwind CSS, NestJS, TypeScript, TypeORM, SAML 2.0, OAuth 2.0, PostgreSQL
 
-### QFACT Platform (https://thepragnesh.in/work/qfact)
+### QFACT Platform (https://www.thepragnesh.in/work/qfact)
 Built inside a team as engineer / team lead; confidential details left out. SaaS · Qfact, 2025.
 A multi-tenant workflow platform with background queues and inbound / outbound call handling that creates tickets automatically.
 Stack: NestJS, Node.js, TypeScript, BullMQ, Twilio Voice, FCM, Sequelize, MySQL, Redis, Docker
 
-### Hospital Management System (https://thepragnesh.in/work/hms-enterprise)
+### Hospital Management System (https://www.thepragnesh.in/work/hms-enterprise)
 Built inside a team as engineer / team lead; confidential details left out. Healthcare · Qfact, 2025.
 Patient records, appointments and billing as modular NestJS services on PostgreSQL.
 Stack: NestJS, TypeScript, TypeORM, JWT, PostgreSQL, Docker
 
-### Telep-Eco (https://thepragnesh.in/work/telep-eco)
+### Telep-Eco (https://www.thepragnesh.in/work/telep-eco)
 Built inside a team as engineer / team lead; confidential details left out. IoT · Rapidise, 2024.
 Ingests and monitors sensor streams from thousands of live devices with live dashboards.
 Stack: Node.js, MQTT, Socket.io, MongoDB, AWS S3
 
-### Telep-AI (https://thepragnesh.in/work/telep-ai)
+### Telep-AI (https://www.thepragnesh.in/work/telep-ai)
 Built inside a team as engineer / team lead; confidential details left out. AI · Rapidise, 2024.
 A cross-platform desktop app that reads IP camera streams and raises AI alerts in real time.
 Stack: Electron, Node.js, GStreamer, OpenCV, RTSP, SQLite
 
-### Helpdesk System (https://thepragnesh.in/work/helpdesk)
+### Helpdesk System (https://www.thepragnesh.in/work/helpdesk)
 Built inside a team as engineer / team lead; confidential details left out. Internal tools · Rapidise, 2024.
 Role-based IT ticketing with real-time notifications and chat-bot integrations.
 Stack: Node.js, TypeScript, WebSockets, Slack API, MS Teams, MongoDB
 
-### BAP-Tool (https://thepragnesh.in/work/bap-tool)
+### BAP-Tool (https://www.thepragnesh.in/work/bap-tool)
 Built inside a team as engineer / team lead; confidential details left out. Manufacturing · Rapidise, 2023.
 Automated multi-stage pricing and PDF proposals for a manufacturer.
 Stack: Angular, Node.js, Express, TypeScript, JWT, MongoDB, AWS S3

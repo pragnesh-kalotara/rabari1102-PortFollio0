@@ -13,6 +13,12 @@ import { fileURLToPath } from 'node:url'
 import { gzipSync } from 'node:zlib'
 
 const dist = resolve(dirname(fileURLToPath(import.meta.url)), '..', 'dist')
+
+// The response headers production sends (vercel.json → headers), so tests run under the same
+// Content-Security-Policy and security headers. Vercel's "/(.*)" patterns are regular expressions.
+const vercel = JSON.parse(await readFile(resolve(dist, '..', 'vercel.json'), 'utf8'))
+const headerRules = (vercel.headers || []).map((r) => ({ re: new RegExp(`^${r.source}$`), headers: r.headers }))
+const configured = (path) => Object.fromEntries(headerRules.filter((r) => r.re.test(path)).flatMap((r) => r.headers.map((h) => [h.key, h.value])))
 const port = Number(process.env.PORT || process.argv[2] || 4173)
 
 const types = {
@@ -64,6 +70,7 @@ createServer(async (req, res) => {
   const status = file ? 200 : 404
   file ??= join(dist, '404.html')
   const headers = {
+    ...configured(path),
     'Content-Type': types[extname(file)] || 'application/octet-stream',
     'Cache-Control': safe.startsWith('/assets/') && status === 200 ? 'public, max-age=31536000, immutable' : 'public, max-age=0, must-revalidate',
     Vary: 'Accept-Encoding',

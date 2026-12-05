@@ -27,8 +27,11 @@ if (!template.includes('<!--seo-->') || !template.includes('<div id="root"></div
 // The body font is needed for the very first paint, so ask for it early.
 const assets = await readdir(resolve(dist, 'assets'))
 const bodyFont = assets.find((f) => /^geist-latin-wght-normal-.+\.woff2$/.test(f))
-const headFont = assets.find((f) => /^instrument-serif-latin-400-normal-.+\.woff2$/.test(f))
-// Both the body font and the headline serif are needed for the very first paint.
+// Every page title (and the home page's wordmark) is set in Anton by the cinematic theme
+// (--f-head in src/styles/cine-pages.css), so that is the headline font to fetch early. The
+// Instrument Serif files are still declared in fonts.css but no page renders them any more.
+const headFont = assets.find((f) => /^anton-latin-400-normal-.+\.woff2$/.test(f))
+// Both the body font and the headline font are needed for the very first paint.
 const preload = [bodyFont, headFont]
   .filter(Boolean)
   .map((f) => `\n    <link rel="preload" href="/assets/${f}" as="font" type="font/woff2" crossorigin />`)

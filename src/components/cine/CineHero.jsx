@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
 import Figure from './Figure'
 import { heroCopy, wordmark } from '../../data/cinema'
-import { profile } from '../../data/site'
+import { hero, profile } from '../../data/site'
 import { rng, useCanvasScene, usePointerParallax } from '../../lib/cine'
 
 // Letters of the wordmark (by position) cut out in black on a tall cream panel: the A and the H.
@@ -21,22 +21,24 @@ export default function CineHero() {
   useCanvasScene(canvas, section, heroFx)
 
   return (
-    <section ref={section} id="opening" data-scene="Opening" className="hero cine-hero" aria-labelledby="cine-name">
+    <section ref={section} id="opening" data-scene="Opening" className="hero cine-hero" aria-labelledby="cine-h1">
       <canvas ref={canvas} className="cine-hero__fx" aria-hidden="true" />
 
       <p className="cine-welcome" aria-hidden="true">
         <b>•••</b> {heroCopy.welcome} <b>•••</b>
       </p>
 
-      <h1 id="cine-name" className="cine-name" aria-label={`${profile.name}, ${profile.role.toLowerCase()}`}>
-        <span className="cine-name__word" aria-hidden="true">
+      {/* The giant name is artwork: the page's real heading is the visible line in the intro below,
+          which says who, what and where in plain words for readers, screen readers and search. */}
+      <div className="cine-name" aria-hidden="true">
+        <span className="cine-name__word">
           {[...wordmark].map((ch, i) => (
             <span key={i} className={`cine-letter ${PANEL_LETTERS.includes(i) ? 'is-panel' : ''}`} style={{ '--i': i }}>
               {ch}
             </span>
           ))}
         </span>
-      </h1>
+      </div>
 
       <div className="cine-hero__man">
         {/* the walk: he comes out of the dark toward the camera, step by step, and stops */}
@@ -71,6 +73,9 @@ export default function CineHero() {
 
       <div className="cine-hero__foot">
         <div className="cine-hero__intro">
+          <h1 id="cine-h1" className="cine-hero__h1">
+            <span className="cine-hero__h1-name">{profile.name}</span> {hero.h1}
+          </h1>
           <p className="cine-hero__pitch">{heroCopy.pitch}</p>
           {profile.available && (
             <p className="cine-hero__open">

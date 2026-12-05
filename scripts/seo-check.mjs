@@ -6,7 +6,8 @@
 // canonical, accidental noindex, not exactly one <h1>, invalid JSON-LD, internal links to pages
 // that do not exist, images without alt, sitemap out of step with the pages, robots.txt that
 // blocks the site or forgets the sitemap, a 404 page that is indexable, orphan pages.
-import { existsSync, readFileSync } from 'node:fs'
+import { createHash } from 'node:crypto'
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { SITE, abs, allPaths } from '../src/seo/routes.js'
@@ -119,6 +120,27 @@ for (const l of active) {
 const notFound = readFileSync(resolve(dist, '404.html'), 'utf8')
 if (!/<meta name="robots" content="noindex/.test(notFound)) fail('404.html', 'is indexable')
 if (/rel="canonical"/.test(notFound)) fail('404.html', 'has a canonical URL')
+
+// The Content-Security-Policy in vercel.json allows inline scripts only by their SHA-256 hash.
+// If an inline script in index.html changes, its hash must change in vercel.json too, or the
+// browser would refuse to run it on the live site. Every built page is checked.
+const vercel = JSON.parse(readFileSync(resolve(root, 'vercel.json'), 'utf8'))
+const csp = vercel.headers?.flatMap((r) => r.headers).find((h) => h.key === 'Content-Security-Policy')?.value || ''
+if (!csp) fail('vercel.json', 'no Content-Security-Policy header')
+const scriptSrc = csp.split(';').find((d) => d.trim().startsWith('script-src')) || ''
+const htmlFiles = (dir) =>
+  readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
+    e.isDirectory() ? htmlFiles(resolve(dir, e.name)) : e.name.endsWith('.html') ? [resolve(dir, e.name)] : [],
+  )
+const missing = new Set()
+for (const file of htmlFiles(dist)) {
+  for (const [, attrs, body] of readFileSync(file, 'utf8').matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g)) {
+    if (/src=|application\/ld\+json/.test(attrs)) continue
+    const hash = `'sha256-${createHash('sha256').update(body).digest('base64')}'`
+    if (!scriptSrc.includes(hash)) missing.add(hash)
+  }
+}
+for (const h of missing) fail('vercel.json', `Content-Security-Policy script-src lacks ${h} (an inline script in index.html changed)`)
 
 for (const f of ['llms.txt', 'llms-full.txt']) if (!existsSync(resolve(dist, f))) warnings.push(`${f} missing`)
 

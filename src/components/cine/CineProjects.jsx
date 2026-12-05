@@ -4,7 +4,7 @@ import { ArrowUpRight } from 'lucide-react'
 import Figure from './Figure'
 import ProjectCover from '../ProjectCover'
 import { stageProjects } from '../../data/cinema'
-import { projects } from '../../data/projects'
+import { kindLabelOf, projects } from '../../data/projects'
 import { usePointerParallax, useRevealed } from '../../lib/cine'
 
 // The amphitheatre: where each screen stands around the figure. x / y are % of the stage,
@@ -70,7 +70,7 @@ export default function CineProjects() {
         <br />
         real
         <br />
-        clients
+        problems
       </p>
       <span className="cp-label cp-label--num" aria-hidden="true">
         {String(pick + 1).padStart(2, '0')}
@@ -113,7 +113,7 @@ export default function CineProjects() {
 
       <aside className="cp-focus" aria-label="Project in focus">
         <p className="cp-focus__kind">
-          {focus.kindLabel || (focus.kind === 'team' ? 'Inside a team' : 'Client project')} · {focus.year}
+          {kindLabelOf(focus)} · {focus.year}
         </p>
         <h3 className="cp-focus__title">{focus.title}</h3>
         <p className="cp-focus__line">{focus.tagline}</p>
@@ -134,7 +134,8 @@ export default function CineProjects() {
         </p>
       </aside>
 
-      <div className="cine-projects__foot">        <Link to="/work" className="cine-btn">
+      <div className="cine-projects__foot">
+        <Link to="/work" className="cine-btn">
           Browse all {projects.length} projects <ArrowUpRight size={18} aria-hidden="true" />
         </Link>
       </div>

@@ -1,5 +1,7 @@
-// kind: 'freelance' = built for my own clients from home.
+// kind: 'freelance' = built on my own, outside a job (for clients, or as my own product).
 //       'team'      = built while employed / leading a team.
+// own:  true on a 'freelance' entry that is my own product or experiment rather than work for a
+//       client. It moves the entry out of "Client work" on /work, so the client count stays honest.
 // topic: what the project is, in the words a searcher would use (used in the page title).
 // platform decides which little device frame the cover draws: 'web' | 'phone' | 'desktop' | 'combo'.
 // Only put numbers here that you can back up in a client call.
@@ -265,6 +267,7 @@ export const projects = [
     imageKind: 'illustration',
     topic: 'seller leaderboard',
     kind: 'freelance',
+    own: true,
     // Shown instead of "Client project" on the case-study page.
     kindLabel: 'Marketplace product · built solo',
     title: 'BazaarTop',
@@ -421,6 +424,7 @@ export const projects = [
     image: '/shots/velocity.webp',
     imageKind: 'illustration',
     kind: 'freelance',
+    own: true,
     kindLabel: 'Marketplace product · pre-launch',
     title: 'Velocity',
     tagline: 'Sponsorship marketplace for athletes, creators, brands and event organisers',
@@ -725,6 +729,7 @@ export const projects = [
     image: '/shots/experiments.webp',
     imageKind: 'illustration',
     kind: 'freelance',
+    own: true,
     kindLabel: 'Personal projects · open source',
     title: 'Experiments & open source',
     tagline: 'AI pipelines, IoT telemetry, a call-centre backend and small tools',
@@ -993,7 +998,29 @@ export const projects = [
   },
 ]
 
+// Public sites that are down right now. On 2026-12-05 the hosting answered every visitor with
+// "This deployment is temporarily paused" (Vercel 402 DEPLOYMENT_DISABLED), and the Aapnu
+// Kathiyawad demo with 404 DEPLOYMENT_NOT_FOUND. A "Live" badge that opens an error page costs
+// more trust than no badge, so while an id is listed here its link is held back (kept as
+// `offlineUrl`) and the case study says the site is offline. Remove an id once its site loads again.
+const OFFLINE = ['tripkoz', 'bazaartop', 'president-hotel', 'krishna-stone', 'aapnu-kathiyawad']
+for (const p of projects) {
+  if (OFFLINE.includes(p.id) && p.liveUrl) {
+    p.offlineUrl = p.liveUrl
+    delete p.liveUrl
+  }
+}
+
 export const getProject = (id) => projects.find((p) => p.id === id)
+
+// Which of the three groups a project belongs to: work for a client, my own product or
+// experiment, or work done inside a company. Every count and label on the site comes from here.
+export const groupOf = (p) => (p.kind === 'team' ? 'team' : p.own ? 'own' : 'client')
+export const groupCounts = projects.reduce((n, p) => ({ ...n, [groupOf(p)]: n[groupOf(p)] + 1 }), { client: 0, own: 0, team: 0 })
+
+// The short label for how a project was made, used on the home stage and the case-study page.
+export const kindLabelOf = (p) =>
+  p.kindLabel || { client: 'Client project · built solo', own: 'Own product · built solo', team: 'Built inside a team · as engineer / lead' }[groupOf(p)]
 
 // The projects shown large on the home page, in this order. Everything else lives on /work.
 export const featuredIds = ['tripkoz', 'vidyalay', 'pharmadesk', 'aarav-hospital']
@@ -1003,6 +1030,6 @@ export const featured = featuredIds.map(getProject).filter(Boolean)
 export function relatedProjects(project, n = 3) {
   return projects
     .filter((p) => p.id !== project.id && p.categories.some((c) => project.categories.includes(c)))
-    .sort((a, b) => Number(b.kind === 'freelance') - Number(a.kind === 'freelance'))
+    .sort((a, b) => Number(groupOf(b) === 'client') - Number(groupOf(a) === 'client'))
     .slice(0, n)
 }

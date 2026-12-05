@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url'
 import { SITE, abs, allPaths, metaFor } from '../src/seo/routes.js'
 import { profile } from '../src/data/site.js'
 import { services } from '../src/data/services.js'
-import { projects } from '../src/data/projects.js'
+import { groupOf, projects } from '../src/data/projects.js'
 import { landingPath, landings, landingsIn } from '../src/data/landing.js'
 import { allFaqs } from '../src/data/faq.js'
 import { publishedPosts } from '../src/data/posts.js'
@@ -138,7 +138,7 @@ ${l.faqs.map((f) => `Q: ${f.q}\nA: ${f.a}`).join('\n\n')}
 ${projects
   .map(
     (p) => `### ${p.title} (${SITE}/work/${p.id})
-${p.kind === 'freelance' ? 'Client project, built solo.' : 'Built inside a team as engineer / team lead; confidential details left out.'} ${p.sector}, ${p.year}.${p.liveUrl ? ` Live: ${p.liveUrl}` : ''}
+${{ client: 'Client project, built solo.', own: 'Own product or experiment, built solo (not client work).', team: 'Built inside a team as engineer / team lead; confidential details left out.' }[groupOf(p)]} ${p.sector}, ${p.year}.${p.liveUrl ? ` Live: ${p.liveUrl}` : ''}
 ${p.summary}
 Stack: ${Object.values(p.stack).flat().join(', ')}
 `,

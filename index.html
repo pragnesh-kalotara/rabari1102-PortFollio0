@@ -14,16 +14,16 @@
     <title>Pragnesh Kalotara | Freelance Full-Stack &amp; Backend Developer</title>
     <meta name="description" content="Freelance full-stack developer in Ahmedabad, India. I build web apps, SaaS, Android apps, desktop software and backend APIs, end to end. See 26 case studies." />
     <meta name="robots" content="index, follow, max-image-preview:large" />
-    <link rel="canonical" href="https://thepragnesh.in/" />
+    <link rel="canonical" href="https://www.thepragnesh.in/" />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://thepragnesh.in/" />
+    <meta property="og:url" content="https://www.thepragnesh.in/" />
     <meta property="og:title" content="Pragnesh Kalotara | Freelance Full-Stack &amp; Backend Developer" />
     <meta property="og:description" content="Freelance full-stack developer in Ahmedabad, India. I build web apps, SaaS, Android apps, desktop software and backend APIs, end to end. See 26 case studies." />
-    <meta property="og:image" content="https://thepragnesh.in/og.jpg" />
+    <meta property="og:image" content="https://www.thepragnesh.in/og.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Pragnesh Kalotara | Freelance Full-Stack &amp; Backend Developer" />
     <meta name="twitter:description" content="Freelance full-stack developer in Ahmedabad, India. I build web apps, SaaS, Android apps, desktop software and backend APIs, end to end. See 26 case studies." />
-    <meta name="twitter:image" content="https://thepragnesh.in/og.jpg" />
+    <meta name="twitter:image" content="https://www.thepragnesh.in/og.jpg" />
     <script type="application/ld+json">{}</script>
     <!--/seo-->
 
@@ -51,6 +51,8 @@
           pre.as = 'image'
           pre.href = '/cine/hero.webp'
           pre.setAttribute('fetchpriority', 'high')
+          // CORS mode, like the figure image (crossorigin) and its CSS mask, so all three share one download.
+          pre.crossOrigin = 'anonymous'
           document.head.appendChild(pre)
         }
         // 5. The opening titles: once per visit, on the home page only. Skipped with reduced
@@ -133,6 +135,7 @@
         if (!d.classList.contains('intro')) {
           if (!d.classList.contains('hero-wait')) return
           var fig = new Image()
+          fig.crossOrigin = 'anonymous'
           fig.src = '/cine/hero.webp'
           if (fig.decode) fig.decode().then(go, go)
           else fig.onload = fig.onerror = go
@@ -156,6 +159,7 @@
         var waits = []
         if (document.fonts && document.fonts.ready) waits.push(document.fonts.ready)
         var img = new Image()
+        img.crossOrigin = 'anonymous'
         img.src = '/cine/hero.webp'
         if (img.decode) waits.push(img.decode())
         Promise.all(waits).then(

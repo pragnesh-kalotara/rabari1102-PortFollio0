@@ -19,8 +19,8 @@
   --c-gold: #d4a66a;
   --c-line: rgba(245, 237, 224, 0.16);
   --c-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --c-cond: 'Oswald', 'Arial Narrow', 'Roboto Condensed', sans-serif;
-  --c-display: 'Anton', 'Impact', 'Oswald', sans-serif;
+  --c-cond: 'Oswald', 'Oswald Fallback', 'Arial Narrow', 'Roboto Condensed', sans-serif;
+  --c-display: 'Anton', 'Anton Fallback', 'Impact', 'Oswald', sans-serif;
 
   /* project covers keep their dark look here, even in the light theme */
   --cover-bg: #151513;
@@ -200,6 +200,12 @@
 
 .cine-figure.is-styled .cine-figure__light {
   opacity: 0.25;
+}
+
+/* a later scene's figure before it is attached (Figure.jsx): nothing to clip the light layers to yet */
+.cine-figure.is-pending .cine-figure__shade,
+.cine-figure.is-pending .cine-figure__light {
+  display: none;
 }
 
 .cine-tile__logo {
@@ -618,6 +624,12 @@
   .cine-hero__foot {
     grid-template-columns: 1fr;
     gap: 0.9rem;
+    /* On a phone the words sit over the figure: a soft dark floor keeps them readable. */
+    padding-top: 4rem;
+    background: linear-gradient(to bottom, transparent, rgba(10, 8, 8, 0.78) 4rem, rgba(10, 8, 8, 0.94));
+  }
+  .cine-hero__intro {
+    text-shadow: 0 1px 12px rgba(10, 8, 8, 0.9);
   }
   .cine-hero__roles {
     display: none;
@@ -634,12 +646,23 @@
   }
 }
 
+/* Short phones (iPhone SE and smaller): the labels around the name would run into the heading. */
+@media (max-width: 760px) and (max-height: 640px) {
+  .cine-chip {
+    display: none;
+  }
+}
+
 @media (max-height: 480px) and (orientation: landscape) {
   .cine-hero {
     --fs: min(18vw, 40svh);
   }
   .cine-name {
     top: 44%;
+  }
+  /* follow the name up, so the overline sits above it instead of across it */
+  .cine-welcome {
+    top: calc(44% - var(--fs) * 0.43 - 1.6rem);
   }
   .cine-chip,
   .cine-arrows,

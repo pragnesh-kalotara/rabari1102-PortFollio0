@@ -31,7 +31,16 @@ export default function CommandPalette({ open, onClose }) {
       ...landings.map((l) => ({ group: 'Services & industries', label: l.crumb, hint: l.label, icon: Wrench, run: go(landingPath(l)) })),
       { group: 'Pages', label: 'About', icon: User, run: go('/about') },
       { group: 'Pages', label: 'Contact', icon: Mail, run: go('/contact') },
-      ...projects.map((p) => ({ group: 'Projects', label: p.title, hint: p.tagline, icon: ArrowUpRight, run: go(`/work/${p.id}`) })),
+      ...projects.map((p) => ({
+        group: 'Projects',
+        label: p.title,
+        hint: p.tagline,
+        // Searchable but not shown: what the project is, its sector and what it is built with, so a
+        // search for "hospital", "Kotlin" or "Razorpay" finds it. Public case-study facts only.
+        keywords: [p.topic, p.sector, ...p.categories, ...Object.values(p.stack || {}).flat()].filter(Boolean).join(' '),
+        icon: ArrowUpRight,
+        run: go(`/work/${p.id}`),
+      })),
       { group: 'Actions', label: 'Message on WhatsApp', icon: WhatsappIcon, run: out(`https://wa.me/${profile.whatsapp}`) },
       { group: 'Actions', label: 'Send an email', hint: profile.email, icon: Mail, run: () => (window.location.href = `mailto:${profile.email}`) },
       { group: 'Actions', label: 'Open the CV', icon: FileText, run: out(profile.resume) },
@@ -39,8 +48,14 @@ export default function CommandPalette({ open, onClose }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  const q = query.trim().toLowerCase()
-  const shown = q ? items.filter((it) => `${it.label} ${it.hint || ''} ${it.group}`.toLowerCase().includes(q)) : items
+  // Every word typed must appear somewhere in the item, in any order: "school app" finds Vidyalay.
+  const words = query.trim().toLowerCase().split(/\s+/).filter(Boolean)
+  const shown = words.length
+    ? items.filter((it) => {
+        const text = `${it.label} ${it.hint || ''} ${it.group} ${it.keywords || ''}`.toLowerCase()
+        return words.every((w) => text.includes(w))
+      })
+    : items
 
   useEffect(() => setIndex(0), [query])
 

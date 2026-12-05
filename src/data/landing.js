@@ -699,7 +699,7 @@ export const landings = [
       },
       {
         q: 'Can we use TripKoz itself instead of custom software?',
-        a: 'Yes, TripKoz is a live product at tripkoz.com. If you need something different, the same experience can be built around your own process.',
+        a: 'Yes, TripKoz is a finished product (tripkoz.com), and I can walk you through it on a call. If you need something different, the same experience can be built around your own process.',
       },
     ],
     related: ['/services/mobile-app-development', '/work/tripkoz', '/solutions/school-management-software'],
@@ -721,8 +721,8 @@ export const landings = [
     answer:
       'Pragnesh Kalotara is a freelance full-stack developer based in Ahmedabad, Gujarat, with 3.8 years of production experience and team-lead experience since 2025. You can hire him directly, without Upwork or an agency, for websites, web applications, Android apps, Windows desktop software and backends. The first 30-minute call is free.',
     problems: [
-      'Agencies quote for a team of five when you need one good developer.',
-      'Marketplace freelancers disappear after the first payment.',
+      'Your project needs one experienced developer who owns it end to end, not a full team.',
+      'You want a written scope, milestone payments and the code in your own GitHub, so you stay in control.',
       'You want someone who understands how businesses in Gujarat work, and who answers the phone.',
     ],
     offer: [
@@ -776,9 +776,9 @@ export const landings = [
     answer:
       'Pragnesh Kalotara is an independent full-stack developer in Ahmedabad, India, who works remotely with clients abroad. He quotes and invoices in USD, EUR or INR, overlaps with UK and EU mornings and US evenings, and works in English. Projects run on a fixed quote, weekly demos and milestone payments.',
     problems: [
-      'Local agencies are too expensive for a first version.',
-      'Offshore agencies put a sales layer between you and the developer.',
-      'You have been burned by a freelancer who went silent mid-project.',
+      'You need a first version built on a startup budget.',
+      'You want to talk directly to the person who writes the code.',
+      'You need steady communication across time zones, with working software to click through every week.',
     ],
     offer: [
       'Video calls in your morning or evening (India is UTC+5:30)',

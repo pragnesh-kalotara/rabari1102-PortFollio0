@@ -1,4 +1,4 @@
-import { useId } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { profile } from '../../data/site'
 import { sceneFigures } from '../../data/cinema'
 
@@ -9,13 +9,41 @@ export default function Figure({ className = '', facing = 'away', scene }) {
   const id = useId().replace(/:/g, '')
   const styled = scene && sceneFigures[scene]
   const src = styled || profile.cutout
+  // Only the opening scene's figure is needed for the first screen. The others (about half a
+  // megabyte together) are attached once their scene is within about a screen and a half, so
+  // they do not compete with the first screen for bandwidth on a slow connection.
+  const eager = !scene || scene === 'hero'
+  const ref = useRef(null)
+  const [near, setNear] = useState(eager)
+  useEffect(() => {
+    if (near || !ref.current) return
+    if (!('IntersectionObserver' in window)) return setNear(true)
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          setNear(true)
+          io.disconnect()
+        }
+      },
+      { rootMargin: '150% 0px' },
+    )
+    io.observe(ref.current)
+    return () => io.disconnect()
+  }, [near])
   if (src) {
     // A designed figure for this scene if there is one (already graded, so only the rim light is
     // added); otherwise the plain photo, graded here with a shade and a rim-light layer that are
     // clipped to the cut-out's own outline and take their colour from the scene's --rim.
     return (
-      <span className={`cine-figure is-photo ${styled ? 'is-styled' : ''} ${className}`} style={{ '--cut': `url("${src}")` }} aria-hidden="true">
-        <img src={src} alt="" draggable="false" decoding="async" />
+      <span
+        ref={ref}
+        className={`cine-figure is-photo ${styled ? 'is-styled' : ''} ${near ? '' : 'is-pending'} ${className}`}
+        style={near ? { '--cut': `url("${src}")` } : undefined}
+        aria-hidden="true"
+      >
+        {/* crossOrigin: the same file is also the CSS mask (--cut), which the browser always fetches
+            in CORS mode. Asking for the image the same way lets both share one download. */}
+        <img src={src} alt="" draggable="false" decoding="async" loading={eager ? undefined : 'lazy'} crossOrigin="anonymous" />
         <i className="cine-figure__shade" />
         <i className="cine-figure__light" />
       </span>

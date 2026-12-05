@@ -162,6 +162,14 @@
   text-wrap: balance;
 }
 
+.pp-offline {
+  margin: 18px 0 0;
+  max-width: 34ch;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--text-2, var(--text));
+}
+
 .pp-block .pp-note {
   display: inline-block;
   margin-top: 20px;

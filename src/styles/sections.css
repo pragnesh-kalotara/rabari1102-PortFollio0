@@ -1194,7 +1194,8 @@
 
 .tool-group.is-ai h3,
 .tool-group.is-ai h3 span {
-  color: var(--accent);
+  /* A lighter step of the red: at this small size the base red (4.7:1) is too close to the AA line. */
+  color: color-mix(in srgb, var(--accent) 82%, #ffffff);
 }
 
 @media (max-width: 640px) {

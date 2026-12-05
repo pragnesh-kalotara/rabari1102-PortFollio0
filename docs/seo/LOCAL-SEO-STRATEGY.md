@@ -33,7 +33,7 @@ Use the **exact same** name, city and contact details everywhere:
 ```
 Pragnesh Kalotara
 Ahmedabad, Gujarat, India
-+91 74360 61528 · pkb110201@gmail.com · https://thepragnesh.in
++91 74360 61528 · pkb110201@gmail.com · https://www.thepragnesh.in
 ```
 
 These are already public on the site. Use them on GBP (if eligible), Justdial / Sulekha (optional, low value for software), Twine, Upwork, Contra, LinkedIn, GitHub and Clutch/GoodFirms. See [DIRECTORY-SUBMISSION-PLAN.md](DIRECTORY-SUBMISSION-PLAN.md).

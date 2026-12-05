@@ -16,7 +16,7 @@ Every fact below comes from `src/data/site.js` and `src/data/projects.js`.
 | Experience | 3.8 years in production, team lead since 2025 |
 | Proof | 16 shipped products: 9 client projects built solo, 7 as part of a team |
 | Languages | English, Hindi, Gujarati |
-| Website | https://thepragnesh.in |
+| Website | https://www.thepragnesh.in |
 | Contact | +91 74360 61528 · pkb110201@gmail.com |
 
 **Update this table and `site.js` together.** "3.8 years" will go stale; consider stating the start year instead.
@@ -44,15 +44,15 @@ Every fact below comes from `src/data/site.js` and `src/data/projects.js`.
 >
 > How I work: a free 30-minute call, a fixed written quote, payment in three milestones, and the code in your GitHub from day one.
 >
-> Prices, case studies and FAQs: https://thepragnesh.in
+> Prices, case studies and FAQs: https://www.thepragnesh.in
 
 **GitHub profile README (`rabari1102/rabari1102`):**
 ```md
 ### Pragnesh Kalotara: freelance full-stack developer in Ahmedabad, Gujarat
 I build websites, web & mobile apps, SaaS, desktop software and AI automation for businesses in India and abroad.
 
-- 🌐 Portfolio, prices & case studies: https://thepragnesh.in
-- 💼 Hire me directly: https://thepragnesh.in/contact
+- 🌐 Portfolio, prices & case studies: https://www.thepragnesh.in
+- 💼 Hire me directly: https://www.thepragnesh.in/contact
 - 🛠 Node.js · NestJS · React · Next.js · Kotlin · Electron · PostgreSQL
 ```
 

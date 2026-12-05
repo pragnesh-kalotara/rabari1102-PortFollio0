@@ -16,7 +16,13 @@ export default function ProjectCover({ project, large = false }) {
             loading="lazy"
             decoding="async"
           />
-          {large && project.imageKind === 'illustration' && <span className="cover-note">Interface preview</span>}
+          {/* Drawn previews are always marked, so nobody mistakes one for a screenshot of a live product.
+              The image's alt text says the same to screen readers, so the tag itself is hidden from them. */}
+          {project.imageKind === 'illustration' && (
+            <span className="cover-note" aria-hidden="true">
+              {large ? 'Interface preview' : 'Preview'}
+            </span>
+          )}
         </>
       ) : (
         <>

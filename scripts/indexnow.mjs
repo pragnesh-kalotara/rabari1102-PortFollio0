@@ -8,7 +8,7 @@
 // meaningful content updates are submitted, never the whole site on every build. Run it by hand
 // (or from CI) after the production deploy has finished, never from the browser.
 //
-// The key is public by design: it must be served at https://thepragnesh.in/<key>.txt.
+// The key is public by design: it must be served at https://www.thepragnesh.in/<key>.txt.
 import { readFileSync, readdirSync, writeFileSync, existsSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'

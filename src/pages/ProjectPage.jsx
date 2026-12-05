@@ -6,7 +6,7 @@ import ProjectCover from '../components/ProjectCover'
 import Reveal from '../components/ui/Reveal'
 import Kinetic from '../components/fx/Kinetic'
 import NotFound from './NotFound'
-import { getProject, projects, relatedProjects } from '../data/projects'
+import { getProject, groupOf, kindLabelOf, projects, relatedProjects } from '../data/projects'
 import { landingPath, landingsForProject } from '../data/landing-links'
 
 const platformLabel = { site: 'Website', web: 'Web app', desktop: 'Desktop app', phone: 'Mobile app', combo: 'Web + Android app' }
@@ -102,7 +102,7 @@ function ProjectView({ project }) {
 
         <header className="pp-head">
           <p className="pp-kind mono in" style={{ '--d': '40ms' }}>
-            <span className="pp-swatch" /> {project.kindLabel || (isFreelance ? 'Client project · built solo' : 'Built inside a team · as engineer / lead')}
+            <span className="pp-swatch" /> {kindLabelOf(project)}
           </p>
           <Kinetic as="h1" mode="css" className="pp-title" text={project.title} />
           <p className="pp-tagline in" style={{ '--d': '300ms' }}>
@@ -123,6 +123,7 @@ function ProjectView({ project }) {
               Open the live product <ExternalLink size={16} />
             </a>
           )}
+          {project.offlineUrl && <p className="pp-offline mono">The public site is offline for the moment. Ask me for a walkthrough on a call.</p>}
         </header>
 
         <div ref={coverRef} className="pp-cover in" style={{ '--d': '420ms' }}>
@@ -163,7 +164,7 @@ function ProjectView({ project }) {
                 <Reveal as="li" key={p.id} delay={i * 0.06}>
                   <Link to={`/work/${p.id}`} className="related" style={{ '--c': p.accent }} data-spot>
                     <span className="mono">
-                      {p.kind === 'freelance' ? 'Solo project' : 'Team project'} · {p.year}
+                      {{ client: 'Client project', own: 'Own product', team: 'Team project' }[groupOf(p)]} · {p.year}
                     </span>
                     <strong>{p.title}</strong>
                     <span className="related-tag">{p.tagline}</span>

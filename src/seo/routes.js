@@ -10,7 +10,10 @@ import { allFaqs } from '../data/faq.js'
 import { getLanding, landingPath, landings } from '../data/landing.js'
 import { getPost, publishedPosts } from '../data/posts.js'
 
-export const SITE = 'https://thepragnesh.in'
+// The canonical host is www: production answers on https://www.thepragnesh.in and sends the bare
+// domain there with a permanent (308) redirect, so every canonical, og:url, sitemap entry and
+// structured-data @id must use www. Changing this means changing that redirect too.
+export const SITE = 'https://www.thepragnesh.in'
 export const OG_IMAGE = `${SITE}/og.jpg`
 export const NAME = profile.name
 export const PERSON_ID = `${SITE}/#pragnesh`
@@ -33,9 +36,8 @@ const pages = {
     updated: SEO_RELEASE,
   },
   '/work': {
-    title: `Portfolio: ${projects.length} shipped software projects | ${NAME}`,
-    description:
-      'Case studies from 26 projects: school and hospital software, fleet tracking, restaurant POS, marketplaces, pharmacy billing, bank automation and IoT.',
+    title: `Portfolio: ${projects.length} software projects & case studies | ${NAME}`,
+    description: `Case studies from ${projects.length} projects: school and hospital software, fleet tracking, restaurant POS, marketplaces, pharmacy billing, bank automation and IoT.`,
     type: 'CollectionPage',
     crumb: 'Work',
     priority: '0.9',
@@ -262,7 +264,14 @@ export function jsonLd(meta) {
       'PostgreSQL',
       'Three.js',
     ],
-    ...(profile.photo ? { image: abs(profile.photo) } : {}),
+    hasOccupation: {
+      '@type': 'Occupation',
+      name: 'Full-stack software developer',
+      occupationLocation: { '@type': 'City', name: 'Ahmedabad' },
+      skills: 'Node.js, NestJS, React, Next.js, Kotlin, Electron, PostgreSQL, REST APIs, real-time systems',
+    },
+    // A real photo if one is set, otherwise the cut-out portrait used in the home page scenes.
+    ...(profile.photo || profile.cutout ? { image: abs(profile.photo || profile.cutout) } : {}),
   }
 
   const website = {
@@ -359,6 +368,18 @@ export function jsonLd(meta) {
       dateCreated: p.year,
       keywords: Object.values(p.stack).flat().join(', '),
       ...(p.liveUrl ? { sameAs: p.liveUrl } : {}),
+      ...(p.image
+        ? {
+            image: {
+              '@type': 'ImageObject',
+              url: abs(p.image),
+              width: 1280,
+              height: 800,
+              caption:
+                p.imageKind === 'illustration' ? `${p.title}: interface preview drawn from the project's features, not a screenshot` : `${p.title} screenshot`,
+            },
+          }
+        : {}),
       // Client work is credited to me alone; team work names me as a contributor.
       [p.kind === 'freelance' ? 'creator' : 'contributor']: { '@id': PERSON_ID },
       mainEntityOfPage: { '@id': page['@id'] },

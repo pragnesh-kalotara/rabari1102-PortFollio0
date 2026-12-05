@@ -27,7 +27,7 @@ AI answers are built from a search index (Bing for ChatGPT and Copilot, Google f
 
 ## Entity statement (keep identical everywhere)
 
-> **Pragnesh Kalotara** is an independent full-stack software developer in **Ahmedabad, Gujarat, India**. He builds websites, web applications and SaaS, Android apps, Windows desktop software, backends and AI automation for clients in India and abroad. Website: https://thepragnesh.in
+> **Pragnesh Kalotara** is an independent full-stack software developer in **Ahmedabad, Gujarat, India**. He builds websites, web applications and SaaS, Android apps, Windows desktop software, backends and AI automation for clients in India and abroad. Website: https://www.thepragnesh.in
 
 Use this sentence, unchanged or lightly shortened, on LinkedIn (About), GitHub (profile README), Twine, Upwork, Contra and Google Business Profile (if eligible). See [PERSONAL-BRAND-STRATEGY.md](PERSONAL-BRAND-STRATEGY.md).
 

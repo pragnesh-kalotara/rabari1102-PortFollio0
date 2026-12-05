@@ -26,19 +26,19 @@ The branch `claude/kind-wright-ow2qlk` is **not deployed**. Deploying to product
 
 - [ ] Run a raw-HTML check without JavaScript:
   ```bash
-  curl -s https://thepragnesh.in/ | grep -o '<title>[^<]*'
+  curl -s https://www.thepragnesh.in/ | grep -o '<title>[^<]*'
   ```
   It should print `Freelance Developer in Ahmedabad, Gujarat | Pragnesh Kalotara`.
 - [ ] Check that these URLs return 200 and show content:
-  - `https://thepragnesh.in/services/saas-development`
+  - `https://www.thepragnesh.in/services/saas-development`
   - `/pricing`
   - `/faq`
   - `/hire/freelance-developer-ahmedabad`
-- [ ] Check that `https://thepragnesh.in/does-not-exist` returns **404**.
-- [ ] Check that `https://thepragnesh.in/sitemap.xml` lists 40 URLs.
-- [ ] Check that `https://thepragnesh.in/robots.txt` has `Allow: /` and the Sitemap line.
-- [ ] Check that `https://thepragnesh.in/87bd93ecde097dc3da81501612bc9aa3.txt` returns the key.
-- [ ] Check that `https://thepragnesh.in/llms.txt` loads.
+- [ ] Check that `https://www.thepragnesh.in/does-not-exist` returns **404**.
+- [ ] Check that `https://www.thepragnesh.in/sitemap.xml` lists 50 URLs (all on `https://www.thepragnesh.in`).
+- [ ] Check that `https://www.thepragnesh.in/robots.txt` has `Allow: /` and the Sitemap line.
+- [ ] Check that `https://www.thepragnesh.in/87bd93ecde097dc3da81501612bc9aa3.txt` returns the key.
+- [ ] Check that `https://www.thepragnesh.in/llms.txt` loads.
 - [ ] Run the Rich Results Test on `/`, `/services/saas-development` and `/work/tripkoz`: no errors.
 - [ ] Run PageSpeed Insights (mobile) on `/` and record it in PERFORMANCE-REPORT.
 - [ ] Search Console: submit the sitemap and request indexing for the key pages (see GOOGLE-SEARCH-CONSOLE-SETUP).
