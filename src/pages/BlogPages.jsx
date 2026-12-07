@@ -19,7 +19,7 @@ export function BlogIndex() {
         crumbs={[{ to: '/', label: 'Home' }, { label: 'Blog' }]}
         label="Blog"
         title={'Notes from *building*\nreal software.'}
-        intro="What software costs, how to hire a developer, and what I learned building school, hospital, pharmacy and fleet software."
+        intro="How to hire a developer, and what I learned building school, hospital, pharmacy and fleet software."
       />
       <section className="section">
         <div className="container">

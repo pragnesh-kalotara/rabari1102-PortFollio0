@@ -1,4 +1,4 @@
-// Prices are starting points in INR. Change them here and the whole site follows.
+// The services offered. Prices are not published: every project is quoted after a free call.
 // problem      the situation the client is in, in their words
 // blurb        what gets built
 // deliverables what they actually receive
@@ -18,7 +18,6 @@ export const services = [
     audience: 'Schools, clinics, operators and founders launching a SaaS product',
     blurb: 'Dashboards, portals, booking systems, CRMs, multi-tenant SaaS with subscriptions and payments.',
     stack: ['React', 'Next.js', 'NestJS', 'PostgreSQL', 'Razorpay / Stripe'],
-    from: 60000,
     weeks: '4–8',
     examples: ['tripkoz', 'vidyalay', 'aarav-hospital'],
   },
@@ -35,7 +34,6 @@ export const services = [
     audience: 'Businesses with customers, parents or staff on the move',
     blurb: 'Native Android apps with Kotlin & Compose, and the API behind them. iOS is planned with you, project by project.',
     stack: ['Kotlin', 'Jetpack Compose', 'Firebase / FCM', 'Google Maps', 'Kotlin Multiplatform'],
-    from: 80000,
     weeks: '6–10',
     examples: ['tripkoz', 'vidyalay'],
   },
@@ -47,7 +45,6 @@ export const services = [
     audience: 'Shops, pharmacies, clinics and offices',
     blurb: 'Windows apps for shops, clinics and offices: billing, stock, automation. Works offline, installs in a click.',
     stack: ['Electron', 'Java', 'SQLite / PostgreSQL', 'Auto-update'],
-    from: 50000,
     weeks: '4–8',
     examples: ['pharmadesk', 'genzkrp'],
   },
@@ -64,7 +61,6 @@ export const services = [
     audience: 'Companies that win customers through their website',
     blurb: 'Fast, good-looking sites that rank on Google: from a 5-page company site to 3D product showcases.',
     stack: ['Next.js', 'Three.js', 'GSAP', 'SEO', 'CMS'],
-    from: 15000,
     weeks: '1–3',
     examples: ['allmarc'],
   },
@@ -82,7 +78,6 @@ export const services = [
     audience: 'Teams that need a backend built, or an existing one audited and rescued',
     blurb: 'The engine behind your app: APIs, auth, roles, queues, real-time, third-party integrations.',
     stack: ['Node.js', 'NestJS', 'Redis', 'BullMQ', 'Socket.io / MQTT'],
-    from: 40000,
     weeks: '3–6',
     examples: ['besecure', 'qfact', 'telep-eco'],
   },
@@ -99,30 +94,10 @@ export const services = [
     audience: 'Operations teams with repetitive, rule-based work',
     blurb: 'Chatbots on your own data, document reading, smart search, and scripts that kill repetitive work.',
     stack: ['OpenAI', 'Gemini', 'Claude', 'OCR', 'Python / Node'],
-    from: 25000,
     weeks: '1–4',
     examples: ['genzkrp', 'experiments'],
   },
 ]
-
-// The "why is it cheaper" receipt. Agency lines are illustrative of a typical mid-size agency quote.
-export const receipt = {
-  agency: [
-    { item: 'Office rent & electricity', amount: 45000 },
-    { item: 'Sales team & commissions', amount: 40000 },
-    { item: 'Project manager', amount: 55000 },
-    { item: 'Account manager', amount: 30000 },
-    { item: 'Junior developers (learning on your project)', amount: 100000 },
-    { item: 'Senior review', amount: 50000 },
-    { item: 'Agency margin', amount: 60000 },
-  ],
-  mine: [
-    { item: 'Home studio (no rent)', amount: 0 },
-    { item: 'You talk to the developer directly', amount: 0 },
-    { item: 'AI pair-programmer for boilerplate & tests', amount: 6000 },
-    { item: 'Senior developer, start to finish', amount: 150000 },
-  ],
-}
 
 export const aiHonesty = {
   does: [
@@ -139,33 +114,6 @@ export const aiHonesty = {
   ],
 }
 
-// Estimator. Numbers are deliberately rough; the real quote comes after a call.
-export const estimator = {
-  types: [
-    { id: 'website', label: 'Website', base: 15000, weeks: 1.5 },
-    { id: 'web', label: 'Web app / SaaS', base: 60000, weeks: 5 },
-    { id: 'mobile', label: 'Mobile app', base: 80000, weeks: 7 },
-    { id: 'desktop', label: 'Desktop software', base: 50000, weeks: 5 },
-    { id: 'backend', label: 'API / backend', base: 40000, weeks: 4 },
-  ],
-  sizes: [
-    { id: 's', label: 'Small', hint: '3–5 screens', mult: 1 },
-    { id: 'm', label: 'Medium', hint: '6–15 screens', mult: 1.8 },
-    { id: 'l', label: 'Large', hint: '15+ screens', mult: 3 },
-  ],
-  extras: [
-    { id: 'auth', label: 'Login & user roles', cost: 8000, weeks: 0.5 },
-    { id: 'payments', label: 'Online payments', cost: 12000, weeks: 0.5 },
-    { id: 'admin', label: 'Admin dashboard', cost: 20000, weeks: 1.5 },
-    { id: 'realtime', label: 'Live tracking / chat', cost: 18000, weeks: 1 },
-    { id: 'ai', label: 'AI feature', cost: 20000, weeks: 1 },
-    { id: 'both', label: 'Android + iOS', cost: 35000, weeks: 2, only: 'mobile' },
-    { id: 'multi', label: 'Multi-language', cost: 8000, weeks: 0.5 },
-  ],
-  // A typical agency multiplier on the same scope.
-  agencyMultiplier: 2.3,
-}
-
 export const process = [
   {
     step: 'Free call',
@@ -175,7 +123,7 @@ export const process = [
   {
     step: 'Fixed quote',
     time: 'Within 48 hours',
-    text: 'A written scope with screens, features, price and dates. No hourly meter running in the background.',
+    text: 'A written scope with screens, features and dates, agreed before any work starts.',
   },
   {
     step: 'Weekly demos',
@@ -206,8 +154,8 @@ export const faqs = [
     a: 'Do not take my word for it. Check my LinkedIn and GitHub, get on a free video call, and ask to see a product I have shipped. Then start small: you never pay 100% upfront, and the code sits in your own GitHub from day one, so you can walk away at any milestone with everything you have paid for.',
   },
   {
-    q: 'If it is cheaper, is it lower quality?',
-    a: 'No. The price is lower because there is no office, no sales team and no layers of managers, not because corners are cut. You get a developer who has led teams and built enterprise systems, writing and reviewing every line.',
+    q: 'Who actually writes the code?',
+    a: 'I do. There is no office, no sales team and no layers of managers. You get a developer who has led teams and built enterprise systems, writing and reviewing every line.',
   },
   {
     q: 'Does AI write my app?',

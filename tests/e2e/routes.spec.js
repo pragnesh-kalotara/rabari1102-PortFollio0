@@ -68,9 +68,8 @@ test('robots.txt and the sitemap list the real pages', async ({ request }) => {
 })
 
 test('old one-page links still land on the right section', async ({ page }) => {
-  await page.goto('/#estimate')
-  await expect(page).toHaveURL(/\/services#estimate$/)
-  await expect(page.locator('#estimate')).toBeInViewport()
+  await page.goto('/#pricing')
+  await expect(page).toHaveURL(/\/services$/)
 
   await page.goto('/#faq')
   await expect(page).toHaveURL(/\/services#faq$/)

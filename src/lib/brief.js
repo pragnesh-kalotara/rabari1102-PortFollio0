@@ -1,5 +1,5 @@
-// Carries a draft from the estimator (on /services) to the contact form (on /contact or the
-// home page). The estimator stores it, the form picks it up once when it mounts or is on screen.
+// Carries a draft from a service page to the contact form (on /contact or the home page).
+// The service page stores it, the form picks it up once when it mounts or is on screen.
 let pending = null
 const listeners = new Set()
 

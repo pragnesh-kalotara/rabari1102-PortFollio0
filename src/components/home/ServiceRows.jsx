@@ -1,12 +1,11 @@
 import { Link } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
 import SectionHead from '../ui/SectionHead'
-import { inr } from '../ui/CountUp'
 import { services } from '../../data/services'
 
 const pad = (n) => String(n).padStart(2, '0')
 
-// What I build, as a price list: one ruled row per service. The row inverts under the pointer.
+// What I build, as a list: one ruled row per service. The row inverts under the pointer.
 export default function ServiceRows({ num }) {
   return (
     <section className="section srows" id="services">
@@ -15,7 +14,7 @@ export default function ServiceRows({ num }) {
           num={num}
           label="Services"
           title={'One engineer,\nthe *whole* product.'}
-          intro="Pick the row that sounds like your situation. Every price is a starting point; the fixed quote comes in writing after one call."
+          intro="Pick the row that sounds like your situation. Every project gets a fixed written quote after one call."
         />
 
         <ul className="srow-list">
@@ -26,7 +25,6 @@ export default function ServiceRows({ num }) {
                 <span className="srow-title">{s.title}</span>
                 <span className="srow-problem">{s.problem}</span>
                 <span className="srow-price mono">
-                  from <b>{inr(s.from)}</b>
                   <span>{s.weeks} weeks</span>
                 </span>
                 <ArrowUpRight className="srow-arrow" size={30} strokeWidth={1.2} aria-hidden="true" />
@@ -36,8 +34,8 @@ export default function ServiceRows({ num }) {
         </ul>
 
         <p className="section-cta">
-          <Link to="/services#estimate" className="btn btn-ghost">
-            Get a rough price in a minute
+          <Link to="/contact" className="btn btn-ghost">
+            Ask for a quote
           </Link>
           <Link to="/services" className="tlink">
             Everything each service includes

@@ -47,9 +47,9 @@ const pages = {
     updated: PROJECTS_UPDATED,
   },
   '/services': {
-    title: `Software development services & prices | ${NAME}`,
+    title: `Software development services | ${NAME}`,
     description:
-      'What I build and what it costs: web apps and SaaS, Android apps, Windows desktop software, websites, APIs and automation. Starting prices and a rough estimate.',
+      'What I build: web apps and SaaS, Android apps, Windows desktop software, websites, APIs and automation, with a fixed written quote after a free call.',
     type: 'CollectionPage',
     crumb: 'Services',
     priority: '0.9',
@@ -66,16 +66,6 @@ const pages = {
     changefreq: 'monthly',
     updated: SEO_RELEASE,
   },
-  '/pricing': {
-    title: `Website & app development cost in India | ${NAME}`,
-    description:
-      'Starting prices for websites, web apps, mobile apps, desktop software and APIs, how payment works, and a free estimator that gives a rough figure in a minute.',
-    type: 'WebPage',
-    crumb: 'Pricing',
-    priority: '0.9',
-    changefreq: 'monthly',
-    updated: PROJECTS_UPDATED,
-  },
   '/faq': {
     title: `FAQ: hiring a freelance developer | ${NAME}`,
     description:
@@ -87,7 +77,7 @@ const pages = {
     updated: PROJECTS_UPDATED,
   },
   '/about': {
-    title: `About ${NAME}: full-stack developer in Ahmedabad`,
+    title: `About ${NAME}: software engineer in Ahmedabad`,
     description:
       `Who I am and how I work: ${profile.yearsExperience} years building production software, team lead since 2025, backend at the core. My experience, my toolbox and how AI fits into my work.`,
     type: 'ProfilePage',
@@ -320,7 +310,7 @@ export function jsonLd(meta) {
     delete page.about
   }
 
-  if (meta.path === '/services' || meta.path === '/pricing') {
+  if (meta.path === '/services') {
     graph.push({
       '@type': 'OfferCatalog',
       '@id': `${url}#offers`,
@@ -328,7 +318,6 @@ export function jsonLd(meta) {
       itemListElement: services.map((s) => ({
         '@type': 'Offer',
         itemOffered: { '@type': 'Service', name: s.title, description: s.blurb, provider: { '@id': PERSON_ID } },
-        priceSpecification: { '@type': 'PriceSpecification', minPrice: s.from, priceCurrency: 'INR' },
       })),
     })
   }
@@ -344,9 +333,6 @@ export function jsonLd(meta) {
       url,
       provider: { '@id': PERSON_ID },
       areaServed,
-      ...(l.priceFrom
-        ? { offers: { '@type': 'Offer', priceSpecification: { '@type': 'PriceSpecification', minPrice: l.priceFrom, priceCurrency: 'INR' } } }
-        : {}),
       mainEntityOfPage: { '@id': page['@id'] },
     })
     if (l.faqs?.length) {

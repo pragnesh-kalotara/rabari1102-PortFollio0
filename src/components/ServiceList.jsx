@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom'
 import { ArrowUpRight, Check, AppWindow, Globe, LayoutDashboard, Server, Smartphone, Sparkles } from 'lucide-react'
 import Reveal from './ui/Reveal'
-import { inr } from './ui/CountUp'
 import { services } from '../data/services'
 import { getProject } from '../data/projects'
 import { serviceLanding } from '../data/landing-links'
@@ -61,10 +60,6 @@ export default function ServiceList() {
               </div>
             </div>
             <div className="service-meta">
-              <p className="service-price">
-                <span className="mono">from</span>
-                <strong>{inr(s.from)}</strong>
-              </p>
               <span className="mono service-weeks">{s.weeks} weeks</span>
               <div className="service-examples">
                 <span className="mono">Proof</span>

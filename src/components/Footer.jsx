@@ -31,8 +31,6 @@ const cols = [
     links: [
       { to: '/work', label: 'Work' },
       { to: '/services', label: 'Services' },
-      { to: '/pricing', label: 'Pricing' },
-      { to: '/pricing#estimate', label: 'Estimate' },
       { to: '/about', label: 'About' },
       { to: '/contact', label: 'Contact' },
     ],

@@ -5,7 +5,7 @@ import { projects } from '../../src/data/projects.js'
 import { landings } from '../../src/data/landing.js'
 import { publishedPosts } from '../../src/data/posts.js'
 
-const STATIC = ['/', '/work', '/services', '/solutions', '/pricing', '/faq', '/about', '/contact', '/privacy']
+const STATIC = ['/', '/work', '/services', '/solutions', '/faq', '/about', '/contact', '/privacy']
 
 test('there is a URL for every page, landing page and project', () => {
   const paths = allPaths()

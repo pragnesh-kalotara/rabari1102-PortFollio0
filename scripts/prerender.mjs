@@ -40,7 +40,6 @@ const manifest = JSON.parse(await readFile(resolve(dist, '.vite/manifest.json'),
 const pageSource = [
   [/^\/(services|solutions|hire)\/[^/]+$/, 'src/pages/LandingPage.jsx'],
   [/^\/solutions$/, 'src/pages/SolutionsPage.jsx'],
-  [/^\/pricing$/, 'src/pages/PricingPage.jsx'],
   [/^\/faq$/, 'src/pages/FaqPage.jsx'],
   [/^\/privacy$/, 'src/pages/PrivacyPage.jsx'],
   [/^\/blog(\/[^/]+)?$/, 'src/pages/BlogPages.jsx'],

@@ -1,4 +1,4 @@
-// Small building blocks shared by the landing, pricing, FAQ and blog pages. They reuse the
+// Small building blocks shared by the landing, FAQ and blog pages. They reuse the
 // site's existing classes (group-label, related, next, chips, tick) so new pages look like
 // they were always part of the edition.
 import { Link } from 'react-router-dom'

@@ -4,6 +4,9 @@
     "framework": "vite",
     "cleanUrls": true,
     "trailingSlash": false,
+    "redirects": [
+        { "source": "/pricing", "destination": "/services", "permanent": true }
+    ],
     "headers": [
         {
             "source": "/assets/(.*)",

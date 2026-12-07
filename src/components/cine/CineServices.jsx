@@ -7,12 +7,10 @@ import { useRevealed } from '../../lib/cine'
 // Scene six, what I build: an expanding deck, not a grid of cards. Six tall panels stand side by
 // side; one is open at a time and shows its own small machine (dashboards stack up, a phone
 // turns, a till prints, browser windows float round a cube, requests travel through an API, a
-// network lights up), the client's problem, what they get, the stack and the price. A light runs
+// network lights up), the client's problem, what they get, the stack and the timeline. A light runs
 // round the open panel's edge, a spotlight follows the pointer, and the deck moves on by itself
 // every few seconds until someone points at it. Pointing at, clicking or tabbing to a panel opens
 // it. Below 1100px the deck becomes an accordion and stops advancing on its own.
-const inr = (n) => `₹${n.toLocaleString('en-IN')}`
-
 const Bars = ({ n = 7 }) => (
   <span className="v-bars">
     {Array.from({ length: n }, (_, i) => (
@@ -220,7 +218,7 @@ export default function CineServices() {
                     ))}
                   </ul>
                   <p className="cs-meta">
-                    From <b>{inr(s.from)}</b> · {s.weeks} weeks
+                    Typically <b>{s.weeks} weeks</b>
                   </p>
                 </div>
                 <div className="cs-panel__copy">
@@ -244,7 +242,7 @@ export default function CineServices() {
 
       <div className="cs-foot">
         <Link to="/services" className="cine-btn">
-          Services, prices and process <ArrowUpRight size={18} aria-hidden="true" />
+          Services and process <ArrowUpRight size={18} aria-hidden="true" />
         </Link>
       </div>
     </section>

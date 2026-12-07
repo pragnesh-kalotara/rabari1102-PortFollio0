@@ -103,7 +103,6 @@ ${posts
 // ── llms.txt / llms-full.txt ──────────────────────────────────────────────
 // A plain-text summary of public facts with canonical links. It is an optional, informal
 // convention; search engines rank the HTML pages, not this file.
-const inr = (n) => `₹${n.toLocaleString('en-IN')}`
 const link = (path) => `[${metaFor(path).title.split(' | ')[0]}](${abs(path)})`
 const stats = portfolioStats()
 const glance = `${stats.entries} portfolio entries: ${stats.client} solo client projects (one entry groups six small business websites), ${stats.team} team contributions from employed roles, and ${stats.personal} of my own: two products (BazaarTop, deployment paused; Velocity, pre-launch) and one entry grouping six personal experiments`
@@ -127,11 +126,11 @@ const summary = `# ${profile.name}
 ${isAvailable() ? `- Availability: ${profile.availability} (stated until ${profile.availableUntil}).\n` : ''}- Facts last updated: ${updatedOn}
 
 ## Main pages
-${['/', '/about', '/services', '/pricing', '/work', '/faq', '/contact'].map((p) => `- ${link(p)}`).join('\n')}
+${['/', '/about', '/services', '/work', '/faq', '/contact'].map((p) => `- ${link(p)}`).join('\n')}
 
 ## Services
 ${landingsIn('services')
-  .map((l) => `- ${link(landingPath(l))}${l.priceFrom ? `: from ${inr(l.priceFrom)}` : ''}`)
+  .map((l) => `- ${link(landingPath(l))}`)
   .join('\n')}
 
 ## Industry solutions
@@ -161,8 +160,8 @@ const full = `${summary}
 
 # Details
 
-## Starting prices (INR, small first version)
-${services.map((s) => `- ${s.title}: from ${inr(s.from)}, typically ${s.weeks} weeks. ${s.blurb}`).join('\n')}
+## Services (every project gets a fixed written quote after a free call)
+${services.map((s) => `- ${s.title}: typically ${s.weeks} weeks. ${s.blurb}`).join('\n')}
 
 ${landings
   .map(

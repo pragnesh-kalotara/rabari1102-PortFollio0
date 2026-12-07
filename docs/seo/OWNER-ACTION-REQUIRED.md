@@ -46,7 +46,7 @@ Use exactly the same name, city and role everywhere. That consistency is what se
 | Profile | Action | Link to |
 | --- | --- | --- |
 | LinkedIn | Headline and About from the bios below. Website field: `https://www.thepragnesh.in`. Add the TripKoz, PharmaDesk and Vidyalay case studies under Featured. | www |
-| GitHub (rabari1102) | Profile README with the short bio and the site link. Pin repositories you are allowed to show. | www |
+| GitHub (pragnesh-kalotara) | Profile README with the short bio and the site link. Pin repositories you are allowed to show. | www |
 | Upwork / Contra / Twine (optional) | Only if you will answer leads there. An empty profile does more harm than good. | www |
 | Clutch / GoodFirms | Only once you have at least two clients willing to give a verified review. Don't write reviews yourself. | www |
 

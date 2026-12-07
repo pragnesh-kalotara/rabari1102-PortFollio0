@@ -37,8 +37,7 @@ export default function FaqPage() {
       <section className="section">
         <div className="container">
           <p className="fineprint">
-            Not answered here? <Link to="/contact">Ask me directly</Link>, or read the <Link to="/pricing">pricing</Link> and{' '}
-            <Link to="/services">services</Link> pages.
+            Not answered here? <Link to="/contact">Ask me directly</Link>, or read the <Link to="/services">services</Link> page.
           </p>
         </div>
       </section>

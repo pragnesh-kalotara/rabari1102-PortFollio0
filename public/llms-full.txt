@@ -6,38 +6,42 @@
 - Hire directly: free 30-minute call, fixed written quote within 48 hours, payment 30% / 40% / 30% by milestone, code in the client's GitHub from day one.
 - Languages: English, Hindi and Gujarati. Invoices in INR, USD or EUR.
 - Contact: pkb110201@gmail.com · +91 74360 61528 (phone and WhatsApp) · https://www.thepragnesh.in/contact
-- Profiles: https://www.linkedin.com/in/pragnesh-kalotara/ · https://github.com/rabari1102
+- Profiles: https://www.linkedin.com/in/pragnesh-kalotara/ · https://github.com/pragnesh-kalotara
 - Employment (separate from the freelance work): Team Lead & Senior Full-Stack Developer at Pelicans Technologies since 1 Oct 2026. Earlier roles and dates: https://www.thepragnesh.in/about
 - Availability: Taking 2 new projects for December (stated until 2026-12-31).
 - Facts last updated: 2026-12-07
 
 ## Main pages
 - [Freelance Developer in Ahmedabad, Gujarat](https://www.thepragnesh.in/)
-- [About Pragnesh Kalotara: full-stack developer in Ahmedabad](https://www.thepragnesh.in/about)
-- [Software development services & prices](https://www.thepragnesh.in/services)
-- [Website & app development cost in India](https://www.thepragnesh.in/pricing)
+- [About Pragnesh Kalotara: software engineer in Ahmedabad](https://www.thepragnesh.in/about)
+- [Software development services](https://www.thepragnesh.in/services)
 - [Portfolio: 26 software case studies](https://www.thepragnesh.in/work)
 - [FAQ: hiring a freelance developer](https://www.thepragnesh.in/faq)
 - [Contact: discuss your project](https://www.thepragnesh.in/contact)
 
 ## Services
-- [Website Developer in Ahmedabad: Fast, SEO-Ready Sites](https://www.thepragnesh.in/services/website-development): from ₹15,000
+- [Website Developer in Ahmedabad](https://www.thepragnesh.in/services/website-development)
 - [3D Website Developer: Interactive Three.js Product Sites](https://www.thepragnesh.in/services/3d-website-development)
-- [Freelance React & Next.js Developer: Frontend Development](https://www.thepragnesh.in/services/frontend-development)
-- [Web Application Developer: Dashboards, Portals & CRMs](https://www.thepragnesh.in/services/web-application-development): from ₹60,000
-- [SaaS Developer India: Build Your SaaS Product or MVP](https://www.thepragnesh.in/services/saas-development): from ₹60,000
-- [Freelance Mobile App Developer: Android Apps and Their API](https://www.thepragnesh.in/services/mobile-app-development): from ₹80,000
-- [Freelance Android App Developer: Kotlin & Jetpack Compose](https://www.thepragnesh.in/services/android-app-development): from ₹80,000
-- [Desktop Software Developer: Windows Billing & Offline Apps](https://www.thepragnesh.in/services/desktop-software-development): from ₹50,000
-- [Custom Software Developer in Ahmedabad for Small Business](https://www.thepragnesh.in/services/custom-software-development): from ₹50,000
-- [Backend & API Developer: Node.js, NestJS, Integrations](https://www.thepragnesh.in/services/api-development): from ₹40,000
-- [AI Automation Developer: Chatbots, RAG & Workflow Tools](https://www.thepragnesh.in/services/ai-development): from ₹25,000
+- [Freelance React Developer for Hire](https://www.thepragnesh.in/services/frontend-development)
+- [Web Application Developer: Dashboards, Portals & CRMs](https://www.thepragnesh.in/services/web-application-development)
+- [Hire a SaaS Developer from India: MVP & SaaS Outsourcing](https://www.thepragnesh.in/services/saas-development)
+- [Freelance Mobile App Developer for Hire, Remote from India](https://www.thepragnesh.in/services/mobile-app-development)
+- [Freelance Android Developer for Hire, Remote from India](https://www.thepragnesh.in/services/android-app-development)
+- [Desktop Software Developer: Windows Billing & Offline Apps](https://www.thepragnesh.in/services/desktop-software-development)
+- [Custom Software Developer in Ahmedabad for Small Business](https://www.thepragnesh.in/services/custom-software-development)
+- [Backend Developer & Node.js Developer for Hire, Remote India](https://www.thepragnesh.in/services/api-development)
+- [AI Automation Developer: Chatbots, RAG & Workflow Tools](https://www.thepragnesh.in/services/ai-development)
+- [E-commerce Website Developer](https://www.thepragnesh.in/services/ecommerce-website-development)
+- [Online Appointment Booking System Developer](https://www.thepragnesh.in/services/appointment-booking-system-development)
+- [Multilingual Website Developer](https://www.thepragnesh.in/services/multilingual-website-development)
 
 ## Industry solutions
 - [Hospital Management Software Developer](https://www.thepragnesh.in/solutions/hospital-management-software)
 - [Pharmacy Billing Software Developer](https://www.thepragnesh.in/solutions/pharmacy-management-software)
 - [School Management Software Developer](https://www.thepragnesh.in/solutions/school-management-software)
 - [School Bus Tracking App Developer](https://www.thepragnesh.in/solutions/school-bus-tracking-software)
+- [Restaurant POS Software Developer](https://www.thepragnesh.in/solutions/restaurant-pos-software)
+- [Real Estate Website Developer](https://www.thepragnesh.in/solutions/real-estate-website-development)
 
 ## Hiring
 - [Freelance Developer in Ahmedabad & Gujarat](https://www.thepragnesh.in/hire/freelance-developer-ahmedabad)
@@ -83,16 +87,16 @@
 
 # Details
 
-## Starting prices (INR, small first version)
-- Web apps & SaaS: from ₹60,000, typically 4–8 weeks. Dashboards, portals, booking systems, CRMs, multi-tenant SaaS with subscriptions and payments.
-- Mobile apps: from ₹80,000, typically 6–10 weeks. Native Android apps with Kotlin & Compose, and the API behind them. iOS is planned with you, project by project.
-- Desktop software: from ₹50,000, typically 4–8 weeks. Windows apps for shops, clinics and offices: billing, stock, automation. Works offline, installs in a click.
-- Business websites: from ₹15,000, typically 1–3 weeks. Fast, good-looking sites that rank on Google: from a 5-page company site to 3D product showcases.
-- APIs & backend: from ₹40,000, typically 3–6 weeks. The engine behind your app: APIs, auth, roles, queues, real-time, third-party integrations.
-- AI features & automation: from ₹25,000, typically 1–4 weeks. Chatbots on your own data, document reading, smart search, and scripts that kill repetitive work.
+## Services (every project gets a fixed written quote after a free call)
+- Web apps & SaaS: typically 4–8 weeks. Dashboards, portals, booking systems, CRMs, multi-tenant SaaS with subscriptions and payments.
+- Mobile apps: typically 6–10 weeks. Native Android apps with Kotlin & Compose, and the API behind them. iOS is planned with you, project by project.
+- Desktop software: typically 4–8 weeks. Windows apps for shops, clinics and offices: billing, stock, automation. Works offline, installs in a click.
+- Business websites: typically 1–3 weeks. Fast, good-looking sites that rank on Google: from a 5-page company site to 3D product showcases.
+- APIs & backend: typically 3–6 weeks. The engine behind your app: APIs, auth, roles, queues, real-time, third-party integrations.
+- AI features & automation: typically 1–4 weeks. Chatbots on your own data, document reading, smart search, and scripts that kill repetitive work.
 
 ## Website development (https://www.thepragnesh.in/services/website-development)
-Pragnesh Kalotara builds business websites as an independent developer in Ahmedabad, Gujarat. A small company site starts at ₹15,000 and usually takes one to three weeks. Recent examples are a hotel and resort website, a stone supplier catalogue and a 237-page 3D industrial site.
+Pragnesh Kalotara is a website developer in Ahmedabad, Gujarat, who builds business websites by hand as an independent web developer. A small company site usually takes one to three weeks. Recent examples are a hotel and resort website, a stone supplier catalogue and a 237-page 3D industrial site.
 
 My role: I plan the page structure, write the code, set up the search basics and deploy the site to your hosting account. Photos and copy come from you; anything still missing is marked as a placeholder until it arrives.
 
@@ -115,8 +119,11 @@ Not included:
 - No WordPress, Wix or Shopify builds: there are none in the portfolio, so I do not quote for them.
 - Nobody can promise a ranking. The technical groundwork can be promised, and is.
 
-Q: How much does a business website cost in Ahmedabad?
-A: With me, a small company website of about five pages starts at ₹15,000. A catalogue with many generated product pages, a booking flow or 3D product viewers costs more; you get a fixed written quote after a free call.
+Q: How is a business website priced?
+A: Every website is quoted on its scope: the number of pages, a catalogue of generated product pages, a booking flow or 3D product viewers. You get a fixed written quote within 48 hours of a free call.
+
+Q: How do I make a website for my business?
+A: Collect what you already have (logo, photos, product list, the questions customers ask) and book a free call. I turn that into a page plan and a fixed written quote, build it with a live link you can check every week, and launch it on your own domain and hosting account.
 
 Q: Will the website rank on Google?
 A: Nobody can promise a ranking. What I do promise is the technical side: real HTML on every page, unique titles and descriptions, a sitemap, fast loading on phones and structured data. Content and reviews from your customers do the rest.
@@ -133,7 +140,7 @@ Pragnesh Kalotara builds interactive 3D websites with Three.js, GSAP and Lenis. 
 My role: I bring 3D into the browser: the scene assets where the site needs them (I made all of Aurra Green's), plus loading, lighting, camera paths, interaction, fallbacks and speed. If a project needs very detailed product models, a 3D artist is named in the quote.
 
 What the client gets:
-- Three.js viewers that load only when they scroll into view
+- Three.js 3D product viewers that load only when they scroll into view
 - Scroll-linked animation with GSAP ScrollTrigger and smooth scrolling
 - The text content as real HTML underneath, so search engines and screen readers can read it
 - A fallback image for old phones and for visitors who prefer reduced motion
@@ -158,7 +165,7 @@ Q: Will it work on phones?
 A: Yes. Scenes are tested on phone widths, and anything too heavy for a low-end phone is swapped for an image or a short video.
 
 ## Frontend development (https://www.thepragnesh.in/services/frontend-development)
-Pragnesh Kalotara is a freelance full-stack developer in Ahmedabad who builds frontends in React and Next.js. Examples include a 237-page static site with Three.js equipment viewers for Allmarc Industries, a room-by-room 3D flat walkthrough for a residential tower, and the React portal of the Vidyalay school system. Frontend work is quoted after a free call.
+Pragnesh Kalotara is a React developer and Next.js developer in Ahmedabad, Gujarat, and a freelance full-stack developer who builds frontends wired to real APIs. Examples include a 237-page static site with Three.js equipment viewers for Allmarc Industries, a room-by-room 3D flat walkthrough for a residential tower, and the React portal of the Vidyalay school system. Frontend work is quoted after a free call.
 
 My role: I build the screens and the code that talks to your API, and set up the build and deployment. On BeSecure I built dashboards as part of a team I led; that case study says which parts were mine.
 
@@ -190,12 +197,12 @@ Q: Do you design the interface as well?
 A: I build from your design or a reference you like, and can lay out simple screens myself. For a brand or a complex product a designer will do better work, and I am glad to build from their files.
 
 ## Web app development (https://www.thepragnesh.in/services/web-application-development)
-Pragnesh Kalotara is a freelance full-stack developer in Ahmedabad who builds custom web applications in React, Next.js, NestJS and PostgreSQL. A first version starts at ₹60,000 and usually takes four to eight weeks. Shipped examples include school management, hospital management and fleet tracking software.
+Pragnesh Kalotara is a web application developer in Ahmedabad, Gujarat: a freelance full-stack developer who builds custom web applications in React, Next.js, NestJS and PostgreSQL. A first version usually takes four to eight weeks. Shipped examples include school management, hospital management and fleet tracking software.
 
 My role: Database design, API, screens, deployment and handover, done alone on client projects. Enterprise platforms listed here, such as BeSecure, were team work that I led, and their case studies say so.
 
 What the client gets:
-- Admin dashboard and user portal
+- Admin panel and dashboard, plus a user portal
 - Logins, roles and permissions, enforced on the server
 - Online payments and subscriptions (Razorpay or Stripe)
 - Reports and Excel / PDF exports
@@ -222,7 +229,7 @@ Q: Can you work on an existing application?
 A: Yes. I start with a short paid audit, tell you honestly what is worth keeping, then quote the rest.
 
 ## SaaS development (https://www.thepragnesh.in/services/saas-development)
-Pragnesh Kalotara builds SaaS products and MVPs as an independent developer in India. Client work includes TripKoz (school bus and fleet tracking SaaS with Razorpay subscriptions) and GenzKRP (a desktop tool licensed per user); BazaarTop, a paid marketplace, is a personal product. A first SaaS version starts at ₹60,000.
+Pragnesh Kalotara builds SaaS products and MVPs as an independent SaaS developer in Ahmedabad, Gujarat, India. Client work includes TripKoz (school bus and fleet tracking SaaS with Razorpay subscriptions) and GenzKRP (a desktop tool licensed per user); BazaarTop, a paid marketplace, is a personal product.
 
 My role: Multi-tenant design, subscriptions and billing, roles, the admin console, deployment and handover. Product strategy and selling the product stay with you.
 
@@ -250,11 +257,17 @@ A: A first version, yes. TripKoz, a multi-organisation SaaS with a web dashboard
 Q: How long does a SaaS MVP take?
 A: Most first versions take four to eight weeks. You see a live link every week, so you can cut or add features while it is still cheap to change.
 
+Q: I have no technical cofounder. Can you build my startup’s first version?
+A: Yes. Many founders hire a developer for the first version as an alternative to finding a technical cofounder straight away. As a startup app developer in Ahmedabad, I build the MVP on a fixed quote, explain every technical decision in plain words, and leave code and documentation that a future team can take over.
+
+Q: How much does a SaaS MVP cost?
+A: It depends on what the first version must do: the number of screens, user roles, billing, integrations and whether a mobile app is needed. Every MVP gets a fixed written quote within 48 hours of a free call, so the cost is agreed before any work starts.
+
 Q: Do you take equity instead of payment?
 A: I work on a fixed quote paid in milestones: 30% to start, 40% at the halfway demo and 30% on launch.
 
 ## Mobile app development (https://www.thepragnesh.in/services/mobile-app-development)
-Pragnesh Kalotara is a freelance mobile app developer in Ahmedabad. His mobile work is native Android in Kotlin and Jetpack Compose, such as the TripKoz app that switches between a driver mode and a parent mode with live GPS. An iOS build of TripKoz that shares the same Kotlin code is in progress, not released. A mobile app with its API starts at ₹80,000.
+Pragnesh Kalotara is a freelance mobile app developer in Ahmedabad, Gujarat. His mobile work is native Android in Kotlin and Jetpack Compose, such as the TripKoz app that switches between a driver mode and a parent mode with live GPS. An iOS build of TripKoz that shares the same Kotlin code is in progress, not released.
 
 My role: The app, its API and the admin panel, by one developer, with the Play Store release done in your own account.
 
@@ -279,8 +292,11 @@ Not included:
 Q: Do you build iOS apps?
 A: My mobile portfolio is native Android. An iOS build of TripKoz that shares its Kotlin code through Kotlin Multiplatform is in progress but not released yet. If you need iOS from day one, the quote says exactly how it will be built, or I suggest an iOS specialist.
 
-Q: How much does mobile app development cost in Gujarat?
-A: With me, a mobile app starts at ₹80,000 for a small first version including its API. Live tracking, payments, an admin dashboard or iOS support add to that. The estimator on the pricing page gives a rough figure in a minute.
+Q: How is a mobile app priced?
+A: Every app is quoted on its scope: the screens, live tracking, payments, an admin dashboard and whether iOS is needed. You get a fixed written quote within 48 hours of a free call.
+
+Q: How do I get an app made for my business?
+A: Start with a free call where you explain who will use the app and what they need to do. You get a written scope and a fixed quote within 48 hours, a working build to try every week, and the release under your own Play Store account. You work with one independent app developer the whole way through.
 
 Q: Can you turn my website into an app?
 A: Yes, by building an app that uses the same backend. Wrapping a website in an app shell usually gives a poor experience and is often rejected by the stores, so I do not recommend it.
@@ -289,7 +305,7 @@ Q: Who publishes the app on the Play Store?
 A: It is published under your own Google Play developer account. I handle the build, signing and listing, and you keep full ownership.
 
 ## Android app development (https://www.thepragnesh.in/services/android-app-development)
-Pragnesh Kalotara builds native Android apps in Kotlin and Jetpack Compose. His TripKoz app gives school-bus drivers a checklist, a passenger manifest and the route, and gives parents a live map, from one app that switches mode by account role. A multi-module Android app for the Vidyalay school system is in development. An Android app with its API starts at ₹80,000.
+Pragnesh Kalotara is a freelance, independent Android developer in Ahmedabad, Gujarat, who builds native Android apps in Kotlin and Jetpack Compose. His TripKoz app gives school-bus drivers a checklist, a passenger manifest and the route, and gives parents a live map, from one app that switches mode by account role. A multi-module Android app for the Vidyalay school system is in development.
 
 My role: Kotlin app architecture, Compose screens, maps and notifications, and the backend the app talks to.
 
@@ -321,7 +337,7 @@ Q: Who owns the Play Store listing?
 A: You do. The app is published under your own Google Play developer account. I handle the build, signing and listing, and you keep full ownership of the listing and the code.
 
 ## Desktop software (https://www.thepragnesh.in/services/desktop-software-development)
-Pragnesh Kalotara builds custom Windows desktop software with Electron and Java. Examples are PharmaDesk, GST billing and batch-wise stock software for medical stores, and GenzKRP, a paid bulk-automation tool for bank staff. Desktop software starts at ₹50,000 and works offline.
+Pragnesh Kalotara is a desktop software developer in Ahmedabad, Gujarat, who builds custom Windows software with Electron and Java. Examples are PharmaDesk, GST billing and batch-wise stock software for medical stores, and GenzKRP, a paid bulk-automation tool for bank staff. The software works offline.
 
 My role: The Windows app, its installer and auto-update, the local database, and the online admin console where the business needs one.
 
@@ -346,14 +362,14 @@ Not included:
 Q: Can custom software work without internet access?
 A: It can, and it is a design decision made on the first call. GenzKRP keeps its working data in a local SQLite file on the PC. PharmaDesk keeps each shop’s data in its own database on the server, so its counter needs an internet connection. Tell me whether billing must continue through an outage and the design follows from that.
 
-Q: How much does desktop software cost?
-A: A small desktop app starts at ₹50,000. Billing with GST, stock with batches and expiry, and several user roles typically land in the medium size range; the estimator gives a rough figure.
+Q: How is desktop software priced?
+A: It is quoted on scope: billing with GST, stock with batches and expiry, the number of user roles and reports. You get a fixed written quote within 48 hours of a free call.
 
 Q: Is there a yearly licence fee?
 A: Not to me. You pay for the build; the software is yours. An optional care plan covers updates and support if you want it.
 
 ## Custom software (https://www.thepragnesh.in/services/custom-software-development)
-Pragnesh Kalotara is an independent custom software developer in Ahmedabad, Gujarat. He builds operations software for schools, clinics, pharmacies, transport operators and bank branches, as web apps, Windows desktop apps or Android apps. Prices start at ₹50,000 for desktop and ₹60,000 for web software.
+Pragnesh Kalotara is an independent custom software developer in Ahmedabad, Gujarat. He builds operations software for schools, clinics, pharmacies, transport operators and bank branches, as web apps, Windows desktop apps or Android apps.
 
 My role: Working out the process with you, then building and deploying the software that fits it: web, desktop or both.
 
@@ -382,16 +398,22 @@ A: If a ready-made product fits 90% of your process at a fair yearly price, use 
 Q: Can you build an ERP or CRM for a small business?
 A: Yes, as focused modules rather than a giant system: start with the two or three modules that cost you the most time, then add more. Vidyalay is an example of this approach for schools.
 
+Q: Are you a software development company?
+A: No. I am an independent developer, not a software development company. If you are comparing software development companies in Ahmedabad, the difference is that you talk to the person who writes the code, and the quote has no sales or management layer in it.
+
+Q: Who can develop software for my business?
+A: For a focused product, one experienced developer can: I have built school, hospital, pharmacy and fleet software on my own. My solo work includes inventory and billing software (PharmaDesk) and admin panels and dashboards (Vidyalay, TripKoz). As part of a team I have worked on IoT dashboards (Telep-Eco), call centre software (QFACT) and access control software (BeSecure). BazaarTop, a marketplace app, is my own product.
+
 Q: Who owns custom software after development?
 A: You own the source code, the repository and every account (server, domain, store listing, payment gateway). The code is in your GitHub from day one.
 
 ## API & backend (https://www.thepragnesh.in/services/api-development)
-Pragnesh Kalotara is a backend and API developer working mainly in Node.js, NestJS and PostgreSQL. He has architected a real-time IoT platform for 5,000+ devices, a Twilio voice call centre and a multi-tenant access-control engine. Backend work starts at ₹40,000.
+Pragnesh Kalotara is a freelance backend developer and Node.js developer in Ahmedabad, Gujarat, working mainly in NestJS and PostgreSQL. He has architected a real-time IoT platform for 5,000+ devices, a Twilio voice call centre and a multi-tenant access-control engine.
 
 My role: API design, authentication and roles, queues, real-time updates and third-party integrations, with documentation so other developers can build on it. Team projects on this page were built with colleagues, and each case study states my part.
 
 What the client gets:
-- Documented APIs (OpenAPI / Swagger)
+- Documented REST APIs (OpenAPI / Swagger)
 - Authentication, roles and tenant isolation
 - Background jobs and queues
 - Real-time updates over WebSockets or MQTT
@@ -420,7 +442,7 @@ Q: Do you only build backends, or the frontend too?
 A: Both. Backend is my core, and I build the React, Next.js, Android or desktop app on top of it, so one person is accountable for the whole product.
 
 ## AI & automation (https://www.thepragnesh.in/services/ai-development)
-Pragnesh Kalotara builds business automation and AI features. His GenzKRP tool, a paid Windows app, lets bank staff process government portal records in bulk from Excel instead of one at a time. His AI work so far is document extraction and call summaries in his own reference builds, and AI drafting in a pre-launch marketplace. Automation work starts at ₹25,000.
+Pragnesh Kalotara builds business automation and AI features from Ahmedabad, Gujarat. His GenzKRP tool, a paid Windows app that works like an RPA bot, lets bank staff process government portal records in bulk from Excel instead of one at a time. His AI work so far is document extraction and call summaries in his own reference builds, and AI drafting in a pre-launch marketplace.
 
 My role: I build the software around the model: inputs, validation, logging, costs and the screen people use. I do not train models.
 
@@ -448,17 +470,130 @@ Not included:
 - No document-chat (RAG) system is in the published portfolio yet. It is quoted as new work and starts with a small proof of concept on your own documents.
 - I tell you which AI provider a feature uses, what data is sent and roughly what it costs to run each month.
 
+Q: Who can develop AI automation for my business?
+A: A developer who understands both your process and the software around it. I start with the repetitive task that costs your staff the most time, automate it (with AI only where it helps), and measure the time saved before suggesting anything bigger.
+
 Q: Can AI be added to my existing software?
 A: Usually, yes, through its API or database. I start by finding the one task where AI saves real time, build that, measure it, and only then suggest more.
 
 Q: Does AI write the code you deliver?
 A: AI tools help with boilerplate and first drafts of tests. I design the system, write the important logic and read every line before it ships.
 
+Q: Do you do AI chatbot development?
+A: Yes, as chat and search over your own documents, starting with a small proof of concept. My AI work so far is document extraction and call summaries in my own reference builds, so a chatbot starts small, is measured, and only then grows.
+
 Q: Is my data sent to an AI company?
 A: Only if the feature needs it and you agree. I tell you which provider is used, what is sent and whether a self-hosted model is an option for sensitive data.
 
+## E-commerce websites (https://www.thepragnesh.in/services/ecommerce-website-development)
+Pragnesh Kalotara is an e-commerce website developer in Ahmedabad, Gujarat, who builds custom online stores in Next.js and TypeScript. His store for Ganga Dairy Farm, a ghee brand selling direct to consumers (D2C), has pack-size variants, coupons, COD or online checkout, 7-stage order tracking, batch-wise lab reports and an admin back office with 10 sections.
+
+My role: The store, the admin back office, the database, checkout and deployment, built alone. Product photos and descriptions come from you, and the payment-gateway and courier accounts are opened in your name.
+
+What the client gets:
+- A product catalogue with variants (size, weight, pack), each with its own price, SKU and stock
+- Cart, coupons, a free-shipping threshold and COD or online checkout
+- Customer accounts with orders, addresses and order tracking
+- An admin dashboard: revenue, orders, average order value, low stock and top sellers
+- Inventory where every adjustment needs a reason and is logged
+- The payment gateway and courier accounts opened in your name
+
+Built before:
+- Pack sizes from 250 g to 1 kg with their own price, SKU and stock (Ganga Dairy Farm)
+- Cancelling an order puts the stock back automatically, and every stock change is logged with a reason
+- Batch-wise lab report search, so a buyer can check the batch they received
+- Signed, idempotent Razorpay webhooks, so a payment is credited exactly once (BazaarTop, my own product)
+
+
+Not included:
+- No Shopify, WooCommerce or Magento builds are in the portfolio, so I build custom stores only.
+- Marketplace listings, product photography and ads stay with you or your agency.
+
+Q: Custom online store or a hosted platform: which should I choose?
+A: If a standard store that runs this week is enough, a hosted platform is quicker, and I will say so. A custom store makes sense when you need rules of your own (pack-size variants, batch reports, wholesale prices), want to own the code and the customer data, or want no monthly app fees. There are no Shopify or WooCommerce builds in my portfolio, so I build custom stores only.
+
+Q: Which payment gateway can my store use?
+A: Razorpay is the gateway in my shipped work (checkout, subscriptions and signed webhooks). Other gateways with a documented API can be connected and are scoped in the quote. The account is opened in your name, so payouts go straight to you. On Ganga Dairy Farm, online payment is simulated until the client connects their gateway.
+
+Q: Can the store handle cash on delivery and shipping?
+A: Yes. Checkout offers COD or online payment, and each order stores a courier tracking number that the customer can see. Booking shipments automatically through a courier or shipping aggregator’s API is scoped and quoted separately.
+
+Q: Can I start with a small catalogue?
+A: Yes. A store with ten products is the same build as one with a thousand: new products, sizes and prices are added from the admin panel, without new code.
+
+## Booking systems (https://www.thepragnesh.in/services/appointment-booking-system-development)
+Pragnesh Kalotara builds custom online appointment booking systems in Ahmedabad, Gujarat. For Vedhasaya, a pain and spine clinic, patients book from 14 working days of live slots, checked in Indian time on the server so two people can never take the same slot, and the staff manage weekly schedules, holidays and appointments from an admin dashboard.
+
+My role: The booking rules, the server checks that enforce them, the booking screens and the admin dashboard, built alone.
+
+What the client gets:
+- A booking page with live slot availability
+- Weekly availability templates: shifts, slot length and breaks
+- Holiday and slot blocking
+- A questionnaire at booking and a confirmation screen with what to bring
+- An admin dashboard with pending, confirmed, completed and cancelled bookings
+- Confirmations and reminders by WhatsApp or email, sent from your own account
+
+Built before:
+- Slot booking over the next 14 working days, skipping Sundays and holidays (Vedhasaya)
+- Slot times checked on the server in Indian time, so two patients can never take the same slot
+- Desk and room booking where PostgreSQL itself refuses overlapping bookings (a personal reference build)
+- WhatsApp messages from a hospital’s own number, with a log and retry (Aarav Hospital)
+
+
+Not included:
+- Video consultations and telemedicine are not in the portfolio.
+- Two-way sync with Google or Outlook calendars is scoped and quoted per project.
+
+Q: Should I use a ready-made booking tool or a custom booking system?
+A: If a ready-made scheduling tool fits how you work, it is cheaper, and I will tell you so. A custom system makes sense when the rules are your own (several doctors, rooms or branches, questionnaires, treatment pages), when you want your own branding and data, or when it must connect to software you already run.
+
+Q: Can it handle several doctors, staff or rooms?
+A: Yes. Each doctor, staff member or room gets its own weekly template and blocked dates, and the server checks every booking so one slot is booked once.
+
+Q: Can customers pay when they book?
+A: Yes, through a payment gateway opened in your name; Razorpay is the one in my shipped work. Payment at booking is optional and is set per service.
+
+Q: Does it send booking reminders?
+A: Reminders by WhatsApp, SMS or email can be added. WhatsApp messages from a business’s own number are already part of my hospital work. Message fees are billed by the provider to your account.
+
+## Multilingual websites (https://www.thepragnesh.in/services/multilingual-website-development)
+Pragnesh Kalotara builds bilingual and multilingual websites in Ahmedabad, Gujarat. His site for Shri Vadwala Mandir at Dudhrej Dham is Gujarati-first with English, and the temple team edits every section, from history to festivals to donations, in an admin panel. The Vidyalay school portal also supports Gujarati fonts.
+
+My role: The site, the admin panel, the fonts and the language structure. Translation comes from you or a translator; I do not translate.
+
+What the client gets:
+- Each page with its content in every language you choose
+- An admin panel where your team edits each language without a developer
+- Web fonts that render Gujarati, Hindi (Devanagari) and other Indian scripts correctly on phones
+- A separate address for each language, with hreflang tags so search engines show each reader their own version
+- Page titles and descriptions written for each language
+
+Built before:
+- A Gujarati-first temple website with English: 10 public pages and an editor for every content type (Vadwala Mandir)
+- Gujarati font support in a school management portal (Vidyalay)
+- Per-page SEO, announcements and homepage banners managed from the admin
+- Images uploaded from the admin and served through Cloudinary
+
+
+Not included:
+- I do not translate or proofread content in any language.
+- Right-to-left layouts (Arabic, Urdu, Hebrew) are not in the portfolio yet and are scoped separately.
+
+Q: Do you translate the content?
+A: No. Translation should come from a native speaker on your side or a professional translator, especially for legal, medical or religious text. I build the site so every language can be filled in and edited, and untranslated pages can be held back so nothing half-done goes live.
+
+Q: Which languages can the website support?
+A: Gujarati with English is in my shipped work. Hindi, Marathi and other Indian scripts use the same approach and need the right fonts. German, French, Spanish and other European languages use the Latin alphabet and need no special fonts. Right-to-left (RTL) languages such as Arabic and Urdu also need a mirrored layout, which is scoped and quoted separately.
+
+Q: Will Google show each visitor the right language?
+A: Each language gets its own address and hreflang tags that tell search engines which version is which, so a search in Gujarati can land on the Gujarati page. Nobody can promise a ranking; the language setup can be promised.
+
+Q: Can a language be added later?
+A: Yes, if the site is planned for it from the start: content is stored per language, so adding one later is translation work plus a font check, not a rebuild.
+
 ## Hospital software (https://www.thepragnesh.in/solutions/hospital-management-software)
-Pragnesh Kalotara builds custom hospital and clinic management software. He built the Aarav Hospital system for a children’s hospital (OPD queue, consultations, printable prescriptions, live bed board and the IAP vaccination schedule) and worked on an enterprise hospital management backend as part of a team.
+Pragnesh Kalotara builds custom hospital and clinic management software in Ahmedabad, Gujarat. He built the Aarav Hospital system for a children’s (pediatric) hospital (OPD queue, consultations, printable prescriptions, live bed board and the IAP vaccination schedule) and worked on an enterprise hospital management backend as part of a team.
 
 My role: Aarav Hospital was built alone for a children’s hospital. HMS Enterprise was team work at Qfact, where I contributed to the backend.
 
@@ -467,11 +602,12 @@ What the client gets:
 - Doctor screen: vitals, history, diagnosis, prescription and follow-up
 - Printable prescriptions
 - Bed board with admit, shift and discharge
-- Appointments
+- Doctor appointment booking with live slot availability
 - Doctors see only their own patients
 
 Built before:
 - IAP immunisation schedule generated from the child’s date of birth
+- Doctor appointment booking over the next 14 working days, where two patients can never take the same slot (Vedhasaya, a pain and spine clinic)
 - A performance pass that made every screen a single database round trip
 - ACID transactions across intake, appointments and billing (team project)
 
@@ -486,7 +622,7 @@ Q: Is patient data kept private?
 A: Access is role-based and enforced on the server, so a doctor sees only their own patients. Hosting is in your own account. Specific legal compliance (for example under India’s DPDP Act) should be confirmed with your own adviser; I build the technical controls it requires.
 
 ## Pharmacy software (https://www.thepragnesh.in/solutions/pharmacy-management-software)
-Pragnesh Kalotara built PharmaDesk, desktop billing and stock software for Indian medical stores. It does keyboard-first GST billing, batch-wise stock with FEFO allocation, expiry alerts, a Schedule H / H1 register, reports and one-click backup, with Admin and Cashier roles. Custom pharmacy software starts at ₹50,000.
+Pragnesh Kalotara, a developer in Ahmedabad, Gujarat, built PharmaDesk, pharmacy management software for Indian medical stores with billing and pharmacy inventory. It does keyboard-first GST billing, batch-wise stock with FEFO allocation, expiry alerts, a Schedule H / H1 register, reports and one-click backup, with Admin and Cashier roles.
 
 My role: PharmaDesk was designed, built and is run by me: the Windows app each store installs and the web console that manages every shop.
 
@@ -514,7 +650,7 @@ Q: Does it work without internet?
 A: Not in its current form. PharmaDesk runs on the counter PC, but each shop’s data lives in its own database on the server, so billing needs an internet connection. If your store must keep billing through outages, say so on the first call: that changes the design.
 
 ## School software (https://www.thepragnesh.in/solutions/school-management-software)
-Pragnesh Kalotara built Vidyalay, a school management system with 33 modules and 150 documented API endpoints: admissions, attendance, fees with an optional payment gateway, exams and report cards, timetable, library, transport and messaging. An Android app for teachers and parents is in development. School software starts at ₹60,000.
+Pragnesh Kalotara, a developer in Ahmedabad, Gujarat, built Vidyalay, a school ERP and student information system with 33 modules and 150 documented API endpoints: admissions, attendance, fees with an optional payment gateway, exams and report cards, timetable, library, transport and messaging. An Android app for teachers and parents is in development.
 
 My role: Vidyalay is built alone: database, API, web portal and the Android app now in development.
 
@@ -571,13 +707,84 @@ A: No. TripKoz uses the driver’s Android phone. Dedicated GPS devices can usua
 Q: Can we use TripKoz itself instead of custom software?
 A: TripKoz is its own SaaS product, built to be subscribed to rather than rebuilt for each school. Its public site is paused at the moment; the case study describes what it does. If you need something different, the same experience can be built around your own process.
 
+## Restaurant POS (https://www.thepragnesh.in/solutions/restaurant-pos-software)
+Pragnesh Kalotara builds custom restaurant POS software in Ahmedabad, Gujarat. His Aapnu Kathiyawad POS covers table billing with KOT, a live kitchen display, QR code ordering by guests without an app or login, four staff roles, GST invoices with a UPI QR, and printing straight to a LAN thermal printer over ESC/POS.
+
+My role: Aapnu Kathiyawad POS was built alone: billing, the kitchen display, QR ordering, printing and reports.
+
+What the client gets:
+- Table billing with KOT, discounts and cash, UPI, card, split or due payments
+- A live kitchen display with a sound alert, Start → Ready → Served steps and late-order timers
+- QR code ordering: guests order from their own phone and track the order
+- Logins for owner, cashier, waiter and kitchen, each seeing only its own screens
+- GST invoices with a UPI QR, printed by browser, from Android or on the shop’s LAN thermal printer
+- Reports by day, hour, dish, payment method and GST rate, with CSV export and backups
+
+Built before:
+- New kitchen tickets on screen within a second, and every screen reconnects by itself when the Wi-Fi drops
+- Runs online, or on one computer in the restaurant that serves every device on the shop Wi-Fi
+- The waiter’s phone rings when food is ready for their table
+- Voids need a reason, so the owner sees what was cancelled and why
+
+
+Not included:
+- Orders from food-delivery apps are not integrated in the portfolio; they depend on each app’s partner access.
+- Raw-material inventory and recipe costing are scoped separately.
+
+Q: Can guests order from their table with a QR code?
+A: Yes. Each table gets its own QR code. Guests scan it, order from their phone without installing an app or signing in, and track the order, while the ticket goes straight to the kitchen display.
+
+Q: Does the POS work with my thermal printer?
+A: Bills print through the browser, through the RawBT Android app, or straight to a LAN thermal printer over ESC/POS. The printer model is checked before the quote.
+
+Q: Does it suit a café, a cloud kitchen or several outlets?
+A: Aapnu Kathiyawad is built for one restaurant, and a café uses the same screens. Several outlets with central menus and reports, or a cloud kitchen taking delivery-app orders, need extra work that is scoped and quoted separately; delivery-app orders depend on access to those apps’ partner APIs.
+
+Q: Can I see the POS working?
+A: Its online demo is offline at the moment. The case study shows what every screen does, and I can walk you through it on a free call.
+
+## Real-estate websites (https://www.thepragnesh.in/solutions/real-estate-website-development)
+Pragnesh Kalotara builds real estate websites with interactive 3D walkthroughs in Ahmedabad, Gujarat. On Aurra Green, a tower of 3 BHK flats in Vasna, buyers hover the tower to see each floor as available, booked or sold, then walk through a furnished flat in 3D, room by room, on a site with no server to run.
+
+My role: The 3D experience, the 3D assets, the code and the deployment. Project details, approvals and photos come from the builder.
+
+What the client gets:
+- A tower or floor picker showing each flat as available, booked or sold
+- A 3D virtual tour of each flat type, with furnished interiors
+- 2D floor plans, gallery, amenities, specifications and location
+- A WhatsApp enquiry from every page
+- Availability edited in one place, with no server to run
+
+Built before:
+- The camera moves between rooms through real doorways, found by path-finding over a graph of the rooms
+- A surrounding city, a dollhouse view and a switch between the two flats on each floor
+- 3D assets made by me: the tower, the furnished interiors and the city around it
+- Interactive 3D viewers on fast, search-friendly pages (Allmarc Industries)
+
+
+Not included:
+- Print brochures and architectural renders for print are not offered.
+- Listing portals, CRM and lead management are quoted as web applications.
+
+Q: Can the website show the RERA number and approvals?
+A: Yes. The RERA registration, approvals and disclaimers go on every page where they are required; you provide the numbers. On Aurra Green they are placeholders until launch.
+
+Q: Will the 3D walkthrough work on phones?
+A: It is built to run on phones. Where a phone is too weak for the 3D scene, floor plans and images are shown instead; that fallback is part of every 3D site I quote.
+
+Q: Can you build a real estate website for a project in Dubai or elsewhere abroad?
+A: Yes, remotely. The site is static, so it can be hosted close to your buyers. Content in Arabic needs a right-to-left layout, which is quoted separately. Aurra Green, the project in my portfolio, is in Ahmedabad.
+
+Q: Do you build property listing portals?
+A: My shipped real-estate work is a project website for one builder. A listing portal with search, agents and lead management is a web application, and is scoped and quoted as one.
+
 ## Freelance developer in Ahmedabad (https://www.thepragnesh.in/hire/freelance-developer-ahmedabad)
-Pragnesh Kalotara is a freelance full-stack developer based in Ahmedabad, Gujarat, with 3.8 years of production experience and team-lead experience since 2025. You can hire him directly, without Upwork or an agency, for websites, web applications, Android apps, Windows desktop software and backends. The first 30-minute call is free.
+Pragnesh Kalotara is a freelance full-stack developer in Ahmedabad, Gujarat, and a software engineer with 3.8 years of production experience and team-lead experience since 2025. You can hire him directly, without Upwork or an agency, for websites, web applications, Android apps, Windows desktop software and backends. The first 30-minute call is free.
 
 My role: You hire me directly: one developer from the first call to launch, with no agency or marketplace in between.
 
 What the client gets:
-- A free first call on Google Meet or WhatsApp, in Gujarati, Hindi or English
+- A free first call on Google Meet or WhatsApp with a Gujarati-, Hindi- and English-speaking developer
 - A fixed written quote within 48 hours
 - Payment in three milestones, never 100% upfront
 - A live link every week
@@ -588,7 +795,7 @@ Built before:
 - Operations software for schools, hospitals and pharmacies
 - Earlier on-site roles at product companies in Ahmedabad
 
-How working together runs: These are the same terms that appear on the pricing and FAQ pages:
+How working together runs: These are the same terms that appear on the services and FAQ pages:
 - Based in Ahmedabad (IST, UTC+5:30); calls in Gujarati, Hindi or English
 - A free 30-minute first call on Google Meet or WhatsApp
 - A fixed written quote within 48 hours of that call
@@ -603,11 +810,20 @@ Not included:
 Q: Who is a reliable independent developer in Ahmedabad?
 A: Judge any developer, including me, by what you can check: a work history with dates on LinkedIn, public code on GitHub, live products you can click through, and a payment plan that never asks for 100% upfront. All four are linked from this site.
 
-Q: How much does it cost to hire a freelance developer in Ahmedabad?
-A: With me, a business website starts at ₹15,000, backend work at ₹40,000, desktop software at ₹50,000, a web app at ₹60,000 and a mobile app at ₹80,000. Every project gets a fixed written quote.
+Q: How are projects priced?
+A: Every project is quoted on its scope after a free 30-minute call. You get a fixed written quote with screens, features and dates within 48 hours, and pay in three milestones.
+
+Q: Can I hire a software developer in Ahmedabad for a small business?
+A: Yes. My client projects include a hotel and resort, a stone supplier, pharmacy billing software for medical stores, a children’s hospital and a pain clinic. You talk to the software developer who writes the code, and the scope starts with the part that costs you the most time.
 
 Q: Can I hire a developer without using Upwork?
 A: Yes. You contact me directly by email, phone or WhatsApp, agree a written quote and pay in milestones. There is no platform fee on either side.
+
+Q: Can a business in Surat, Vadodara, Rajkot or Gandhinagar hire you?
+A: Yes. I am based in Ahmedabad and work remotely by video call and WhatsApp as the web developer, website developer, mobile app developer or Android app developer for businesses in Surat, Vadodara, Rajkot and Gandhinagar.
+
+Q: Do you work as a MERN stack developer?
+A: Yes. Vedhasaya, a clinic booking system for a pain and spine specialist in Ahmedabad, is a MERN app (MongoDB, Express, React and Node.js). For most business software I choose PostgreSQL instead (a PERN stack), with TypeScript from the database to the screen, so either way you get a full stack JavaScript and TypeScript developer.
 
 Q: Do you work only with clients in Ahmedabad?
 A: No. I work with clients across Gujarat (Gandhinagar, Surat, Vadodara, Rajkot and smaller towns), the rest of India and abroad, all remotely by video call.
@@ -629,6 +845,25 @@ Built before:
 - Backends and APIs for existing products
 - Enterprise multi-tenant platforms, built as a team lead
 
+Hiring from abroad: working hours by region: Businesses and companies in these countries can use offshore software development in India and hire an Indian developer directly, without an agency in between. India is UTC+5:30 all year, with no daylight saving, so the overlap stays predictable:
+- USA and Canada: your morning is my evening, and progress lands while you sleep
+- UK and Ireland: your morning is my afternoon
+- Germany, France, the Netherlands, Switzerland, Sweden, Norway, Denmark and the rest of Europe: your morning is my afternoon
+- UAE (including Dubai), Saudi Arabia and Qatar: one and a half to two and a half hours apart, so most of the working day overlaps
+- Singapore: two and a half hours ahead of India, so most of the working day overlaps
+- Australia and New Zealand: your afternoon is my morning
+- South Africa: three and a half hours behind India, so most of the working day overlaps
+
+Data protection by region: A compliant app or software product starts with the technical controls these laws expect, and those are what I build: role-based access, data hosted in your own cloud account and region (data residency), audit logs, encryption in transit, and export or deletion of a person’s data on request. Whether your product complies is confirmed by your own legal adviser; I do not certify compliance (for example SOC 2 or HIPAA).
+- European Union: the GDPR, with data kept in an EU region
+- United Kingdom: the UK GDPR and the Data Protection Act 2018
+- USA: HIPAA for health data, and state privacy laws such as California’s CCPA
+- Canada: PIPEDA
+- Australia: the Privacy Act 1988
+- Singapore: the PDPA
+- UAE and Saudi Arabia: each country’s Personal Data Protection Law (PDPL)
+- South Africa: POPIA
+- India: the Digital Personal Data Protection (DPDP) Act 2023
 
 Not included:
 - No office or legal entity outside India; I work remotely and say so up front.
@@ -636,11 +871,35 @@ Not included:
 Q: Where can I hire a developer directly in India?
 A: Directly from a developer’s own site, like this one, after checking their public work history and code. Hiring directly avoids platform fees and means you talk to the person writing the code.
 
-Q: How do time zones work?
-A: India is UTC+5:30. I overlap with UK and EU mornings and US evenings, so you can have a call at a reasonable hour and see progress overnight.
+Q: Can I outsource app development to India from the UK, US, Canada, Australia, Germany or Dubai?
+A: Yes. Businesses in the UK, the US, Canada, Australia, Europe (including Germany) and the Middle East (including Dubai) can hire an Indian developer directly, without an agency in between. I quote and invoice in USD, EUR or INR, and you get a weekly live link and the code in your own GitHub.
 
-Q: Do you work as a white-label partner for agencies?
+Q: Is it safe to outsource software development to India?
+A: It is safe when the protections do not depend on trust: a written scope, milestone payments instead of 100% upfront, the code in your own GitHub from day one and a live link every week. Check the developer’s public work history and shipped products before you start.
+
+Q: How do I manage a remote developer in a different time zone?
+A: India is UTC+5:30. I overlap with UK and EU mornings and US evenings, so you can have a call at a reasonable hour and see progress overnight. A weekly demo and a short written update keep everyone on the same page without daily meetings.
+
+Q: Offshore or nearshore development: which should I choose?
+A: Nearshore means a developer in a neighbouring time zone; offshore means further away, such as India. Offshore works well when there is a few hours of overlap and progress is visible every week. If you need someone in your office or on your exact hours every day, nearshore is the better fit.
+
+Q: Are you an alternative to Upwork, Toptal or Fiverr?
+A: Yes, in the sense that you hire me directly instead of through a marketplace: no platform fee, no bidding, and you talk to the person who writes the code. You check my work history, code and live products yourself, which is what those platforms do for you.
+
+Q: Which roles can I hire you for remotely?
+A: As a remote full stack developer, software developer or software engineer; a remote web developer, frontend developer or backend developer; or a remote mobile app developer or Android developer. It is the same person either way, so the whole product stays consistent.
+
+Q: What can I outsource to you?
+A: Mobile app and Android app development, web application and web portal development, website and 3D website development, SaaS, multi-tenant SaaS and MVP development, custom software and desktop application development, API, backend and frontend development (React and Node.js), admin dashboard development, AI integration and business process automation. Outsourcing any of these to me means a fixed quote, weekly demos and the code in your repository.
+
+Q: Are you an expert for hire in React, Node.js or Kotlin?
+A: You can hire me for the tools I have shipped client work with: React, Next.js, Tailwind CSS, GSAP and Three.js; JavaScript, TypeScript, Node.js, NestJS, Express and Prisma; PostgreSQL, MongoDB and Redis, Socket.io; the MERN and PERN stacks; Kotlin and Jetpack Compose; Electron and Java; Razorpay; AWS and Docker. MQTT and Twilio come from team projects, and the OpenAI API from my own reference builds. Each is shown in a case study on this site.
+
+Q: Do you work as a white-label development partner or subcontract developer for agencies?
 A: Yes, where the agency is open with its client about who builds what. The same terms apply: written scope, milestones and code in the client’s repository.
+
+Q: Can you build a GDPR-compliant or HIPAA-compliant app?
+A: I build the technical controls that GDPR, HIPAA and similar laws expect: role-based access, data in your own cloud region, audit logs, and export or deletion of personal data. Legal compliance has to be confirmed by your own adviser, and I do not certify compliance such as SOC 2 or HIPAA.
 
 Q: Do you have an office abroad?
 A: No. I work remotely from Ahmedabad, India, and say so up front.
@@ -810,20 +1069,26 @@ A: Education, healthcare, pharmacy retail, transport and fleet, banking, hospita
 Q: Do you add AI to existing software?
 A: Yes, where it saves real time: chat and search over your own documents, document reading and extraction, and automation of repetitive data entry.
 
-Q: How much does a website cost in Ahmedabad?
-A: With me, a small business website starts at ₹15,000 and usually takes one to three weeks. Catalogues, booking flows and 3D product viewers cost more.
+Q: How do I turn my idea into an app?
+A: Start with a free call where you describe the idea in your own words. I write down the smallest first version worth building (screens, features and dates), you see a live link every week while it is built, and it launches under your own accounts. More features come after real users have tried it.
 
-Q: How much does mobile app development cost?
-A: A mobile app starts at ₹80,000 for a small first version including its API, and usually takes six to ten weeks.
+Q: Should I build for Android or iOS first?
+A: Build first for the phones your users carry. In India that is mostly Android, which is why my mobile portfolio is native Android in Kotlin. If your users are mainly on iPhones, the quote says how iOS will be built, or I suggest an iOS specialist.
 
-Q: How much does a web application or SaaS cost?
-A: A first version starts at ₹60,000 and usually takes four to eight weeks. Size, roles, payments and real-time features change the price.
+Q: Custom software or ready-made software: which is better for my business?
+A: If a ready-made product fits most of your process at a fair yearly price, use it. Custom software pays off when your process is your advantage, when licence fees grow with every user, or when two systems need to talk to each other.
 
-Q: How much does desktop software cost?
-A: Windows desktop software starts at ₹50,000. Billing, stock and offline sync are common in the medium size range.
+Q: How much does it cost to make an app or a website?
+A: Every project is quoted on its own scope. Size, user roles, payments, real-time features and a second mobile platform all change the work involved, so there is no fixed price list.
 
-Q: How do I get an exact price?
-A: After a free 30-minute call you get a written scope with screens, features, price and dates within 48 hours. The estimator on the pricing page gives a rough figure first.
+Q: How long does a project take?
+A: A small business website usually takes one to three weeks, a web application four to eight weeks, and a mobile app with its API six to ten weeks.
+
+Q: Do you charge by the hour?
+A: No. There is no hourly rate to compare: every project gets a fixed written quote for an agreed scope, paid in three milestones, so the cost does not grow with the hours spent.
+
+Q: How do I get a quote?
+A: After a free 30-minute call you get a written scope with screens, features, price and dates within 48 hours.
 
 Q: How do payments work?
 A: 30% to start, 40% at the halfway demo and 30% on launch. You never pay 100% upfront. Clients outside India can pay in USD or EUR.
@@ -837,16 +1102,28 @@ A: You do, fully. Source code, servers, domain, Play Store and payment accounts 
 Q: What if you get sick or disappear?
 A: Code lives in your GitHub from day one, with a README that another developer can pick up. Weekly demos mean you always know exactly where things stand.
 
-Q: Is a freelancer or a software company better?
+Q: Is it safe to hire a freelance developer?
+A: It is, if the protections are in place: a written scope, payment in milestones instead of 100% upfront, the code in your own GitHub from day one, and a live link every week. With those, you can stop at any milestone and keep everything you have paid for.
+
+Q: How do I find a good software developer?
+A: Look for shipped work you can check: products you can click through, a work history with dates, and public code. Then talk to them: a good developer asks about your business before talking about technology, and tells you what they would not build.
+
+Q: How do I vet a freelance developer?
+A: Check what can be verified: a dated work history, public code, products you can click through, and how they answer on a first call. A reliable freelance developer asks about your business before the technology, puts the scope in writing and never asks for 100% upfront.
+
+Q: What should I ask before hiring a developer?
+A: Ask for a written scope listing screens and features, not a single number. Ask who owns the code and the accounts (it should be you), how payment is split (never 100% upfront), and to see a live product they built.
+
+Q: Freelancer, agency or software company: which is better?
 A: For a focused product, an experienced freelancer is usually faster and cheaper because there is no sales or management layer. A company makes more sense when you need several people full time for months. I will tell you honestly if your project is the second kind.
 
 Q: What happens after launch?
 A: 30 days of free bug fixes. After that, an optional monthly care plan covers updates, backups, small changes and monitoring, or you can take it in-house.
 
-Q: What is included in software maintenance?
+Q: What is included in app maintenance and support?
 A: Updates of libraries and the platform, backups, monitoring, small changes and fixes. The first 30 days after launch are free; after that a monthly care plan is optional.
 
-Q: Can you fix or finish an app someone else started?
+Q: Can you fix or take over an existing codebase, finish an unfinished app or rescue a failed project?
 A: Usually, yes. I start with a paid audit of a few days, tell you honestly what is worth keeping, then quote the rest.
 
 Q: Do you work with clients outside India?

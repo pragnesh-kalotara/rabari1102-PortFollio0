@@ -27,7 +27,7 @@ Rules now enforced:
 | Profile | URL | Response to this machine | Status |
 | --- | --- | --- | --- |
 | LinkedIn | https://www.linkedin.com/in/pragnesh-kalotara/ (new URL, updated at the owner's request) | LinkedIn answers bots with 999 or a 301 to its auth wall, so it can't be verified automatically | NEEDS OWNER INPUT: open it signed out in a private window and confirm it shows your profile. The old URL is no longer used anywhere in the repo. |
-| GitHub | https://github.com/rabari1102 | 200 | PASS |
+| GitHub | https://github.com/pragnesh-kalotara | 200 | PASS |
 | Résumé | `profile.resume`, a Google Drive file link (`drive.google.com/file/d/1_IHmO…/view`) | not checked automatically (Drive sharing depends on the owner's settings) | NEEDS OWNER INPUT: confirm it opens signed out and that its facts match the site (earlier differences are noted in OWNER-ACTION-REQUIRED.md) |
 
 ## 3. Outbound links in content

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowUpRight, Calculator, CornerDownLeft, FileText, Home, Mail, Search, User, Wrench } from 'lucide-react'
+import { ArrowUpRight, CornerDownLeft, FileText, Home, Mail, Search, User, Wrench } from 'lucide-react'
 import { WhatsappIcon } from './ui/Icons'
 import { projects } from '../data/projects'
 import { profile } from '../data/site'
@@ -24,9 +24,7 @@ export default function CommandPalette({ open, onClose }) {
     return [
       { group: 'Pages', label: 'Home', icon: Home, run: go('/') },
       { group: 'Pages', label: 'Work', hint: `${projects.length} portfolio entries`, icon: ArrowUpRight, run: go('/work') },
-      { group: 'Pages', label: 'Services & pricing', icon: Wrench, run: go('/services') },
-      { group: 'Pages', label: 'Pricing', icon: Calculator, run: go('/pricing') },
-      { group: 'Pages', label: 'Rough estimate', icon: Calculator, run: go('/pricing#estimate') },
+      { group: 'Pages', label: 'Services', icon: Wrench, run: go('/services') },
       { group: 'Pages', label: 'FAQ', icon: FileText, run: go('/faq') },
       ...landings.map((l) => ({ group: 'Services & industries', label: l.crumb, hint: l.label, icon: Wrench, run: go(landingPath(l)) })),
       { group: 'Pages', label: 'About', icon: User, run: go('/about') },

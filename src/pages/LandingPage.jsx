@@ -1,11 +1,10 @@
 import { Link, useLocation } from 'react-router-dom'
-import { ArrowDownRight, ArrowUpRight } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import PageHead from '../components/ui/PageHead'
 import Reveal from '../components/ui/Reveal'
 import SectionHead from '../components/ui/SectionHead'
 import Island from '../components/ui/Island'
 import Faq from '../components/Faq'
-import { inr } from '../components/ui/CountUp'
 import { GroupLabel, PageCards, ProjectCards, TickList } from '../components/landing/Blocks'
 import NotFound from './NotFound'
 import { getLanding } from '../data/landing'
@@ -33,7 +32,7 @@ export default function LandingPage() {
 
   const crumbs = [{ to: '/', label: 'Home' }, ...(parents[section] ? [parents[section]] : []), { label: l.crumb }]
   const facts = [
-    ['Starts at', l.priceFrom ? `${inr(l.priceFrom)} (fixed quote after a call)` : 'Quoted after a free call'],
+    ['Price', 'Fixed quote after a free call'],
     ['Typical first version', `${l.weeks} weeks`],
     ['Built by', `${profile.name}, ${profile.city}`],
     ['You own', 'All code and every account'],
@@ -45,9 +44,6 @@ export default function LandingPage() {
         <div className="hero-ctas">
           <Link to="/contact" className="btn btn-primary btn-lg" onClick={startEnquiry}>
             Discuss your project <ArrowUpRight size={18} />
-          </Link>
-          <Link to="/pricing#estimate" className="btn btn-ghost btn-lg">
-            Estimate the cost <ArrowDownRight size={18} />
           </Link>
         </div>
       </PageHead>
@@ -173,12 +169,12 @@ export default function LandingPage() {
               </div>
             </div>
             <div>
-              <GroupLabel as="h3" note="money">
-                Price and payment
+              <GroupLabel as="h3" note="how it works">
+                Quote and payment
               </GroupLabel>
               <p>
-                {l.priceFrom ? `Starts at ${inr(l.priceFrom)} for a small first version, usually ${l.weeks} weeks.` : l.priceNote} Paid in milestones:{' '}
-                {payment.map((p) => `${p.pct}% ${p.label}`).join(', ')}. <Link to="/pricing">See all prices</Link>.
+                A fixed written quote within 48 hours of a free call{l.weeks ? `; a first version usually takes ${l.weeks} weeks` : ''}. Paid in milestones:{' '}
+                {payment.map((p) => `${p.pct}% ${p.label}`).join(', ')}.
               </p>
             </div>
           </div>
