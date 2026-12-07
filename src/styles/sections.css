@@ -1192,9 +1192,11 @@
   padding: 7px 12px;
 }
 
+/* Small text, so it needs 4.5:1. The brand red (#e83220, 4.67:1) renders a touch darker on some
+   systems (#e33120, 4.49:1 on the CI runner), so this label uses a slightly lighter red: 5.0:1. */
 .tool-group.is-ai h3,
 .tool-group.is-ai h3 span {
-  color: var(--accent);
+  color: #ee3a26;
 }
 
 @media (max-width: 640px) {
