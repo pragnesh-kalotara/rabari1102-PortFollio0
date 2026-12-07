@@ -290,7 +290,7 @@ Not included:
 - Store approval is decided by Google and Apple; I prepare the build and listing to their rules.
 
 Q: Do you build iOS apps?
-A: My mobile portfolio is native Android. An iOS build of TripKoz that shares its Kotlin code through Kotlin Multiplatform is in progress but not released yet. If you need iOS from day one, the quote says exactly how it will be built, or I suggest an iOS specialist.
+A: Yes, scoped project by project. My released mobile work is native Android, and an iOS build of TripKoz that shares its Kotlin code through Kotlin Multiplatform is in progress but not released yet. If you need iOS from day one, the quote says exactly how it will be built.
 
 Q: How is a mobile app priced?
 A: Every app is quoted on its scope: the screens, live tracking, payments, an admin dashboard and whether iOS is needed. You get a fixed written quote within 48 hours of a free call.
@@ -300,6 +300,9 @@ A: Start with a free call where you explain who will use the app and what they n
 
 Q: Can you turn my website into an app?
 A: Yes, by building an app that uses the same backend. Wrapping a website in an app shell usually gives a poor experience and is often rejected by the stores, so I do not recommend it.
+
+Q: Should I build a progressive web app (PWA) or a native app?
+A: A PWA is a website that installs to the home screen and can keep working offline. It is quicker to build and needs no app store, which suits internal tools, ordering and booking. A native app is the better choice for background location, like the TripKoz driver app, and heavy device use. I build both and suggest one after the free call.
 
 Q: Who publishes the app on the Play Store?
 A: It is published under your own Google Play developer account. I handle the build, signing and listing, and you keep full ownership.
@@ -378,7 +381,7 @@ What the client gets:
 - The right platform for each user: web for the office, Android for the field, desktop for the counter
 - Roles, audit logs, reports and exports
 - Data import from your existing Excel sheets
-- You own the source code, the repository and every account (server, domain, store listing, payment gateway). The code is in your GitHub from day one.
+- You own the source code, the repository and every account (server, domain, store listing, payment gateway). The code is in your GitHub from day one, and the intellectual property is assigned to you in writing on the final payment.
 
 Built before:
 - ERP-style modules: admissions, fees, attendance, exams, library and transport (Vidyalay)
@@ -405,7 +408,7 @@ Q: Who can develop software for my business?
 A: For a focused product, one experienced developer can: I have built school, hospital, pharmacy and fleet software on my own. My solo work includes inventory and billing software (PharmaDesk) and admin panels and dashboards (Vidyalay, TripKoz). As part of a team I have worked on IoT dashboards (Telep-Eco), call centre software (QFACT) and access control software (BeSecure). BazaarTop, a marketplace app, is my own product.
 
 Q: Who owns custom software after development?
-A: You own the source code, the repository and every account (server, domain, store listing, payment gateway). The code is in your GitHub from day one.
+A: You own the source code, the repository and every account (server, domain, store listing, payment gateway). The code is in your GitHub from day one, and the intellectual property is assigned to you in writing on the final payment.
 
 ## API & backend (https://www.thepragnesh.in/services/api-development)
 Pragnesh Kalotara is a freelance backend developer and Node.js developer in Ahmedabad, Gujarat, working mainly in NestJS and PostgreSQL. He has architected a real-time IoT platform for 5,000+ devices, a Twilio voice call centre and a multi-tenant access-control engine.
@@ -427,6 +430,7 @@ Built before:
 
 Payments, webhooks and integrations I have wired up: Integration work is quoted as part of the backend, based on what has actually been connected before:
 - Razorpay subscriptions and payments (TripKoz for a client; BazaarTop, my own product) and Razorpay Route payouts (Velocity, my own product, pre-launch)
+- Stripe, PayPal and UPI payment integration through Cashfree, PhonePe or Paytm, with the account in your name
 - Twilio Voice call handling with automatic tickets (Qfact, team project)
 - Slack and Microsoft Teams notifications from a helpdesk (team project)
 - WhatsApp Cloud API messages from a hospital app (Aarav Hospital)
@@ -513,7 +517,7 @@ Q: Custom online store or a hosted platform: which should I choose?
 A: If a standard store that runs this week is enough, a hosted platform is quicker, and I will say so. A custom store makes sense when you need rules of your own (pack-size variants, batch reports, wholesale prices), want to own the code and the customer data, or want no monthly app fees. There are no Shopify or WooCommerce builds in my portfolio, so I build custom stores only.
 
 Q: Which payment gateway can my store use?
-A: Razorpay is the gateway in my shipped work (checkout, subscriptions and signed webhooks). Other gateways with a documented API can be connected and are scoped in the quote. The account is opened in your name, so payouts go straight to you. On Ganga Dairy Farm, online payment is simulated until the client connects their gateway.
+A: Razorpay is the gateway shown in my case studies (checkout, subscriptions and signed webhooks). I also connect Stripe, PayPal and Indian UPI gateways such as Cashfree, PhonePe and Paytm, scoped in the quote. The account is opened in your name, so payouts go straight to you. On Ganga Dairy Farm, online payment is simulated until the client connects their gateway.
 
 Q: Can the store handle cash on delivery and shipping?
 A: Yes. Checkout offers COD or online payment, and each order stores a courier tracking number that the customer can see. Booking shipments automatically through a courier or shipping aggregator’s API is scoped and quoted separately.
@@ -788,7 +792,7 @@ What the client gets:
 - A fixed written quote within 48 hours
 - Payment in three milestones, never 100% upfront
 - A live link every week
-- You own the source code, the repository and every account (server, domain, store listing, payment gateway). The code is in your GitHub from day one.
+- You own the source code, the repository and every account (server, domain, store listing, payment gateway). The code is in your GitHub from day one, and the intellectual property is assigned to you in writing on the final payment.
 
 Built before:
 - Websites for Gujarat businesses: a hotel and resort in Surendranagar, a stone supplier
@@ -800,7 +804,9 @@ How working together runs: These are the same terms that appear on the services 
 - A free 30-minute first call on Google Meet or WhatsApp
 - A fixed written quote within 48 hours of that call
 - Payment in three milestones: 30% to start, 40% at the halfway demo, 30% on launch
-- Invoices in INR, or USD and EUR for clients abroad
+- Invoices in INR, or USD and EUR for clients abroad, paid by SWIFT bank transfer, PayPal or Payoneer
+- An NDA signed before you share details, if you ask; intellectual property assigned to you on the final payment
+- Fixed-quote projects, or part-time hours and a monthly retainer for ongoing work
 - Code in your GitHub from day one; servers, domain and store accounts in your name
 - 30 days of free fixes after launch, then an optional monthly care plan
 
@@ -839,6 +845,8 @@ What the client gets:
 - Milestone payments: 30% to start, 40% at the halfway demo, 30% on launch
 - A live link every week and the code in your GitHub from day one
 - Deployment to your cloud account, store listing or customers’ PCs
+- An NDA signed before you share details, and the IP assigned to you on the final payment
+- Payment by SWIFT bank transfer, PayPal or Payoneer, with a W-8BEN form for US clients
 
 Built before:
 - SaaS products with subscription billing
@@ -887,7 +895,7 @@ Q: Are you an alternative to Upwork, Toptal or Fiverr?
 A: Yes, in the sense that you hire me directly instead of through a marketplace: no platform fee, no bidding, and you talk to the person who writes the code. You check my work history, code and live products yourself, which is what those platforms do for you.
 
 Q: Which roles can I hire you for remotely?
-A: As a remote full stack developer, software developer or software engineer; a remote web developer, frontend developer or backend developer; or a remote mobile app developer or Android developer. It is the same person either way, so the whole product stays consistent.
+A: As a remote full stack developer, software developer or software engineer; a remote web developer, frontend developer or backend developer; or a remote mobile app developer or Android developer; a part-time fractional CTO or tech lead; or for DevOps on the products I build. It is the same person either way, so the whole product stays consistent.
 
 Q: What can I outsource to you?
 A: Mobile app and Android app development, web application and web portal development, website and 3D website development, SaaS, multi-tenant SaaS and MVP development, custom software and desktop application development, API, backend and frontend development (React and Node.js), admin dashboard development, AI integration and business process automation. Outsourcing any of these to me means a fixed quote, weekly demos and the code in your repository.
@@ -900,6 +908,12 @@ A: Yes, where the agency is open with its client about who builds what. The same
 
 Q: Can you build a GDPR-compliant or HIPAA-compliant app?
 A: I build the technical controls that GDPR, HIPAA and similar laws expect: role-based access, data in your own cloud region, audit logs, and export or deletion of personal data. Legal compliance has to be confirmed by your own adviser, and I do not certify compliance such as SOC 2 or HIPAA.
+
+Q: Can I hire you part-time or on a monthly retainer?
+A: Yes. Besides fixed-quote projects, you can book a set number of hours a week alongside your team, or a monthly retainer for ongoing development and support. The hours, response times and notice period are agreed in writing.
+
+Q: How do I pay a freelancer in India from abroad?
+A: By international bank transfer (SWIFT), PayPal or Payoneer, against an invoice in USD or EUR. US clients get a signed W-8BEN form on request, which confirms my foreign status for their tax records.
 
 Q: Do you have an office abroad?
 A: No. I work remotely from Ahmedabad, India, and say so up front.
@@ -1052,7 +1066,7 @@ Q: How do I contact him?
 A: By email at pkb110201@gmail.com, by phone or WhatsApp on +91 74360 61528, or with the short brief form on the contact page. The first 30-minute call is free.
 
 Q: Do you develop both websites and mobile apps?
-A: Yes. I build business websites, web applications and SaaS, native Android apps in Kotlin (iOS is planned per project), Windows desktop software and the backends behind them.
+A: Yes. I build business websites, web applications and SaaS, native Android apps in Kotlin, iOS apps scoped project by project, progressive web apps (PWA), Windows desktop software and the backends behind them.
 
 Q: Can one developer handle frontend, backend and deployment?
 A: Yes. I design the database, write the API, build the screens and deploy to your own cloud, store or office PCs, so one person is accountable from the first call to launch.
@@ -1085,19 +1099,25 @@ Q: How long does a project take?
 A: A small business website usually takes one to three weeks, a web application four to eight weeks, and a mobile app with its API six to ten weeks.
 
 Q: Do you charge by the hour?
-A: No. There is no hourly rate to compare: every project gets a fixed written quote for an agreed scope, paid in three milestones, so the cost does not grow with the hours spent.
+A: Not for projects: every project gets a fixed written quote for an agreed scope, paid in three milestones, so the cost does not grow with the hours spent. For ongoing work you can also book me part-time, a set number of hours a week alongside your team, or on a monthly retainer, both agreed in writing.
 
 Q: How do I get a quote?
 A: After a free 30-minute call you get a written scope with screens, features, price and dates within 48 hours.
 
 Q: How do payments work?
-A: 30% to start, 40% at the halfway demo and 30% on launch. You never pay 100% upfront. Clients outside India can pay in USD or EUR.
+A: 30% to start, 40% at the halfway demo and 30% on launch. You never pay 100% upfront. Clients outside India can pay in USD or EUR by international bank transfer (SWIFT), PayPal or Payoneer, and US clients get a signed W-8BEN form on request.
 
 Q: How do I know you are not a scam?
 A: Do not take my word for it. Check my LinkedIn and GitHub, get on a free video call, and ask to see a product I have shipped. Then start small: you never pay 100% upfront, and the code sits in your own GitHub from day one, so you can walk away at any milestone with everything you have paid for.
 
 Q: Who owns the source code?
-A: You do, fully. Source code, servers, domain, Play Store and payment accounts are all in your name. No lock-in, no licence fees to me.
+A: You do, fully. Source code, servers, domain, Play Store and payment accounts are all in your name, and the intellectual property is assigned to you in writing when the final milestone is paid. I sign your NDA first if you ask. No lock-in, no licence fees to me.
+
+Q: Will you sign an NDA to protect my idea before I share it?
+A: Yes. If you ask, I sign your non-disclosure agreement (NDA) before you share the details, so you can explain the idea freely on the first call.
+
+Q: Who owns the intellectual property?
+A: You do. The code sits in your GitHub from day one, and all intellectual property made for the project (code, designs and content) is assigned to you in writing when the final milestone is paid. That IP assignment is part of the written quote.
 
 Q: What if you get sick or disappear?
 A: Code lives in your GitHub from day one, with a README that another developer can pick up. Weekly demos mean you always know exactly where things stand.
@@ -1127,4 +1147,13 @@ Q: Can you fix or take over an existing codebase, finish an unfinished app or re
 A: Usually, yes. I start with a paid audit of a few days, tell you honestly what is worth keeping, then quote the rest.
 
 Q: Do you work with clients outside India?
-A: Yes. I work in English and Hindi / Gujarati, overlap with UK and EU mornings and US evenings, and invoice in USD, EUR or INR.
+A: Yes. I work in English and Hindi / Gujarati, overlap with UK and EU mornings and US evenings, and invoice in USD, EUR or INR. Payment from abroad is by international bank transfer (SWIFT), PayPal or Payoneer, and US clients get a signed W-8BEN form on request.
+
+Q: Do you offer a monthly retainer or part-time work?
+A: Yes. After launch, or for a product that is already running, you can book a monthly retainer for ongoing changes and support, or part-time hours each week alongside your own team. Both are agreed in writing, with the hours and the response times stated.
+
+Q: Can you work as a fractional CTO or technical lead?
+A: Yes, part-time, for startups and businesses without a senior engineer: architecture and stack choices, code reviews, guiding other developers, planning releases and talking to vendors on your behalf. It builds on my time as team lead at Binstellar, where I led the team building enterprise platforms.
+
+Q: Do you do DevOps: Docker, CI/CD and cloud setup?
+A: Yes, for products I build or take over: Docker, CI/CD pipelines, deployment on AWS or Vercel, backups, logs and monitoring, all set up in your own accounts. A large Kubernetes estate is better served by a dedicated DevOps team, and I say so.

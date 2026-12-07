@@ -351,7 +351,7 @@
 350,erp software development,Service,commercial,/services/custom-software-development,all words on the page,/services/custom-software-development
 351,erp software development services,Service,commercial,/services/custom-software-development,all words on the page,/services/custom-software-development
 352,erp software development in ahmedabad,Service local,local,/services/custom-software-development,all words on the page,/services/custom-software-development
-353,booking system development,Service,commercial,/services/web-application-development,all words on the page,/services/web-application-development
+353,booking system development,Service,commercial,/services/web-application-development,exact phrase in page text,/services/appointment-booking-system-development
 354,booking system development services,Service,commercial,/services/web-application-development,all words on the page,/services/web-application-development
 355,booking system development in ahmedabad,Service local,local,/services/web-application-development,all words on the page,/services/web-application-development
 356,portal development,Service,commercial,/services/web-application-development,exact phrase in page text,/hire/remote-developer-india
@@ -405,8 +405,8 @@
 404,driver app development,Industry,commercial,/solutions/school-bus-tracking-software,all words on the page,/solutions/school-bus-tracking-software
 405,billing software developer,Industry,commercial,/services/custom-software-development,in title or heading,/solutions/pharmacy-management-software
 406,inventory software developer,Industry,commercial,/services/custom-software-development,all words on the page,/services/custom-software-development
-407,pos software development,Industry,commercial,/services/custom-software-development,all words on the page,/services/custom-software-development
-408,restaurant pos software,Industry,commercial,/services/custom-software-development,all words on the page,/services/custom-software-development
+407,pos software development,Industry,commercial,/services/custom-software-development,exact phrase in page text,/solutions/restaurant-pos-software
+408,restaurant pos software,Industry,commercial,/services/custom-software-development,in title or heading,/solutions/restaurant-pos-software
 409,gst billing software development,Industry,commercial,/services/custom-software-development,all words on the page,/services/custom-software-development
 410,iot dashboard development,Industry,commercial,/services/custom-software-development,all words on the page,/services/custom-software-development
 411,call centre software development,Industry,commercial,/services/custom-software-development,all words on the page,/services/custom-software-development
@@ -432,13 +432,13 @@
 431,how to make a website for my business,Question,informational,/services/website-development,all words on the page,/services/website-development
 432,how to turn an idea into an app,Question,informational,/services/saas-development,all words on the page,/faq
 433,how to build a saas product,Question,informational,/services/saas-development,all words on the page,/services/saas-development
-434,android or ios first for startup,Question,informational,/services/mobile-app-development,all words on the page,/services
+434,android or ios first for startup,Question,informational,/services/mobile-app-development,all words on the page,/faq
 435,custom software vs ready made software,Question,informational,/services/custom-software-development,all words on the page,/services/custom-software-development
 436,how much does it cost to make an app,Question,informational,/faq,in title or heading,/faq
 437,mobile app development cost india,Question,informational,/faq,all words on the page,/faq
 438,website development cost ahmedabad,Question,informational,/faq,all words on the page,/faq
 439,software development cost india,Question,informational,/faq,all words on the page,/faq
-440,freelance developer hourly rate india,Question,informational,/faq,all words on the page,/faq
+440,freelance developer hourly rate india,Question,informational,/faq,not on the site,/faq
 441,fixed price software development,Question,informational,/faq,all words on the page,/faq
 442,milestone payment software project,Question,informational,/faq,all words on the page,/faq
 443,can a freelancer finish an unfinished app,Question,informational,/faq,all words on the page,/faq
@@ -485,8 +485,8 @@
 484,freelance team lead developer,Tech stack,commercial,/hire/freelance-developer-ahmedabad,all words on the page,/hire/freelance-developer-ahmedabad
 485,senior full stack developer freelance,Tech stack,commercial,/hire/freelance-developer-ahmedabad,all words on the page,/hire/freelance-developer-ahmedabad
 486,senior software engineer freelance,Tech stack,commercial,/hire/freelance-developer-ahmedabad,all words on the page,/hire/freelance-developer-ahmedabad
-487,tech lead for hire,Tech stack,commercial,/hire/freelance-developer-ahmedabad,not on the site,/hire/freelance-developer-ahmedabad
-488,fractional cto india,Tech stack,commercial,/hire/freelance-developer-ahmedabad,not on the site,/hire/freelance-developer-ahmedabad
+487,tech lead for hire,Tech stack,commercial,/hire/freelance-developer-ahmedabad,all words on the page,/hire/remote-developer-india
+488,fractional cto india,Tech stack,commercial,/hire/freelance-developer-ahmedabad,all words on the page,/faq
 489,full stack developer portfolio,Tech stack,commercial,/work,all words on the page,/work
 490,software engineer portfolio,Tech stack,commercial,/work,all words on the page,/work
 491,android developer portfolio,Tech stack,commercial,/work,all words on the page,/work
