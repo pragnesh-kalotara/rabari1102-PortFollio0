@@ -46,7 +46,7 @@ Every fact below comes from `src/data/site.js` and `src/data/projects.js`.
 >
 > Prices, case studies and FAQs: https://thepragnesh.in
 
-**GitHub profile README (`rabari1102/rabari1102`):**
+**GitHub profile README (`pragnesh-kalotara/pragnesh-kalotara`):**
 ```md
 ### Pragnesh Kalotara: freelance full-stack developer in Ahmedabad, Gujarat
 I build websites, web & mobile apps, SaaS, desktop software and AI automation for businesses in India and abroad.

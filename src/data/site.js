@@ -27,7 +27,7 @@ export const profile = {
   phoneHref: 'tel:+917436061528',
   // WhatsApp uses the same number. Change it here if you use a different one.
   whatsapp: '917436061528',
-  github: 'https://github.com/rabari1102',
+  github: 'https://github.com/pragnesh-kalotara',
   linkedin: 'https://www.linkedin.com/in/pragnesh-kalotara/',
   resume: 'https://drive.google.com/file/d/1_IHmO_vryoPm7FxL2Gb22nzxygXhOrw9/view?usp=sharing',
   // Shown as a quiet note beside the contact form and in the hero, only while `available` is true
