@@ -13,31 +13,35 @@
 
 ## Main pages
 - [Freelance Developer in Ahmedabad, Gujarat](https://www.thepragnesh.in/)
-- [About Pragnesh Kalotara: full-stack developer in Ahmedabad](https://www.thepragnesh.in/about)
-- [Software development services & prices](https://www.thepragnesh.in/services)
-- [Website & app development cost in India](https://www.thepragnesh.in/pricing)
+- [About Pragnesh Kalotara: software engineer in Ahmedabad](https://www.thepragnesh.in/about)
+- [Software development services](https://www.thepragnesh.in/services)
 - [Portfolio: 26 software case studies](https://www.thepragnesh.in/work)
 - [FAQ: hiring a freelance developer](https://www.thepragnesh.in/faq)
 - [Contact: discuss your project](https://www.thepragnesh.in/contact)
 
 ## Services
-- [Website Developer in Ahmedabad: Fast, SEO-Ready Sites](https://www.thepragnesh.in/services/website-development): from ₹15,000
+- [Website Developer in Ahmedabad](https://www.thepragnesh.in/services/website-development)
 - [3D Website Developer: Interactive Three.js Product Sites](https://www.thepragnesh.in/services/3d-website-development)
-- [Freelance React & Next.js Developer: Frontend Development](https://www.thepragnesh.in/services/frontend-development)
-- [Web Application Developer: Dashboards, Portals & CRMs](https://www.thepragnesh.in/services/web-application-development): from ₹60,000
-- [SaaS Developer India: Build Your SaaS Product or MVP](https://www.thepragnesh.in/services/saas-development): from ₹60,000
-- [Freelance Mobile App Developer: Android Apps and Their API](https://www.thepragnesh.in/services/mobile-app-development): from ₹80,000
-- [Freelance Android App Developer: Kotlin & Jetpack Compose](https://www.thepragnesh.in/services/android-app-development): from ₹80,000
-- [Desktop Software Developer: Windows Billing & Offline Apps](https://www.thepragnesh.in/services/desktop-software-development): from ₹50,000
-- [Custom Software Developer in Ahmedabad for Small Business](https://www.thepragnesh.in/services/custom-software-development): from ₹50,000
-- [Backend & API Developer: Node.js, NestJS, Integrations](https://www.thepragnesh.in/services/api-development): from ₹40,000
-- [AI Automation Developer: Chatbots, RAG & Workflow Tools](https://www.thepragnesh.in/services/ai-development): from ₹25,000
+- [Freelance React Developer for Hire](https://www.thepragnesh.in/services/frontend-development)
+- [Web Application Developer: Dashboards, Portals & CRMs](https://www.thepragnesh.in/services/web-application-development)
+- [Hire a SaaS Developer from India: MVP & SaaS Outsourcing](https://www.thepragnesh.in/services/saas-development)
+- [Freelance Mobile App Developer for Hire, Remote from India](https://www.thepragnesh.in/services/mobile-app-development)
+- [Freelance Android Developer for Hire, Remote from India](https://www.thepragnesh.in/services/android-app-development)
+- [Desktop Software Developer: Windows Billing & Offline Apps](https://www.thepragnesh.in/services/desktop-software-development)
+- [Custom Software Developer in Ahmedabad for Small Business](https://www.thepragnesh.in/services/custom-software-development)
+- [Backend Developer & Node.js Developer for Hire, Remote India](https://www.thepragnesh.in/services/api-development)
+- [AI Automation Developer: Chatbots, RAG & Workflow Tools](https://www.thepragnesh.in/services/ai-development)
+- [E-commerce Website Developer](https://www.thepragnesh.in/services/ecommerce-website-development)
+- [Online Appointment Booking System Developer](https://www.thepragnesh.in/services/appointment-booking-system-development)
+- [Multilingual Website Developer](https://www.thepragnesh.in/services/multilingual-website-development)
 
 ## Industry solutions
 - [Hospital Management Software Developer](https://www.thepragnesh.in/solutions/hospital-management-software)
 - [Pharmacy Billing Software Developer](https://www.thepragnesh.in/solutions/pharmacy-management-software)
 - [School Management Software Developer](https://www.thepragnesh.in/solutions/school-management-software)
 - [School Bus Tracking App Developer](https://www.thepragnesh.in/solutions/school-bus-tracking-software)
+- [Restaurant POS Software Developer](https://www.thepragnesh.in/solutions/restaurant-pos-software)
+- [Real Estate Website Developer](https://www.thepragnesh.in/solutions/real-estate-website-development)
 
 ## Hiring
 - [Freelance Developer in Ahmedabad & Gujarat](https://www.thepragnesh.in/hire/freelance-developer-ahmedabad)

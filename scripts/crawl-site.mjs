@@ -70,7 +70,7 @@ await Promise.all(
 // Internal links and #fragments found on the crawled pages.
 const ids = new Map([...pages].map(([u, html]) => [u, new Set([...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]))]))
 const checked = new Map()
-const CLIENT_IDS = new Set(['estimate', 'contact', 'questions', 'verify']) // rendered in the browser only
+const CLIENT_IDS = new Set(['contact', 'questions', 'verify']) // rendered in the browser only
 for (const [from, html] of pages) {
   for (const m of html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)) {
     const href = decode(m[1])

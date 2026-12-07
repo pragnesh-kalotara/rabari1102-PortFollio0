@@ -92,8 +92,8 @@ export default function CineDeal() {
         <Link to="/contact" className="cine-btn cine-btn--solid">
           Book a free call <ArrowUpRight size={18} aria-hidden="true" />
         </Link>
-        <Link to="/services#estimate" className="cine-btn">
-          Get a rough estimate
+        <Link to="/services" className="cine-btn">
+          See what I build
         </Link>
       </div>
     </section>

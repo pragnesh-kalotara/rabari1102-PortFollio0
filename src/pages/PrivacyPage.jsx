@@ -23,7 +23,7 @@ export default function PrivacyPage() {
           <h2>What is collected</h2>
           <ul>
             <li>
-              <strong>The contact form.</strong> Only what you type: your name, how to reach you, the kind of project, budget, timeline and message.{' '}
+              <strong>The contact form.</strong> Only what you type: your name, how to reach you, the kind of project, timeline and message.{' '}
               {EMAIL_FORM
                 ? 'Pressing send delivers it to my inbox by email through the form service Web3Forms.'
                 : 'The form itself sends nothing: pressing send opens WhatsApp with your message written out, and it reaches me only when you press send there. The “Email instead” link does the same with your own email app.'}
@@ -39,7 +39,7 @@ export default function PrivacyPage() {
           {ANALYTICS ? (
             <p>
               <strong>Visit statistics.</strong> This site uses Vercel Web Analytics, which counts page views and a few anonymous actions (for example
-              “opened the estimator” or “started the contact form”) without cookies and without identifying you. With each count it records the page you
+              “opened a case study” or “started the contact form”) without cookies and without identifying you. With each count it records the page you
               arrived on and the kind of site that sent you (for example a search engine), never your name, email, phone number or what you type. For the
               length of your visit, your browser keeps that first page and source in session storage. There are no advertising cookies or tracking pixels.
             </p>

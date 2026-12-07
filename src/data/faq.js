@@ -1,13 +1,13 @@
 // The site-wide FAQ on /faq. Each answer opens with a direct, one-sentence answer and then the
 // detail, so it reads well to a person skimming and can be quoted accurately by search and
-// answer engines. Every figure comes from site.js, services.js or projects.js.
+// answer engines. Every figure comes from site.js, services.js or projects.js. Prices are not
+// published: every project is quoted after a free call.
 //
 // The shorter FAQ on /services (services.js → faqs) stays as it is; the questions here that
 // repeat it reuse the same answer text so the two never contradict each other.
-import { faqs as serviceFaqs, services } from './services.js'
+import { faqs as serviceFaqs } from './services.js'
 import { profile } from './site.js'
 
-const from = (id) => `₹${services.find((s) => s.id === id).from.toLocaleString('en-IN')}`
 const reuse = (q) => serviceFaqs.find((f) => f.q === q).a
 
 export const faqGroups = [
@@ -65,6 +65,18 @@ export const faqGroups = [
         q: 'Do you add AI to existing software?',
         a: 'Yes, where it saves real time: chat and search over your own documents, document reading and extraction, and automation of repetitive data entry.',
       },
+      {
+        q: 'How do I turn my idea into an app?',
+        a: 'Start with a free call where you describe the idea in your own words. I write down the smallest first version worth building (screens, features and dates), you see a live link every week while it is built, and it launches under your own accounts. More features come after real users have tried it.',
+      },
+      {
+        q: 'Should I build for Android or iOS first?',
+        a: 'Build first for the phones your users carry. In India that is mostly Android, which is why my mobile portfolio is native Android in Kotlin. If your users are mainly on iPhones, the quote says how iOS will be built, or I suggest an iOS specialist.',
+      },
+      {
+        q: 'Custom software or ready-made software: which is better for my business?',
+        a: 'If a ready-made product fits most of your process at a fair yearly price, use it. Custom software pays off when your process is your advantage, when licence fees grow with every user, or when two systems need to talk to each other.',
+      },
     ],
   },
   {
@@ -72,24 +84,20 @@ export const faqGroups = [
     title: 'Cost and timelines',
     items: [
       {
-        q: 'How much does a website cost in Ahmedabad?',
-        a: `With me, a small business website starts at ${from('website')} and usually takes one to three weeks. Catalogues, booking flows and 3D product viewers cost more.`,
+        q: 'How much does it cost to make an app or a website?',
+        a: 'Every project is quoted on its own scope. Size, user roles, payments, real-time features and a second mobile platform all change the work involved, so there is no fixed price list.',
       },
       {
-        q: 'How much does mobile app development cost?',
-        a: `A mobile app starts at ${from('mobile')} for a small first version including its API, and usually takes six to ten weeks.`,
+        q: 'How long does a project take?',
+        a: 'A small business website usually takes one to three weeks, a web application four to eight weeks, and a mobile app with its API six to ten weeks.',
       },
       {
-        q: 'How much does a web application or SaaS cost?',
-        a: `A first version starts at ${from('web')} and usually takes four to eight weeks. Size, roles, payments and real-time features change the price.`,
+        q: 'Do you charge by the hour?',
+        a: 'No. There is no hourly rate to compare: every project gets a fixed written quote for an agreed scope, paid in three milestones, so the cost does not grow with the hours spent.',
       },
       {
-        q: 'How much does desktop software cost?',
-        a: `Windows desktop software starts at ${from('desktop')}. Billing, stock and offline sync are common in the medium size range.`,
-      },
-      {
-        q: 'How do I get an exact price?',
-        a: 'After a free 30-minute call you get a written scope with screens, features, price and dates within 48 hours. The estimator on the pricing page gives a rough figure first.',
+        q: 'How do I get a quote?',
+        a: 'After a free 30-minute call you get a written scope with screens, features, price and dates within 48 hours.',
       },
       {
         q: 'How do payments work?',
@@ -105,7 +113,23 @@ export const faqGroups = [
       { q: 'Who owns the source code?', a: reuse('Who owns the code?') },
       { q: 'What if you get sick or disappear?', a: reuse('What if you get sick or disappear?') },
       {
-        q: 'Is a freelancer or a software company better?',
+        q: 'Is it safe to hire a freelance developer?',
+        a: 'It is, if the protections are in place: a written scope, payment in milestones instead of 100% upfront, the code in your own GitHub from day one, and a live link every week. With those, you can stop at any milestone and keep everything you have paid for.',
+      },
+      {
+        q: 'How do I find a good software developer?',
+        a: 'Look for shipped work you can check: products you can click through, a work history with dates, and public code. Then talk to them: a good developer asks about your business before talking about technology, and tells you what they would not build.',
+      },
+      {
+        q: 'How do I vet a freelance developer?',
+        a: 'Check what can be verified: a dated work history, public code, products you can click through, and how they answer on a first call. A reliable freelance developer asks about your business before the technology, puts the scope in writing and never asks for 100% upfront.',
+      },
+      {
+        q: 'What should I ask before hiring a developer?',
+        a: 'Ask for a written scope listing screens and features, not a single number. Ask who owns the code and the accounts (it should be you), how payment is split (never 100% upfront), and to see a live product they built.',
+      },
+      {
+        q: 'Freelancer, agency or software company: which is better?',
         a: 'For a focused product, an experienced freelancer is usually faster and cheaper because there is no sales or management layer. A company makes more sense when you need several people full time for months. I will tell you honestly if your project is the second kind.',
       },
     ],
@@ -116,10 +140,10 @@ export const faqGroups = [
     items: [
       { q: 'What happens after launch?', a: reuse('What happens after launch?') },
       {
-        q: 'What is included in software maintenance?',
+        q: 'What is included in app maintenance and support?',
         a: 'Updates of libraries and the platform, backups, monitoring, small changes and fixes. The first 30 days after launch are free; after that a monthly care plan is optional.',
       },
-      { q: 'Can you fix or finish an app someone else started?', a: reuse('Can you fix or finish an app someone else started?') },
+      { q: 'Can you fix or take over an existing codebase, finish an unfinished app or rescue a failed project?', a: reuse('Can you fix or finish an app someone else started?') },
       { q: 'Do you work with clients outside India?', a: reuse('Do you work with clients outside India?') },
     ],
   },

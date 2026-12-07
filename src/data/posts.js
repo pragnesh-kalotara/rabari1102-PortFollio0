@@ -12,65 +12,6 @@
 
 export const posts = [
   {
-    slug: 'website-and-app-development-cost-ahmedabad',
-    status: 'draft',
-    title: 'How much do a website and an app cost in Ahmedabad? (2026)',
-    description:
-      'Real starting prices from one freelance developer in Ahmedabad for websites, web apps, mobile apps and desktop software, and what makes a quote go up.',
-    published: null,
-    updated: null,
-    category: 'Pricing',
-    tags: ['pricing', 'Ahmedabad', 'website cost', 'app cost'],
-    services: ['/services/website-development', '/services/mobile-app-development', '/services/web-application-development'],
-    projects: ['krishna-stone', 'tripkoz'],
-    body: [
-      {
-        p: 'Short answer: with me, a small business website starts at ₹15,000, an API or backend at ₹40,000, Windows desktop software at ₹50,000, a web application at ₹60,000 and a mobile app at ₹80,000. Those are starting prices for a small first version. Here is what moves the number, so you can read any quote, mine or anyone else’s, with confidence.',
-      },
-      { h: 'Starting prices by type of project' },
-      {
-        table: {
-          head: ['Project', 'Starts at', 'Typical first version'],
-          rows: [
-            ['Business website', '₹15,000', '1–3 weeks'],
-            ['AI feature or automation', '₹25,000', '1–4 weeks'],
-            ['API / backend', '₹40,000', '3–6 weeks'],
-            ['Desktop software (Windows)', '₹50,000', '4–8 weeks'],
-            ['Web app or SaaS', '₹60,000', '4–8 weeks'],
-            ['Mobile app with its API', '₹80,000', '6–10 weeks'],
-          ],
-        },
-      },
-      { h: 'What makes the price go up' },
-      {
-        ul: [
-          'Number of screens. Small is 3–5 screens, medium 6–15, large 15 or more.',
-          'Logins with different roles (admin, staff, customer), because every screen must respect them.',
-          'Online payments, which need careful handling of failed and repeated payments.',
-          'Live features such as tracking or chat.',
-          'Both Android and iOS instead of one platform.',
-          'Content and integrations you do not have yet.',
-        ],
-      },
-      { h: 'Why freelancer and agency quotes differ so much' },
-      {
-        p: 'An agency quote carries office rent, sales commissions, project and account managers and a margin. A freelancer’s does not. That is not a reason to pick the cheapest quote; it is a reason to ask every bidder what exactly you pay for. The breakdown on my [services page](/services#pricing) shows the comparison line by line.',
-      },
-      { h: 'How to compare quotes' },
-      {
-        ol: [
-          'Ask for a written scope listing screens and features, not a single number.',
-          'Ask who owns the code and the accounts. It should be you.',
-          'Ask how payment is split. Never pay 100% upfront.',
-          'Ask to see a live product the developer built.',
-        ],
-      },
-      {
-        note: 'Try the [project cost estimator](/pricing#estimate) for a rough number in a minute, then book a free call for a fixed quote.',
-      },
-    ],
-  },
-  {
     slug: 'pharmacy-billing-software-development-guide',
     status: 'draft',
     title: 'Building pharmacy billing software: lessons from PharmaDesk',

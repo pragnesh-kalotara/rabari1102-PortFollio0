@@ -90,7 +90,6 @@ export function trackPage(pathname) {
   if (m) track('service_view', { service: `${m[1]}/${m[2]}` })
   const w = pathname.match(/^\/work\/([^/]+)$/)
   if (w) track('case_study_view', { project: w[1] })
-  if (pathname === '/pricing') track('pricing_view')
 }
 
 const demoUrls = new Map(projects.filter((p) => p.liveUrl).map((p) => [p.liveUrl.replace(/\/$/, ''), p.id]))

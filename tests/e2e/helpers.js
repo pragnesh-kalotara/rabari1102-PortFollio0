@@ -11,7 +11,6 @@ export const mainPaths = [
   '/contact',
   '/services/saas-development',
   '/solutions',
-  '/pricing',
   '/faq',
   '/privacy',
 ]

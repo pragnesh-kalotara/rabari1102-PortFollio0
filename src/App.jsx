@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
-import { Routes, Route, useLocation, useNavigate } from 'react-router-dom'
+import { Navigate, Routes, Route, useLocation, useNavigate } from 'react-router-dom'
 import { MotionConfig } from 'framer-motion'
 import Nav from './components/Nav'
 import Footer from './components/Footer'
@@ -26,7 +26,6 @@ import { getProject } from './data/projects'
 // do not download them. Each one is loaded before render (see preloadRoute).
 const LandingPage = loadable(() => import('./pages/LandingPage'))
 const SolutionsPage = loadable(() => import('./pages/SolutionsPage'))
-const PricingPage = loadable(() => import('./pages/PricingPage'))
 const FaqPage = loadable(() => import('./pages/FaqPage'))
 const PrivacyPage = loadable(() => import('./pages/PrivacyPage'))
 const BlogIndex = loadable(() => import('./pages/BlogPages').then((m) => ({ default: m.BlogIndex })))
@@ -35,7 +34,6 @@ const BlogPost = loadable(() => import('./pages/BlogPages').then((m) => ({ defau
 const split = [
   [/^\/(services|solutions|hire)\/[^/]+$/, LandingPage],
   [/^\/solutions$/, SolutionsPage],
-  [/^\/pricing$/, PricingPage],
   [/^\/faq$/, FaqPage],
   [/^\/privacy$/, PrivacyPage],
   [/^\/blog$/, BlogIndex],
@@ -51,25 +49,31 @@ export function preloadRoute(pathname) {
 }
 
 // Sections that used to live on the one-page home and now have a page of their own.
-// Old links such as www.thepragnesh.in/#estimate keep working.
+// Old links such as www.thepragnesh.in/#faq keep working.
 const MOVED = {
-  '#estimate': '/services#estimate',
-  '#pricing': '/services#pricing',
-  '#why': '/services#pricing',
+  '#estimate': '/services',
+  '#pricing': '/services',
+  '#why': '/services',
   '#faq': '/services#faq',
   '#experience': '/about#experience',
 }
 
-// Scroll to the #hash after navigation (e.g. "/services#estimate"), otherwise to the top.
+// Scroll to the #hash after navigation (e.g. "/services#faq"), otherwise to the top.
 function ScrollManager({ location }) {
   // `key` changes on every navigation, so clicking the same link twice scrolls again.
   const { pathname, hash, key } = location
+  // useNavigate() returns a new function whenever the URL changes. `location` here is the page
+  // on screen, which lags the URL while the shutter closes, so depending on `navigate` would
+  // re-run this effect on the click itself and throw the old page to the top before it is
+  // covered. Keep it in a ref so the effect runs only when the shown page changes.
   const navigate = useNavigate()
+  const navigateRef = useRef(navigate)
+  navigateRef.current = navigate
   const first = useRef(true)
 
   useEffect(() => {
     if (pathname === '/' && MOVED[hash]) {
-      navigate(MOVED[hash], { replace: true })
+      navigateRef.current(MOVED[hash], { replace: true })
       return
     }
     const wasFirst = first.current
@@ -82,7 +86,7 @@ function ScrollManager({ location }) {
       // On the very first load the browser's own scroll position (e.g. after a refresh) is kept.
       window.scrollTo({ top: 0, behavior: 'instant' })
     }
-  }, [pathname, hash, key, navigate])
+  }, [pathname, hash, key])
   return null
 }
 
@@ -94,7 +98,6 @@ const NAMES = {
   '/work': 'Work',
   '/services': 'Services',
   '/solutions': 'Solutions',
-  '/pricing': 'Pricing',
   '/faq': 'FAQ',
   '/about': 'About',
   '/contact': 'Contact',
@@ -197,7 +200,7 @@ export default function App() {
             <Route path="/services" element={<ServicesPage />} />
             <Route path="/about" element={<AboutPage />} />
             <Route path="/contact" element={<ContactPage />} />
-            <Route path="/pricing" element={<PricingPage />} />
+            <Route path="/pricing" element={<Navigate to="/services" replace />} />
             <Route path="/faq" element={<FaqPage />} />
             <Route path="/privacy" element={<PrivacyPage />} />
             <Route path="/solutions" element={<SolutionsPage />} />

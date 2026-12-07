@@ -2,14 +2,11 @@ import { Link } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
 import SectionHead from '../ui/SectionHead'
 import Reveal from '../ui/Reveal'
-import { inr } from '../ui/CountUp'
 import { landingPath, landingsIn } from '../../data/landing-links'
 import { profile } from '../../data/site'
-import { services } from '../../data/services'
 import { portfolioStats } from '../../data/projects'
 
 const stats = portfolioStats()
-const cheapest = Math.min(...services.map((s) => s.from))
 
 // The facts a person (or a search assistant summarising this page) needs, as short direct
 // answers, followed by a way into every service and industry page.
@@ -24,7 +21,7 @@ const answers = [
     a: 'Business websites, web applications and SaaS, Android apps, Windows desktop software, APIs and backends, and AI automation.',
   },
   { q: 'Can I hire him directly?', a: 'Yes. No agency or marketplace: a free 30-minute call, a fixed written quote, and payment in three milestones.' },
-  { q: 'What does it cost?', a: `Projects start at ${inr(cheapest)} for a small website. Every service’s starting price is on the pricing page.` },
+  { q: 'What does it cost?', a: 'Every project is quoted individually: a fixed written quote within 48 hours of a free call, based on the scope you need.' },
 ]
 
 export default function InShort({ num }) {

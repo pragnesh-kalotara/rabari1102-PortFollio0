@@ -41,8 +41,8 @@ export default function ContactPage() {
                 <ArrowUpRight size={17} />
               </span>
             </Link>
-            <Link to="/services#estimate" className="link-arrow">
-              Get a rough estimate
+            <Link to="/services" className="link-arrow">
+              See what I build
               <span className="round-arrow">
                 <ArrowUpRight size={17} />
               </span>

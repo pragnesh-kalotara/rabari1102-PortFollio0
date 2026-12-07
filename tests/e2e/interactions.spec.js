@@ -137,27 +137,13 @@ test('a case study links to related projects, the next project and back to the l
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `${SITE}/work/vidyalay`)
 })
 
-test('the estimator recalculates and carries its draft to the contact form', async ({ page }) => {
-  await page.goto('/services#estimate')
+test('the services page shows no prices, and /pricing goes to it', async ({ page }) => {
+  await page.goto('/services')
   await ready(page)
-  const price = page.locator('.est-price')
-  await expect(price).toContainText('₹1,15,000')
-  await expect(price).toContainText('₹1,65,000')
-
-  await page.getByRole('button', { name: 'Mobile app', exact: true }).click()
-  await page.getByRole('button', { name: /Large/ }).click()
-  await page.getByRole('button', { name: 'Android + iOS' }).click()
-  await expect(page.getByRole('button', { name: 'Android + iOS' })).toHaveAttribute('aria-pressed', 'true')
-  await expect(price).toContainText('₹2,60,000')
-  await expect(price).toContainText('₹3,65,000')
-  await expect(page.locator('.est-lines li')).toHaveCount(4)
-
-  await page.getByRole('button', { name: /Send this draft/ }).click()
-  await expect(page).toHaveURL(/\/contact#contact$/)
-  const message = page.getByLabel('The idea, in your own words')
-  await expect(message).toHaveValue(/Type: Mobile app/)
-  await expect(message).toHaveValue(/Android \+ iOS/)
-  await expect(page.getByRole('button', { name: 'Mobile app', exact: true })).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.getByRole('heading', { name: 'Web apps & SaaS' })).toBeVisible()
+  await expect(page.locator('main')).not.toContainText('₹')
+  await page.goto('/pricing')
+  await expect(page).toHaveURL(/\/services$/)
 })
 
 test('the contact form explains what is missing and never claims success on its own', async ({ page }) => {
@@ -229,7 +215,6 @@ test.describe('without JavaScript', () => {
 
     await page.goto('/services')
     await expect(page.getByRole('heading', { name: 'Web apps & SaaS' })).toBeVisible()
-    await expect(page.locator('.receipt-total').first()).toContainText('₹3,80,000')
   })
 })
 

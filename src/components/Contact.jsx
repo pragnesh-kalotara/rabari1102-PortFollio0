@@ -12,7 +12,6 @@ import { useClock } from '../lib/hooks'
 import { track } from '../lib/track'
 
 const types = ['Website', 'Web app / SaaS', 'Mobile app', 'Desktop software', 'API / backend', 'AI feature', 'Not sure yet']
-const budgets = ['Under ₹50k', '₹50k – 1.5L', '₹1.5L – 5L', '₹5L +', "Let's discuss"]
 const timelines = ['As soon as possible', 'Within 1–3 months', '3 months or later', 'Just exploring']
 
 // Set VITE_WEB3FORMS_KEY in Vercel to receive the form by email. Without it, the form opens
@@ -20,7 +19,7 @@ const timelines = ['As soon as possible', 'Within 1–3 months', '3 months or la
 // unless the email service has confirmed it. The privacy page reads EMAIL_FORM to describe
 // whichever of the two this build does.
 const FORM_KEY = import.meta.env.VITE_WEB3FORMS_KEY
-const EMPTY = { name: '', reach: '', type: '', budget: '', timeline: '', message: '' }
+const EMPTY = { name: '', reach: '', type: '', timeline: '', message: '' }
 
 function Chips({ id, label, options, value, onPick }) {
   return (
@@ -58,7 +57,7 @@ export default function Contact({ num, title = 'Have an idea worth building?\nLe
   const formRef = useRef(null)
   const clock = useClock(profile.timezone)
 
-  // A draft sent over from the estimator lands here, whichever page it was started on.
+  // A draft sent over from a service page lands here, whichever page it was started on.
   useEffect(() => {
     const apply = () => {
       const b = takePendingBrief()
@@ -85,7 +84,7 @@ export default function Contact({ num, title = 'Have an idea worth building?\nLe
   }
 
   const briefText = () =>
-    `Hi Pragnesh, I'm ${form.name}.\n${service ? `Service: ${service}\n` : ''}Project: ${form.type || '—'}\nBudget: ${form.budget || '—'}\nTimeline: ${form.timeline || '—'}\nReach me at: ${form.reach}\n\n${form.message}`
+    `Hi Pragnesh, I'm ${form.name}.\n${service ? `Service: ${service}\n` : ''}Project: ${form.type || '—'}\nTimeline: ${form.timeline || '—'}\nReach me at: ${form.reach}\n\n${form.message}`
 
   const submit = async (e) => {
     e.preventDefault()
@@ -118,14 +117,13 @@ export default function Contact({ num, title = 'Have an idea worth building?\nLe
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
           access_key: FORM_KEY,
-          subject: `New project enquiry: ${form.type || 'General'} (${form.budget || 'budget not set'})`,
+          subject: `New project enquiry: ${form.type || 'General'}`,
           from_name: form.name.trim(),
           botcheck: '',
           name: form.name.trim(),
           reach: form.reach.trim(),
           type: form.type,
           service,
-          budget: form.budget,
           timeline: form.timeline,
           message: form.message.trim(),
         }),
@@ -209,7 +207,6 @@ export default function Contact({ num, title = 'Have an idea worth building?\nLe
               </div>
 
               <Chips id="lbl-type" label="What is it?" options={types} value={form.type} onPick={set('type')} />
-              <Chips id="lbl-budget" label="Rough budget" options={budgets} value={form.budget} onPick={set('budget')} />
               <Chips id="lbl-timeline" label="When do you need it?" options={timelines} value={form.timeline} onPick={set('timeline')} />
 
               <label className="field">

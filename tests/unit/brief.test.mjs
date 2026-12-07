@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { LIMITS, isEmail, isPhone, onPendingBrief, setPendingBrief, takePendingBrief, validateBrief } from '../../src/lib/brief.js'
 
-const good = { name: 'Priya Shah', reach: 'priya@example.com', type: '', budget: '', timeline: '', message: 'We need a booking system for three clinics.' }
+const good = { name: 'Priya Shah', reach: 'priya@example.com', type: '', timeline: '', message: 'We need a booking system for three clinics.' }
 
 test('a complete brief has no errors', () => {
   assert.deepEqual(validateBrief(good), {})
@@ -30,7 +30,7 @@ test('length limits are enforced', () => {
   assert.ok(validateBrief({ ...good, message: 'too short' }).message)
 })
 
-test('a draft from the estimator is delivered once', () => {
+test('a draft from a service page is delivered once', () => {
   let calls = 0
   const off = onPendingBrief(() => calls++)
   setPendingBrief({ brief: 'Estimate…', type: 'Mobile app' })

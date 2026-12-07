@@ -1,4 +1,4 @@
-// Guards the landing-page content: every claim must point at real work and real prices.
+// Guards the landing-page content: every claim must point at real work, and no page shows a price.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { landings, landingPath, serviceLanding } from '../../src/data/landing.js'
@@ -17,7 +17,6 @@ test('landing pages are unique and complete', () => {
     for (const k of ['title', 'description', 'h1', 'intro', 'answer', 'crumb', 'serviceType', 'weeks']) assert.ok(l[k], `${l.slug}.${k}`)
     assert.ok(l.problems.length >= 2 && l.offer.length >= 3 && l.capabilities.length >= 2, l.slug)
     assert.ok(l.faqs.length >= 2, `${l.slug} needs real questions`)
-    assert.ok(l.priceFrom || l.priceNote, `${l.slug} needs a price or a note on pricing`)
   }
 })
 
@@ -28,9 +27,15 @@ test('every landing page is backed by projects that exist', () => {
   }
 })
 
-test('landing prices come from the price list', () => {
-  const prices = new Set(services.map((s) => s.from))
-  for (const l of landings) if (l.priceFrom) assert.ok(prices.has(l.priceFrom), l.slug)
+test('no landing page, FAQ or article shows a price', () => {
+  const money = /₹|\bRs\.?\s?\d|\bINR\s?\d|\$\s?\d/
+  for (const l of landings) {
+    assert.equal(l.priceFrom, undefined, l.slug)
+    assert.doesNotMatch(JSON.stringify(l), money, l.slug)
+  }
+  assert.doesNotMatch(JSON.stringify(faqGroups), money)
+  assert.doesNotMatch(JSON.stringify(services), money)
+  assert.doesNotMatch(JSON.stringify(posts), money)
 })
 
 test('related links point at real pages', () => {

@@ -132,7 +132,7 @@ for (const path of paths) {
 // #fragment links must land on an element with that id. Sections that render only in the browser
 // (inside <Island>, the deferred-hydration wrapper) are not in the HTML, so they are listed in
 // CLIENT_IDS and checked by the end-to-end tests instead.
-const CLIENT_IDS = new Set(['estimate', 'contact', 'questions', 'verify'])
+const CLIENT_IDS = new Set(['contact', 'questions', 'verify'])
 for (const { from, to, frag } of fragments) {
   if (!ids.has(to)) continue
   if (!ids.get(to).has(frag) && !CLIENT_IDS.has(frag)) fail(from, `link to ${to}#${frag}, but that page has no id="${frag}"`)

@@ -45,7 +45,7 @@ test('each service points at projects that exist and says what the client gets',
     for (const id of s.examples) assert.ok(getProject(id), `${s.id} → ${id}`)
     for (const key of ['title', 'problem', 'blurb', 'audience', 'weeks']) assert.ok(s[key], `${s.id}.${key}`)
     assert.ok(s.deliverables.length >= 3, `${s.id}.deliverables`)
-    assert.ok(s.from > 0)
+    assert.equal(s.from, undefined, `${s.id} must not carry a price`)
   }
 })
 
