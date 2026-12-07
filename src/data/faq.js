@@ -43,7 +43,7 @@ export const faqGroups = [
     items: [
       {
         q: 'Do you develop both websites and mobile apps?',
-        a: 'Yes. I build business websites, web applications and SaaS, native Android apps in Kotlin (iOS is planned per project), Windows desktop software and the backends behind them.',
+        a: 'Yes. I build business websites, web applications and SaaS, native Android apps in Kotlin, iOS apps scoped project by project, progressive web apps (PWA), Windows desktop software and the backends behind them.',
       },
       {
         q: 'Can one developer handle frontend, backend and deployment?',
@@ -93,7 +93,7 @@ export const faqGroups = [
       },
       {
         q: 'Do you charge by the hour?',
-        a: 'No. There is no hourly rate to compare: every project gets a fixed written quote for an agreed scope, paid in three milestones, so the cost does not grow with the hours spent.',
+        a: 'Not for projects: every project gets a fixed written quote for an agreed scope, paid in three milestones, so the cost does not grow with the hours spent. For ongoing work you can also book me part-time, a set number of hours a week alongside your team, or on a monthly retainer, both agreed in writing.',
       },
       {
         q: 'How do I get a quote?',
@@ -101,7 +101,7 @@ export const faqGroups = [
       },
       {
         q: 'How do payments work?',
-        a: '30% to start, 40% at the halfway demo and 30% on launch. You never pay 100% upfront. Clients outside India can pay in USD or EUR.',
+        a: '30% to start, 40% at the halfway demo and 30% on launch. You never pay 100% upfront. Clients outside India can pay in USD or EUR by international bank transfer (SWIFT), PayPal or Payoneer, and US clients get a signed W-8BEN form on request.',
       },
     ],
   },
@@ -111,6 +111,14 @@ export const faqGroups = [
     items: [
       { q: 'How do I know you are not a scam?', a: reuse('How do I know you are not a scam?') },
       { q: 'Who owns the source code?', a: reuse('Who owns the code?') },
+      {
+        q: 'Will you sign an NDA to protect my idea before I share it?',
+        a: 'Yes. If you ask, I sign your non-disclosure agreement (NDA) before you share the details, so you can explain the idea freely on the first call.',
+      },
+      {
+        q: 'Who owns the intellectual property?',
+        a: 'You do. The code sits in your GitHub from day one, and all intellectual property made for the project (code, designs and content) is assigned to you in writing when the final milestone is paid. That IP assignment is part of the written quote.',
+      },
       { q: 'What if you get sick or disappear?', a: reuse('What if you get sick or disappear?') },
       {
         q: 'Is it safe to hire a freelance developer?',
@@ -145,6 +153,18 @@ export const faqGroups = [
       },
       { q: 'Can you fix or take over an existing codebase, finish an unfinished app or rescue a failed project?', a: reuse('Can you fix or finish an app someone else started?') },
       { q: 'Do you work with clients outside India?', a: reuse('Do you work with clients outside India?') },
+      {
+        q: 'Do you offer a monthly retainer or part-time work?',
+        a: 'Yes. After launch, or for a product that is already running, you can book a monthly retainer for ongoing changes and support, or part-time hours each week alongside your own team. Both are agreed in writing, with the hours and the response times stated.',
+      },
+      {
+        q: 'Can you work as a fractional CTO or technical lead?',
+        a: 'Yes, part-time, for startups and businesses without a senior engineer: architecture and stack choices, code reviews, guiding other developers, planning releases and talking to vendors on your behalf. It builds on my time as team lead at Binstellar, where I led the team building enterprise platforms.',
+      },
+      {
+        q: 'Do you do DevOps: Docker, CI/CD and cloud setup?',
+        a: 'Yes, for products I build or take over: Docker, CI/CD pipelines, deployment on AWS or Vercel, backups, logs and monitoring, all set up in your own accounts. A large Kubernetes estate is better served by a dedicated DevOps team, and I say so.',
+      },
     ],
   },
 ]

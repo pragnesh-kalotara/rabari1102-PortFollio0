@@ -54,7 +54,7 @@
 53,offshore web developer,Offshore,commercial,/services/website-development,all words on the page,/hire/remote-developer-india
 54,hire offshore web developer,Offshore,transactional,/services/website-development,all words on the page,/hire/remote-developer-india
 55,contract web developer,Remote hiring,commercial,/services/website-development,all words on the page,/hire/remote-developer-india
-56,web developer for startups,Startups,commercial,/services/website-development,all words on the page,/hire/remote-developer-india
+56,web developer for startups,Startups,commercial,/services/website-development,all words on the page,/faq
 57,web developer for small business,Small business,commercial,/services/website-development,all words on the page,/services/website-development
 58,hire web developer from india,From India,transactional,/services/website-development,all words on the page,/services/website-development
 59,indian web developer,From India,commercial,/services/website-development,all words on the page,/
@@ -70,7 +70,7 @@
 69,offshore mobile app developer,Offshore,commercial,/services/mobile-app-development,all words on the page,/hire/remote-developer-india
 70,hire offshore mobile app developer,Offshore,transactional,/services/mobile-app-development,all words on the page,/hire/remote-developer-india
 71,contract mobile app developer,Remote hiring,commercial,/services/mobile-app-development,all words on the page,/hire/remote-developer-india
-72,mobile app developer for startups,Startups,commercial,/services/mobile-app-development,all words on the page,/hire/remote-developer-india
+72,mobile app developer for startups,Startups,commercial,/services/mobile-app-development,all words on the page,/faq
 73,mobile app developer for small business,Small business,commercial,/services/mobile-app-development,all words on the page,/faq
 74,hire mobile app developer from india,From India,transactional,/services/mobile-app-development,all words on the page,/services/mobile-app-development
 75,indian mobile app developer,From India,commercial,/services/mobile-app-development,all words on the page,/
@@ -86,7 +86,7 @@
 85,offshore android developer,Offshore,commercial,/services/android-app-development,all words on the page,/hire/remote-developer-india
 86,hire offshore android developer,Offshore,transactional,/services/android-app-development,all words on the page,/hire/remote-developer-india
 87,contract android developer,Remote hiring,commercial,/services/android-app-development,all words on the page,/hire/remote-developer-india
-88,android developer for startups,Startups,commercial,/services/android-app-development,all words on the page,/hire/remote-developer-india
+88,android developer for startups,Startups,commercial,/services/android-app-development,all words on the page,/faq
 89,android developer for small business,Small business,commercial,/services/android-app-development,all words on the page,/faq
 90,hire android developer from india,From India,transactional,/services/android-app-development,all words on the page,/services/android-app-development
 91,indian android developer,From India,commercial,/services/android-app-development,all words on the page,/
@@ -102,7 +102,7 @@
 101,offshore android app developer,Offshore,commercial,/services/android-app-development,all words on the page,/hire/remote-developer-india
 102,hire offshore android app developer,Offshore,transactional,/services/android-app-development,all words on the page,/hire/remote-developer-india
 103,contract android app developer,Remote hiring,commercial,/services/android-app-development,all words on the page,/hire/remote-developer-india
-104,android app developer for startups,Startups,commercial,/services/android-app-development,all words on the page,/hire/remote-developer-india
+104,android app developer for startups,Startups,commercial,/services/android-app-development,all words on the page,/faq
 105,android app developer for small business,Small business,commercial,/services/android-app-development,all words on the page,/faq
 106,hire android app developer from india,From India,transactional,/services/android-app-development,all words on the page,/services/android-app-development
 107,indian android app developer,From India,commercial,/services/android-app-development,all words on the page,/
@@ -118,7 +118,7 @@
 117,offshore app developer,Offshore,commercial,/services/mobile-app-development,all words on the page,/hire/remote-developer-india
 118,hire offshore app developer,Offshore,transactional,/services/mobile-app-development,all words on the page,/hire/remote-developer-india
 119,contract app developer,Remote hiring,commercial,/services/mobile-app-development,all words on the page,/hire/remote-developer-india
-120,app developer for startups,Startups,commercial,/services/mobile-app-development,all words on the page,/hire/remote-developer-india
+120,app developer for startups,Startups,commercial,/services/mobile-app-development,all words on the page,/faq
 121,app developer for small business,Small business,commercial,/services/mobile-app-development,all words on the page,/faq
 122,hire app developer from india,From India,transactional,/services/mobile-app-development,all words on the page,/services/mobile-app-development
 123,indian app developer,From India,commercial,/services/mobile-app-development,all words on the page,/
@@ -150,7 +150,7 @@
 149,offshore frontend developer,Offshore,commercial,/services/frontend-development,all words on the page,/hire/remote-developer-india
 150,hire offshore frontend developer,Offshore,transactional,/services/frontend-development,all words on the page,/hire/remote-developer-india
 151,contract frontend developer,Remote hiring,commercial,/services/frontend-development,all words on the page,/hire/remote-developer-india
-152,frontend developer for startups,Startups,commercial,/services/frontend-development,all words on the page,/hire/remote-developer-india
+152,frontend developer for startups,Startups,commercial,/services/frontend-development,all words on the page,/faq
 153,frontend developer for small business,Small business,commercial,/services/frontend-development,all words on the page,/services/frontend-development
 154,hire frontend developer from india,From India,transactional,/services/frontend-development,all words on the page,/services/frontend-development
 155,indian frontend developer,From India,commercial,/services/frontend-development,all words on the page,/
@@ -198,7 +198,7 @@
 197,offshore desktop app developer,Offshore,commercial,/services/desktop-software-development,all words on the page,/hire/remote-developer-india
 198,hire offshore desktop app developer,Offshore,transactional,/services/desktop-software-development,all words on the page,/hire/remote-developer-india
 199,contract desktop app developer,Remote hiring,commercial,/services/desktop-software-development,all words on the page,/hire/remote-developer-india
-200,desktop app developer for startups,Startups,commercial,/services/desktop-software-development,all words on the page,/hire/remote-developer-india
+200,desktop app developer for startups,Startups,commercial,/services/desktop-software-development,all words on the page,/faq
 201,desktop app developer for small business,Small business,commercial,/services/desktop-software-development,all words on the page,/faq
 202,hire desktop app developer from india,From India,transactional,/services/desktop-software-development,all words on the page,/services/desktop-software-development
 203,indian desktop app developer,From India,commercial,/services/desktop-software-development,all words on the page,/services/desktop-software-development
@@ -230,7 +230,7 @@
 229,offshore ai automation developer,Offshore,commercial,/services/ai-development,all words on the page,/hire/remote-developer-india
 230,hire offshore ai automation developer,Offshore,transactional,/services/ai-development,all words on the page,/hire/remote-developer-india
 231,contract ai automation developer,Remote hiring,commercial,/services/ai-development,all words on the page,/hire/remote-developer-india
-232,ai automation developer for startups,Startups,commercial,/services/ai-development,all words on the page,/hire/remote-developer-india
+232,ai automation developer for startups,Startups,commercial,/services/ai-development,all words on the page,/faq
 233,ai automation developer for small business,Small business,commercial,/services/ai-development,all words on the page,/services/ai-development
 234,hire ai automation developer from india,From India,transactional,/services/ai-development,all words on the page,/services/ai-development
 235,indian ai automation developer,From India,commercial,/services/ai-development,all words on the page,/
@@ -473,7 +473,7 @@
 472,hire indian developers europe,Country,transactional,/hire/remote-developer-india,all words on the page,/hire/remote-developer-india
 473,mobile app development services,Service,commercial,/services/mobile-app-development,all words on the page,/services/mobile-app-development
 474,mobile app development outsourcing,Service,commercial,/services/mobile-app-development,all words on the page,/hire/remote-developer-india
-475,mobile app development for startups,Startups,commercial,/services/mobile-app-development,all words on the page,/hire/remote-developer-india
+475,mobile app development for startups,Startups,commercial,/services/mobile-app-development,all words on the page,/faq
 476,mobile app development for small business,Small business,commercial,/services/mobile-app-development,all words on the page,/faq
 477,freelance mobile app development,Service,commercial,/services/mobile-app-development,all words on the page,/services/mobile-app-development
 478,offshore mobile app development,Offshore,commercial,/services/mobile-app-development,all words on the page,/hire/remote-developer-india
@@ -482,7 +482,7 @@
 481,end to end mobile app development,Service,commercial,/services/mobile-app-development,all words on the page,/
 482,android app development services,Service,commercial,/services/android-app-development,all words on the page,/services/android-app-development
 483,android app development outsourcing,Service,commercial,/services/android-app-development,all words on the page,/hire/remote-developer-india
-484,android app development for startups,Startups,commercial,/services/android-app-development,all words on the page,/hire/remote-developer-india
+484,android app development for startups,Startups,commercial,/services/android-app-development,all words on the page,/faq
 485,android app development for small business,Small business,commercial,/services/android-app-development,all words on the page,/faq
 486,freelance android app development,Service,commercial,/services/android-app-development,all words on the page,/services/android-app-development
 487,offshore android app development,Offshore,commercial,/services/android-app-development,all words on the page,/hire/remote-developer-india
@@ -500,7 +500,7 @@
 499,end to end web application development,Service,commercial,/services/web-application-development,all words on the page,/
 500,website development services,Service,commercial,/services/website-development,all words on the page,/services/website-development
 501,website development outsourcing,Service,commercial,/services/website-development,all words on the page,/hire/remote-developer-india
-502,website development for startups,Startups,commercial,/services/website-development,all words on the page,/hire/remote-developer-india
+502,website development for startups,Startups,commercial,/services/website-development,all words on the page,/faq
 503,website development for small business,Small business,commercial,/services/website-development,all words on the page,/services/website-development
 504,freelance website development,Service,commercial,/services/website-development,all words on the page,/services/website-development
 505,offshore website development,Offshore,commercial,/services/website-development,all words on the page,/hire/remote-developer-india
@@ -527,7 +527,7 @@
 526,end to end mvp development,Service,commercial,/services/saas-development,exact phrase in page text,/services/saas-development
 527,custom software development services,Service,commercial,/services/custom-software-development,all words on the page,/services/custom-software-development
 528,custom software development outsourcing,Service,commercial,/services/custom-software-development,all words on the page,/hire/remote-developer-india
-529,custom software development for startups,Startups,commercial,/services/custom-software-development,all words on the page,/hire/remote-developer-india
+529,custom software development for startups,Startups,commercial,/services/custom-software-development,all words on the page,/faq
 530,custom software development for small business,Small business,commercial,/services/custom-software-development,all words on the page,/services/custom-software-development
 531,freelance custom software development,Service,commercial,/services/custom-software-development,all words on the page,/services/custom-software-development
 532,offshore custom software development,Offshore,commercial,/services/custom-software-development,all words on the page,/hire/remote-developer-india
@@ -536,7 +536,7 @@
 535,end to end custom software development,Service,commercial,/services/custom-software-development,all words on the page,/
 536,desktop application development services,Service,commercial,/services/desktop-software-development,all words on the page,/services/desktop-software-development
 537,desktop application development outsourcing,Service,commercial,/services/desktop-software-development,all words on the page,/hire/remote-developer-india
-538,desktop application development for startups,Startups,commercial,/services/desktop-software-development,all words on the page,/hire/remote-developer-india
+538,desktop application development for startups,Startups,commercial,/services/desktop-software-development,all words on the page,/faq
 539,desktop application development for small business,Small business,commercial,/services/desktop-software-development,all words on the page,/faq
 540,freelance desktop application development,Service,commercial,/services/desktop-software-development,all words on the page,/services/desktop-software-development
 541,offshore desktop application development,Offshore,commercial,/services/desktop-software-development,all words on the page,/hire/remote-developer-india
@@ -563,7 +563,7 @@
 562,end to end backend development,Service,commercial,/services/api-development,all words on the page,/
 563,frontend development services,Service,commercial,/services/frontend-development,all words on the page,/services/frontend-development
 564,frontend development outsourcing,Service,commercial,/services/frontend-development,all words on the page,/hire/remote-developer-india
-565,frontend development for startups,Startups,commercial,/services/frontend-development,all words on the page,/hire/remote-developer-india
+565,frontend development for startups,Startups,commercial,/services/frontend-development,all words on the page,/faq
 566,frontend development for small business,Small business,commercial,/services/frontend-development,all words on the page,/services/frontend-development
 567,freelance frontend development,Service,commercial,/services/frontend-development,all words on the page,/services/frontend-development
 568,offshore frontend development,Offshore,commercial,/services/frontend-development,all words on the page,/hire/remote-developer-india
@@ -572,7 +572,7 @@
 571,end to end frontend development,Service,commercial,/services/frontend-development,all words on the page,/
 572,3d website development services,Service,commercial,/services/3d-website-development,all words on the page,/services/3d-website-development
 573,3d website development outsourcing,Service,commercial,/services/3d-website-development,all words on the page,/hire/remote-developer-india
-574,3d website development for startups,Startups,commercial,/services/3d-website-development,all words on the page,/hire/remote-developer-india
+574,3d website development for startups,Startups,commercial,/services/3d-website-development,all words on the page,/faq
 575,3d website development for small business,Small business,commercial,/services/3d-website-development,all words on the page,/faq
 576,freelance 3d website development,Service,commercial,/services/3d-website-development,all words on the page,/services/3d-website-development
 577,offshore 3d website development,Offshore,commercial,/services/3d-website-development,all words on the page,/hire/remote-developer-india
@@ -590,7 +590,7 @@
 589,end to end ai integration,Service,commercial,/services/ai-development,all words on the page,/
 590,business process automation services,Service,commercial,/services/ai-development,all words on the page,/services/ai-development
 591,business process automation outsourcing,Service,commercial,/services/ai-development,exact phrase in page text,/hire/remote-developer-india
-592,business process automation for startups,Startups,commercial,/services/ai-development,all words on the page,/hire/remote-developer-india
+592,business process automation for startups,Startups,commercial,/services/ai-development,all words on the page,/faq
 593,business process automation for small business,Small business,commercial,/services/ai-development,all words on the page,/services/ai-development
 594,freelance business process automation,Service,commercial,/services/ai-development,all words on the page,/services/ai-development
 595,offshore business process automation,Offshore,commercial,/services/ai-development,all words on the page,/hire/remote-developer-india
@@ -624,18 +624,18 @@
 623,multi tenant saas development india,From India,commercial,/services/saas-development,all words on the page,/services/saas-development
 624,multi tenant saas development company india,From India,commercial,/services/saas-development,all words on the page,/
 625,end to end multi tenant saas development,Service,commercial,/services/saas-development,all words on the page,/services/saas-development
-626,progressive web app development services,Service,commercial,/services/web-application-development,not on the site,/services/web-application-development
+626,progressive web app development services,Service,commercial,/services/web-application-development,all words on the page,/faq
 627,progressive web app development outsourcing,Service,commercial,/services/web-application-development,not on the site,/services/web-application-development
-628,progressive web app development for startups,Startups,commercial,/services/web-application-development,not on the site,/services/web-application-development
-629,progressive web app development for small business,Small business,commercial,/services/web-application-development,not on the site,/services/web-application-development
-630,freelance progressive web app development,Service,commercial,/services/web-application-development,not on the site,/services/web-application-development
+628,progressive web app development for startups,Startups,commercial,/services/web-application-development,all words on the page,/faq
+629,progressive web app development for small business,Small business,commercial,/services/web-application-development,all words on the page,/faq
+630,freelance progressive web app development,Service,commercial,/services/web-application-development,all words on the page,/faq
 631,offshore progressive web app development,Offshore,commercial,/services/web-application-development,not on the site,/services/web-application-development
-632,progressive web app development india,From India,commercial,/services/web-application-development,not on the site,/services/web-application-development
-633,progressive web app development company india,From India,commercial,/services/web-application-development,not on the site,/services/web-application-development
+632,progressive web app development india,From India,commercial,/services/web-application-development,all words on the page,/faq
+633,progressive web app development company india,From India,commercial,/services/web-application-development,all words on the page,/faq
 634,end to end progressive web app development,Service,commercial,/services/web-application-development,not on the site,/services/web-application-development
 635,react development services,Service,commercial,/services/frontend-development,all words on the page,/services/frontend-development
 636,react development outsourcing,Service,commercial,/services/frontend-development,all words on the page,/hire/remote-developer-india
-637,react development for startups,Startups,commercial,/services/frontend-development,all words on the page,/hire/remote-developer-india
+637,react development for startups,Startups,commercial,/services/frontend-development,all words on the page,/faq
 638,react development for small business,Small business,commercial,/services/frontend-development,all words on the page,/services/frontend-development
 639,freelance react development,Service,commercial,/services/frontend-development,all words on the page,/services/frontend-development
 640,offshore react development,Offshore,commercial,/services/frontend-development,all words on the page,/hire/remote-developer-india
@@ -861,10 +861,10 @@
 860,custom pharmacy billing software,Industry,commercial,/solutions/pharmacy-management-software,all words on the page,/solutions/pharmacy-management-software
 861,pharmacy billing software developer,Industry,commercial,/solutions/pharmacy-management-software,in title or heading,/solutions/pharmacy-management-software
 862,build pharmacy billing software,Industry,commercial,/solutions/pharmacy-management-software,all words on the page,/solutions/pharmacy-management-software
-863,pharmacy pos software development,Industry,commercial,/solutions/pharmacy-management-software,all words on the page,/
-864,custom pharmacy pos software,Industry,commercial,/solutions/pharmacy-management-software,all words on the page,/
-865,pharmacy pos software developer,Industry,commercial,/solutions/pharmacy-management-software,all words on the page,/
-866,build pharmacy pos software,Industry,commercial,/solutions/pharmacy-management-software,all words on the page,/
+863,pharmacy pos software development,Industry,commercial,/solutions/pharmacy-management-software,all words on the page,/solutions/pharmacy-management-software
+864,custom pharmacy pos software,Industry,commercial,/solutions/pharmacy-management-software,all words on the page,/solutions/pharmacy-management-software
+865,pharmacy pos software developer,Industry,commercial,/solutions/pharmacy-management-software,all words on the page,/solutions/pharmacy-management-software
+866,build pharmacy pos software,Industry,commercial,/solutions/pharmacy-management-software,all words on the page,/solutions/pharmacy-management-software
 867,school bus tracking app development,Industry,commercial,/solutions/school-bus-tracking-software,all words on the page,/solutions/school-bus-tracking-software
 868,custom school bus tracking app,Industry,commercial,/solutions/school-bus-tracking-software,all words on the page,/solutions/school-bus-tracking-software
 869,school bus tracking app developer,Industry,commercial,/solutions/school-bus-tracking-software,in title or heading,/solutions/school-bus-tracking-software
@@ -893,10 +893,10 @@
 892,custom iot platform,Industry,commercial,/services/api-development,all words on the page,/services/api-development
 893,iot platform developer,Industry,commercial,/services/api-development,all words on the page,/services/api-development
 894,build iot platform,Industry,commercial,/services/api-development,all words on the page,/services/api-development
-895,call center software development,Industry,commercial,/services/api-development,all words on the page,/solutions/hospital-management-software
-896,custom call center software,Industry,commercial,/services/api-development,all words on the page,/solutions/hospital-management-software
-897,call center software developer,Industry,commercial,/services/api-development,all words on the page,/solutions/hospital-management-software
-898,build call center software,Industry,commercial,/services/api-development,all words on the page,/solutions/hospital-management-software
+895,call center software development,Industry,commercial,/services/api-development,all words on the page,/services/appointment-booking-system-development
+896,custom call center software,Industry,commercial,/services/api-development,all words on the page,/services/appointment-booking-system-development
+897,call center software developer,Industry,commercial,/services/api-development,all words on the page,/services/appointment-booking-system-development
+898,build call center software,Industry,commercial,/services/api-development,all words on the page,/services/appointment-booking-system-development
 899,access control software development,Industry,commercial,/services/custom-software-development,all words on the page,/services/custom-software-development
 900,custom access control software,Industry,commercial,/services/custom-software-development,all words on the page,/services/custom-software-development
 901,access control software developer,Industry,commercial,/services/custom-software-development,all words on the page,/services/custom-software-development
@@ -905,9 +905,9 @@
 904,custom marketplace app,Industry,commercial,/services/saas-development,all words on the page,/services/saas-development
 905,marketplace app developer,Industry,commercial,/services/saas-development,all words on the page,/services/saas-development
 906,build marketplace app,Industry,commercial,/services/saas-development,all words on the page,/services/saas-development
-907,booking system development,Industry,commercial,/services/web-application-development,all words on the page,/services/web-application-development
-908,custom booking system,Industry,commercial,/services/web-application-development,all words on the page,/services/web-application-development
-909,booking system developer,Industry,commercial,/services/web-application-development,all words on the page,/services/web-application-development
+907,booking system development,Industry,commercial,/services/web-application-development,exact phrase in page text,/services/appointment-booking-system-development
+908,custom booking system,Industry,commercial,/services/web-application-development,in title or heading,/services/appointment-booking-system-development
+909,booking system developer,Industry,commercial,/services/web-application-development,in title or heading,/services/appointment-booking-system-development
 910,build booking system,Industry,commercial,/services/web-application-development,all words on the page,/services/web-application-development
 911,crm software development,Industry,commercial,/services/custom-software-development,all words on the page,/services/custom-software-development
 912,custom crm software,Industry,commercial,/services/custom-software-development,all words on the page,/services/custom-software-development
@@ -921,9 +921,9 @@
 920,custom inventory management software,Industry,commercial,/services/custom-software-development,all words on the page,/services/custom-software-development
 921,inventory management software developer,Industry,commercial,/services/custom-software-development,all words on the page,/services/custom-software-development
 922,build inventory management software,Industry,commercial,/services/custom-software-development,all words on the page,/services/custom-software-development
-923,pos software development,Industry,commercial,/services/custom-software-development,all words on the page,/services/custom-software-development
+923,pos software development,Industry,commercial,/services/custom-software-development,exact phrase in page text,/solutions/restaurant-pos-software
 924,custom pos software,Industry,commercial,/services/custom-software-development,all words on the page,/services/custom-software-development
-925,pos software developer,Industry,commercial,/services/custom-software-development,all words on the page,/services/custom-software-development
+925,pos software developer,Industry,commercial,/services/custom-software-development,in title or heading,/solutions/restaurant-pos-software
 926,build pos software,Industry,commercial,/services/custom-software-development,all words on the page,/services/custom-software-development
 927,restaurant pos system development,Industry,commercial,/services/custom-software-development,all words on the page,/services/custom-software-development
 928,custom restaurant pos system,Industry,commercial,/services/custom-software-development,all words on the page,/services/custom-software-development
@@ -933,9 +933,9 @@
 932,custom hotel website,Industry,commercial,/services/website-development,all words on the page,/services/website-development
 933,hotel website developer,Industry,commercial,/services/website-development,all words on the page,/services/website-development
 934,build hotel website,Industry,commercial,/services/website-development,all words on the page,/services/website-development
-935,real estate website development,Industry,commercial,/services/3d-website-development,all words on the page,/services/3d-website-development
+935,real estate website development,Industry,commercial,/services/3d-website-development,exact phrase in page text,/solutions/real-estate-website-development
 936,custom real estate website,Industry,commercial,/services/3d-website-development,all words on the page,/services/3d-website-development
-937,real estate website developer,Industry,commercial,/services/3d-website-development,all words on the page,/services/3d-website-development
+937,real estate website developer,Industry,commercial,/services/3d-website-development,in title or heading,/solutions/real-estate-website-development
 938,build real estate website,Industry,commercial,/services/3d-website-development,all words on the page,/services/3d-website-development
 939,industrial equipment website development,Industry,commercial,/services/3d-website-development,all words on the page,/services/3d-website-development
 940,custom industrial equipment website,Industry,commercial,/services/3d-website-development,all words on the page,/services/3d-website-development
@@ -981,23 +981,23 @@
 980,postgresql vs mongodb,Question,informational,/hire/freelance-developer-ahmedabad,all words on the page,/hire/freelance-developer-ahmedabad
 981,custom software vs off the shelf,Question,informational,/services/custom-software-development,all words on the page,/
 982,who owns the code when you hire a freelancer,Question,informational,/faq,all words on the page,/faq
-983,how to protect my idea when hiring a developer,Question,informational,/faq,not on the site,/faq
-984,nda with freelance developer,Question,informational,/faq,not on the site,/faq
+983,how to protect my idea when hiring a developer,Question,informational,/faq,all words on the page,/faq
+984,nda with freelance developer,Question,informational,/faq,all words on the page,/faq
 985,milestone payments for software projects,Question,informational,/faq,all words on the page,/faq
-986,fixed price vs hourly software development,Question,informational,/faq,all words on the page,/faq
+986,fixed price vs hourly software development,Question,informational,/faq,all words on the page,/about
 987,how much does it cost to build an app,Question,informational,/faq,all words on the page,/faq
 988,how much does a saas mvp cost,Question,informational,/faq,in title or heading,/services/saas-development
 989,can a freelancer build a saas,Question,informational,/services/saas-development,all words on the page,/services/saas-development
 990,can one developer build an app,Question,informational,/services/web-application-development,all words on the page,/services/web-application-development
 991,how to rescue a failed software project,Question,informational,/faq,all words on the page,/faq
 992,take over an existing codebase,Question,informational,/faq,in title or heading,/faq
-993,code audit service,Question,informational,/faq,all words on the page,/services
+993,code audit service,Question,informational,/faq,all words on the page,/hire/remote-developer-india
 994,app maintenance and support,Question,informational,/faq,in title or heading,/faq
 995,white label development partner,Question,informational,/hire/remote-developer-india,in title or heading,/hire/remote-developer-india
 996,agency subcontract developer india,Question,informational,/hire/remote-developer-india,all words on the page,/hire/remote-developer-india
 997,technical cofounder alternative,Question,informational,/services/saas-development,all words on the page,/services/saas-development
-998,fractional cto,Question,informational,/hire/remote-developer-india,not on the site,/hire/remote-developer-india
-999,tech lead for hire,Question,informational,/hire/remote-developer-india,not on the site,/hire/remote-developer-india
+998,fractional cto,Question,informational,/hire/remote-developer-india,in title or heading,/faq
+999,tech lead for hire,Question,informational,/hire/remote-developer-india,all words on the page,/hire/remote-developer-india
 1000,how to add ai to my app,Question,informational,/services/ai-development,all words on the page,/services/ai-development
 1001,how to automate data entry,Question,informational,/services/ai-development,all words on the page,/services/ai-development
 1002,chat with your documents,Question,informational,/services/ai-development,all words on the page,/services/ai-development

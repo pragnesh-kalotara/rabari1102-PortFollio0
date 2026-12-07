@@ -32,7 +32,7 @@ import { profile } from './site.js'
 
 const svc = (id) => services.find((s) => s.id === id)
 const ownership =
-  'You own the source code, the repository and every account (server, domain, store listing, payment gateway). The code is in your GitHub from day one.'
+  'You own the source code, the repository and every account (server, domain, store listing, payment gateway). The code is in your GitHub from day one, and the intellectual property is assigned to you in writing on the final payment.'
 
 export const landings = [
   // ── Services ──────────────────────────────────────────────────────────────
@@ -345,7 +345,7 @@ export const landings = [
     faqs: [
       {
         q: 'Do you build iOS apps?',
-        a: 'My mobile portfolio is native Android. An iOS build of TripKoz that shares its Kotlin code through Kotlin Multiplatform is in progress but not released yet. If you need iOS from day one, the quote says exactly how it will be built, or I suggest an iOS specialist.',
+        a: 'Yes, scoped project by project. My released mobile work is native Android, and an iOS build of TripKoz that shares its Kotlin code through Kotlin Multiplatform is in progress but not released yet. If you need iOS from day one, the quote says exactly how it will be built.',
       },
       {
         q: 'How is a mobile app priced?',
@@ -358,6 +358,10 @@ export const landings = [
       {
         q: 'Can you turn my website into an app?',
         a: 'Yes, by building an app that uses the same backend. Wrapping a website in an app shell usually gives a poor experience and is often rejected by the stores, so I do not recommend it.',
+      },
+      {
+        q: 'Should I build a progressive web app (PWA) or a native app?',
+        a: 'A PWA is a website that installs to the home screen and can keep working offline. It is quicker to build and needs no app store, which suits internal tools, ordering and booking. A native app is the better choice for background location, like the TripKoz driver app, and heavy device use. I build both and suggest one after the free call.',
       },
       {
         q: 'Who publishes the app on the Play Store?',
@@ -679,7 +683,7 @@ export const landings = [
       },
       {
         q: 'Which payment gateway can my store use?',
-        a: 'Razorpay is the gateway in my shipped work (checkout, subscriptions and signed webhooks). Other gateways with a documented API can be connected and are scoped in the quote. The account is opened in your name, so payouts go straight to you. On Ganga Dairy Farm, online payment is simulated until the client connects their gateway.',
+        a: 'Razorpay is the gateway shown in my case studies (checkout, subscriptions and signed webhooks). I also connect Stripe, PayPal and Indian UPI gateways such as Cashfree, PhonePe and Paytm, scoped in the quote. The account is opened in your name, so payouts go straight to you. On Ganga Dairy Farm, online payment is simulated until the client connects their gateway.',
       },
       {
         q: 'Can the store handle cash on delivery and shipping?',
@@ -1206,6 +1210,8 @@ export const landings = [
       'Milestone payments: 30% to start, 40% at the halfway demo, 30% on launch',
       'A live link every week and the code in your GitHub from day one',
       'Deployment to your cloud account, store listing or customers’ PCs',
+      'An NDA signed before you share details, and the IP assigned to you on the final payment',
+      'Payment by SWIFT bank transfer, PayPal or Payoneer, with a W-8BEN form for US clients',
     ],
     capabilities: [
       'SaaS products with subscription billing',
@@ -1242,7 +1248,7 @@ export const landings = [
       },
       {
         q: 'Which roles can I hire you for remotely?',
-        a: 'As a remote full stack developer, software developer or software engineer; a remote web developer, frontend developer or backend developer; or a remote mobile app developer or Android developer. It is the same person either way, so the whole product stays consistent.',
+        a: 'As a remote full stack developer, software developer or software engineer; a remote web developer, frontend developer or backend developer; or a remote mobile app developer or Android developer; a part-time fractional CTO or tech lead; or for DevOps on the products I build. It is the same person either way, so the whole product stays consistent.',
       },
       {
         q: 'What can I outsource to you?',
@@ -1259,6 +1265,14 @@ export const landings = [
       {
         q: 'Can you build a GDPR-compliant or HIPAA-compliant app?',
         a: 'I build the technical controls that GDPR, HIPAA and similar laws expect: role-based access, data in your own cloud region, audit logs, and export or deletion of personal data. Legal compliance has to be confirmed by your own adviser, and I do not certify compliance such as SOC 2 or HIPAA.',
+      },
+      {
+        q: 'Can I hire you part-time or on a monthly retainer?',
+        a: 'Yes. Besides fixed-quote projects, you can book a set number of hours a week alongside your team, or a monthly retainer for ongoing development and support. The hours, response times and notice period are agreed in writing.',
+      },
+      {
+        q: 'How do I pay a freelancer in India from abroad?',
+        a: 'By international bank transfer (SWIFT), PayPal or Payoneer, against an invoice in USD or EUR. US clients get a signed W-8BEN form on request, which confirms my foreign status for their tax records.',
       },
       {
         q: 'Do you have an office abroad?',
@@ -1408,6 +1422,7 @@ const decisions = {
         text: 'Integration work is quoted as part of the backend, based on what has actually been connected before:',
         items: [
           'Razorpay subscriptions and payments (TripKoz for a client; BazaarTop, my own product) and Razorpay Route payouts (Velocity, my own product, pre-launch)',
+          'Stripe, PayPal and UPI payment integration through Cashfree, PhonePe or Paytm, with the account in your name',
           'Twilio Voice call handling with automatic tickets (Qfact, team project)',
           'Slack and Microsoft Teams notifications from a helpdesk (team project)',
           'WhatsApp Cloud API messages from a hospital app (Aarav Hospital)',
@@ -1557,7 +1572,9 @@ const decisions = {
           'A free 30-minute first call on Google Meet or WhatsApp',
           'A fixed written quote within 48 hours of that call',
           'Payment in three milestones: 30% to start, 40% at the halfway demo, 30% on launch',
-          'Invoices in INR, or USD and EUR for clients abroad',
+          'Invoices in INR, or USD and EUR for clients abroad, paid by SWIFT bank transfer, PayPal or Payoneer',
+          'An NDA signed before you share details, if you ask; intellectual property assigned to you on the final payment',
+          'Fixed-quote projects, or part-time hours and a monthly retainer for ongoing work',
           'Code in your GitHub from day one; servers, domain and store accounts in your name',
           '30 days of free fixes after launch, then an optional monthly care plan',
         ],

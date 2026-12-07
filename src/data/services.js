@@ -163,7 +163,7 @@ export const faqs = [
   },
   {
     q: 'Who owns the code?',
-    a: 'You do, fully. Source code, servers, domain, Play Store and payment accounts are all in your name. No lock-in, no licence fees to me.',
+    a: 'You do, fully. Source code, servers, domain, Play Store and payment accounts are all in your name, and the intellectual property is assigned to you in writing when the final milestone is paid. I sign your NDA first if you ask. No lock-in, no licence fees to me.',
   },
   {
     q: 'What if you get sick or disappear?',
@@ -171,7 +171,7 @@ export const faqs = [
   },
   {
     q: 'Do you work with clients outside India?',
-    a: 'Yes. I work in English and Hindi / Gujarati, overlap with UK and EU mornings and US evenings, and invoice in USD, EUR or INR.',
+    a: 'Yes. I work in English and Hindi / Gujarati, overlap with UK and EU mornings and US evenings, and invoice in USD, EUR or INR. Payment from abroad is by international bank transfer (SWIFT), PayPal or Payoneer, and US clients get a signed W-8BEN form on request.',
   },
   {
     q: 'What happens after launch?',
