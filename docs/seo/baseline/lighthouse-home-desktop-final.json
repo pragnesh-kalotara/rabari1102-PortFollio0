@@ -1,0 +1,35 @@
+[
+  {
+    "run": 1,
+    "score": 100,
+    "fcp": 657.279,
+    "lcp": 657.279,
+    "tbt": 0,
+    "cls": 0.001126959110410647,
+    "si": 703.2102496636289,
+    "lcpEl": "<span class=\\\"cine-letter is-panel\\\" style=\\\"--i:2\\\">",
+    "phases": "[{\"subpart\":\"timeToFirstByte\",\"label\":\"Time to first byte\",\"duration\":8.329},{\"subpart\":\"elementRenderDelay\",\"label\":\"Element render delay\",\"duration\":227.011}]"
+  },
+  {
+    "run": 2,
+    "score": 99,
+    "fcp": 667.5070000000001,
+    "lcp": 667.5070000000001,
+    "tbt": 0,
+    "cls": 0,
+    "si": 756.5012072196162,
+    "lcpEl": "<span class=\\\"cine-letter is-panel\\\" style=\\\"--i:2\\\">",
+    "phases": "[{\"subpart\":\"timeToFirstByte\",\"label\":\"Time to first byte\",\"duration\":8.835},{\"subpart\":\"elementRenderDelay\",\"label\":\"Element render delay\",\"duration\":271.431}]"
+  },
+  {
+    "run": 3,
+    "score": 100,
+    "fcp": 657.6949999999999,
+    "lcp": 657.6949999999999,
+    "tbt": 0,
+    "cls": 0.001126959110410647,
+    "si": 708.8498483851806,
+    "lcpEl": "<span class=\\\"cine-letter is-panel\\\" style=\\\"--i:2\\\">",
+    "phases": "[{\"subpart\":\"timeToFirstByte\",\"label\":\"Time to first byte\",\"duration\":8.715},{\"subpart\":\"elementRenderDelay\",\"label\":\"Element render delay\",\"duration\":232.615}]"
+  }
+]

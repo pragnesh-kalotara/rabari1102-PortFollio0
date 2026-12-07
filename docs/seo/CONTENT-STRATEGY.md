@@ -61,10 +61,10 @@ The owner should confirm the rest; see MANUAL-ACTIONS.
 - **Every article starts as `status: 'draft'`.** Drafts are **not built, not in the sitemap and not linked.** `SHOW_DRAFTS=1 npm run dev` previews them locally.
 - **Publishing is a manual decision:**
   1. Pragnesh reads the draft.
-  2. He adds first-hand detail: real numbers, screenshots, what went wrong.
-  3. He fixes anything inaccurate.
-  4. He sets `status: 'published'` and `published: 'YYYY-MM-DD'`.
-  5. He sets `blogLive = true` in `src/data/landing-links.js` (this shows the footer link).
+  2. Pragnesh adds first-hand detail: real numbers, screenshots, what went wrong.
+  3. Pragnesh fixes anything inaccurate.
+  4. Pragnesh sets `status: 'published'` and `published: 'YYYY-MM-DD'`.
+  5. Pragnesh sets `blogLive = true` in `src/data/landing-links.js` (this shows the footer link).
 
   The build then creates `/blog`, the post page, `feed.xml` and the sitemap entries, and the SEO check verifies them.
 - **No automatic or bulk publishing.** The brief prohibits it, and so does Google's scaled-content-abuse policy.
@@ -98,3 +98,32 @@ The site makes no claim that cannot be traced to the repository or to the owner.
 - A photo
 - Real testimonials with client permission
 - Links to live client sites where clients agree (some are already linked: TripKoz, BazaarTop, Krishna Stone, President Hotel)
+
+## Update 2026-12-07: decision and 90-day plan
+
+### Should the articles section go live now?
+
+**Not yet. Status: NEEDS OWNER INPUT.** `blogLive` stays `false`, so no `/blog`, no `feed.xml` and no sitemap entries are built. The reasons:
+
+- The three drafts still lack the first-hand detail the article standard above requires: real numbers, screenshots, mistakes. Publishing them as they are would add generic pages, and that is the thin content this work is trying to avoid.
+- Service-page decision content does more for buyers right now. This round added role, example, limits and next step to all 17 pages.
+- RSS is already built in. It switches on automatically when the first article is published, so nothing else needs to be done.
+
+**Go-live conditions:** two articles that each include something only you could write, each reviewed by you, then set `status: 'published'` and `blogLive = true`. The build and the SEO gate handle the rest.
+
+### 90-day plan (one person, realistic pace)
+
+| Weeks | Work | Tied to | Evidence needed from you |
+| --- | --- | --- | --- |
+| 1–2 | Finish "Building pharmacy billing software: lessons from PharmaDesk": add expiry-alert screenshots, the batch model, and one bug you fixed | `/solutions/pharmacy-management-software`, `/work/pharmadesk` | screenshots, numbers |
+| 3–4 | Finish "How much do a website and an app cost in Ahmedabad? (2026)", using only your own price bands and why they are what they are. Then go live with both articles. | `/pricing`, `/hire/freelance-developer-ahmedabad` | your real quotes, anonymised |
+| 5–6 | New: "Live bus tracking that parents trust: what we learnt building TripKoz" (GPS accuracy, battery, notifications) | `/solutions/school-bus-tracking-software`, `/work/tripkoz` | measurements from the app |
+| 7–8 | Expand case studies rather than writing new posts: add "what I'd do differently" to TripKoz, Vidyalay and Aarav Hospital | the case studies | your notes |
+| 9–10 | "Freelancer or agency for your software project?": publish only if you can add a real handover or takeover story | `/hire/*`, `/services/custom-software-development` | one anonymised story |
+| 11–12 | If the n8n demo is built ([OWNER-ACTION-REQUIRED.md](OWNER-ACTION-REQUIRED.md) §6), write it up as a personal demo, clearly labelled | `/services/ai-development` | the demo |
+
+Ideas in [BLOG-CONTENT-CALENDAR.csv](BLOG-CONTENT-CALENDAR.csv) stay a backlog. Pick from it only when you have first-hand material. Don't pick by date.
+
+### What not to publish
+
+City-swap pages (for example "developer in Surat", "developer in Rajkot") without work in those cities, pages for stacks with no project, AI-generated articles without your own detail, and invented statistics.

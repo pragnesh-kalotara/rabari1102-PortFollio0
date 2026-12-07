@@ -52,3 +52,24 @@ Written 2026-12-04 alongside the code changes on branch `claude/kind-wright-ow2q
 **Regenerating:** `python3 scripts/gen-seo-docs.py` rewrites both CSV files.
 
 **Earlier reports:** the earlier reports in `docs/` (`seo-audit.md`, `performance-report.md`, `qa-report.md`) describe the 2026-11-12 work that added prerendering. They are kept as history.
+
+## Round 2 (2026-12-07): service evidence, entity, analytics, regression tests
+
+| Report | What it holds |
+| --- | --- |
+| [SEO-BASELINE.md](SEO-BASELINE.md) | State before this round: git status, production crawl, Lighthouse, visibility ([baseline/](baseline/) has the raw files) |
+| [SEO-IMPLEMENTATION-REPORT.md](SEO-IMPLEMENTATION-REPORT.md) | What changed, results, deploy and rollback |
+| [SEO-RESEARCH-SOURCES.md](SEO-RESEARCH-SOURCES.md) | Official documentation used, with dates and the decision each led to |
+| [SEO-COMPETITOR-ANALYSIS.md](SEO-COMPETITOR-ANALYSIS.md) | 36 competitors, SERP observations, gap report |
+| [SEO-KEYWORD-MAP.csv](SEO-KEYWORD-MAP.csv) | 64 queries by intent, location, target page and priority; volumes not measured |
+| [SERVICE-COVERAGE-MAP.csv](SERVICE-COVERAGE-MAP.csv) | Each service area: buyer search, URL, evidence type, action, what is missing |
+| [AI-VISIBILITY-BASELINE.csv](AI-VISIBILITY-BASELINE.csv) | 55 questions × 7 platforms; tested rows and NOT TESTED rows kept apart |
+| [STRUCTURED-DATA-AUDIT.md](STRUCTURED-DATA-AUDIT.md) | JSON-LD by page type, Person entity, rich results not used and why |
+| [CRAWLER-ACCESS-AUDIT.md](CRAWLER-ACCESS-AUDIT.md) | Search, user and training agents; robots.txt policy |
+| [EXTERNAL-LINK-AUDIT.md](EXTERNAL-LINK-AUDIT.md) | Demo sites, profiles, outbound links |
+| [PERFORMANCE-BEFORE-AFTER.md](PERFORMANCE-BEFORE-AFTER.md) | Lighthouse medians (lab), accessibility |
+| [OWNER-ACTION-REQUIRED.md](OWNER-ACTION-REQUIRED.md) | Facts to confirm, env vars, Google Business Profile eligibility, bios, n8n demo brief |
+| [POST-DEPLOYMENT-CHECKLIST.md](POST-DEPLOYMENT-CHECKLIST.md) | Day 0, 7, 30, 60 and 90 checks and a monthly report template |
+| [CONTENT-STRATEGY.md](CONTENT-STRATEGY.md) | Updated with the articles decision and a 90-day plan |
+| [SEO-REGRESSION-TESTS.md](SEO-REGRESSION-TESTS.md) | What each test guards; local vs external checks |
+| [CRAWL-LOCAL.csv](CRAWL-LOCAL.csv) | Latest local crawl of the built site |

@@ -29,10 +29,11 @@
 //   serviceType  used in the Service structured data
 
 import { services } from './services.js'
+import { profile } from './site.js'
 
 const price = (id) => services.find((s) => s.id === id)
 const ownership =
-  'You own the source code, the repository and every account (server, domain, store listing, payment gateway). The code is in your GitHub from the first week.'
+  'You own the source code, the repository and every account (server, domain, store listing, payment gateway). The code is in your GitHub from day one.'
 
 export const landings = [
   // ── Services ──────────────────────────────────────────────────────────────
@@ -123,7 +124,7 @@ export const landings = [
       'A custom static site generator that produced 237 pages from content files',
       'Brotli and Gzip compression, HTTP 206 video streaming and ETag caching on a tiny Node server',
     ],
-    projects: ['allmarc', 'president-hotel'],
+    projects: ['allmarc', 'aurra-green', 'president-hotel'],
     stack: ['Three.js', 'GSAP', 'Lenis', 'Node.js', 'Vercel'],
     priceFrom: null,
     priceNote: 'Quoted per project. A standard website starts at ₹15,000; 3D models and animation are added to that.',
@@ -135,7 +136,7 @@ export const landings = [
       },
       {
         q: 'Do you make the 3D models too?',
-        a: 'I work from models you already have (CAD exports, GLB or OBJ files) and prepare them for the web. If you need models made from scratch, I can bring in a 3D artist and say so in the quote.',
+        a: 'Often, yes. For Aurra Green I made the 3D assets myself: the tower, the furnished flats and the surrounding city. I also work from models you already have (CAD exports, GLB or OBJ files) and prepare them for the web. For very detailed product or character models I bring in a 3D artist and say so in the quote.',
       },
       {
         q: 'Will it work on phones?',
@@ -143,6 +144,59 @@ export const landings = [
       },
     ],
     related: ['/services/website-development', '/work/allmarc', '/contact'],
+  },
+  {
+    section: 'services',
+    slug: 'frontend-development',
+    crumb: 'Frontend development',
+    serviceType: 'Frontend development with React and Next.js',
+    title: 'Freelance React & Next.js Developer: Frontend Development',
+    description:
+      'React and Next.js frontends by a freelance developer in Ahmedabad: dashboards, fast static sites and Three.js scenes, built from your design, wired to your API.',
+    label: 'Service · Frontend',
+    h1: 'Frontends that are *fast,* readable and wired to real data.',
+    intro:
+      'React and Next.js interfaces for products that already have a backend, or are getting one: admin dashboards, customer portals, fast static sites and interactive 3D. Built from your design, or from a clear reference if there is none.',
+    answer:
+      'Pragnesh Kalotara is a freelance full-stack developer in Ahmedabad who builds frontends in React and Next.js. Examples include a 237-page static site with Three.js equipment viewers for Allmarc Industries, a room-by-room 3D flat walkthrough for a residential tower, and the React portal of the Vidyalay school system. Frontend work is quoted after a free call.',
+    problems: [
+      'You have a working API but no usable screens on top of it.',
+      'A design exists as design files or screenshots and needs to become a fast, responsive build.',
+      'The current React app is slow, hard to change or breaks on phones.',
+    ],
+    offer: [
+      'React or Next.js screens connected to your API, with loading, empty and error states',
+      'Server-rendered or static pages wherever search engines need to read them',
+      'Forms with validation, tables, filters, charts and exports',
+      'Layouts checked at phone, tablet and desktop widths',
+      'Accessibility basics: real headings, labels, keyboard use and readable contrast',
+    ],
+    capabilities: [
+      '237 statically generated pages with Three.js viewers and instant client-side search (Allmarc)',
+      'A floor picker and a room-by-room 3D flat walkthrough in plain Three.js (Aurra Green)',
+      'A React 19 school portal with TanStack Query, React Hook Form and API mocking for tests (Vidyalay)',
+      'Admin dashboards in React, PrimeReact and ApexCharts for an access-governance platform, as team lead (BeSecure)',
+    ],
+    projects: ['allmarc', 'aurra-green', 'vidyalay', 'besecure'],
+    stack: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'TanStack Query', 'Three.js', 'GSAP'],
+    priceFrom: null,
+    priceNote: 'Quoted per project after a free call. A small business website starts at ₹15,000; frontend work on an existing product is quoted on the screens involved.',
+    weeks: '2–6',
+    faqs: [
+      {
+        q: 'Can you build only the frontend for our existing backend?',
+        a: 'Yes. I need the API documentation or access to a staging API. Where the API is missing something the screens need, the quote says so instead of working around it silently.',
+      },
+      {
+        q: 'Should we use React or Next.js?',
+        a: 'Next.js when pages must be read by search engines or load fast for first-time visitors; React with Vite for logged-in dashboards where search does not matter. Both are widely used, so another developer can take over later.',
+      },
+      {
+        q: 'Do you design the interface as well?',
+        a: 'I build from your design or a reference you like, and can lay out simple screens myself. For a brand or a complex product a designer will do better work, and I am glad to build from their files.',
+      },
+    ],
+    related: ['/services/3d-website-development', '/services/web-application-development', '/work/allmarc'],
   },
   {
     section: 'services',
@@ -210,7 +264,7 @@ export const landings = [
     intro:
       'Multi-tenant SaaS with organisations, plans, subscriptions and billing, plus the admin you need to run it. I have shipped SaaS products on my own and as a team lead.',
     answer:
-      'Pragnesh Kalotara builds SaaS products and MVPs as an independent developer in India. He has shipped TripKoz (school bus and fleet tracking SaaS with Razorpay subscriptions), BazaarTop (a paid marketplace) and GenzKRP (a desktop tool licensed per user). A first SaaS version starts at ₹60,000.',
+      'Pragnesh Kalotara builds SaaS products and MVPs as an independent developer in India. Client work includes TripKoz (school bus and fleet tracking SaaS with Razorpay subscriptions) and GenzKRP (a desktop tool licensed per user); BazaarTop, a paid marketplace, is a personal product. A first SaaS version starts at ₹60,000.',
     problems: [
       'You have validated an idea and need a working first version, not a slide deck.',
       'An agency quoted a six-month timeline and a team you do not need yet.',
@@ -225,7 +279,7 @@ export const landings = [
     ],
     capabilities: [
       'Multi-organisation SaaS with Razorpay billing and 689 automated backend tests (TripKoz)',
-      'Payment flows where a repeated webhook is credited exactly once (BazaarTop)',
+      'Payment flows where a repeated webhook is credited exactly once (BazaarTop, my own product)',
       'A licensing API that checks every sign-in against a paid subscription (GenzKRP)',
       'Tenant context derived from authenticated membership across 30+ modules (BeSecure, team project)',
     ],
@@ -254,22 +308,23 @@ export const landings = [
     slug: 'mobile-app-development',
     crumb: 'Mobile app development',
     serviceType: 'Mobile application development',
-    title: 'Freelance Mobile App Developer: Android & Cross-Platform',
+    title: 'Freelance Mobile App Developer: Android Apps and Their API',
     description:
-      'Native Android apps in Kotlin and Jetpack Compose, or one React Native app for Android and iOS, with the API and admin behind it. From ₹80,000. Ahmedabad, India.',
+      'Mobile apps for drivers, parents, staff and customers: native Android in Kotlin with the API and admin behind it, and iOS planned per project. From ₹80,000.',
     label: 'Service · Mobile apps',
     h1: 'Mobile apps for people *on* the move.',
     intro:
-      'Apps for drivers, parents, field staff and customers, with live location, push notifications and the backend that feeds them. Native Android in Kotlin, or one cross-platform app for Android and iOS.',
+      'Apps for drivers, parents, field staff and customers, with live location, push notifications and the backend that feeds them. Native Android in Kotlin today; iOS planned with you, project by project.',
     answer:
-      'Pragnesh Kalotara is a freelance mobile app developer in Ahmedabad. His shipped mobile work is native Android in Kotlin and Jetpack Compose, such as the TripKoz driver and parent app with live GPS. For apps that must run on both Android and iOS he uses React Native. A mobile app starts at ₹80,000.',
+      'Pragnesh Kalotara is a freelance mobile app developer in Ahmedabad. His mobile work is native Android in Kotlin and Jetpack Compose, such as the TripKoz app that switches between a driver mode and a parent mode with live GPS. An iOS build of TripKoz that shares the same Kotlin code is in progress, not released. A mobile app with its API starts at ₹80,000.',
     problems: [
       'Your drivers, staff or customers need it in their pocket, not on a desktop.',
       'You need live location, maps or offline use that a website cannot do well.',
       'You have a web app and want a mobile app on the same data.',
     ],
     offer: [
-      'Native Android app, or one app for Android and iOS',
+      'A native Android app in Kotlin and Jetpack Compose',
+      'iOS planned per project: shared Kotlin code where it fits, or a specialist where it does not',
       'Push notifications, maps and live location',
       'The API and admin panel behind the app',
       'Play Store release under your own developer account',
@@ -281,13 +336,13 @@ export const landings = [
       'A multi-module Kotlin app for teachers and parents (Vidyalay, in development)',
     ],
     projects: ['tripkoz', 'vidyalay'],
-    stack: ['Kotlin', 'Jetpack Compose', 'Hilt', 'Retrofit', 'Google Maps SDK', 'React Native', 'Firebase / FCM'],
+    stack: ['Kotlin', 'Jetpack Compose', 'Hilt', 'Retrofit', 'Google Maps SDK', 'Firebase / FCM', 'Kotlin Multiplatform (iOS, in progress)'],
     priceFrom: price('mobile').from,
     weeks: price('mobile').weeks,
     faqs: [
       {
         q: 'Do you build iOS apps?',
-        a: 'For apps that must run on iPhone too, I build one React Native app for Android and iOS (an add-on in the estimator). My shipped portfolio is native Android, so if you need a native Swift iOS app, I will say so honestly and suggest the right person.',
+        a: 'My mobile portfolio is native Android. An iOS build of TripKoz that shares its Kotlin code through Kotlin Multiplatform is in progress but not released yet. If you need iOS from day one, the quote says exactly how it will be built, or I suggest an iOS specialist.',
       },
       {
         q: 'How much does mobile app development cost in Gujarat?',
@@ -302,7 +357,59 @@ export const landings = [
         a: 'It is published under your own Google Play developer account. I handle the build, signing and listing, and you keep full ownership.',
       },
     ],
-    related: ['/solutions/school-bus-tracking-software', '/services/api-development', '/pricing'],
+    related: ['/services/android-app-development', '/solutions/school-bus-tracking-software', '/services/api-development'],
+  },
+  {
+    section: 'services',
+    slug: 'android-app-development',
+    crumb: 'Android app development',
+    serviceType: 'Native Android app development',
+    title: 'Freelance Android App Developer: Kotlin & Jetpack Compose',
+    description:
+      'Native Android apps in Kotlin and Jetpack Compose by a freelance developer in Ahmedabad: live GPS, push alerts and the API behind them. From ₹80,000.',
+    label: 'Service · Android apps',
+    h1: 'Native Android apps in *Kotlin,* built with their backend.',
+    intro:
+      'For apps that need the phone itself: GPS, maps, push notifications and quick screens for people working on the move. Native Kotlin and Jetpack Compose, with the API and admin panel built by the same developer.',
+    answer:
+      'Pragnesh Kalotara builds native Android apps in Kotlin and Jetpack Compose. His TripKoz app gives school-bus drivers a checklist, a passenger manifest and the route, and gives parents a live map, from one app that switches mode by account role. A multi-module Android app for the Vidyalay school system is in development. An Android app with its API starts at ₹80,000.',
+    problems: [
+      'Drivers, staff or customers need location, notifications or the camera, which a website handles poorly.',
+      'An app built on a cross-platform wrapper feels slow or breaks after every update.',
+      'You want the app and its backend from one person who understands both.',
+    ],
+    offer: [
+      'A native Kotlin app with Jetpack Compose screens',
+      'Hilt for dependency injection and a typed network layer with Retrofit',
+      'Google Maps, live location and Firebase push notifications',
+      'Maestro UI flows and Baseline Profiles where start-up speed matters',
+      'Play Store build, signing and listing under your own developer account',
+    ],
+    capabilities: [
+      'One app, two roles: a driver mode with pre-trip checklist, stop-by-stop manifest and SOS, and a parent mode with a live bus map and ETA (TripKoz)',
+      'Live location sent from the driver’s phone and broadcast to parents over Socket.io and Redis (TripKoz)',
+      'Baseline Profiles and Maestro test flows in the TripKoz Android build',
+      'A 15-module Gradle project with its design system and network layer done, feature screens in progress (Vidyalay)',
+    ],
+    projects: ['tripkoz', 'vidyalay'],
+    stack: ['Kotlin', 'Jetpack Compose', 'Hilt', 'Retrofit', 'Google Maps SDK', 'Firebase Cloud Messaging', 'Maestro'],
+    priceFrom: price('mobile').from,
+    weeks: price('mobile').weeks,
+    faqs: [
+      {
+        q: 'Why native Kotlin instead of Flutter or React Native?',
+        a: 'Native Kotlin gives direct access to location, background work and notifications, which tracking and field apps depend on. Flutter and React Native suit other apps; my mobile portfolio is native Android, so that is what I quote for.',
+      },
+      {
+        q: 'Can the same code run on iPhone later?',
+        a: 'Partly. Kotlin Multiplatform can share business logic and, with Compose Multiplatform, screens. An iOS build of TripKoz that works this way is in progress and not released yet. Whether it suits your app is settled in the quote.',
+      },
+      {
+        q: 'Who owns the Play Store listing?',
+        a: 'You do. The app is published under your own Google Play developer account. I handle the build, signing and listing, and you keep full ownership of the listing and the code.',
+      },
+    ],
+    related: ['/services/mobile-app-development', '/solutions/school-bus-tracking-software', '/work/tripkoz'],
   },
   {
     section: 'services',
@@ -343,7 +450,7 @@ export const landings = [
     faqs: [
       {
         q: 'Can custom software work without internet access?',
-        a: 'Yes. Desktop apps I build keep their data on the computer (or on the shop network) and work fully offline. If you want cloud backup or several branches in sync, the app syncs when the connection returns.',
+        a: 'It can, and it is a design decision made on the first call. GenzKRP keeps its working data in a local SQLite file on the PC. PharmaDesk keeps each shop’s data in its own database on the server, so its counter needs an internet connection. Tell me whether billing must continue through an outage and the design follows from that.',
       },
       {
         q: 'How much does desktop software cost?',
@@ -438,7 +545,7 @@ export const landings = [
       'MQTT ingestion from 5,000+ concurrent devices with live dashboards (Telep-Eco, team project)',
       'NestJS microservices with BullMQ and Twilio Voice (QFACT, led a team of six)',
       'Sub-millisecond permission checks with explicit-deny rules (BeSecure, team lead)',
-      'Signed, idempotent payment webhooks (BazaarTop)',
+      'Signed, idempotent payment webhooks (BazaarTop, my own product)',
     ],
     projects: ['besecure', 'qfact', 'telep-eco', 'bazaartop'],
     stack: ['Node.js', 'NestJS', 'Express', 'TypeScript', 'PostgreSQL', 'Redis', 'BullMQ', 'Socket.io', 'MQTT'],
@@ -469,7 +576,7 @@ export const landings = [
     intro:
       'Most of the value is in the boring part: the clicks and copy-paste your staff repeat hundreds of times a day. I automate that first, and add AI where it genuinely helps.',
     answer:
-      'Pragnesh Kalotara builds AI features and business automation: chat and search over a company’s own documents (RAG), document reading and extraction, and tools that replace repetitive data entry. His GenzKRP tool lets bank staff process government portal records in bulk from Excel. AI and automation work starts at ₹25,000.',
+      'Pragnesh Kalotara builds business automation and AI features. His GenzKRP tool, a paid Windows app, lets bank staff process government portal records in bulk from Excel instead of one at a time. His AI work so far is document extraction and call summaries in his own reference builds, and AI drafting in a pre-launch marketplace. Automation work starts at ₹25,000.',
     problems: [
       'Staff enter the same data into a portal one record at a time.',
       'Answers are buried in PDFs, manuals and old emails.',
@@ -477,18 +584,20 @@ export const landings = [
     ],
     offer: [
       'Bulk automation of repetitive portal and data-entry work',
-      'Chat and search over your own documents',
-      'Document reading and data extraction',
+      'Document reading and data extraction, checked against a schema',
+      'Chat and search over your own documents, starting with a small proof of concept',
       'Scripts that connect the tools you already use',
       'A clear note on what each AI feature costs to run per month',
     ],
     capabilities: [
       'Bulk upload, approval and download of loan and claim records from Excel (GenzKRP)',
+      'Invoice and PDF extraction with OCR and GPT-4o, validated against JSON schemas with a confidence score per field (DataPilot, personal reference build)',
+      'Call transcription, GPT-4o call summaries and automatic support tickets on Twilio (VoxDesk, personal reference build)',
+      'AI drafting with the Claude SDK behind a feature flag in a sponsorship marketplace (Velocity, my own product, pre-launch)',
       'Real-time AI video alerts from IP cameras with an Electron app (Telep-AI, team project)',
-      'Retrieval-augmented generation with OpenAI, Gemini or Claude models',
     ],
-    projects: ['genzkrp', 'telep-ai'],
-    stack: ['OpenAI', 'Gemini', 'Claude', 'RAG', 'Python', 'Node.js', 'Java'],
+    projects: ['genzkrp', 'experiments', 'velocity', 'telep-ai'],
+    stack: ['OpenAI API', 'Claude SDK', 'Gemini', 'Twilio', 'Python', 'Node.js', 'Java'],
     priceFrom: price('ai').from,
     weeks: price('ai').weeks,
     faqs: [
@@ -564,11 +673,11 @@ export const landings = [
     serviceType: 'Pharmacy billing and stock software development',
     title: 'Pharmacy Billing Software Developer | GST & Expiry Tracking',
     description:
-      'Custom pharmacy billing and stock software for medical stores: GST billing, batch-wise stock, FEFO, expiry alerts and Schedule H registers. Works offline.',
+      'Custom pharmacy billing and stock software for medical stores: GST billing, batch-wise stock, FEFO, expiry alerts, Schedule H registers and backups.',
     label: 'Solution · Pharmacy',
     h1: 'Pharmacy billing that *catches* expiry early.',
     intro:
-      'Fast GST billing at the counter, batch-wise stock, expiry alerts before stock goes bad and the registers the drug inspector asks for, in a Windows app that works offline.',
+      'Fast GST billing at the counter, batch-wise stock, expiry alerts before stock goes bad and the registers the drug inspector asks for, in a Windows app for the counter PC.',
     answer:
       'Pragnesh Kalotara built PharmaDesk, desktop billing and stock software for Indian medical stores. It does keyboard-first GST billing, batch-wise stock with FEFO allocation, expiry alerts, a Schedule H / H1 register, reports and one-click backup, with Admin and Cashier roles. Custom pharmacy software starts at ₹50,000.',
     problems: [
@@ -600,7 +709,7 @@ export const landings = [
       },
       {
         q: 'Does it work without internet?',
-        a: 'Yes. PharmaDesk runs on the counter PC and keeps working offline.',
+        a: 'Not in its current form. PharmaDesk runs on the counter PC, but each shop’s data lives in its own database on the server, so billing needs an internet connection. If your store must keep billing through outages, say so on the first call: that changes the design.',
       },
     ],
     related: ['/services/desktop-software-development', '/work/pharmadesk', '/solutions/hospital-management-software'],
@@ -616,9 +725,9 @@ export const landings = [
     label: 'Solution · Education',
     h1: 'One portal that *runs* the school.',
     intro:
-      'Admissions, attendance, fees, exams, timetable, library, transport and parent communication, with one login for the whole school and an app for teachers and parents.',
+      'Admissions, attendance, fees, exams, timetable, library, transport and parent communication, with one login for the whole school and an app for teachers and parents that is in development.',
     answer:
-      'Pragnesh Kalotara built Vidyalay, a school management system with 33 modules and 150 documented API endpoints: admissions, attendance, fees with online payments, exams and report cards, timetable, library, transport and messaging. An Android app for teachers and parents is in development. School software starts at ₹60,000.',
+      'Pragnesh Kalotara built Vidyalay, a school management system with 33 modules and 150 documented API endpoints: admissions, attendance, fees with an optional payment gateway, exams and report cards, timetable, library, transport and messaging. An Android app for teachers and parents is in development. School software starts at ₹60,000.',
     problems: [
       'Registers, spreadsheets and three separate apps that never agree.',
       'Fee reminders sent by hand.',
@@ -666,7 +775,7 @@ export const landings = [
     intro:
       'Route and stop planning for the office, a checklist and manifest for the driver, and a live map with arrival times and boarding alerts for parents.',
     answer:
-      'Pragnesh Kalotara built TripKoz, a school bus and fleet tracking SaaS (tripkoz.com). It has a NestJS API with 33 modules, a Next.js admin dashboard and one Android app that switches between Driver and Guardian mode. Live GPS flows over Socket.io in real time, and subscriptions are billed through Razorpay.',
+      'Pragnesh Kalotara built TripKoz, a school bus and fleet tracking SaaS. It has a NestJS API with 30+ modules, a Next.js admin dashboard and one Android app that switches between Driver and Guardian mode. Live GPS flows over Socket.io in real time, and subscriptions are billed through Razorpay.',
     problems: [
       'Parents phone the school because they do not know where the bus is.',
       'Drivers have no checklist and the office has no record of who boarded where.',
@@ -699,7 +808,7 @@ export const landings = [
       },
       {
         q: 'Can we use TripKoz itself instead of custom software?',
-        a: 'Yes, TripKoz is a live product at tripkoz.com. If you need something different, the same experience can be built around your own process.',
+        a: 'TripKoz is its own SaaS product, built to be subscribed to rather than rebuilt for each school. Its public site is paused at the moment; the case study describes what it does. If you need something different, the same experience can be built around your own process.',
       },
     ],
     related: ['/services/mobile-app-development', '/work/tripkoz', '/solutions/school-management-software'],
@@ -719,7 +828,7 @@ export const landings = [
     intro:
       'For businesses in Ahmedabad, Gandhinagar and the rest of Gujarat who want one accountable developer instead of an agency or a marketplace. Calls in Gujarati, Hindi or English, whichever suits you.',
     answer:
-      'Pragnesh Kalotara is a freelance full-stack developer based in Ahmedabad, Gujarat, with 3.8 years of production experience and team-lead experience since 2025. You can hire him directly, without Upwork or an agency, for websites, web applications, Android apps, Windows desktop software and backends. The first 30-minute call is free.',
+      `Pragnesh Kalotara is a freelance full-stack developer based in Ahmedabad, Gujarat, with ${profile.yearsExperience} years of production experience and team-lead experience since 2025. You can hire him directly, without Upwork or an agency, for websites, web applications, Android apps, Windows desktop software and backends. The first 30-minute call is free.`,
     problems: [
       'Agencies quote for a team of five when you need one good developer.',
       'Marketplace freelancers disappear after the first payment.',
@@ -818,6 +927,257 @@ export const landings = [
     related: ['/hire/freelance-developer-ahmedabad', '/services/saas-development', '/pricing'],
   },
 ]
+
+// ── What a buyer needs to decide ────────────────────────────────────────────
+// For every page: my exact role, one real implementation example (a project id from
+// projects.js plus what was built), the limits of the offer, the contact-form project type the
+// "Discuss your project" button preselects, and optional extra sections for related services
+// that do not have enough shipped work for a page of their own (see
+// docs/seo/SERVICE-COVERAGE-MAP.csv). Every sentence here must be backed by a case study.
+//   role     what I personally do on this kind of project
+//   example  { project, text }: one shipped (or clearly labelled) implementation
+//   limits   what is out of scope, said plainly
+//   contact  one of the project types on the contact form
+//   extra    [{ heading, text, items? }] sections shown after the proof
+const decisions = {
+  'services/website-development': {
+    role: 'I plan the page structure, write the code, set up the search basics and deploy the site to your hosting account. Photos and copy come from you; anything still missing is marked as a placeholder until it arrives.',
+    example: {
+      project: 'president-hotel',
+      text: 'An eight-page site for a city hotel and a highway resort in Surendranagar: rooms, dining, weddings and events, with booking forms that open WhatsApp already filled in. Built alone, by hand, in HTML, CSS and JavaScript.',
+    },
+    limits: [
+      'I do not write long marketing copy or take product photographs.',
+      'No WordPress, Wix or Shopify builds: there are none in the portfolio, so I do not quote for them.',
+      'Nobody can promise a ranking. The technical groundwork can be promised, and is.',
+    ],
+    contact: 'Website',
+  },
+  'services/3d-website-development': {
+    role: 'I bring 3D into the browser: the scene assets where the site needs them (I made all of Aurra Green\'s), plus loading, lighting, camera paths, interaction, fallbacks and speed. If a project needs very detailed product models, a 3D artist is named in the quote.',
+    example: {
+      project: 'aurra-green',
+      text: 'For a tower of 3 BHK flats in Vasna, Ahmedabad, with 3D assets I made myself: buyers hover the tower to see each floor as available, booked or sold, then walk through a furnished flat room by room. The camera moves through real doorways found by path-finding, in plain Three.js with no backend.',
+    },
+    limits: [
+      '3D modelling only as part of a website I build, not as a standalone modelling, rendering or animation service.',
+      'Scenes too heavy for a low-end phone are replaced there by an image or a short video.',
+    ],
+    contact: 'Website',
+  },
+  'services/frontend-development': {
+    role: 'I build the screens and the code that talks to your API, and set up the build and deployment. On BeSecure I built dashboards as part of a team I led; that case study says which parts were mine.',
+    example: {
+      project: 'allmarc',
+      text: 'A heavy-engineering company’s website: 237 pages generated from content files by a custom static generator, Three.js viewers for plant modules and chambers, GSAP scroll animation and instant search, served compressed from a small Node server.',
+    },
+    limits: [
+      'I build from a design or a clear reference. I am not a brand or visual designer.',
+      'A large design system for a big product team is better served by a dedicated frontend team.',
+    ],
+    contact: 'Web app / SaaS',
+  },
+  'services/web-application-development': {
+    role: 'Database design, API, screens, deployment and handover, done alone on client projects. Enterprise platforms listed here, such as BeSecure, were team work that I led, and their case studies say so.',
+    example: {
+      project: 'vidyalay',
+      text: 'Vidyalay runs a group of schools from one portal: admissions, attendance, fees, exams, timetable, library, transport and parent messaging, built for long days on modest PCs and weak internet. Its Android app is still in development.',
+    },
+    limits: [
+      'If a platform needs a large team from day one, I say so before any payment.',
+      'Servers, SMS and payment-gateway accounts are opened in your name, so their fees are billed to you directly.',
+    ],
+    contact: 'Web app / SaaS',
+  },
+  'services/saas-development': {
+    role: 'Multi-tenant design, subscriptions and billing, roles, the admin console, deployment and handover. Product strategy and selling the product stay with you.',
+    example: {
+      project: 'tripkoz',
+      text: 'TripKoz is a multi-organisation SaaS for school transport: plans and subscriptions billed through Razorpay, a demo-request funnel, onboarding for solo operators, and web, driver and parent apps on one NestJS and PostgreSQL backend. Its public site is paused at the moment.',
+    },
+    limits: [
+      'Marketing, pricing strategy and finding customers stay with you.',
+      'I build to good security practice but do not certify compliance (for example SOC 2 or HIPAA).',
+    ],
+    contact: 'Web app / SaaS',
+  },
+  'services/mobile-app-development': {
+    role: 'The app, its API and the admin panel, by one developer, with the Play Store release done in your own account.',
+    example: {
+      project: 'tripkoz',
+      text: 'One Android app with two modes. Drivers get a pre-trip checklist, a stop-by-stop passenger manifest, turn-by-turn route and one-tap SOS; parents see the bus on a live map with an ETA to their stop and boarding alerts.',
+    },
+    limits: [
+      'There is no released iOS app in the portfolio yet, so iOS work is scoped project by project.',
+      'Store approval is decided by Google and Apple; I prepare the build and listing to their rules.',
+    ],
+    contact: 'Mobile app',
+  },
+  'services/android-app-development': {
+    role: 'Kotlin app architecture, Compose screens, maps and notifications, and the backend the app talks to.',
+    example: {
+      project: 'tripkoz',
+      text: 'The TripKoz Android app switches between a driver mode and a parent mode by account role. The driver’s phone uploads live location, which the NestJS backend broadcasts to parents over Socket.io and Redis.',
+    },
+    limits: [
+      'No Flutter or React Native projects are in the portfolio, so I do not quote for them.',
+      'TripKoz is not on the Play Store yet (its release is being prepared); the link is added to the case study once it is public.',
+    ],
+    contact: 'Mobile app',
+  },
+  'services/desktop-software-development': {
+    role: 'The Windows app, its installer and auto-update, the local database, and the online admin console where the business needs one.',
+    example: {
+      project: 'genzkrp',
+      text: 'GenzKRP is a paid Windows tool for bank branch staff: bulk upload, approval and download of Kisan Credit Card loans and claims from Excel on a government portal, with maker and checker roles, a subscription check at sign-in and auto-update for installed copies.',
+    },
+    limits: [
+      'Windows only: there are no macOS or Linux builds in the portfolio.',
+      'Offline use is designed per project. GenzKRP keeps its data in local SQLite; PharmaDesk connects each shop to a server database and needs internet.',
+    ],
+    contact: 'Desktop software',
+  },
+  'services/custom-software-development': {
+    role: 'Working out the process with you, then building and deploying the software that fits it: web, desktop or both.',
+    example: {
+      project: 'aapnu-kathiyawad',
+      text: 'A point of sale for one restaurant: table billing, kitchen tickets on a live kitchen screen, QR ordering by guests from their own phones, GST bills with a UPI QR, and printing straight to the shop’s thermal printer.',
+    },
+    limits: [
+      'Ready-made accounting such as Tally is usually better than a custom ledger; I say so when it is.',
+      'Data migration from old systems is quoted separately, once I have seen the data.',
+    ],
+    extra: [
+      {
+        heading: 'Taking over unfinished or existing software',
+        text: 'If another developer started the project, I begin with a short paid audit: what runs, what is safe to keep, what needs rewriting and what finishing it costs. You get that in writing before deciding anything else. After launch, an optional monthly care plan covers updates, backups, small changes and monitoring.',
+      },
+    ],
+    contact: 'Not sure yet',
+  },
+  'services/api-development': {
+    role: 'API design, authentication and roles, queues, real-time updates and third-party integrations, with documentation so other developers can build on it. Team projects on this page were built with colleagues, and each case study states my part.',
+    example: {
+      project: 'besecure',
+      text: 'As team lead at Binstellar I architected BeSecure’s access-control engine: discrete permission keys, explicit-deny rules, automatic route guards and tenant isolation across more than 30 NestJS modules.',
+    },
+    extra: [
+      {
+        heading: 'Payments, webhooks and integrations I have wired up',
+        text: 'Integration work is quoted as part of the backend, based on what has actually been connected before:',
+        items: [
+          'Razorpay subscriptions and payments (TripKoz for a client; BazaarTop, my own product) and Razorpay Route payouts (Velocity, my own product, pre-launch)',
+          'Twilio Voice call handling with automatic tickets (Qfact, team project)',
+          'Slack and Microsoft Teams notifications from a helpdesk (team project)',
+          'WhatsApp Cloud API messages from a hospital app (Aarav Hospital)',
+          'MQTT device data and WebSocket dashboards (Telep-Eco, team project)',
+        ],
+      },
+    ],
+    limits: [
+      'I do not build or maintain a CRM product such as Salesforce or Zoho; I connect your software to one through its API.',
+    ],
+    contact: 'API / backend',
+  },
+  'services/ai-development': {
+    role: 'I build the software around the model: inputs, validation, logging, costs and the screen people use. I do not train models.',
+    example: {
+      project: 'genzkrp',
+      text: 'Bank branch staff entered hundreds of crop-loan records one at a time on a slow government portal. GenzKRP uploads, approves and downloads them in bulk from Excel, with maker and checker roles. It is rule-based automation, not AI, and it is where most of the time savings in this kind of work come from.',
+    },
+    extra: [
+      {
+        heading: 'AI agents and tool use',
+        text: 'The closest shipped evidence is DataPilot, a personal reference build. It reads invoices and PDFs with OCR and GPT-4o, checks the result against a JSON schema and gives every field a confidence score, so a person can see which values to check before they are used. Velocity, my own pre-launch marketplace, uses the Claude SDK for drafting behind a feature flag. Neither is an autonomous agent acting on its own in production, and I describe them only as what they are.',
+      },
+      {
+        heading: 'Calling and voice',
+        text: 'Two different things are in the portfolio. Qfact (team project, as team lead) is telephony integration: Twilio Voice inbound and outbound calls for a human-staffed support line, with tickets created automatically. VoxDesk (personal reference build) adds live transcription and GPT-4o call summaries to Twilio calls. I have not shipped an autonomous voice agent that holds a phone conversation by itself.',
+      },
+      {
+        heading: 'n8n and workflow automation',
+        text: 'There are no n8n workflows in the portfolio. The automation so far is written in code: GenzKRP, a helpdesk that posts to Slack and Teams, and scheduled jobs. If you already run n8n, I can build the API endpoints and webhooks it calls.',
+      },
+    ],
+    limits: [
+      'No document-chat (RAG) system is in the published portfolio yet. It is quoted as new work and starts with a small proof of concept on your own documents.',
+      'I tell you which AI provider a feature uses, what data is sent and roughly what it costs to run each month.',
+    ],
+    contact: 'AI feature',
+  },
+  'solutions/hospital-management-software': {
+    role: 'Aarav Hospital was built alone for a children’s hospital. HMS Enterprise was team work at Qfact, where I contributed to the backend.',
+    example: {
+      project: 'aarav-hospital',
+      text: 'Aarav Hospital’s app runs reception, the OPD queue, doctor consultations, prescriptions, the bed board and the full child vaccination schedule, and is kept fast and simple for busy front-desk staff.',
+    },
+    limits: ['I do not provide medical device integration or certify regulatory compliance.'],
+    contact: 'Web app / SaaS',
+  },
+  'solutions/pharmacy-management-software': {
+    role: 'PharmaDesk was designed, built and is run by me: the Windows app each store installs and the web console that manages every shop.',
+    example: {
+      project: 'pharmadesk',
+      text: 'Each medical store installs a Windows app for GST billing, batch-wise stock and expiry alerts, connected to a server database; every shop is managed from one web console.',
+    },
+    limits: ['PharmaDesk needs an internet connection; a fully offline version would be a different build, quoted separately.'],
+    contact: 'Desktop software',
+  },
+  'solutions/school-management-software': {
+    role: 'Vidyalay is built alone: database, API, web portal and the Android app now in development.',
+    example: {
+      project: 'vidyalay',
+      text: 'One portal for a group of schools: admissions, attendance, fees (with an optional payment gateway), exams and report cards, timetable, library, transport and parent messaging, with an audit log of every change.',
+    },
+    limits: ['The Vidyalay Android app is still in development; the web portal is the finished part.'],
+    contact: 'Web app / SaaS',
+  },
+  'solutions/school-bus-tracking-software': {
+    role: 'TripKoz is built alone: backend, web console, and the Android app for drivers and parents.',
+    example: {
+      project: 'tripkoz',
+      text: 'The office plans routes and stops and assigns drivers and vehicles; drivers run a pre-trip checklist and manifest; parents watch the bus arrive on a live map and get boarding alerts.',
+    },
+    limits: ['GPS comes from the driver’s phone. Hardware trackers installed in the bus are integrated case by case and quoted separately.'],
+    contact: 'Mobile app',
+  },
+  'hire/freelance-developer-ahmedabad': {
+    role: 'You hire me directly: one developer from the first call to launch, with no agency or marketplace in between.',
+    example: {
+      project: 'president-hotel',
+      text: 'A website for a hotel and a resort in Surendranagar, Gujarat, with booking enquiries that land on WhatsApp.',
+    },
+    extra: [
+      {
+        heading: 'How working together runs',
+        text: 'These are the same terms that appear on the pricing and FAQ pages:',
+        items: [
+          'Based in Ahmedabad (IST, UTC+5:30); calls in Gujarati, Hindi or English',
+          'A free 30-minute first call on Google Meet or WhatsApp',
+          'A fixed written quote within 48 hours of that call',
+          'Payment in three milestones: 30% to start, 40% at the halfway demo, 30% on launch',
+          'Invoices in INR, or USD and EUR for clients abroad',
+          'Code in your GitHub from day one; servers, domain and store accounts in your name',
+          '30 days of free fixes after launch, then an optional monthly care plan',
+        ],
+      },
+    ],
+    limits: ['I work from a home studio, not an office open to visitors.'],
+    contact: 'Not sure yet',
+  },
+  'hire/remote-developer-india': {
+    role: 'A direct contract with the developer who writes the code, from Ahmedabad, India, with no agency layer.',
+    example: {
+      project: 'tripkoz',
+      text: 'A complete SaaS product, web console, Android app and backend, built and documented by one developer, with the code in the client’s repository.',
+    },
+    limits: ['No office or legal entity outside India; I work remotely and say so up front.'],
+    contact: 'Not sure yet',
+  },
+}
+// The date these sections were added to every page (sitemap <lastmod>).
+const DECISIONS_ADDED = '2026-12-07'
+for (const l of landings) Object.assign(l, { updated: DECISIONS_ADDED }, decisions[`${l.section}/${l.slug}`])
 
 export { landingPath, serviceLanding } from './landing-links.js'
 export const landingsIn = (section) => landings.filter((l) => l.section === section)

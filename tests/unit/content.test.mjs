@@ -1,7 +1,8 @@
 // Guards the content files: a typo in an id here would otherwise only show up as a broken page.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { categories, featured, featuredIds, getProject, projects, relatedProjects } from '../../src/data/projects.js'
+import { existsSync } from 'node:fs'
+import { categories, featured, featuredIds, getProject, liveLink, portfolioStats, projectTopic, projects, relatedProjects } from '../../src/data/projects.js'
 import { faqs, process as steps, services, toolbox } from '../../src/data/services.js'
 import { heroFacts, protections, verifyChecks } from '../../src/data/site.js'
 import { experience } from '../../src/data/experience.js'
@@ -16,7 +17,7 @@ test('every project has what its page needs', () => {
   const cats = new Set(categories.map((c) => c.id))
   for (const p of projects) {
     for (const key of ['title', 'tagline', 'sector', 'year', 'summary', 'problem', 'solution']) assert.ok(p[key], `${p.id}.${key}`)
-    assert.ok(['freelance', 'team'].includes(p.kind), `${p.id}.kind`)
+    assert.ok(['freelance', 'team', 'personal'].includes(p.kind), `${p.id}.kind`)
     assert.ok(['web', 'site', 'desktop', 'phone', 'combo'].includes(p.platform), `${p.id}.platform`)
     assert.match(p.accent, /^#[0-9a-f]{6}$/i, `${p.id}.accent`)
     assert.ok(p.features.length >= 3, `${p.id}.features`)
@@ -48,8 +49,44 @@ test('each service points at projects that exist and says what the client gets',
   }
 })
 
-test('the headline number of products matches the project list', () => {
+test('the headline number of portfolio entries matches the project list', () => {
   assert.equal(heroFacts[0].value, String(projects.length))
+  assert.match(heroFacts[0].label, /portfolio entries/)
+})
+
+test('every project has a readable topic for its page title', () => {
+  for (const p of projects) {
+    assert.ok(p.topic, `${p.id}.topic is missing (the title would fall back to "${projectTopic(p)}")`)
+    assert.doesNotMatch(projectTopic(p), /undefined|null/)
+  }
+  // A project without a topic falls back to its platform, never to "undefined".
+  assert.equal(projectTopic({ platform: 'web' }), 'web app')
+  assert.equal(projectTopic({}), 'software')
+})
+
+test('a public link is shown only while it is marked live, and every link says its state', () => {
+  for (const p of projects) {
+    if (p.liveUrl) {
+      assert.ok(['live', 'paused', 'offline'].includes(p.liveStatus), `${p.id}.liveStatus`)
+      assert.match(p.liveChecked || '', /^\d{4}-\d{2}-\d{2}$/, `${p.id}.liveChecked`)
+    }
+    assert.equal(liveLink(p), p.liveStatus === 'live' ? p.liveUrl : null, p.id)
+    if (p.walkthrough) assert.ok(existsSync(new URL(`../../public${p.walkthrough}`, import.meta.url)), `${p.id}.walkthrough file missing`)
+  }
+})
+
+test('portfolio counts add up and separate client, team and personal work', () => {
+  const s = portfolioStats()
+  assert.equal(s.entries, projects.length)
+  assert.equal(s.client + s.team + s.personal, s.entries)
+  assert.equal(getProject('experiments').kind, 'personal')
+  // The owner's own products are not client work.
+  for (const id of ['bazaartop', 'velocity']) assert.equal(getProject(id).kind, 'personal', id)
+  for (const c of s.categories) assert.equal(c.count, projects.filter((p) => p.categories.includes(c.id)).length)
+})
+
+test('featured summaries are complete sentences', () => {
+  for (const p of featured) assert.match(p.summary, /^[A-Z].*\.$/, p.id)
 })
 
 test('supporting content is present', () => {

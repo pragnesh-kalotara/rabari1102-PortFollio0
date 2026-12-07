@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { ArrowDown, ArrowUpRight } from 'lucide-react'
 import Kinetic from './fx/Kinetic'
 import Magnetic from './fx/Magnetic'
-import { hero, heroPromises, profile } from '../data/site'
+import { hero, heroPromises, isAvailable, profile } from '../data/site'
 import { useClock } from '../lib/hooks'
 
 const RING = 'Selected work · Scroll down · Selected work · Scroll down · '
@@ -22,7 +22,7 @@ export default function Hero() {
             {profile.city}
             {clock && <span className="hero-clock"> · {clock.time} IST</span>}
           </li>
-          {profile.available && (
+          {isAvailable() && (
             <li>
               <i className="signal-dot" aria-hidden="true" /> {profile.availability}
             </li>

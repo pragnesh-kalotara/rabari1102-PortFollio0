@@ -1,0 +1,65 @@
+keyword_or_question,intent,location,target_page,evidence,business_value,priority,search_volume,cannibalisation_note
+freelance developer Ahmedabad,commercial,Ahmedabad,/hire/freelance-developer-ahmedabad,local client sites,high,P1,unavailable (not measured),Home targets the name; this page owns the local hire query
+freelance full stack developer Ahmedabad,commercial,Ahmedabad,/hire/freelance-developer-ahmedabad,"tripkoz, vidyalay",high,P1,unavailable (not measured),
+hire freelance developer Gujarat,transactional,Gujarat,/hire/freelance-developer-ahmedabad,local clients,high,P1,unavailable (not measured),No separate Gujarat page (would duplicate)
+website developer Ahmedabad,commercial,Ahmedabad,/services/website-development,"president-hotel, krishna-stone",high,P1,unavailable (not measured),
+website design and development Ahmedabad price,commercial,Ahmedabad,/pricing,published price bands,high,P1,unavailable (not measured),Pricing page owns price queries; service pages link to it
+custom software developer Ahmedabad,commercial,Ahmedabad,/services/custom-software-development,"vidyalay, pharmadesk",high,P1,unavailable (not measured),
+custom software for small business India,commercial,India,/services/custom-software-development,aapnu-kathiyawad,high,P2,unavailable (not measured),
+hire remote full stack developer India,transactional,international,/hire/remote-developer-india,"tripkoz, besecure",high,P1,unavailable (not measured),
+remote developer India for UK startup,transactional,UK,/hire/remote-developer-india,remote delivery,high,P2,unavailable (not measured),No UK/US city pages (no offices)
+freelance developer India for US company,transactional,US,/hire/remote-developer-india,remote delivery,high,P2,unavailable (not measured),
+SaaS developer India,commercial,India,/services/saas-development,"tripkoz, genzkrp",high,P1,unavailable (not measured),
+MVP development freelancer,commercial,international,/services/saas-development,tripkoz,high,P1,unavailable (not measured),
+how much does an MVP cost in India,informational,India,/pricing,price bands,medium,P2,unavailable (not measured),
+web application developer dashboard portal,commercial,any,/services/web-application-development,"vidyalay, aarav-hospital",high,P1,unavailable (not measured),
+CRM development freelancer,commercial,any,/services/web-application-development,besecure (team),medium,P2,unavailable (not measured),
+freelance React developer,commercial,international,/services/frontend-development,"allmarc, vidyalay",medium,P1,unavailable (not measured),
+Next.js developer freelance India,commercial,India,/services/frontend-development,allmarc,medium,P2,unavailable (not measured),
+Node.js backend developer freelance,commercial,international,/services/api-development,"besecure, qfact (team)",medium,P1,unavailable (not measured),
+NestJS developer India,commercial,India,/services/api-development,besecure,medium,P2,unavailable (not measured),
+payment gateway integration developer India,commercial,India,/services/api-development,bazaartop,medium,P2,unavailable (not measured),
+REST API development services,commercial,any,/services/api-development,besecure,medium,P3,unavailable (not measured),
+freelance Android developer Kotlin,commercial,international,/services/android-app-development,tripkoz,high,P1,unavailable (not measured),"Mobile page targets ""mobile app""; Android page targets ""Android"""
+Jetpack Compose developer freelance,commercial,international,/services/android-app-development,tripkoz,medium,P2,unavailable (not measured),
+mobile app developer Ahmedabad,commercial,Ahmedabad,/services/mobile-app-development,"tripkoz, vidyalay",high,P1,unavailable (not measured),
+app with its own backend and admin panel,problem,any,/services/mobile-app-development,tripkoz,medium,P3,unavailable (not measured),
+iOS app developer,commercial,any,(no target: in progress only),none shipped,low,P4,unavailable (not measured),Do not target until an iOS build ships
+Flutter developer Ahmedabad,commercial,Ahmedabad,(no target: no evidence),none,n/a,not targeted,unavailable (not measured),
+React Native developer India,commercial,India,(no target: no evidence),none,n/a,not targeted,unavailable (not measured),
+WordPress developer Ahmedabad,commercial,Ahmedabad,(no target: no evidence),none,n/a,not targeted,unavailable (not measured),
+Shopify developer India,commercial,India,(no target: no evidence),none,n/a,not targeted,unavailable (not measured),
+Spring Boot developer freelance,commercial,any,(no target: no evidence),none,n/a,not targeted,unavailable (not measured),
+Blender 3D artist freelance,commercial,any,(no target: no evidence),none,n/a,not targeted,unavailable (not measured),
+desktop billing software developer,commercial,India,/services/desktop-software-development,"pharmadesk, genzkrp",high,P1,unavailable (not measured),
+offline Windows software developer,commercial,India,/services/desktop-software-development,pharmadesk,medium,P2,unavailable (not measured),
+Electron app developer freelance,commercial,international,/services/desktop-software-development,pharmadesk,medium,P3,unavailable (not measured),
+3D website developer,commercial,international,/services/3d-website-development,"aurra-green, allmarc",medium,P1,unavailable (not measured),
+Three.js developer India,commercial,India,/services/3d-website-development,aurra-green,medium,P2,unavailable (not measured),
+3D product showcase website manufacturer,problem,any,/services/3d-website-development,allmarc,medium,P3,unavailable (not measured),
+AI automation developer India,commercial,India,/services/ai-development,genzkrp OCR,medium,P2,unavailable (not measured),
+add ChatGPT or Claude to my app developer,commercial,any,/services/ai-development,"velocity (own product, pre-launch)",medium,P2,unavailable (not measured),
+RAG chatbot developer,commercial,any,/services/ai-development,proof of concept only,medium,P3,unavailable (not measured),"Page offers a small POC, not a delivered RAG system"
+AI voice agent developer,commercial,any,/services/ai-development (section),telephony team work only,low,P4,unavailable (not measured),
+n8n automation freelancer,commercial,any,/services/ai-development (section),none yet,low,P4,unavailable (not measured),Revisit after the demo is built
+hospital management software developer,commercial,India,/solutions/hospital-management-software,aarav-hospital,high,P1,unavailable (not measured),Case study /work/aarav-hospital targets the product name
+clinic OPD software custom,commercial,India,/solutions/hospital-management-software,aarav-hospital,medium,P2,unavailable (not measured),
+pharmacy billing software developer,commercial,India,/solutions/pharmacy-management-software,pharmadesk,high,P1,unavailable (not measured),
+medical store software with expiry alerts,problem,India,/solutions/pharmacy-management-software,pharmadesk,high,P1,unavailable (not measured),
+pharmacy software Ahmedabad,commercial,Ahmedabad,/solutions/pharmacy-management-software,pharmadesk,high,P2,unavailable (not measured),No city duplicate pages
+school management software developer,commercial,India,/solutions/school-management-software,vidyalay,high,P1,unavailable (not measured),
+school fees and attendance software,problem,India,/solutions/school-management-software,vidyalay,medium,P2,unavailable (not measured),
+school bus tracking app developer,commercial,India,/solutions/school-bus-tracking-software,tripkoz,high,P1,unavailable (not measured),
+GPS bus tracking app for school parents,problem,India,/solutions/school-bus-tracking-software,tripkoz,medium,P2,unavailable (not measured),
+website development cost India,informational,India,/pricing,price bands,medium,P2,unavailable (not measured),
+website quotation format what to include,informational,India,/pricing,estimator,medium,P3,unavailable (not measured),
+freelancer vs agency for software,informational,any,/faq,FAQ,medium,P3,unavailable (not measured),
+who owns the source code freelancer,informational,any,/faq,FAQ,medium,P3,unavailable (not measured),
+take over unfinished software project,problem,any,/services/custom-software-development,team maintenance work,medium,P2,unavailable (not measured),
+slow website fix Ahmedabad,problem,Ahmedabad,/services/website-development,speed work,medium,P3,unavailable (not measured),
+Pragnesh Kalotara,navigational,any,/ and /about,Person entity,high,P1,unavailable (not measured),Home and About share the name; About carries ProfilePage
+Pragnesh Kalotara portfolio,navigational,any,/work,case studies,high,P1,unavailable (not measured),
+Pragnesh Kalotara resume,navigational,any,/about,resume link,medium,P2,unavailable (not measured),
+TripKoz,navigational,any,/work/tripkoz,case study,medium,P2,unavailable (not measured),"The product owner may rank for its own brand; case study targets ""who built"""
+PharmaDesk pharmacy software,navigational,India,/work/pharmadesk,case study,medium,P2,unavailable (not measured),
+contact freelance developer Ahmedabad WhatsApp,transactional,Ahmedabad,/contact,"contact form, WhatsApp",high,P2,unavailable (not measured),

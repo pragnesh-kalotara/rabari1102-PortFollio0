@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { expectNoHorizontalOverflow, metaFor, paths, ready, watchErrors } from './helpers.js'
+import { SITE, expectNoHorizontalOverflow, metaFor, paths, ready, watchErrors } from './helpers.js'
 
 // Every URL in the sitemap: loads, has the right <head>, one <h1>, and no errors.
 for (const path of paths) {
@@ -12,8 +12,8 @@ for (const path of paths) {
     const meta = metaFor(path)
     await expect(page).toHaveTitle(meta.title)
     await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', meta.description)
-    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://thepragnesh.in${path === '/' ? '/' : path}`)
-    await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', `https://thepragnesh.in${path === '/' ? '/' : path}`)
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `${SITE}${path === '/' ? '/' : path}`)
+    await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', `${SITE}${path === '/' ? '/' : path}`)
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /index, follow/)
     await expect(page.locator('h1')).toHaveCount(1)
     await expect(page.locator('h1')).toBeVisible()
@@ -27,10 +27,13 @@ test('the HTML itself carries the content and metadata, before any JavaScript', 
   for (const path of ['/', '/work/pharmadesk', '/services', '/about', '/services/saas-development', '/faq']) {
     const html = await (await request.get(path)).text()
     const meta = metaFor(path)
-    expect(html, path).toContain(`<link rel="canonical" href="https://thepragnesh.in${path === '/' ? '/' : path}" />`)
+    expect(html, path).toContain(`<link rel="canonical" href="${SITE}${path === '/' ? '/' : path}" />`)
     expect(html, path).toContain('application/ld+json')
-    // One real heading with words in it (the home H1 is plain text; inner pages use aria-label).
-    expect(html, path).toMatch(/<h1[^>]*(aria-label="[^"]{5,}"|>[^<]{5,})/)
+    // One real heading with words in it: an aria-label, or text (the home H1 carries a screen-reader span).
+    const h1 = html.match(/<h1([^>]*)>([\s\S]*?)<\/h1>/)
+    expect(h1, `${path} has an h1`).toBeTruthy()
+    const label = (h1[1].match(/aria-label="([^"]*)"/) || [])[1] || h1[2].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()
+    expect(label.length, `${path} h1 text`).toBeGreaterThanOrEqual(5)
     expect(html.length, `${path} should be real HTML, not an empty shell`).toBeGreaterThan(20_000)
     expect(html, path).toContain(meta.description.replace(/&/g, '&amp;').replace(/"/g, '&quot;'))
   }
@@ -55,12 +58,12 @@ test('a trailing slash redirects to the clean URL', async ({ request }) => {
 
 test('robots.txt and the sitemap list the real pages', async ({ request }) => {
   const robots = await (await request.get('/robots.txt')).text()
-  expect(robots).toContain('Sitemap: https://thepragnesh.in/sitemap.xml')
+  expect(robots).toContain(`Sitemap: ${SITE}/sitemap.xml`)
   // Commented-out lines (the optional AI-training opt-out) do not count.
   expect(robots).not.toMatch(/^Disallow: \/\s*$/m)
 
   const sitemap = await (await request.get('/sitemap.xml')).text()
-  for (const path of paths) expect(sitemap).toContain(`<loc>https://thepragnesh.in${path === '/' ? '/' : path}</loc>`)
+  for (const path of paths) expect(sitemap).toContain(`<loc>${SITE}${path === '/' ? '/' : path}</loc>`)
   expect(sitemap.match(/<url>/g)).toHaveLength(paths.length)
 })
 
@@ -111,7 +114,7 @@ test('landing pages link to the work that proves them', async ({ page }) => {
     .first()
     .click()
   await expect(page).toHaveURL(/\/work\/pharmadesk$/)
-  await expect(page.getByRole('link', { name: /Pharmacy software/ })).toBeVisible()
+  await expect(page.locator('main a[href="/solutions/pharmacy-management-software"]').first()).toBeVisible()
 })
 
 test('a page in its own chunk opens by in-app navigation and updates the head', async ({ page }) => {
@@ -125,6 +128,6 @@ test('a page in its own chunk opens by in-app navigation and updates the head', 
   await expect(page).toHaveURL(/\/services\/saas-development$/)
   await expect(page.locator('h1')).toHaveAttribute('aria-label', /Your SaaS product/)
   await expect(page).toHaveTitle(metaFor('/services/saas-development').title)
-  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://thepragnesh.in/services/saas-development')
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `${SITE}/services/saas-development`)
   expect(errors, errors.join('\n')).toEqual([])
 })

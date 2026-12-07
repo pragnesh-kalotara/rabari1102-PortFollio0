@@ -1,0 +1,38 @@
+# SEO regression checks on every push and pull request.
+# Everything here runs against the local build only: no request goes to the live site,
+# to search engines or to IndexNow. External checks (production crawl, demo links,
+# IndexNow) are run by hand after a deploy: see docs/seo/POST-DEPLOYMENT-CHECKLIST.md.
+name: SEO checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  seo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Unit tests (facts, structured data, landing pages, analytics privacy)
+        run: npm test
+      - name: Build, prerender and SEO gate (titles, canonicals, JSON-LD, lastmod, fragments)
+        run: npm run build
+      - name: Crawl the built site from its sitemap
+        run: |
+          node scripts/serve-dist.mjs 4173 &
+          for i in $(seq 1 20); do curl -sf http://127.0.0.1:4173/robots.txt >/dev/null && break; sleep 1; done
+          node scripts/crawl-site.mjs http://127.0.0.1:4173
+      - name: End-to-end tests (Chromium)
+        run: |
+          npx playwright install --with-deps chromium
+          npx playwright test

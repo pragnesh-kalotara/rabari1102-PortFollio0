@@ -4,7 +4,7 @@
 import { Link } from 'react-router-dom'
 import { ArrowUpRight, Check } from 'lucide-react'
 import Reveal from '../ui/Reveal'
-import { getProject } from '../../data/projects'
+import { getProject, kindOf } from '../../data/projects'
 import { getLanding } from '../../data/landing'
 import { metaFor } from '../../seo/routes'
 
@@ -43,7 +43,7 @@ export function ProjectCards({ ids }) {
         <Reveal as="li" key={p.id} delay={i * 0.06}>
           <Link to={`/work/${p.id}`} className="related" style={{ '--c': p.accent }} data-spot>
             <span className="mono">
-              {p.kind === 'freelance' ? 'Client project · built solo' : 'Team project · my part described'} · {p.year}
+              {kindOf(p).short} · {p.year}
             </span>
             <strong>{p.title}</strong>
             <span className="related-tag">{p.tagline}</span>

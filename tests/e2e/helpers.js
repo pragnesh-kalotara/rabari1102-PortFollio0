@@ -1,5 +1,5 @@
 import { expect } from '@playwright/test'
-import { allPaths, metaFor } from '../../src/seo/routes.js'
+import { SITE, allPaths, metaFor } from '../../src/seo/routes.js'
 
 export const paths = allPaths()
 export const mainPaths = [
@@ -15,7 +15,7 @@ export const mainPaths = [
   '/faq',
   '/privacy',
 ]
-export { metaFor }
+export { SITE, metaFor }
 
 // Collects anything the page logs as an error, so a test can assert there was none.
 export function watchErrors(page) {

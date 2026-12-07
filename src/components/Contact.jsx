@@ -6,7 +6,7 @@ import Kinetic from './fx/Kinetic'
 import Scramble from './fx/Scramble'
 import Magnetic from './fx/Magnetic'
 import { GithubIcon, LinkedinIcon, WhatsappIcon } from './ui/Icons'
-import { profile } from '../data/site'
+import { isAvailable, profile } from '../data/site'
 import { LIMITS, onPendingBrief, takePendingBrief, validateBrief } from '../lib/brief'
 import { useClock } from '../lib/hooks'
 import { track } from '../lib/track'
@@ -17,7 +17,8 @@ const timelines = ['As soon as possible', 'Within 1–3 months', '3 months or la
 
 // Set VITE_WEB3FORMS_KEY in Vercel to receive the form by email. Without it, the form opens
 // WhatsApp with the brief written out, and says so. It never claims a message was sent
-// unless the email service has confirmed it.
+// unless the email service has confirmed it. The privacy page reads EMAIL_FORM to describe
+// whichever of the two this build does.
 const FORM_KEY = import.meta.env.VITE_WEB3FORMS_KEY
 const EMPTY = { name: '', reach: '', type: '', budget: '', timeline: '', message: '' }
 
@@ -50,6 +51,9 @@ export default function Contact({ num, title = 'Have an idea worth building?\nLe
   const [status, setStatus] = useState(null) // null | sending | ok | whatsapp | invalid | err
   const [copied, setCopied] = useState(false)
   const [trap, setTrap] = useState('') // honeypot: real people never see or fill this
+  // The service page the visitor came from ("Discuss your project" on /services/...), if any.
+  const [service, setService] = useState('')
+  const started = useRef(false)
   const busy = useRef(false)
   const formRef = useRef(null)
   const clock = useClock(profile.timezone)
@@ -58,20 +62,30 @@ export default function Contact({ num, title = 'Have an idea worth building?\nLe
   useEffect(() => {
     const apply = () => {
       const b = takePendingBrief()
-      if (b) setForm((f) => ({ ...f, type: b.type ?? f.type, message: b.brief }))
+      if (!b) return
+      setForm((f) => ({ ...f, type: b.type ?? f.type, message: b.brief ?? f.message }))
+      if (b.service) setService(b.service)
     }
     apply()
     return onPendingBrief(apply)
   }, [])
 
+  // contact_started fires once, on the first thing typed or picked, never with what was typed.
+  const markStarted = () => {
+    if (started.current) return
+    started.current = true
+    track('contact_started', { service: service || 'none', from: 'form' })
+  }
+
   const set = (k) => (e) => {
+    markStarted()
     const v = e?.target ? e.target.value : e
     setForm((f) => ({ ...f, [k]: v }))
     if (errors[k]) setErrors((er) => ({ ...er, [k]: undefined }))
   }
 
   const briefText = () =>
-    `Hi Pragnesh, I'm ${form.name}.\nProject: ${form.type || '—'}\nBudget: ${form.budget || '—'}\nTimeline: ${form.timeline || '—'}\nReach me at: ${form.reach}\n\n${form.message}`
+    `Hi Pragnesh, I'm ${form.name}.\n${service ? `Service: ${service}\n` : ''}Project: ${form.type || '—'}\nBudget: ${form.budget || '—'}\nTimeline: ${form.timeline || '—'}\nReach me at: ${form.reach}\n\n${form.message}`
 
   const submit = async (e) => {
     e.preventDefault()
@@ -89,13 +103,15 @@ export default function Contact({ num, title = 'Have an idea worth building?\nLe
 
     if (!FORM_KEY) {
       window.open(`https://wa.me/${profile.whatsapp}?text=${encodeURIComponent(briefText())}`, '_blank', 'noopener')
-      track('contact_form_submit', { channel: 'whatsapp', project_type: form.type || 'unset' })
+      // Only "handed to WhatsApp": whether the visitor presses send there cannot be known.
+      track('contact_submitted', { channel: 'whatsapp', project_type: form.type || 'unset', service: service || 'none' })
       setStatus('whatsapp')
       return
     }
 
     busy.current = true
     setStatus('sending')
+    track('contact_submitted', { channel: 'email', project_type: form.type || 'unset', service: service || 'none' })
     try {
       const res = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
@@ -108,6 +124,7 @@ export default function Contact({ num, title = 'Have an idea worth building?\nLe
           name: form.name.trim(),
           reach: form.reach.trim(),
           type: form.type,
+          service,
           budget: form.budget,
           timeline: form.timeline,
           message: form.message.trim(),
@@ -115,7 +132,7 @@ export default function Contact({ num, title = 'Have an idea worth building?\nLe
       })
       const data = await res.json()
       if (!res.ok || !data.success) throw new Error('rejected')
-      track('contact_form_submit', { channel: 'email', project_type: form.type || 'unset' })
+      track('contact_success', { channel: 'email', project_type: form.type || 'unset', service: service || 'none' })
       setStatus('ok')
       setForm(EMPTY)
     } catch {
@@ -170,6 +187,14 @@ export default function Contact({ num, title = 'Have an idea worth building?\nLe
         <div className="contact-grid">
           <Reveal className="brief" delay={0.05}>
             <form ref={formRef} onSubmit={submit} noValidate aria-label="Project brief">
+              {service && (
+                <p className="form-service">
+                  <span className="mono">Enquiring about</span> <strong>{service}</strong>{' '}
+                  <button type="button" className="tlink" onClick={() => setService('')}>
+                    Remove
+                  </button>
+                </p>
+              )}
               <div className="field-row">
                 <label className="field">
                   <span className="mono">Your name</span>
@@ -292,7 +317,7 @@ export default function Contact({ num, title = 'Have an idea worth building?\nLe
                 <FileText size={18} /> CV
               </a>
             </div>
-            {profile.available && <p className="avail">{profile.availability}.</p>}
+            {isAvailable() && <p className="avail">{profile.availability}.</p>}
           </Reveal>
         </div>
       </div>

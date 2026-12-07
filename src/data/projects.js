@@ -1,6 +1,10 @@
-// kind: 'freelance' = built for my own clients from home.
-//       'team'      = built while employed / leading a team.
-// topic: what the project is, in the words a searcher would use (used in the page title).
+// kind: 'freelance' = solo client work: built alone, for a client.
+//       'team'      = a team contribution: built while employed / leading a team.
+//       'personal'  = my own products and experiments: built alone, in my own time, for no client.
+// group: set on an entry that bundles several smaller builds (its number of builds). Counts that
+//        include such entries are "portfolio entries", never "projects" or "products".
+// topic: what the project is, in the words a searcher would use (used in the page title). If it is
+//        missing, the page title falls back to the platform ("web app", "website"…), see projectTopic().
 // platform decides which little device frame the cover draws: 'web' | 'phone' | 'desktop' | 'combo'.
 // Only put numbers here that you can back up in a client call.
 //
@@ -9,6 +13,13 @@
 //   imageKind: 'illustration'       set when that picture is an interface preview drawn from the
 //                                   project's own features rather than a screenshot
 //   liveUrl: 'https://…'            a link the visitor can open and click around
+//   liveStatus: 'live'              whether that link works today: 'live' | 'paused' | 'offline'.
+//   liveChecked: 'YYYY-MM-DD'       when liveStatus was last checked by hand.
+//                                   Only 'live' links are shown anywhere (Live badge, demo button,
+//                                   project schema, llms.txt); see liveLink(). A paused or offline
+//                                   link stays here so it can be switched back on in one place.
+//   walkthrough: '/walkthroughs/…'  a real recorded walkthrough in /public (video). Shown on the case
+//                                   study only when set; never point it at a file that does not exist.
 
 export const categories = [
   { id: 'all', label: 'Everything' },
@@ -34,8 +45,10 @@ export const projects = [
     accent: '#E2552B',
     categories: ['saas', 'mobile', 'iot'],
     liveUrl: 'https://www.tripkoz.com',
+    liveStatus: 'paused', // Vercel answers 402: deployment paused
+    liveChecked: '2026-12-07',
     summary:
-      'A full SaaS for schools and fleet operators: plan routes and stops, assign drivers and vehicles, and let parents watch the bus arrive on a live map.',
+      'TripKoz is a SaaS for schools and fleet operators. The office plans routes and stops and assigns drivers and vehicles, and parents watch the bus arrive on a live map.',
     problem:
       'Schools ran transport on phone calls and WhatsApp groups. Parents never knew where the bus was, drivers had no checklist, and the office had no record of who boarded where.',
     solution:
@@ -62,7 +75,7 @@ export const projects = [
       { value: '30+', label: 'API modules' },
       { value: '2-in-1', label: 'Android app, driver + parent' },
     ],
-    note: 'Audited with typecheck, lint and 53 test suites all green before release. An iOS version, built with Kotlin Multiplatform from the same Compose code, is in progress.',
+    note: 'Audited with typecheck, lint and 53 test suites all green before release. An iOS version, built with Kotlin Multiplatform from the same Compose code, is in progress. The Android app is not on the Play Store yet; its release is being prepared.',
   },
   {
     id: 'vidyalay',
@@ -77,7 +90,7 @@ export const projects = [
     accent: '#2F5D50',
     categories: ['saas', 'mobile'],
     summary:
-      'One portal that runs a group of schools: admissions, attendance, fees, exams, timetable, library, transport and parent communication, built for long days on modest PCs and weak internet.',
+      'Vidyalay is one portal that runs a group of schools. It covers admissions, attendance, fees, exams, the timetable, the library, transport and parent communication, and it is built for long days on modest PCs and weak internet.',
     problem:
       'The school juggled registers, spreadsheets and three separate apps. Fee reminders went out by hand and report cards took a week every term.',
     solution:
@@ -120,7 +133,7 @@ export const projects = [
     accent: '#3A6EA5',
     categories: ['desktop', 'saas'],
     summary:
-      'Pharmacy software sold as a service: each medical store installs a Windows app for GST billing, batch-wise stock and expiry alerts, and I run every shop from one web console.',
+      'PharmaDesk is pharmacy software sold as a service. Each medical store installs a Windows app for GST billing, batch-wise stock and expiry alerts, and I run every shop from one web console.',
     problem:
       'Off-the-shelf pharmacy software was expensive, slow and hard to support. Expired stock was found only when it was too late, and the drug inspector’s registers were kept by hand.',
     solution:
@@ -159,7 +172,7 @@ export const projects = [
     accent: '#C2407A',
     categories: ['saas'],
     summary:
-      'Reception, OPD queue, doctor consultations, prescriptions, beds and the full child vaccination schedule, in one fast and simple app.',
+      'Aarav Hospital’s app runs reception, the OPD queue, doctor consultations, prescriptions, beds and the full child vaccination schedule. It is built to stay fast and simple for busy front-desk staff.',
     problem:
       'Paper OPD slips, doctors re-asking the same history, and vaccination dates tracked in a notebook. Parents missed doses and nobody noticed.',
     solution:
@@ -264,9 +277,9 @@ export const projects = [
     image: '/shots/bazaartop.webp',
     imageKind: 'illustration',
     topic: 'seller leaderboard',
-    kind: 'freelance',
-    // Shown instead of "Client project" on the case-study page.
-    kindLabel: 'Marketplace product · built solo',
+    kind: 'personal',
+    // Shown instead of the generic label on the case-study page.
+    kindLabel: 'My own product · built solo, not client work',
     title: 'BazaarTop',
     tagline: 'Paid featured-product leaderboard for Indian online sellers',
     sector: 'Marketplace · Advertising',
@@ -275,6 +288,8 @@ export const projects = [
     accent: '#D9480F',
     categories: ['saas'],
     liveUrl: 'https://www.bazaartop.in',
+    liveStatus: 'paused', // Vercel answers 402: deployment paused
+    liveChecked: '2026-12-07',
     summary:
       'A directory where sellers on Instagram, WhatsApp or their own store list a product and pay to rank higher. Shoppers browse the board and buy directly from the seller.',
     problem:
@@ -315,6 +330,8 @@ export const projects = [
     accent: '#B08D57',
     categories: ['website'],
     liveUrl: 'https://presidenthotel.vercel.app',
+    liveStatus: 'paused', // Vercel answers 402: deployment paused
+    liveChecked: '2026-12-07',
     summary:
       'An eight-page website for two properties, a city hotel and a highway resort, with rooms, dining, weddings and events, and booking enquiries that go straight to WhatsApp.',
     problem:
@@ -353,6 +370,8 @@ export const projects = [
     accent: '#C2703D',
     categories: ['website'],
     liveUrl: 'https://krishnastonesupplyers.in',
+    liveStatus: 'paused', // Vercel answers 402: deployment paused
+    liveChecked: '2026-12-07',
     summary:
       'A fast static site with a materials catalogue, applications, a gallery and a quote request that hands the enquiry to WhatsApp, phone or email.',
     problem:
@@ -380,6 +399,7 @@ export const projects = [
   {
     id: 'aapnu-kathiyawad',
     image: '/shots/aapnu-kathiyawad.webp',
+    topic: 'restaurant billing and kitchen orders',
     kind: 'freelance',
     title: 'Aapnu Kathiyawad POS',
     tagline: 'Restaurant point of sale with KOT, a live kitchen screen and QR ordering',
@@ -389,6 +409,8 @@ export const projects = [
     accent: '#C8553D',
     categories: ['saas'],
     liveUrl: 'https://aapnu-kathiyavadi.vercel.app',
+    liveStatus: 'offline', // Vercel answers 404: DEPLOYMENT_NOT_FOUND
+    liveChecked: '2026-12-07',
     summary:
       'A complete point of sale for one restaurant: billing, kitchen tickets, tables, QR ordering by guests, GST bills and reports, opened in a browser on any phone, tablet or PC in the shop.',
     problem:
@@ -420,8 +442,9 @@ export const projects = [
     id: 'velocity',
     image: '/shots/velocity.webp',
     imageKind: 'illustration',
-    kind: 'freelance',
-    kindLabel: 'Marketplace product · pre-launch',
+    topic: 'sponsorship marketplace',
+    kind: 'personal',
+    kindLabel: 'My own product · pre-launch, not client work',
     title: 'Velocity',
     tagline: 'Sponsorship marketplace for athletes, creators, brands and event organisers',
     sector: 'Sports · Creator economy',
@@ -461,6 +484,7 @@ export const projects = [
     id: 'aurra-green',
     image: '/shots/aurra-green.webp',
     imageKind: 'illustration',
+    topic: 'real-estate 3D walkthrough website',
     kind: 'freelance',
     title: 'Aurra Green',
     tagline: 'Real-estate website with a live 3D walkthrough of every flat',
@@ -474,7 +498,7 @@ export const projects = [
     problem:
       'Buyers could not picture a flat from a brochure and a floor plan, and the builder wanted the site to sell the home before a site visit.',
     solution:
-      'A static site in plain JavaScript modules and Three.js. The camera zooms into the tower, comes in from the street, lands on the balcony and glides through the glass door. Clicking a room walks the camera there through the real doorways, using path-finding over a graph of the rooms.',
+      'A static site in plain JavaScript modules and Three.js, with 3D assets I made myself: the tower, the furnished interiors and the surrounding city. The camera zooms into the tower, comes in from the street, lands on the balcony and glides through the glass door. Clicking a room walks the camera there through the real doorways, using path-finding over a graph of the rooms.',
     features: [
       'Choose your floor: hover the tower render to see each floor as available, booked or sold',
       'Live 3D walkthrough with furnished, textured interiors and golden-hour lighting',
@@ -497,6 +521,7 @@ export const projects = [
   {
     id: 'vadwala-dham',
     image: '/shots/vadwala-dham.webp',
+    topic: 'bilingual temple website and CMS',
     kind: 'freelance',
     title: 'Vadwala Mandir, Dudhrej',
     tagline: 'Bilingual temple website with an admin panel for every section',
@@ -534,6 +559,7 @@ export const projects = [
     id: 'rect',
     image: '/shots/rect.webp',
     imageKind: 'illustration',
+    topic: 'education trust website and admin',
     kind: 'freelance',
     title: 'RECT',
     tagline: 'Website and admin system for an education trust',
@@ -571,6 +597,7 @@ export const projects = [
     id: 'utkal-samaj',
     image: '/shots/utkal-samaj.webp',
     imageKind: 'illustration',
+    topic: 'community member portal',
     kind: 'freelance',
     title: 'Utkal Sanskritik Seva Samiti',
     tagline: 'Community portal with member logins, a blood-donor directory and an org chart',
@@ -608,6 +635,7 @@ export const projects = [
     id: 'ganga-dairy',
     image: '/shots/ganga-dairy.webp',
     imageKind: 'illustration',
+    topic: 'dairy e-commerce store',
     kind: 'freelance',
     title: 'Ganga Dairy Farm',
     tagline: 'Direct-to-consumer store for a ghee and dairy brand, with its own back office',
@@ -647,6 +675,7 @@ export const projects = [
     id: 'vedhasaya',
     image: '/shots/vedhasaya.webp',
     imageKind: 'illustration',
+    topic: 'clinic booking system',
     kind: 'freelance',
     title: 'Vedhasaya Pain & Spine Center',
     tagline: 'Appointment booking and clinic website for a pain specialist',
@@ -685,8 +714,10 @@ export const projects = [
     id: 'business-websites',
     image: '/shots/business-websites.webp',
     imageKind: 'illustration',
+    topic: 'jeweller, clinic and salon websites',
     kind: 'freelance',
-    kindLabel: 'Client websites · built solo',
+    group: 6,
+    kindLabel: 'Six client websites · built solo',
     title: 'More business websites',
     tagline: 'Jewellers, a hospital, a salon and a wedding invitation',
     sector: 'Retail · Healthcare · Beauty',
@@ -724,8 +755,10 @@ export const projects = [
     id: 'experiments',
     image: '/shots/experiments.webp',
     imageKind: 'illustration',
-    kind: 'freelance',
-    kindLabel: 'Personal projects · open source',
+    topic: 'AI and IoT reference builds',
+    kind: 'personal',
+    group: 6,
+    kindLabel: 'Personal experiments · built solo',
     title: 'Experiments & open source',
     tagline: 'AI pipelines, IoT telemetry, a call-centre backend and small tools',
     sector: 'Personal · Open source',
@@ -995,14 +1028,66 @@ export const projects = [
 
 export const getProject = (id) => projects.find((p) => p.id === id)
 
+// One description per kind of work, used by every page, the metadata and llms.txt alike.
+export const KINDS = {
+  freelance: {
+    label: 'Client project · built solo',
+    short: 'Solo client project',
+    role: 'Everything: design to deploy',
+    roleLine: 'My role: designed and built it alone for the client',
+    text: 'solo client work',
+  },
+  team: {
+    label: 'Built inside a team · as engineer / lead',
+    short: 'Team project',
+    role: 'Engineer / team lead',
+    roleLine: 'My role: engineer / team lead inside a product company',
+    text: 'team contribution, my part described',
+  },
+  personal: {
+    label: 'My own project · built solo',
+    short: 'Own project',
+    role: 'Everything: built in my own time',
+    roleLine: 'My role: my own project, built alone',
+    text: 'my own project, not client work',
+  },
+}
+export const kindOf = (p) => KINDS[p.kind]
+export const isSolo = (p) => p.kind !== 'team'
+
+// The words for what a project is, for titles. Falls back to the platform, never to "undefined".
+export const platformLabels = { site: 'Website', web: 'Web app', desktop: 'Desktop app', phone: 'Mobile app', combo: 'Web + Android app' }
+export const projectTopic = (p) => p.topic || (platformLabels[p.platform] || 'software').toLowerCase()
+
+// The public link, only while it actually works (see liveStatus at the top of this file).
+export const liveLink = (p) => (p.liveUrl && p.liveStatus === 'live' ? p.liveUrl : null)
+
+// The figures every page, the metadata and llms.txt quote. Counted here, once.
+// `entries` counts portfolio entries: two of them (business-websites, experiments) group several builds.
+export function portfolioStats(list = projects) {
+  const by = (kind) => list.filter((p) => p.kind === kind)
+  return {
+    entries: list.length,
+    client: by('freelance').length,
+    team: by('team').length,
+    personal: by('personal').length,
+    grouped: list.filter((p) => p.group).length,
+    live: list.filter(liveLink).length,
+    categories: categories
+      .filter((c) => c.id !== 'all')
+      .map((c) => ({ ...c, count: list.filter((p) => p.categories.includes(c.id)).length })),
+  }
+}
+
 // The projects shown large on the home page, in this order. Everything else lives on /work.
 export const featuredIds = ['tripkoz', 'vidyalay', 'pharmadesk', 'aarav-hospital']
 export const featured = featuredIds.map(getProject).filter(Boolean)
 
 // Up to `n` other projects that share a category with this one, client work first.
 export function relatedProjects(project, n = 3) {
+  const rank = { freelance: 2, personal: 1, team: 0 }
   return projects
     .filter((p) => p.id !== project.id && p.categories.some((c) => project.categories.includes(c)))
-    .sort((a, b) => Number(b.kind === 'freelance') - Number(a.kind === 'freelance'))
+    .sort((a, b) => rank[b.kind] - rank[a.kind])
     .slice(0, n)
 }

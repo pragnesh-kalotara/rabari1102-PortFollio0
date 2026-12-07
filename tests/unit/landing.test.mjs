@@ -40,6 +40,34 @@ test('related links point at real pages', () => {
   for (const s of services) assert.ok(serviceLanding[s.id], `no landing page for service ${s.id}`)
 })
 
+test('every page tells a buyer my role, a real example, the limits and the next step', async () => {
+  const src = await import('node:fs').then((fs) => fs.readFileSync(new URL('../../src/components/Contact.jsx', import.meta.url), 'utf8'))
+  const contactTypes = JSON.parse(src.match(/const types = (\[[^\]]+\])/)[1].replace(/'/g, '"'))
+  for (const l of landings) {
+    assert.ok(l.role && l.role.length > 40, `${l.slug}: role`)
+    assert.ok(l.example && getProject(l.example.project), `${l.slug}: example must be a real project`)
+    assert.ok(l.limits?.length >= 1, `${l.slug}: scope limits`)
+    assert.ok(contactTypes.includes(l.contact), `${l.slug}: contact type "${l.contact}" is not on the form`)
+    assert.match(l.updated, /^\d{4}-\d{2}-\d{2}$/)
+  }
+})
+
+test('specialist claims stay within the evidence', () => {
+  const text = JSON.stringify(landings)
+  // Technologies with no shipped project in the portfolio must not be offered as services.
+  assert.doesNotMatch(text, /React Native app|Flutter app|Spring Boot|WordPress (site|development)|Shopify (store|development)|n8n workflows? (I|we) (built|delivered)/i)
+  // Personal and pre-launch work is labelled wherever it is used as evidence.
+  for (const l of landings) {
+    for (const c of l.capabilities) {
+      if (/DataPilot|VoxDesk/.test(c)) assert.match(c, /personal/i, c)
+      if (/Velocity/.test(c)) assert.match(c, /pre-launch/i, c)
+      // BazaarTop and Velocity are the owner's own products, never presented as client work.
+      if (/BazaarTop|Velocity/.test(c)) assert.match(c, /own product/i, c)
+      if (/BeSecure|Qfact|Telep|HMS/.test(c)) assert.match(c, /team|as team lead/i, c)
+    }
+  }
+})
+
 test('no superlatives that cannot be proven', () => {
   const text = JSON.stringify(landings) + JSON.stringify(faqGroups)
   assert.doesNotMatch(text, /\b(best|no\.? ?1|number one|#1|top-rated|guaranteed? (ranking|results))\b/i)

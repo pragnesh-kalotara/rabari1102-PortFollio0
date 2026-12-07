@@ -126,6 +126,80 @@
   background: var(--accent);
 }
 
+/* Service pages: my role, a real example, related services and the limits of the offer. */
+.lp-evidence {
+  margin-bottom: clamp(36px, 5vw, 64px);
+}
+
+.lp-evidence p,
+.lp-extra p {
+  color: var(--text-2);
+  line-height: 1.55;
+  max-width: 62ch;
+}
+
+.lp-evidence a,
+.lp-extra a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--line-2);
+}
+
+.lp-extra-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: clamp(28px, 4vw, 56px);
+}
+
+.lp-extra-grid .service-gets {
+  margin-top: 14px;
+}
+
+.lp-limits {
+  margin-top: clamp(32px, 4vw, 48px);
+}
+
+.lp-next-step {
+  margin-top: clamp(28px, 4vw, 40px);
+}
+
+.dir-list {
+  display: grid;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.dir-list li {
+  display: grid;
+  gap: 2px;
+}
+
+.dir-list a {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--line-2);
+}
+
+.dir-list a:hover {
+  text-decoration-color: currentColor;
+}
+
+.dir-list span {
+  color: var(--text-2);
+  font-size: 0.92em;
+  line-height: 1.45;
+}
+
+.form-service {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0 0 18px;
+  color: var(--text-2);
+}
+
 .lp-caps {
   margin-bottom: clamp(36px, 5vw, 64px);
 }

@@ -41,6 +41,23 @@ test('titles and descriptions are unique and a sensible length', () => {
   }
 })
 
+test('the production address is the www host the domain redirects to', () => {
+  assert.equal(SITE, 'https://www.thepragnesh.in')
+  for (const p of allPaths()) {
+    const head = headHtml(metaFor(p))
+    for (const m of head.matchAll(/https?:\/\/(www\.)?thepragnesh\.in[^"\s]*/g)) assert.ok(m[0].startsWith(SITE), `${p}: ${m[0]}`)
+  }
+})
+
+test('no page title or description contains a placeholder', () => {
+  for (const p of allPaths()) {
+    const m = metaFor(p)
+    assert.doesNotMatch(`${m.title} ${m.description}`, /\bundefined\b|\bnull\b|NaN|\[object Object\]/, p)
+    const page = jsonLd(m)['@graph'].find((g) => g['@id']?.endsWith('#page'))
+    assert.equal(page.name, m.title, p)
+  }
+})
+
 test('canonical URLs are absolute, without a trailing slash (except the home page)', () => {
   assert.equal(canonical(metaFor('/')), `${SITE}/`)
   assert.equal(canonical(metaFor('/work/tripkoz/')), `${SITE}/work/tripkoz`)

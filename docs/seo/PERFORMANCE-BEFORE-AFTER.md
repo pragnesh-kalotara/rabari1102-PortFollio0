@@ -1,0 +1,54 @@
+# Performance: before and after (2026-12-07)
+
+**These are lab numbers.** Lighthouse (performance category only), simulated throttling, run three times per configuration on this Windows machine against the local production build served by `scripts/serve-dist.mjs` (gzip; Vercel uses Brotli, which is smaller). The median run is reported. Lab numbers don't predict what real visitors experience: that is field data (CrUX), and this origin currently has none.
+
+Raw results are in [baseline/](baseline/).
+
+## 1. Home page, mobile (Moto G Power emulation, slow 4G simulated)
+
+| Metric | Before | After the LCP fix (earlier today) | Final build | "Good" threshold | Status |
+| --- | --- | --- | --- | --- | --- |
+| LCP | 7.51 s | 2.00 s | **2.15 s** | ≤ 2.5 s | PASS (lab) |
+| LCP element | one letter of the animated title | `.cine-hero__pitch` text | `.cine-hero__pitch` text | n/a | n/a |
+| FCP | 2.01 s | 2.00 s | 2.15 s | ≤ 1.8 s | borderline (lab) |
+| TBT (stands in for INP in the lab) | 43 ms | 25 ms | 19.5 ms | ≤ 200 ms | PASS (lab) |
+| CLS | 0 | 0 | 0 | ≤ 0.1 | PASS (lab) |
+| Performance score | 74 | 97 | 96 | n/a | n/a |
+
+Runs: before 7.82 / 7.51 / 7.51 s; final 1.36 / 2.15 / 2.16 s. Run 1 is usually faster because of a warm OS cache. The median is the fair number.
+
+What fixed LCP: the visible pitch text is now painted in the first frame, instead of waiting for the letter-by-letter title animation. The hero image is responsive (180, 270 and 360 px WebP) and preloaded with `fetchpriority="high"`.
+
+## 2. Home page, desktop
+
+| Metric | Final (median of 3) | Status |
+| --- | --- | --- |
+| LCP | 0.66 s | PASS (lab) |
+| TBT | 0 ms | PASS (lab) |
+| CLS | 0.001 | PASS (lab) |
+| Score | 100 | n/a |
+
+## 3. A new service page, mobile (`/services/android-app-development`)
+
+| Metric | Final (median of 3) | Status |
+| --- | --- | --- |
+| LCP | 1.69 s | PASS (lab) |
+| TBT | 0 ms | PASS (lab) |
+| CLS | 0.092 | PASS, but close to the 0.1 limit (lab) |
+| Score | 97 | n/a |
+
+**Observation on CLS.** Lighthouse reports a layout shift of about 0.09 on the hero headline of the two new pages (`/services/android-app-development` and `/services/frontend-development`). Older service pages measure about 0.003–0.006. I tried preloading the italic headline font: no change, so it was reverted. A layout-shift observer in a real Chromium load at the same 412 px viewport recorded **no** shift on these pages. The shift appears only in Lighthouse's simulated load. Status: NEEDS POST-DEPLOYMENT VERIFICATION. Check PageSpeed Insights for these two URLs after deploy. If field CLS goes above 0.1, shorten the H1 so it wraps the same way before and after the web font loads.
+
+## 4. Accessibility (WCAG 2.2 AA)
+
+| Check | Result | Status |
+| --- | --- | --- |
+| axe scan in e2e (all main routes) | passes | PASS |
+| Home H1 | now real text, via a visually hidden span, not only `aria-label` | IMPLEMENTED |
+| Touch targets in the header on phones | ≥ 44 px (e2e) | PASS |
+| Reduced motion | swaps pages instantly. A race that could leave the old page on screen after a quick Back was found and fixed (`src/App.jsx`). | IMPLEMENTED, PASS |
+| Contrast `.tool-group.is-ai h3` on `/about` | 4.46:1 reported earlier, against 4.5:1 required for small text. It did not fail in today's run. | NEEDS POST-DEPLOYMENT VERIFICATION |
+
+## 5. Field data after deploy
+
+PageSpeed Insights (https://pagespeed.web.dev/) shows CrUX field data only once an origin has enough Chrome traffic. Until then, Search Console → Core Web Vitals will say "Not enough data". That is not an error. Re-measure at 30 and 90 days ([POST-DEPLOYMENT-CHECKLIST.md](POST-DEPLOYMENT-CHECKLIST.md)).

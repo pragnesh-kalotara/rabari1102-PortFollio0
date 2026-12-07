@@ -1,5 +1,6 @@
 import { useRef } from 'react'
 import CineHero from '../components/cine/CineHero'
+import CineCases from '../components/cine/CineCases'
 import CineUniverse from '../components/cine/CineUniverse'
 import CineJourney from '../components/cine/CineJourney'
 import CineProjects from '../components/cine/CineProjects'
@@ -16,6 +17,7 @@ import { useActiveScene, useSceneScroll } from '../lib/cine'
 // (useSceneScroll) feeds every scene its progress, and the rail on the right lets anyone jump
 // straight to a scene without sitting through the ones before it. Before the closing shot, a plain
 // section of quick answers (not a scene) gives readers and search assistants the facts in brief.
+// Right after the opening, three featured cases (not a scene either) put real work one scroll away.
 const SCENES = [
   { id: 'opening', name: 'Opening' },
   { id: 'universe', name: 'Creative universe' },
@@ -50,6 +52,9 @@ export default function Home() {
         </ol>
       </nav>
       <CineHero />
+      <Island>
+        <CineCases />
+      </Island>
       <Island>
         <CineUniverse />
       </Island>

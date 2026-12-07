@@ -1799,6 +1799,26 @@
   animation-delay: 3.3s;
 }
 
+/* ---- readable at first paint ---------------------------------------------------------------
+   The name, the who-line, the pitch and the two buttons never wait for an animation: the letters
+   are painted in place from the first frame and only settle (a transform, no fade), the A and H
+   panels are already up, and the foot row has no entrance. The walk, the labels, markers, dots,
+   sparks and breathing stay as the decorative layer around them. */
+.cine-hero .cine-letter {
+  animation-name: cine-settle;
+}
+@keyframes cine-settle {
+  from {
+    transform: translateY(14%);
+  }
+}
+.cine-hero .cine-letter.is-panel::before {
+  animation: none;
+}
+.cine-hero .cine-hero__foot {
+  animation: none;
+}
+
 /* hold the first frame while the opening titles play or the figure is still decoding */
 html.hero-wait .cine-hero,
 html.hero-wait .cine-hero *,
@@ -1836,6 +1856,18 @@ html.hero-wait .cine-hero *::after {
   display: grid;
   gap: 0.55rem;
   max-width: 36ch;
+}
+.cine-hero__who {
+  margin: 0;
+  font-family: var(--c-cond);
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--c-dim);
+}
+.cine-hero__who strong {
+  font-weight: 600;
+  color: var(--c-ink);
 }
 .cine-hero__pitch {
   margin: 0;
@@ -1877,6 +1909,10 @@ html.hero-wait .cine-hero *::after {
   .cine-hero__open {
     font-size: 0.62rem;
     letter-spacing: 0.14em;
+  }
+  .cine-hero__who {
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
   }
 }
 
@@ -2170,5 +2206,141 @@ html.hero-wait .cine-hero *::after {
   }
   .cine-finale__btns {
     justify-content: center;
+  }
+}
+
+/* ==========================================================================
+   Right after the opening: three featured cases, with my role and a link each
+   ========================================================================== */
+.cine-cases {
+  position: relative;
+  padding: clamp(3.5rem, 9svh, 6rem) clamp(1rem, 4vw, 4rem);
+  background: linear-gradient(#0a0808, #0d0909);
+  border-top: 1px solid var(--c-line);
+}
+.cine-cases__head {
+  max-width: 1240px;
+  margin: 0 auto clamp(1.8rem, 4svh, 2.8rem);
+}
+.cine-cases__label {
+  margin: 0 0 0.6rem;
+  font-family: var(--c-cond);
+  font-size: 0.75rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--c-red);
+}
+.cine-cases__title {
+  margin: 0;
+  font-family: var(--c-display);
+  font-weight: 400;
+  font-size: clamp(2rem, 5vw, 3.6rem);
+  line-height: 0.95;
+  text-transform: uppercase;
+  color: var(--c-ink);
+}
+.cine-cases__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2.2vw, 2rem);
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+.cine-case {
+  display: grid;
+  align-content: start;
+  gap: 0.55rem;
+  padding-top: 0.9rem;
+  border-top: 2px solid var(--c, var(--c-red));
+}
+.cine-case__media {
+  display: block;
+  overflow: hidden;
+  border-radius: 6px;
+  margin-bottom: 0.4rem;
+}
+.cine-case__media img {
+  transition: transform 0.4s var(--c-ease);
+}
+.cine-case__media:hover img {
+  transform: scale(1.03);
+}
+.cine-case__meta {
+  margin: 0;
+  font-family: var(--c-cond);
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--c-dim);
+}
+.cine-case__meta b {
+  color: var(--c-red);
+  margin-right: 0.4rem;
+}
+.cine-case__title {
+  margin: 0;
+  font-family: var(--c-display);
+  font-weight: 400;
+  font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+  line-height: 1;
+  text-transform: uppercase;
+}
+.cine-case__title a {
+  color: var(--c-ink);
+  text-decoration: none;
+}
+.cine-case__title a:hover {
+  color: var(--c-red);
+}
+.cine-case__line {
+  margin: 0;
+  color: var(--c-ink);
+  line-height: 1.45;
+}
+.cine-case__role {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--c-dim);
+}
+.cine-case__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.2rem;
+  margin: 0.2rem 0 0;
+  font-family: var(--c-cond);
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.cine-case__links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 44px;
+  color: var(--c-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--c-red);
+  text-underline-offset: 0.3em;
+}
+.cine-cases__more {
+  max-width: 1240px;
+  margin: clamp(1.8rem, 4svh, 2.6rem) auto 0;
+}
+@media (max-width: 1000px) {
+  .cine-cases__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .cine-cases__list {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cine-case__media img {
+    transition: none;
   }
 }

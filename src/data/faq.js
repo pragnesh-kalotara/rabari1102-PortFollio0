@@ -43,7 +43,7 @@ export const faqGroups = [
     items: [
       {
         q: 'Do you develop both websites and mobile apps?',
-        a: 'Yes. I build business websites, web applications and SaaS, native Android apps (and React Native apps for Android and iOS), Windows desktop software and the backends behind them.',
+        a: 'Yes. I build business websites, web applications and SaaS, native Android apps in Kotlin (iOS is planned per project), Windows desktop software and the backends behind them.',
       },
       {
         q: 'Can one developer handle frontend, backend and deployment?',

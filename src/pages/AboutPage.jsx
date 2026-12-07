@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
 import PageHead from '../components/ui/PageHead'
 import Reveal from '../components/ui/Reveal'
@@ -6,6 +5,7 @@ import SectionHead from '../components/ui/SectionHead'
 import { AboutFacts } from '../components/AboutTeaser'
 import { AiHonesty } from '../components/WhyCheaper'
 import Experience from '../components/Experience'
+import Verify from '../components/Verify'
 import Toolbox from '../components/Toolbox'
 import Island from '../components/ui/Island'
 import { LinkedinIcon, GithubIcon } from '../components/ui/Icons'
@@ -45,12 +45,13 @@ export default function AboutPage() {
               </Reveal>
             ))}
             <Reveal className="section-cta">
-              <Link to="/#verify" className="link-arrow">
+              {/* The evidence is on this page, just below: LinkedIn, GitHub, the CV, a phone number and a call. */}
+              <a href="#verify" className="link-arrow">
                 Do not take my word for it: verify me
                 <span className="round-arrow">
                   <ArrowUpRight size={17} />
                 </span>
-              </Link>
+              </a>
             </Reveal>
           </div>
         </div>
@@ -67,6 +68,9 @@ export default function AboutPage() {
         </div>
       </section>
 
+      <Island>
+        <Verify />
+      </Island>
       <Island>
         <Experience />
       </Island>

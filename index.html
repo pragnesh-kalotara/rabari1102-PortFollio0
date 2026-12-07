@@ -9,25 +9,28 @@
 
     <!-- Everything between the two markers is replaced, per page, when the site is built
          (scripts/prerender.mjs + src/seo/routes.js). What is here is the home page's copy,
-         used as-is by `npm run dev`. -->
+         used as-is by `npm run dev`. The SITE_URL placeholder is filled in from src/data/site.js
+         by vite.config.js. -->
     <!--seo-->
     <title>Pragnesh Kalotara | Freelance Full-Stack &amp; Backend Developer</title>
-    <meta name="description" content="Freelance full-stack developer in Ahmedabad, India. I build web apps, SaaS, Android apps, desktop software and backend APIs, end to end. See 26 case studies." />
+    <meta name="description" content="Freelance full-stack developer in Ahmedabad, India. I build web apps, SaaS, Android apps, desktop software and backend APIs, end to end. See the case studies." />
     <meta name="robots" content="index, follow, max-image-preview:large" />
-    <link rel="canonical" href="https://thepragnesh.in/" />
+    <link rel="canonical" href="%SITE_URL%/" />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://thepragnesh.in/" />
+    <meta property="og:url" content="%SITE_URL%/" />
     <meta property="og:title" content="Pragnesh Kalotara | Freelance Full-Stack &amp; Backend Developer" />
-    <meta property="og:description" content="Freelance full-stack developer in Ahmedabad, India. I build web apps, SaaS, Android apps, desktop software and backend APIs, end to end. See 26 case studies." />
-    <meta property="og:image" content="https://thepragnesh.in/og.jpg" />
+    <meta property="og:description" content="Freelance full-stack developer in Ahmedabad, India. I build web apps, SaaS, Android apps, desktop software and backend APIs, end to end. See the case studies." />
+    <meta property="og:image" content="%SITE_URL%/og.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Pragnesh Kalotara | Freelance Full-Stack &amp; Backend Developer" />
-    <meta name="twitter:description" content="Freelance full-stack developer in Ahmedabad, India. I build web apps, SaaS, Android apps, desktop software and backend APIs, end to end. See 26 case studies." />
-    <meta name="twitter:image" content="https://thepragnesh.in/og.jpg" />
+    <meta name="twitter:description" content="Freelance full-stack developer in Ahmedabad, India. I build web apps, SaaS, Android apps, desktop software and backend APIs, end to end. See the case studies." />
+    <meta name="twitter:image" content="%SITE_URL%/og.jpg" />
     <script type="application/ld+json">{}</script>
     <!--/seo-->
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
     <script>
@@ -43,27 +46,24 @@
         // The site is shot in one look, dark and cinematic, on every page and every device.
         d.dataset.theme = 'dark'
         // 4. The home page's opening walk waits for the figure (html.hero-wait, cleared by the
-        //    script at the end of <body>), and the figure is fetched first, ahead of everything.
-        if (location.pathname === '/') {
-          d.classList.add('hero-wait')
-          var pre = document.createElement('link')
-          pre.rel = 'preload'
-          pre.as = 'image'
-          pre.href = '/cine/hero.webp'
-          pre.setAttribute('fetchpriority', 'high')
-          document.head.appendChild(pre)
-        }
-        // 5. The opening titles: once per visit, on the home page only. Skipped with reduced
-        //    motion and under automated browsers, and never shown again in the same tab session.
+        //    script at the start of <body>). The figure itself is preloaded in <head> by the build
+        //    (src/seo/routes.js), at the size the screen needs. Only decorative motion waits:
+        //    the name, the pitch and the buttons are on screen from the first paint.
+        if (location.pathname === '/') d.classList.add('hero-wait')
+        // 5. The opening titles: once per visit, on the home page only, and only on a large screen
+        //    with a mouse. A phone goes straight to a readable page. Skipped with reduced motion and
+        //    under automated browsers, and never shown again in the same tab session.
         try {
           if (
             location.pathname === '/' &&
             !navigator.webdriver &&
+            matchMedia('(min-width: 1101px) and (hover: hover) and (pointer: fine)').matches &&
             !matchMedia('(prefers-reduced-motion: reduce)').matches &&
             !sessionStorage.getItem('pk-intro')
-          )
+          ) {
             d.classList.add('intro')
-          sessionStorage.setItem('pk-intro', '1')
+            sessionStorage.setItem('pk-intro', '1')
+          }
         } catch (e) {}
         setTimeout(function () {
           if (!window.__app) d.classList.remove('js')
@@ -130,10 +130,20 @@
         function go() {
           d.classList.remove('hero-wait')
         }
+        // The same file the page's figure image will pick: the preload's srcset and sizes.
+        function figure() {
+          var pre = document.querySelector('link[rel="preload"][as="image"][imagesrcset]')
+          var img = new Image()
+          if (pre) {
+            img.sizes = pre.getAttribute('imagesizes')
+            img.srcset = pre.getAttribute('imagesrcset')
+          }
+          img.src = pre ? pre.getAttribute('href') : '/cine/hero.webp'
+          return img
+        }
         if (!d.classList.contains('intro')) {
           if (!d.classList.contains('hero-wait')) return
-          var fig = new Image()
-          fig.src = '/cine/hero.webp'
+          var fig = figure()
           if (fig.decode) fig.decode().then(go, go)
           else fig.onload = fig.onerror = go
           setTimeout(go, 1200)
@@ -155,8 +165,7 @@
         }
         var waits = []
         if (document.fonts && document.fonts.ready) waits.push(document.fonts.ready)
-        var img = new Image()
-        img.src = '/cine/hero.webp'
+        var img = figure()
         if (img.decode) waits.push(img.decode())
         Promise.all(waits).then(
           function () { ready = true },

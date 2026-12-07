@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Send } from 'lucide-react'
@@ -20,7 +20,17 @@ export default function Estimator() {
   const result = useMemo(() => estimate(estimator, { type, size, extras }), [type, size, extras])
   const { type: t, size: s, available, chosen } = result
 
-  const toggle = (id) => setExtras((xs) => (xs.includes(id) ? xs.filter((x) => x !== id) : [...xs, id]))
+  // estimate_started fires once, on the first choice the visitor changes.
+  const started = useRef(false)
+  const touch = () => {
+    if (started.current) return
+    started.current = true
+    track('estimate_started')
+  }
+  const toggle = (id) => {
+    touch()
+    setExtras((xs) => (xs.includes(id) ? xs.filter((x) => x !== id) : [...xs, id]))
+  }
 
   // Hand the draft to the contact form: on this page if there is one, otherwise on /contact.
   const sendToContact = () => {
@@ -28,7 +38,7 @@ export default function Estimator() {
       chosen.map((e) => e.label).join(', ') || 'none'
     }\n- Range shown: ${inr(result.low)} – ${inr(result.high)}, ${result.weeksLow}–${result.weeksHigh} weeks\n\nAbout my project:\n`
     setPendingBrief({ brief, type: t.label })
-    track('cost_estimator_complete', { project_type: t.id, size: s.id })
+    track('estimate_completed', { project_type: t.id, size: s.id })
     const here = document.getElementById('contact')
     if (here) here.scrollIntoView({ behavior: 'smooth' })
     else navigate('/contact#contact')
@@ -63,7 +73,7 @@ export default function Estimator() {
                     key={x.id}
                     type="button"
                     className={`choice ${type === x.id ? 'is-on' : ''}`}
-                    onClick={() => setType(x.id)}
+                    onClick={() => (touch(), setType(x.id))}
                     aria-pressed={type === x.id}
                   >
                     {x.label}
@@ -82,7 +92,7 @@ export default function Estimator() {
                     key={x.id}
                     type="button"
                     className={`choice is-tall ${size === x.id ? 'is-on' : ''}`}
-                    onClick={() => setSize(x.id)}
+                    onClick={() => (touch(), setSize(x.id))}
                     aria-pressed={size === x.id}
                   >
                     <strong>{x.label}</strong>

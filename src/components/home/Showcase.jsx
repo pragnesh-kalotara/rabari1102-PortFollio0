@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import SectionHead from '../ui/SectionHead'
 import ProjectCover from '../ProjectCover'
-import { featured, projects } from '../../data/projects'
+import { featured, liveLink, projects } from '../../data/projects'
 
 const pad = (n) => String(n).padStart(2, '0')
 
@@ -22,7 +22,7 @@ export default function Showcase() {
             <div className="container show-grid">
               <div className="show-media">
                 <Link to={`/work/${p.id}`} tabIndex={-1} aria-hidden="true" data-cursor="Open">
-                  <ProjectCover project={p} large />
+                  <ProjectCover project={p} large sizes="(max-width: 900px) 92vw, 55vw" />
                 </Link>
               </div>
 
@@ -53,8 +53,8 @@ export default function Showcase() {
                   <Link to={`/work/${p.id}`} className="tlink">
                     Read the case study <ArrowRight size={16} aria-hidden="true" />
                   </Link>
-                  {p.liveUrl && (
-                    <a href={p.liveUrl} target="_blank" rel="noreferrer" className="tlink is-live">
+                  {liveLink(p) && (
+                    <a href={liveLink(p)} target="_blank" rel="noreferrer" className="tlink is-live">
                       <i className="signal-dot" aria-hidden="true" /> Open the live product <ArrowUpRight size={16} aria-hidden="true" />
                     </a>
                   )}
@@ -68,7 +68,7 @@ export default function Showcase() {
       <div className="container">
         <Link to="/work" className="bigrow" data-cursor="Index">
           <span className="mono">Index</span>
-          <span className="bigrow-title">All {projects.length} projects</span>
+          <span className="bigrow-title">All {projects.length} portfolio entries</span>
           <ArrowRight className="bigrow-arrow" size={40} strokeWidth={1.2} aria-hidden="true" />
         </Link>
       </div>
