@@ -4,7 +4,7 @@ import { ArrowUpRight } from 'lucide-react'
 import Figure from './Figure'
 import ProjectCover from '../ProjectCover'
 import { stageProjects } from '../../data/cinema'
-import { projects } from '../../data/projects'
+import { kindOf, liveLink, projects } from '../../data/projects'
 import { usePointerParallax, useRevealed } from '../../lib/cine'
 
 // The amphitheatre: where each screen stands around the figure. x / y are % of the stage,
@@ -94,7 +94,7 @@ export default function CineProjects() {
                   onFocus={() => look(i)}
                   onBlur={() => setHot(null)}
                 >
-                  <ProjectCover project={p} />
+                  <ProjectCover project={p} sizes="(max-width: 760px) 170px, 320px" />
                   <span className="cp-card__cap">
                     <span className="cp-card__title">{p.title}</span>
                     <span className="cp-card__meta">
@@ -113,7 +113,7 @@ export default function CineProjects() {
 
       <aside className="cp-focus" aria-label="Project in focus">
         <p className="cp-focus__kind">
-          {focus.kindLabel || (focus.kind === 'team' ? 'Inside a team' : 'Client project')} · {focus.year}
+          {focus.kindLabel || kindOf(focus).short} · {focus.year}
         </p>
         <h3 className="cp-focus__title">{focus.title}</h3>
         <p className="cp-focus__line">{focus.tagline}</p>
@@ -126,16 +126,17 @@ export default function CineProjects() {
           <Link to={`/work/${focus.id}`}>
             Case study <ArrowUpRight size={14} aria-hidden="true" />
           </Link>
-          {focus.liveUrl && (
-            <a href={focus.liveUrl} target="_blank" rel="noopener noreferrer">
+          {liveLink(focus) && (
+            <a href={liveLink(focus)} target="_blank" rel="noopener noreferrer">
               Live site <ArrowUpRight size={14} aria-hidden="true" />
             </a>
           )}
         </p>
       </aside>
 
-      <div className="cine-projects__foot">        <Link to="/work" className="cine-btn">
-          Browse all {projects.length} projects <ArrowUpRight size={18} aria-hidden="true" />
+      <div className="cine-projects__foot">
+        <Link to="/work" className="cine-btn">
+          Browse all {projects.length} portfolio entries <ArrowUpRight size={18} aria-hidden="true" />
         </Link>
       </div>
     </section>

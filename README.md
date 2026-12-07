@@ -54,9 +54,13 @@ All content lives in `src/data`, so you rarely need to touch a component.
 Nothing on the site is invented, so these stay hidden until you fill them in:
 
 1. **Your photo:** put a file in `public/` and set `profile.photo` in `src/data/site.js`.
-2. **Real screenshots:** add `image: '/shots/tripkoz.jpg'` to a project. It replaces the drawn cover.
-3. **Live links:** add `liveUrl: 'https://…'` to a project.
+2. **Real screenshots:** put a 1280 × 800 WebP in `public/shots/`, add `image: '/shots/tripkoz.webp'` to the project, then run `python scripts/gen-images.py` to make the smaller copies the pages offer through `srcset`.
+3. **Live links:** add `liveUrl: 'https://…'`, `liveStatus: 'live'` and `liveChecked: 'YYYY-MM-DD'` to a project. Only a `'live'` link is shown (Live badge, demo button, project schema, llms.txt). When a deployment is paused or taken down, set `liveStatus` to `'paused'` or `'offline'` and every one of those disappears together; set it back to `'live'` when it is up again.
 4. **Client quotes:** add real ones to `testimonials` in `src/data/site.js`.
+
+## Domain
+
+The production address is `SITE_URL` in `src/data/site.js` (`https://www.thepragnesh.in`; the host redirects the bare domain to it). Canonical tags, Open Graph URLs, structured data, `sitemap.xml`, `robots.txt` and both llms files are all generated from it. After a deploy, `node scripts/check-sitemap.mjs https://www.thepragnesh.in` confirms that every sitemap URL answers 200 directly and matches its canonical.
 
 ## Design
 

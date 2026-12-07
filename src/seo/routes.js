@@ -3,14 +3,17 @@
 // uses it to write each page's <head> into real HTML (scripts/prerender.mjs), and the sitemap,
 // RSS feed and llms.txt are generated from it (scripts/gen-sitemap.mjs).
 // Plain JavaScript on purpose, so Node scripts can import it directly.
-import { getProject, projects } from '../data/projects.js'
-import { profile } from '../data/site.js'
+import { getProject, isSolo, liveLink, portfolioStats, projectTopic, projects } from '../data/projects.js'
+import { SITE_URL, profile } from '../data/site.js'
+import { experience } from '../data/experience.js'
+import { HERO_FIGURE_SIZES, figureImage } from '../lib/images.js'
+import { sceneFigures } from '../data/cinema.js'
 import { services } from '../data/services.js'
 import { allFaqs } from '../data/faq.js'
 import { getLanding, landingPath, landings } from '../data/landing.js'
 import { getPost, publishedPosts } from '../data/posts.js'
 
-export const SITE = 'https://thepragnesh.in'
+export const SITE = SITE_URL
 export const OG_IMAGE = `${SITE}/og.jpg`
 export const NAME = profile.name
 export const PERSON_ID = `${SITE}/#pragnesh`
@@ -19,7 +22,9 @@ export const WEBSITE_ID = `${SITE}/#website`
 // The date a page's content last changed in a meaningful way (sitemap <lastmod>).
 // Bump the date of a page when you change what it says, not on every build.
 const SEO_RELEASE = '2026-12-04'
-const PROJECTS_UPDATED = '2026-11-14'
+// 7 Dec 2026: service-page evidence, new frontend and Android pages, facts and analytics events.
+const PROJECTS_UPDATED = '2026-12-07'
+const stats = portfolioStats()
 
 const pages = {
   '/': {
@@ -30,12 +35,11 @@ const pages = {
     crumb: 'Home',
     priority: '1.0',
     changefreq: 'weekly',
-    updated: SEO_RELEASE,
+    updated: PROJECTS_UPDATED,
   },
   '/work': {
-    title: `Portfolio: ${projects.length} shipped software projects | ${NAME}`,
-    description:
-      'Case studies from 26 projects: school and hospital software, fleet tracking, restaurant POS, marketplaces, pharmacy billing, bank automation and IoT.',
+    title: `Portfolio: ${stats.entries} software case studies | ${NAME}`,
+    description: `${stats.entries} portfolio entries: ${stats.client} solo client projects, ${stats.team} team contributions and ${stats.personal} of my own: school, hospital, fleet, POS, pharmacy and IoT software.`,
     type: 'CollectionPage',
     crumb: 'Work',
     priority: '0.9',
@@ -50,7 +54,7 @@ const pages = {
     crumb: 'Services',
     priority: '0.9',
     changefreq: 'monthly',
-    updated: SEO_RELEASE,
+    updated: PROJECTS_UPDATED,
   },
   '/solutions': {
     title: 'Custom software for schools, hospitals, pharmacies & fleets',
@@ -70,7 +74,7 @@ const pages = {
     crumb: 'Pricing',
     priority: '0.9',
     changefreq: 'monthly',
-    updated: SEO_RELEASE,
+    updated: PROJECTS_UPDATED,
   },
   '/faq': {
     title: `FAQ: hiring a freelance developer | ${NAME}`,
@@ -80,12 +84,12 @@ const pages = {
     crumb: 'FAQ',
     priority: '0.7',
     changefreq: 'monthly',
-    updated: SEO_RELEASE,
+    updated: PROJECTS_UPDATED,
   },
   '/about': {
     title: `About ${NAME}: full-stack developer in Ahmedabad`,
     description:
-      'Who I am and how I work: 3.8 years building production software, team lead since 2025, backend at the core. My experience, my toolbox and how AI fits into my work.',
+      `Who I am and how I work: ${profile.yearsExperience} years building production software, team lead since 2025, backend at the core. My experience, my toolbox and how AI fits into my work.`,
     type: 'ProfilePage',
     crumb: 'About',
     priority: '0.8',
@@ -110,7 +114,7 @@ const pages = {
     crumb: 'Privacy',
     priority: '0.2',
     changefreq: 'yearly',
-    updated: SEO_RELEASE,
+    updated: PROJECTS_UPDATED,
   },
 }
 
@@ -173,7 +177,7 @@ export function metaFor(rawPath) {
       found: true,
       type: 'WebPage',
       project,
-      title: withName(`${project.title}: ${project.topic} case study`),
+      title: withName(`${project.title}: ${projectTopic(project)} case study`),
       description: clip(`${project.tagline}. ${project.summary}`),
       priority: '0.7',
       changefreq: 'monthly',
@@ -229,6 +233,8 @@ export const allPaths = () => [
 export const abs = (path) => `${SITE}${path === '/' ? '/' : path}`
 export const canonical = (meta) => abs(meta.path)
 
+const currentJob = experience.find((e) => e.current)
+
 const areaServed = [{ '@type': 'City', name: 'Ahmedabad' }, { '@type': 'State', name: 'Gujarat' }, { '@type': 'Country', name: 'India' }, 'Worldwide (remote)']
 
 // schema.org JSON-LD for a page. Only facts that appear on the site itself.
@@ -238,8 +244,11 @@ export function jsonLd(meta) {
     '@id': PERSON_ID,
     name: NAME,
     url: `${SITE}/`,
-    description: `Independent full-stack software developer in Ahmedabad, Gujarat, India. Builds websites, web applications and SaaS, Android apps, Windows desktop software and backends for clients in India and abroad.`,
-    jobTitle: 'Independent Full-Stack Software Developer',
+    description: `Freelance full-stack developer and software engineer in Ahmedabad, Gujarat, India. Builds websites, web applications and SaaS, Android apps, Windows desktop software and backends for clients in India and abroad.`,
+    jobTitle: profile.jobTitle,
+    // The current employer, kept apart from the freelance work (src/data/experience.js).
+    ...(currentJob ? { worksFor: { '@type': 'Organization', name: currentJob.company } } : {}),
+    workLocation: { '@type': 'Place', name: 'Ahmedabad, Gujarat, India', address: { '@type': 'PostalAddress', addressLocality: 'Ahmedabad', addressRegion: 'Gujarat', addressCountry: 'IN' } },
     email: profile.email,
     telephone: profile.phoneHref.replace('tel:', ''),
     address: { '@type': 'PostalAddress', addressLocality: 'Ahmedabad', addressRegion: 'Gujarat', addressCountry: 'IN' },
@@ -247,9 +256,11 @@ export function jsonLd(meta) {
     knowsLanguage: ['en', 'hi', 'gu'],
     knowsAbout: [
       'Web application development',
+      'Frontend development',
       'SaaS development',
       'Backend and API engineering',
       'Android app development',
+      'Jetpack Compose',
       'Desktop software development',
       'Website development',
       'Business automation',
@@ -262,7 +273,7 @@ export function jsonLd(meta) {
       'PostgreSQL',
       'Three.js',
     ],
-    ...(profile.photo ? { image: abs(profile.photo) } : {}),
+    image: { '@type': 'ImageObject', url: abs(profile.portrait), width: 600, height: 600, caption: `${NAME}` },
   }
 
   const website = {
@@ -270,6 +281,7 @@ export function jsonLd(meta) {
     '@id': WEBSITE_ID,
     url: `${SITE}/`,
     name: NAME,
+    alternateName: ['Pragnesh Kalotara, freelance developer', 'thepragnesh.in'],
     description: 'Freelance web, mobile, desktop and backend software from one independent developer in Ahmedabad, Gujarat, India.',
     publisher: { '@id': PERSON_ID },
     inLanguage: 'en',
@@ -358,9 +370,9 @@ export function jsonLd(meta) {
       url,
       dateCreated: p.year,
       keywords: Object.values(p.stack).flat().join(', '),
-      ...(p.liveUrl ? { sameAs: p.liveUrl } : {}),
-      // Client work is credited to me alone; team work names me as a contributor.
-      [p.kind === 'freelance' ? 'creator' : 'contributor']: { '@id': PERSON_ID },
+      ...(liveLink(p) ? { sameAs: liveLink(p) } : {}),
+      // Solo work (client or personal) is credited to me alone; team work names me as a contributor.
+      [isSolo(p) ? 'creator' : 'contributor']: { '@id': PERSON_ID },
       mainEntityOfPage: { '@id': page['@id'] },
     })
   }
@@ -389,6 +401,14 @@ export function jsonLd(meta) {
 // The tags that differ from page to page, as an HTML string for the build to drop into <head>.
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 
+// The opening figure is the one picture the home page needs at first paint: fetched first, at the
+// width the screen will draw it (the <img> in components/cine/Figure.jsx uses the same values).
+function heroPreload() {
+  const img = figureImage(sceneFigures.hero)
+  if (!img) return ''
+  return `<link rel="preload" as="image" href="${sceneFigures.hero}" imagesrcset="${img.srcSet}" imagesizes="${HERO_FIGURE_SIZES}" fetchpriority="high" />`
+}
+
 export function headHtml(meta) {
   const url = canonical(meta)
   const isArticle = meta.project || meta.post
@@ -413,6 +433,7 @@ export function headHtml(meta) {
     `<meta name="twitter:title" content="${esc(meta.title)}" />`,
     `<meta name="twitter:description" content="${esc(meta.description)}" />`,
     `<meta name="twitter:image" content="${OG_IMAGE}" />`,
+    meta.path === '/' ? heroPreload() : '',
     publishedPosts().length ? `<link rel="alternate" type="application/rss+xml" title="${esc(NAME)}: blog" href="${SITE}/feed.xml" />` : '',
     `<script type="application/ld+json">${JSON.stringify(jsonLd(meta)).replace(/</g, '\\u003c')}</script>`,
   ]

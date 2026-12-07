@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { ready, watchErrors } from './helpers.js'
+import { SITE, ready, watchErrors } from './helpers.js'
 
 test('the main navigation reaches every page and marks the current one', async ({ page }) => {
   const errors = watchErrors(page)
@@ -8,7 +8,7 @@ test('the main navigation reaches every page and marks the current one', async (
   const nav = page.getByRole('navigation', { name: 'Main' })
 
   for (const [label, url, heading] of [
-    ['Work', '/work', /Twenty-six projects/],
+    ['Work', '/work', /Twenty-six portfolio entries/],
     ['Services', '/services', /One person/],
     ['About', '/about', /Backend at the core/],
     ['Contact', '/contact', /Have an idea worth building/],
@@ -102,20 +102,24 @@ test('every page is shot in the one dark, cinematic look', async ({ browser }) =
 test('the work page filter narrows the list', async ({ page }) => {
   await page.goto('/work')
   await ready(page)
-  // Two indexes: client work first, then projects built inside teams.
+  // Three indexes: solo client work first, then team contributions, then my own products and experiments.
   const cards = page.locator('.index').nth(0).locator('.irow')
   const rows = page.locator('.index').nth(1).locator('.irow')
-  await expect(cards).toHaveCount(19)
+  const own = page.locator('.index').nth(2).locator('.irow')
+  await expect(cards).toHaveCount(16)
   await expect(rows).toHaveCount(7)
+  await expect(own).toHaveCount(3)
+  // No project link is down: no Live badge is shown for a paused or offline deployment.
+  await expect(page.locator('.live-tag')).toHaveCount(0)
 
   await page.getByRole('button', { name: /Desktop software/ }).click()
   await expect(page.getByRole('button', { name: /Desktop software/ })).toHaveAttribute('aria-pressed', 'true')
   await expect(cards).toHaveCount(2)
   await expect(rows).toHaveCount(1)
-  await expect(page.getByRole('status')).toContainText('Showing 3 of 26 projects')
+  await expect(page.getByRole('status')).toContainText('Showing 3 of 26 portfolio entries')
 
   await page.getByRole('button', { name: /Everything/ }).click()
-  await expect(cards).toHaveCount(19)
+  await expect(cards).toHaveCount(16)
 
   await cards.first().click()
   await expect(page).toHaveURL(/\/work\/tripkoz$/)
@@ -130,7 +134,7 @@ test('a case study links to related projects, the next project and back to the l
   await page.getByRole('navigation', { name: 'More projects' }).getByRole('link', { name: /Next/ }).click()
   await expect(page).toHaveURL(/\/work\/vidyalay$/)
   await expect(page).toHaveTitle(/Vidyalay/)
-  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://thepragnesh.in/work/vidyalay')
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `${SITE}/work/vidyalay`)
 })
 
 test('the estimator recalculates and carries its draft to the contact form', async ({ page }) => {
@@ -298,7 +302,7 @@ test('the home scenes: every tool tile arrives at once and twelve projects stand
   const cards = page.locator('.cp-deck a')
   await expect(cards).toHaveCount(12)
   await expect(cards.first()).toHaveAttribute('href', '/work/tripkoz')
-  await page.getByRole('link', { name: /Browse all \d+ projects/ }).click()
+  await page.getByRole('link', { name: /Browse all \d+ portfolio entries/ }).click()
   await expect(page).toHaveURL('/work')
 })
 
@@ -318,4 +322,118 @@ test('the journey: the pointer drives the clock and the buttons work without it'
   await page.locator('.jr-card').last().focus()
   await expect(page.locator('.jr-card').last()).toHaveAttribute('aria-pressed', 'true')
   await expect(page.locator('.jr-card.is-on')).toContainText('Freelance')
+})
+
+test.describe('home page on a phone', () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true })
+
+  test('the full name, what I build and both buttons are readable at first paint, with no opening titles', async ({ page }) => {
+    // Behave like a real phone browser (not an automated one), so the opening titles would play if allowed.
+    await page.addInitScript(() => Object.defineProperty(navigator, 'webdriver', { get: () => false }))
+    await page.goto('/', { waitUntil: 'commit' })
+    await page.waitForSelector('.cine-hero__pitch', { state: 'attached' })
+    await expect(page.locator('html')).not.toHaveClass(/\bintro\b/)
+    // Nothing the visitor needs waits for an animation: these are fully opaque from the start.
+    for (const sel of ['.cine-hero__who', '.cine-hero__pitch', '.cine-hero__cta', '.cine-hero__foot']) {
+      expect(await page.locator(sel).evaluate((el) => getComputedStyle(el).opacity), sel).toBe('1')
+    }
+    await expect(page.locator('.cine-hero__who')).toContainText('Pragnesh Kalotara')
+    await expect(page.locator('.cine-hero__pitch')).toBeInViewport()
+    await expect(page.locator('.hero').getByRole('link', { name: 'Discuss a project' })).toBeInViewport()
+    await expect(page.locator('.hero').getByRole('link', { name: 'See all the work' })).toBeInViewport()
+    // The opening figure comes in a size that fits a phone, not the full original.
+    const src = await page.locator('.cine-hero__man img').evaluate((img) => img.currentSrc)
+    expect(src).toMatch(/hero-(180|270|360)w\.webp$/)
+  })
+})
+
+test('on a desktop the opening titles still play once, and can be skipped', async ({ page }) => {
+  await page.addInitScript(() => Object.defineProperty(navigator, 'webdriver', { get: () => false }))
+  await page.goto('/')
+  await expect(page.locator('html')).toHaveClass(/\bintro\b/)
+  await page.mouse.wheel(0, 10)
+  await expect(page.locator('html')).not.toHaveClass(/\bintro\b/)
+})
+
+test('three featured cases sit right after the opening, each with my role and a working link', async ({ page }) => {
+  await page.goto('/')
+  await ready(page)
+  const cases = page.locator('#cases .cine-case')
+  await expect(cases).toHaveCount(3)
+  // Straight after the hero, before the first scene of the film.
+  expect(await page.evaluate(() => document.querySelector('#opening').nextElementSibling?.id)).toBe('cases')
+  for (let i = 0; i < 3; i++) {
+    await expect(cases.nth(i).locator('.cine-case__role')).toContainText('My role:')
+    await expect(cases.nth(i).getByRole('link', { name: 'Read the case study' })).toHaveAttribute('href', /^\/work\/[a-z0-9-]+$/)
+  }
+  // Every deployment is paused or offline today, so no live link is offered.
+  await expect(page.getByRole('link', { name: /live product|Live site/ })).toHaveCount(0)
+  await cases.first().getByRole('link', { name: 'Read the case study' }).click()
+  await expect(page).toHaveURL(/\/work\/tripkoz$/)
+  await expect(page.locator('h1')).toHaveAttribute('aria-label', 'TripKoz')
+})
+
+test.describe('with reduced motion on a desktop', () => {
+  test.use({ reducedMotion: 'reduce' })
+
+  test('the home page project links still work', async ({ page }) => {
+    await page.goto('/')
+    await ready(page)
+    await expect(page.locator('html')).not.toHaveClass(/\bintro\b/)
+    await page.locator('#cases').getByRole('link', { name: 'PharmaDesk' }).click()
+    await expect(page).toHaveURL(/\/work\/pharmadesk$/)
+    await page.goBack()
+    await expect(page).toHaveURL(/\/$/)
+    await page.locator('#projects').getByRole('link', { name: /Browse all \d+ portfolio entries/ }).click()
+    await expect(page).toHaveURL('/work')
+  })
+})
+
+test('the About page "verify me" link leads to the evidence on the same page', async ({ page }) => {
+  await page.goto('/about')
+  await ready(page)
+  await page.getByRole('link', { name: /verify me/ }).click()
+  await expect(page).toHaveURL(/\/about#verify$/)
+  const verify = page.locator('#verify')
+  await expect(verify).toBeInViewport()
+  await expect(verify.getByRole('link', { name: /Open LinkedIn/ })).toBeVisible()
+  await expect(verify.getByRole('link', { name: /Open GitHub/ })).toBeVisible()
+  await expect(verify.getByRole('link', { name: /Read the CV/ })).toBeVisible()
+})
+
+test('a service page states my role, a real example and its limits, and carries the service into the contact form', async ({ page }) => {
+  await page.goto('/services/android-app-development')
+  await ready(page)
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Kotlin')
+  await expect(page.getByRole('heading', { name: /My role/ })).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Read the TripKoz case study' })).toHaveAttribute('href', '/work/tripkoz')
+  await expect(page.getByRole('heading', { name: /What this does not include/ })).toBeVisible()
+
+  await page.getByRole('link', { name: /Discuss your project/ }).first().click()
+  await expect(page).toHaveURL(/\/contact$/)
+  await expect(page.locator('.form-service')).toContainText('Android app development')
+  await expect(page.getByRole('button', { name: 'Mobile app', exact: true })).toHaveAttribute('aria-pressed', 'true')
+  // The visitor can drop the preselection.
+  await page.locator('.form-service').getByRole('button', { name: 'Remove' }).click()
+  await expect(page.locator('.form-service')).toHaveCount(0)
+})
+
+test('/services lists every service, industry and hiring page as plain links', async ({ page }) => {
+  await page.goto('/services')
+  await ready(page)
+  const directory = page.locator('.services-directory')
+  for (const name of ['Frontend development', 'Android app development', 'AI & automation', 'Pharmacy software', 'Freelance developer in Ahmedabad']) {
+    await expect(directory.getByRole('link', { name, exact: true })).toBeVisible()
+  }
+  await directory.getByRole('link', { name: 'Bus & fleet tracking', exact: true }).click()
+  await expect(page).toHaveURL(/\/solutions\/school-bus-tracking-software$/)
+  await expect(page.getByRole('link', { name: 'Read the TripKoz case study' })).toBeVisible()
+})
+
+test('the AI page separates telephony, voice summaries and automation honestly', async ({ page }) => {
+  await page.goto('/services/ai-development')
+  await ready(page)
+  await expect(page.getByRole('heading', { name: /Calling and voice/ })).toBeVisible()
+  await expect(page.getByText(/have not shipped an autonomous voice agent/)).toBeVisible()
+  await expect(page.getByRole('heading', { name: /n8n and workflow automation/ })).toBeVisible()
 })

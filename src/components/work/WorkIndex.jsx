@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
 import ProjectCover from '../ProjectCover'
+import { liveLink } from '../../data/projects'
 
 const pad = (n) => String(n).padStart(2, '0')
 
@@ -34,7 +35,7 @@ export default function WorkIndex({ items, start = 0 }) {
             <span className="irow-idx mono">{pad(start + i + 1)}</span>
             <span className="irow-title">
               {p.title}
-              {p.liveUrl && (
+              {liveLink(p) && (
                 <span className="live-tag mono">
                   <i className="signal-dot" aria-hidden="true" /> Live
                 </span>
@@ -45,7 +46,7 @@ export default function WorkIndex({ items, start = 0 }) {
             <span className="irow-year mono">{p.year}</span>
             <ArrowUpRight className="irow-arrow" size={26} strokeWidth={1.2} aria-hidden="true" />
             <span className="irow-cover" aria-hidden="true">
-              <ProjectCover project={p} />
+              <ProjectCover project={p} sizes="(max-width: 999px) 92vw, 480px" />
             </span>
           </Link>
         </li>

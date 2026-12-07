@@ -1,8 +1,13 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import { SITE_URL } from './src/data/site.js'
+
+// index.html carries the home page's head for `npm run dev`; its absolute URLs come from the same
+// SITE_URL as every built page, sitemap and robots.txt.
+const siteUrl = () => ({ name: 'site-url', transformIndexHtml: (html) => html.replaceAll('%SITE_URL%', SITE_URL) })
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), siteUrl()],
   // Lets the browser bundle agree with the server render on whether draft articles exist
   // (see src/data/posts.js). Empty unless a preview build sets SHOW_DRAFTS=1.
   define: { 'process.env.SHOW_DRAFTS': JSON.stringify(process.env.SHOW_DRAFTS || '') },

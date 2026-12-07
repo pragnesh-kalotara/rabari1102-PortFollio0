@@ -75,7 +75,7 @@ export const posts = [
     status: 'draft',
     title: 'Building pharmacy billing software: lessons from PharmaDesk',
     description:
-      'What Indian medical-store billing software must get right (GST, batches, FEFO, expiry, Schedule H) and how PharmaDesk was designed to work offline.',
+      'What Indian medical-store billing software must get right (GST, batches, FEFO, expiry, Schedule H) and how PharmaDesk keeps its rules in one place.',
     published: null,
     updated: null,
     category: 'Case notes',
@@ -94,7 +94,7 @@ export const posts = [
       {
         p: 'GST maths and FEFO allocation live in one shared package used by both the screen and the local API, so the number on the screen and the number in the database can never disagree.',
       },
-      { h: '3. The counter must work offline' },
+      { h: '3. The screen never touches the database' },
       {
         p: 'The app is built with Electron and starts its own local Express API. The screen never talks to the database directly, and Admin and Cashier permissions are enforced on the server side, even though the server runs on the same PC.',
       },
@@ -148,7 +148,7 @@ export const posts = [
       { h: 'Four protections that work with either' },
       {
         ol: [
-          'Code in your own GitHub from the first week.',
+          'Code in your own GitHub from day one.',
           'Every account (server, domain, store, payment gateway) in your name.',
           'Milestone payments, never 100% upfront.',
           'A live link to working software every week.',

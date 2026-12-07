@@ -1,12 +1,12 @@
 export const experience = [
   {
     company: 'Pelicans Technologies',
-    role: 'Team Lead & Full-Stack Developer',
+    role: 'Team Lead & Senior Full-Stack Developer',
     period: '1 Oct 2026 – Present',
     location: 'Ahmedabad',
     current: true,
     badges: ['Current role'],
-    // TODO(Pragnesh): confirm the job title, and add highlights and technologies once you can share them.
+    // TODO(Pragnesh): add highlights and technologies once you can share them.
     highlights: ['Joined Pelicans Technologies on 1 October 2026.'],
     technologies: [],
   },
@@ -76,3 +76,43 @@ export const experience = [
     technologies: ['Express.js', 'Node.js', 'MongoDB', 'WebSockets', 'Swagger', 'TypeScript']
   }
 ]
+
+// ── Years of experience, computed from the periods above ────────────────────
+// Periods are merged before they are added up, so overlapping jobs are never counted twice and
+// gaps between jobs are not counted at all. "Jan 2023" means the whole month; "Present" is today.
+const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec']
+function parseEdge(text, end, now) {
+  const t = text.trim().toLowerCase()
+  if (t === 'present') return now
+  const m = t.match(/^(?:(\d{1,2}) )?([a-z]{3})[a-z]* (\d{4})$/)
+  if (!m) throw new Error(`experience.js: cannot read the date "${text}"`)
+  const month = MONTHS.indexOf(m[2])
+  const year = Number(m[3])
+  if (m[1]) return Date.UTC(year, month, Number(m[1]) + (end ? 1 : 0))
+  return end ? Date.UTC(year, month + 1, 1) : Date.UTC(year, month, 1)
+}
+
+export function employmentSpans(now = Date.now()) {
+  const spans = experience
+    .map((e) => {
+      const [a, b] = e.period.split(/\s+[–-]\s+/)
+      return [parseEdge(a, false, now), Math.min(parseEdge(b, true, now), now)]
+    })
+    .sort((x, y) => x[0] - y[0])
+  const merged = []
+  for (const [a, b] of spans) {
+    const last = merged.at(-1)
+    if (last && a <= last[1]) last[1] = Math.max(last[1], b)
+    else merged.push([a, b])
+  }
+  return merged
+}
+
+// Rounded down to one decimal, so the site never overstates it.
+export function experienceYears(now = Date.now()) {
+  const ms = employmentSpans(now).reduce((sum, [a, b]) => sum + (b - a), 0)
+  return Math.floor((ms / (365.25 * 24 * 3600 * 1000)) * 10) / 10
+}
+
+// The first day of the first job, for structured data and the About page.
+export const careerStart = () => new Date(employmentSpans()[0][0]).toISOString().slice(0, 10)

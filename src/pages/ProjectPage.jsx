@@ -1,15 +1,13 @@
 import { useRef } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { motion, useScroll, useTransform } from 'framer-motion'
-import { ArrowLeft, ArrowRight, ArrowUpRight, ExternalLink } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ArrowUpRight, ExternalLink, PlayCircle } from 'lucide-react'
 import ProjectCover from '../components/ProjectCover'
 import Reveal from '../components/ui/Reveal'
 import Kinetic from '../components/fx/Kinetic'
 import NotFound from './NotFound'
-import { getProject, projects, relatedProjects } from '../data/projects'
+import { getProject, isSolo, kindOf, liveLink, platformLabels, projects, relatedProjects } from '../data/projects'
 import { landingPath, landingsForProject } from '../data/landing-links'
-
-const platformLabel = { site: 'Website', web: 'Web app', desktop: 'Desktop app', phone: 'Mobile app', combo: 'Web + Android app' }
 
 export default function ProjectPage() {
   const { id } = useParams()
@@ -27,13 +25,14 @@ function ProjectView({ project }) {
   const next = projects[(idx + 1) % projects.length]
   const prev = projects[(idx - 1 + projects.length) % projects.length]
   const related = relatedProjects(project)
-  const isFreelance = project.kind === 'freelance'
+  const solo = isSolo(project)
+  const live = liveLink(project)
 
   const meta = [
     ['Sector', project.sector],
-    ['Type', platformLabel[project.platform]],
+    ['Type', platformLabels[project.platform]],
     ['Year', project.year],
-    ['My role', isFreelance ? 'Everything: design to deploy' : 'Engineer / team lead'],
+    ['My role', kindOf(project).role],
   ]
 
   // Each block is one part of the case study. Blocks with nothing real to say are left out.
@@ -41,7 +40,7 @@ function ProjectView({ project }) {
     { h: 'Overview', body: <p className="pp-lead">{project.summary}</p> },
     { h: 'The challenge', body: <p>{project.problem}</p> },
     {
-      h: isFreelance ? 'What I built' : 'My part in it',
+      h: solo ? 'What I built' : 'My part in it',
       body: (
         <div>
           <p>{project.solution}</p>
@@ -102,7 +101,7 @@ function ProjectView({ project }) {
 
         <header className="pp-head">
           <p className="pp-kind mono in" style={{ '--d': '40ms' }}>
-            <span className="pp-swatch" /> {project.kindLabel || (isFreelance ? 'Client project · built solo' : 'Built inside a team · as engineer / lead')}
+            <span className="pp-swatch" /> {project.kindLabel || kindOf(project).label}
           </p>
           <Kinetic as="h1" mode="css" className="pp-title" text={project.title} />
           <p className="pp-tagline in" style={{ '--d': '300ms' }}>
@@ -118,16 +117,25 @@ function ProjectView({ project }) {
             ))}
           </dl>
 
-          {project.liveUrl && (
-            <a className="btn btn-ghost pp-live in" style={{ '--d': '440ms' }} href={project.liveUrl} target="_blank" rel="noreferrer">
-              Open the live product <ExternalLink size={16} />
-            </a>
+          {(live || project.walkthrough) && (
+            <p className="pp-actions in" style={{ '--d': '440ms' }}>
+              {live && (
+                <a className="btn btn-ghost pp-live" href={live} target="_blank" rel="noreferrer">
+                  Open the live product <ExternalLink size={16} />
+                </a>
+              )}
+              {project.walkthrough && (
+                <a className="btn btn-ghost pp-live" href={project.walkthrough} target="_blank" rel="noreferrer">
+                  Watch the walkthrough <PlayCircle size={16} />
+                </a>
+              )}
+            </p>
           )}
         </header>
 
         <div ref={coverRef} className="pp-cover in" style={{ '--d': '420ms' }}>
           <motion.div style={{ y: coverY }}>
-            <ProjectCover project={project} large />
+            <ProjectCover project={project} large sizes="(max-width: 1240px) 94vw, 1200px" eager />
           </motion.div>
         </div>
 
@@ -163,7 +171,7 @@ function ProjectView({ project }) {
                 <Reveal as="li" key={p.id} delay={i * 0.06}>
                   <Link to={`/work/${p.id}`} className="related" style={{ '--c': p.accent }} data-spot>
                     <span className="mono">
-                      {p.kind === 'freelance' ? 'Solo project' : 'Team project'} · {p.year}
+                      {kindOf(p).short} · {p.year}
                     </span>
                     <strong>{p.title}</strong>
                     <span className="related-tag">{p.tagline}</span>

@@ -9,8 +9,10 @@ import { inr } from '../components/ui/CountUp'
 import { GroupLabel, PageCards, ProjectCards, TickList } from '../components/landing/Blocks'
 import NotFound from './NotFound'
 import { getLanding } from '../data/landing'
+import { getProject } from '../data/projects'
 import { process, payment } from '../data/services'
 import { profile } from '../data/site'
+import { setPendingBrief } from '../lib/brief'
 
 const parents = {
   services: { to: '/services', label: 'Services' },
@@ -25,6 +27,9 @@ export default function LandingPage() {
   const [, section, slug] = pathname.split('/')
   const l = getLanding(section, slug)
   if (!l) return <NotFound />
+  const example = l.example && getProject(l.example.project)
+  // The enquiry button carries the service over to the contact form (src/components/Contact.jsx).
+  const startEnquiry = () => setPendingBrief({ type: l.contact, service: l.crumb })
 
   const crumbs = [{ to: '/', label: 'Home' }, ...(parents[section] ? [parents[section]] : []), { label: l.crumb }]
   const facts = [
@@ -38,7 +43,7 @@ export default function LandingPage() {
     <main id="main" className="landing">
       <PageHead crumbs={crumbs} label={l.label} title={l.h1} intro={l.intro}>
         <div className="hero-ctas">
-          <Link to="/contact" className="btn btn-primary btn-lg">
+          <Link to="/contact" className="btn btn-primary btn-lg" onClick={startEnquiry}>
             Discuss your project <ArrowUpRight size={18} />
           </Link>
           <Link to="/pricing#estimate" className="btn btn-ghost btn-lg">
@@ -98,12 +103,48 @@ export default function LandingPage() {
               </li>
             ))}
           </ol>
+          {(l.role || example) && (
+            <div className="lp-two lp-evidence">
+              {l.role && (
+                <div>
+                  <GroupLabel as="h3" note="who does what">
+                    My role
+                  </GroupLabel>
+                  <p>{l.role}</p>
+                </div>
+              )}
+              {example && (
+                <div>
+                  <GroupLabel as="h3" note="a real implementation">
+                    Example: {example.title}
+                  </GroupLabel>
+                  <p>
+                    {l.example.text} <Link to={`/work/${example.id}`}>Read the {example.title} case study</Link>.
+                  </p>
+                </div>
+              )}
+            </div>
+          )}
           <GroupLabel as="h3" note="case studies">
             Related work
           </GroupLabel>
           <ProjectCards ids={l.projects} />
         </div>
       </section>
+
+      {l.extra?.length > 0 && (
+        <section className="section lp-extra">
+          <div className="container lp-extra-grid">
+            {l.extra.map((x) => (
+              <div key={x.heading}>
+                <GroupLabel note="in detail">{x.heading}</GroupLabel>
+                <p>{x.text}</p>
+                {x.items && <TickList items={x.items} />}
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       <section className="section lp-how">
         <div className="container">
@@ -141,6 +182,23 @@ export default function LandingPage() {
               </p>
             </div>
           </div>
+          {l.limits?.length > 0 && (
+            <div className="lp-limits">
+              <GroupLabel as="h3" note="said plainly">
+                What this does not include
+              </GroupLabel>
+              <ul className="lp-problems">
+                {l.limits.map((x) => (
+                  <li key={x}>{x}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+          <p className="lp-next-step">
+            <Link to="/contact" className="btn btn-primary" onClick={startEnquiry}>
+              Ask about {l.crumb} <ArrowUpRight size={16} />
+            </Link>
+          </p>
         </div>
       </section>
 

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import PageHead from '../components/ui/PageHead'
 import WorkIndex from '../components/work/WorkIndex'
-import { categories, projects } from '../data/projects'
+import { categories, portfolioStats, projects } from '../data/projects'
 
 const count = (id) => (id === 'all' ? projects.length : projects.filter((p) => p.categories.includes(id)).length)
 
@@ -31,16 +31,17 @@ const ONES = [
 const TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty']
 const spell = (n) => (n < 20 ? ONES[n] : TENS[Math.floor(n / 10)] + (n % 10 ? `-${ONES[n % 10]}` : ''))
 const cap = (s) => s[0].toUpperCase() + s.slice(1)
-const ownCount = projects.filter((p) => p.kind === 'freelance').length
-const teamCount = projects.length - ownCount
-const headTitle = `${cap(spell(projects.length))} projects,\n*built.*`
-const headIntro = `${cap(spell(ownCount))} I built on my own, from a restaurant POS to a children's hospital system. ${cap(spell(teamCount))} I built or led inside product companies. The two are kept apart on purpose, so you always know which is which.`
+const stats = portfolioStats()
+const headTitle = `${cap(spell(stats.entries))} portfolio entries,\n*built.*`
+const headIntro = `${cap(spell(stats.client))} are client work I built on my own, from a restaurant POS to a children's hospital system; one of them groups six small business websites. ${cap(spell(stats.team))} I built or led inside product companies. ${cap(spell(stats.personal))} are my own products and experiments, not client work. They are kept apart on purpose, so you always know which is which.`
 
 export default function WorkPage() {
   const [filter, setFilter] = useState('all')
   const match = (p) => filter === 'all' || p.categories.includes(filter)
   const client = projects.filter((p) => p.kind === 'freelance' && match(p))
   const team = projects.filter((p) => p.kind === 'team' && match(p))
+  const personal = projects.filter((p) => p.kind === 'personal' && match(p))
+  const shown = client.length + team.length + personal.length
 
   return (
     <main id="main">
@@ -64,7 +65,7 @@ export default function WorkPage() {
             ))}
           </div>
           <p className="sr-only" role="status">
-            Showing {client.length + team.length} of {projects.length} projects.
+            Showing {shown} of {projects.length} portfolio entries.
           </p>
 
           {client.length > 0 && (
@@ -72,7 +73,7 @@ export default function WorkPage() {
               <h2 className="group-label mono">
                 <b>Client work</b>
                 <span className="rule" aria-hidden="true" />
-                <span>designed and built solo · {client.length}</span>
+                <span>solo client projects · designed and built alone · {client.length}</span>
               </h2>
               <WorkIndex items={client} />
             </>
@@ -92,7 +93,18 @@ export default function WorkPage() {
             </>
           )}
 
-          {client.length + team.length === 0 && <p className="empty">Nothing in this category yet.</p>}
+          {personal.length > 0 && (
+            <>
+              <h2 className={`group-label mono ${client.length + team.length ? 'is-team' : ''}`}>
+                <b>My own products and experiments</b>
+                <span className="rule" aria-hidden="true" />
+                <span>built in my own time, not for a client · {personal.length}</span>
+              </h2>
+              <WorkIndex items={personal} start={client.length + team.length} />
+            </>
+          )}
+
+          {shown === 0 && <p className="empty">Nothing in this category yet.</p>}
         </div>
       </section>
     </main>

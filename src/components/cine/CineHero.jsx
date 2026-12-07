@@ -3,15 +3,16 @@ import { Link } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
 import Figure from './Figure'
 import { heroCopy, wordmark } from '../../data/cinema'
-import { profile } from '../../data/site'
+import { isAvailable, profile } from '../../data/site'
 import { rng, useCanvasScene, usePointerParallax } from '../../lib/cine'
 
 // Letters of the wordmark (by position) cut out in black on a tall cream panel: the A and the H.
 const PANEL_LETTERS = [2, 7]
 
-// Scene one, the opening. Darkness, then he walks out of it toward the camera, step by step;
-// as he arrives the name rises up behind him (the A and H panels wipe down), the labels and
-// markers snap into place and the composition settles and breathes. Plays on every load.
+// Scene one, the opening. The name, the one-line pitch and the two buttons are on screen from the
+// first paint; the film plays around them: he walks out of the dark toward the camera, step by
+// step, the name settles behind him, the labels and markers snap into place and the composition
+// breathes. With reduced motion everything is simply in place.
 // The whole entrance is CSS, so it plays even before (or without) JavaScript; the canvas only
 // adds the living layer on top: sparks rising through the ember glow.
 export default function CineHero() {
@@ -28,7 +29,10 @@ export default function CineHero() {
         <b>•••</b> {heroCopy.welcome} <b>•••</b>
       </p>
 
-      <h1 id="cine-name" className="cine-name" aria-label={`${profile.name}, ${profile.role.toLowerCase()}`}>
+      {/* The giant wordmark is decoration; the heading's text is the full name and role, the same
+          words shown under it, so search engines and screen readers get one readable H1. */}
+      <h1 id="cine-name" className="cine-name">
+        <span className="sr-only">{`${profile.name}, ${profile.role.toLowerCase()} `}</span>
         <span className="cine-name__word" aria-hidden="true">
           {[...wordmark].map((ch, i) => (
             <span key={i} className={`cine-letter ${PANEL_LETTERS.includes(i) ? 'is-panel' : ''}`} style={{ '--i': i }}>
@@ -41,7 +45,7 @@ export default function CineHero() {
       <div className="cine-hero__man">
         {/* the walk: he comes out of the dark toward the camera, step by step, and stops */}
         <div className="cine-hero__walk">
-          <Figure facing="toward" scene="hero" />
+          <Figure facing="toward" scene="hero" priority />
           <span className="cine-hero__shadow" aria-hidden="true" />
         </div>
       </div>
@@ -71,8 +75,12 @@ export default function CineHero() {
 
       <div className="cine-hero__foot">
         <div className="cine-hero__intro">
+          {/* Readable from the very first paint, with or without the animation: who, and what I build. */}
+          <p className="cine-hero__who">
+            <strong>{profile.name}</strong> · {profile.role}
+          </p>
           <p className="cine-hero__pitch">{heroCopy.pitch}</p>
-          {profile.available && (
+          {isAvailable() && (
             <p className="cine-hero__open">
               <i aria-hidden="true" /> {profile.availability} · {profile.city.split(',')[0]}
             </p>

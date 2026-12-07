@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom'
 import PageHead from '../components/ui/PageHead'
 import { profile } from '../data/site'
+import { EMAIL_FORM } from '../lib/brief'
+import { ANALYTICS } from '../lib/track'
 
 // Describes what the site actually does. Update it whenever analytics or a new form is added.
 export default function PrivacyPage() {
@@ -8,7 +10,7 @@ export default function PrivacyPage() {
     <main id="main">
       <PageHead
         crumbs={[{ to: '/', label: 'Home' }, { label: 'Privacy' }]}
-        label="Privacy policy · last updated 4 December 2026"
+        label="Privacy policy · last updated 7 December 2026"
         title={'Your data, *briefly.*'}
         intro="This site collects as little as possible. Here is exactly what, why and how to have it removed."
       />
@@ -21,20 +23,32 @@ export default function PrivacyPage() {
           <h2>What is collected</h2>
           <ul>
             <li>
-              <strong>The contact form.</strong> Only what you type: your name, how to reach you, the kind of project, budget, timeline and message. It is sent
-              either by email through the form service Web3Forms, or, if you choose WhatsApp, it opens WhatsApp with the message written out for you to send.
+              <strong>The contact form.</strong> Only what you type: your name, how to reach you, the kind of project, budget, timeline and message.{' '}
+              {EMAIL_FORM
+                ? 'Pressing send delivers it to my inbox by email through the form service Web3Forms.'
+                : 'The form itself sends nothing: pressing send opens WhatsApp with your message written out, and it reaches me only when you press send there. The “Email instead” link does the same with your own email app.'}
             </li>
             <li>
               <strong>Email, phone and WhatsApp.</strong> If you contact me directly, I receive what you send through that service.
             </li>
             <li>
-              <strong>Your theme choice.</strong> Light or dark is remembered in your own browser (local storage). It never leaves your device.
+              <strong>One note in your browser.</strong> After the home page’s opening titles have played once, your browser remembers that for the rest of the
+              visit (session storage), so they are not shown again. It never leaves your device and is gone when you close the tab.
             </li>
           </ul>
-          <p>
-            There are no advertising cookies, no tracking pixels and no analytics cookies on this site today. If privacy-friendly analytics is added, this page
-            will say so before it goes live.
-          </p>
+          {ANALYTICS ? (
+            <p>
+              <strong>Visit statistics.</strong> This site uses Vercel Web Analytics, which counts page views and a few anonymous actions (for example
+              “opened the estimator” or “started the contact form”) without cookies and without identifying you. With each count it records the page you
+              arrived on and the kind of site that sent you (for example a search engine), never your name, email, phone number or what you type. For the
+              length of your visit, your browser keeps that first page and source in session storage. There are no advertising cookies or tracking pixels.
+            </p>
+          ) : (
+            <p>
+              There are no advertising cookies, no tracking pixels and no analytics on this site today. If privacy-friendly analytics is added, this page
+              will say so before it goes live.
+            </p>
+          )}
           <h2>Why, and for how long</h2>
           <p>
             Your enquiry is used only to reply to you and, if we work together, to run the project. It is not sold, shared for marketing or added to a mailing
@@ -42,8 +56,9 @@ export default function PrivacyPage() {
           </p>
           <h2>Services involved</h2>
           <p>
-            The site is hosted on Vercel. Form emails pass through Web3Forms; WhatsApp messages through WhatsApp (Meta). Each processes data under its own
-            privacy policy.
+            The site is hosted on Vercel.{' '}
+            {EMAIL_FORM ? 'Form emails pass through Web3Forms; messages you send on WhatsApp pass through WhatsApp (Meta).' : 'Messages you send on WhatsApp pass through WhatsApp (Meta); emails through your own email provider.'}{' '}
+            Each processes data under its own privacy policy.
           </p>
           <h2>Your rights</h2>
           <p>

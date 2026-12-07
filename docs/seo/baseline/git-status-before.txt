@@ -1,0 +1,112 @@
+ M .claude/launch.json
+ M README.md
+ M index.html
+ M package.json
+ M public/llms-full.txt
+ M public/llms.txt
+ M public/robots.txt
+ M public/sitemap.xml
+ M scripts/gen-sitemap.mjs
+ M scripts/indexnow.mjs
+ M scripts/seo-check.mjs
+ M src/App.jsx
+ M src/components/CommandPalette.jsx
+ M src/components/Contact.jsx
+ M src/components/ProjectCover.jsx
+ M src/components/cine/CineHero.jsx
+ M src/components/cine/CineProjects.jsx
+ M src/components/cine/Figure.jsx
+ M src/components/home/InShort.jsx
+ M src/components/home/Showcase.jsx
+ M src/components/landing/Blocks.jsx
+ M src/components/work/WorkIndex.jsx
+ M src/data/landing.js
+ M src/data/posts.js
+ M src/data/projects.js
+ M src/data/site.js
+ M src/lib/brief.js
+ M src/pages/AboutPage.jsx
+ M src/pages/Home.jsx
+ M src/pages/PrivacyPage.jsx
+ M src/pages/ProjectPage.jsx
+ M src/pages/WorkPage.jsx
+ M src/seo/routes.js
+ M src/styles/cine-scenes.css
+ M src/styles/project.css
+ M tests/e2e/helpers.js
+ M tests/e2e/interactions.spec.js
+ M tests/e2e/routes.spec.js
+ M tests/unit/content.test.mjs
+ M tests/unit/routes.test.mjs
+ M vite.config.js
+?? public/cine/finale-180w.webp
+?? public/cine/finale-270w.webp
+?? public/cine/finale-360w.webp
+?? public/cine/hero-180w.webp
+?? public/cine/hero-270w.webp
+?? public/cine/hero-360w.webp
+?? public/cine/journey-180w.webp
+?? public/cine/journey-270w.webp
+?? public/cine/journey-360w.webp
+?? public/cine/projects-180w.webp
+?? public/cine/projects-270w.webp
+?? public/cine/projects-360w.webp
+?? public/cine/universe-180w.webp
+?? public/cine/universe-270w.webp
+?? public/cine/universe-360w.webp
+?? public/shots/aapnu-kathiyawad-480w.webp
+?? public/shots/aapnu-kathiyawad-800w.webp
+?? public/shots/aarav-hospital-480w.webp
+?? public/shots/aarav-hospital-800w.webp
+?? public/shots/allmarc-480w.webp
+?? public/shots/allmarc-800w.webp
+?? public/shots/aurra-green-480w.webp
+?? public/shots/aurra-green-800w.webp
+?? public/shots/bap-tool-480w.webp
+?? public/shots/bap-tool-800w.webp
+?? public/shots/bazaartop-480w.webp
+?? public/shots/bazaartop-800w.webp
+?? public/shots/besecure-480w.webp
+?? public/shots/besecure-800w.webp
+?? public/shots/business-websites-480w.webp
+?? public/shots/business-websites-800w.webp
+?? public/shots/experiments-480w.webp
+?? public/shots/experiments-800w.webp
+?? public/shots/ganga-dairy-480w.webp
+?? public/shots/ganga-dairy-800w.webp
+?? public/shots/genzkrp-480w.webp
+?? public/shots/genzkrp-800w.webp
+?? public/shots/helpdesk-480w.webp
+?? public/shots/helpdesk-800w.webp
+?? public/shots/hms-enterprise-480w.webp
+?? public/shots/hms-enterprise-800w.webp
+?? public/shots/krishna-stone-480w.webp
+?? public/shots/krishna-stone-800w.webp
+?? public/shots/pharmadesk-480w.webp
+?? public/shots/pharmadesk-800w.webp
+?? public/shots/president-hotel-480w.webp
+?? public/shots/president-hotel-800w.webp
+?? public/shots/qfact-480w.webp
+?? public/shots/qfact-800w.webp
+?? public/shots/rect-480w.webp
+?? public/shots/rect-800w.webp
+?? public/shots/telep-ai-480w.webp
+?? public/shots/telep-ai-800w.webp
+?? public/shots/telep-eco-480w.webp
+?? public/shots/telep-eco-800w.webp
+?? public/shots/tripkoz-480w.webp
+?? public/shots/tripkoz-800w.webp
+?? public/shots/utkal-samaj-480w.webp
+?? public/shots/utkal-samaj-800w.webp
+?? public/shots/vadwala-dham-480w.webp
+?? public/shots/vadwala-dham-800w.webp
+?? public/shots/vedhasaya-480w.webp
+?? public/shots/vedhasaya-800w.webp
+?? public/shots/velocity-480w.webp
+?? public/shots/velocity-800w.webp
+?? public/shots/vidyalay-480w.webp
+?? public/shots/vidyalay-800w.webp
+?? scripts/check-sitemap.mjs
+?? scripts/gen-images.py
+?? src/components/cine/CineCases.jsx
+?? src/lib/images.js

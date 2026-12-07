@@ -17,7 +17,7 @@ import AboutPage from './pages/AboutPage'
 import ContactPage from './pages/ContactPage'
 import ProjectPage from './pages/ProjectPage'
 import NotFound from './pages/NotFound'
-import { trackContactClicks } from './lib/track'
+import { loadAnalytics, trackContactClicks, trackPage } from './lib/track'
 import { loadable } from './lib/loadable'
 import { findLink } from './data/landing-links'
 import { getProject } from './data/projects'
@@ -51,7 +51,7 @@ export function preloadRoute(pathname) {
 }
 
 // Sections that used to live on the one-page home and now have a page of their own.
-// Old links such as thepragnesh.in/#estimate keep working.
+// Old links such as www.thepragnesh.in/#estimate keep working.
 const MOVED = {
   '#estimate': '/services#estimate',
   '#pricing': '/services#pricing',
@@ -123,8 +123,10 @@ export default function App() {
   const [shown, setShown] = useState(location)
   const [phase, setPhase] = useState(null) // null | 'cover' | 'reveal'
   useEffect(() => {
+    // `shown` here can be one render behind (a quick Back right after a click), so a same-path
+    // location is always applied rather than compared by key: otherwise the old page could stay up.
     if (location.pathname === shown.pathname) {
-      if (location.key !== shown.key) setShown(location)
+      setShown(location)
       return
     }
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -167,7 +169,11 @@ export default function App() {
   }, [])
 
   useSpotlight()
-  useEffect(() => trackContactClicks(), [])
+  useEffect(() => {
+    loadAnalytics()
+    return trackContactClicks()
+  }, [])
+  useEffect(() => trackPage(location.pathname), [location.pathname])
 
   // The home page is a film that ends on its own closing shot, so it has no site footer.
   const isHome = shown.pathname === '/'

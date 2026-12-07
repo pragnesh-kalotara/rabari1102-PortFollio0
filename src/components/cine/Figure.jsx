@@ -1,11 +1,12 @@
 import { useId } from 'react'
 import { profile } from '../../data/site'
 import { sceneFigures } from '../../data/cinema'
+import { HERO_FIGURE_SIZES, figureImage } from '../../lib/images'
 
 // The main character of every scene. If profile.photo points at a cut-out of you (a PNG with a
 // transparent background, in /public), that is used; until then a drawn silhouette stands in,
 // lit from behind by the scene's own colour (--rim).
-export default function Figure({ className = '', facing = 'away', scene }) {
+export default function Figure({ className = '', facing = 'away', scene, priority = false }) {
   const id = useId().replace(/:/g, '')
   const styled = scene && sceneFigures[scene]
   const src = styled || profile.cutout
@@ -13,9 +14,25 @@ export default function Figure({ className = '', facing = 'away', scene }) {
     // A designed figure for this scene if there is one (already graded, so only the rim light is
     // added); otherwise the plain photo, graded here with a shade and a rim-light layer that are
     // clipped to the cut-out's own outline and take their colour from the scene's --rim.
+    // Responsive copies with their true size, so the browser reserves the space and fetches only
+    // what it draws. The opening figure is the one picture needed at first paint; the rest wait.
+    const img = figureImage(src)
+    const hero = priority
     return (
-      <span className={`cine-figure is-photo ${styled ? 'is-styled' : ''} ${className}`} style={{ '--cut': `url("${src}")` }} aria-hidden="true">
-        <img src={src} alt="" draggable="false" decoding="async" />
+      <span className={`cine-figure is-photo ${styled ? 'is-styled' : ''} ${className}`} style={{ '--cut': `url("${img?.small || src}")` }} aria-hidden="true">
+        <img
+          src={src}
+          srcSet={img?.srcSet}
+          sizes={img ? (hero ? HERO_FIGURE_SIZES : '(max-width: 760px) 50vw, 30vw') : undefined}
+          width={img?.width}
+          height={img?.height}
+          alt=""
+          draggable="false"
+          decoding="async"
+          loading={hero ? 'eager' : 'lazy'}
+          // lower-case: passed straight through as the HTML attribute by React 18
+          fetchpriority={hero ? 'high' : undefined}
+        />
         <i className="cine-figure__shade" />
         <i className="cine-figure__light" />
       </span>

@@ -1,30 +1,56 @@
 // Everything personal lives here, so updating the site never means hunting through components.
+import { portfolioStats } from './projects.js'
+import { experienceYears } from './experience.js'
+
+// Years of production experience: the employment periods in experience.js, merged so overlaps
+// are not counted twice and gaps are not counted at all, up to the day the site is built.
+// Rounded down to one decimal, so it never overstates and never goes stale between edits.
+const years = String(experienceYears())
+
+// The one production address of the site. The host redirects https://thepragnesh.in to it, so
+// every canonical tag, sitemap entry, robots.txt line, Open Graph URL, structured-data URL / @id
+// and llms.txt link is built from this value (src/seo/routes.js, scripts/gen-sitemap.mjs).
+// Change it here and nowhere else.
+export const SITE_URL = 'https://www.thepragnesh.in'
 export const profile = {
   name: 'Pragnesh Kalotara',
   short: 'Pragnesh',
   role: 'Freelance full-stack developer',
+  // The professional title in structured data (schema.org Person jobTitle).
+  jobTitle: 'Freelance Full-Stack Developer and Software Engineer',
   city: 'Ahmedabad, India',
   timezone: 'Asia/Kolkata',
   languages: 'English, Hindi and Gujarati',
-  yearsExperience: '3.8',
+  yearsExperience: years,
   email: 'pkb110201@gmail.com',
   phone: '+91 74360 61528',
   phoneHref: 'tel:+917436061528',
   // WhatsApp uses the same number. Change it here if you use a different one.
   whatsapp: '917436061528',
   github: 'https://github.com/rabari1102',
-  linkedin: 'https://www.linkedin.com/in/pragnesh-kalotara-23870116a',
+  linkedin: 'https://www.linkedin.com/in/pragnesh-kalotara/',
   resume: 'https://drive.google.com/file/d/1_IHmO_vryoPm7FxL2Gb22nzxygXhOrw9/view?usp=sharing',
-  // Shown as a quiet note beside the contact form, and only while `available` is true.
-  // Keep it honest: update it when your calendar fills up, or set `available` to false to hide it.
+  // Shown as a quiet note beside the contact form and in the hero, only while `available` is true
+  // AND today is on or before `availableUntil` (YYYY-MM-DD). After that date it disappears by
+  // itself, so an old "taking projects for December" can never outlive December. Update all three.
   availability: 'Taking 2 new projects for December',
   available: true,
+  availableUntil: '2026-12-31',
   // Optional: a real photo of you (put the file in /public and set e.g. '/pragnesh.jpg').
   // A face is the single strongest trust signal on a freelancer site. Leave '' to hide it.
   photo: '',
   // Optional: a full-length cut-out of you (PNG with a transparent background, in /public, e.g.
   // '/pragnesh-cutout.png'). It replaces the drawn silhouette in every scene of the home page.
   cutout: '/pragnesh-cutout.webp',
+  // A square head-and-shoulders crop of the same photo, for structured data and profile cards.
+  portrait: '/pragnesh-kalotara.jpg',
+}
+
+// Whether the availability note may be shown today (see `availableUntil` above).
+export function isAvailable(now = Date.now()) {
+  if (!profile.available || !profile.availability) return false
+  if (!profile.availableUntil) return true
+  return now < Date.parse(`${profile.availableUntil}T23:59:59+05:30`)
 }
 
 // The hero. Wrap the accent words in *asterisks*; "\n" starts a new line on wide screens.
@@ -39,8 +65,8 @@ export const hero = {
 // The credibility strip under the hero. Every number here comes from the project and
 // experience data below it in this folder. Only keep figures you can back up on a call.
 export const heroFacts = [
-  { value: '26', label: 'projects built across web, mobile and desktop' },
-  { value: '3.8 yrs', label: 'building production software, team lead since 2025' },
+  { value: String(portfolioStats().entries), label: 'portfolio entries across web, mobile and desktop' },
+  { value: `${years} yrs`, label: 'building production software, team lead since 2025' },
   { value: '6', label: 'developers led across backend, frontend and mobile' },
   { value: '5,000+', label: 'live IoT devices on a platform I architected' },
 ]
@@ -49,7 +75,7 @@ export const heroFacts = [
 export const about = {
   lead: 'I am Pragnesh, a full-stack developer in Ahmedabad who builds the whole product, not one slice of it.',
   paragraphs: [
-    'I have spent 3.8 years building production software inside product companies, as a team lead since 2025, and I build complete products for my own clients.',
+    `I have spent ${years} years building production software inside product companies, as a team lead since 2025, and I build complete products for my own clients.`,
     'My core is backend engineering: APIs, access control, real-time systems and the data behind them, mostly in Node.js, NestJS and PostgreSQL. Around that core I build the parts people actually touch: React and Next.js web apps, native Android apps in Kotlin, and Windows desktop software.',
     'Most of what I build is operations software, the system a school, a clinic, a pharmacy or a bank branch runs on every day. It has to be fast, hard to break and easy for non-technical staff to use.',
     'I work in the open. You get a fixed written quote, a live link every week and the code in your own GitHub from day one. I use AI tools to get through boilerplate faster, and I read every line before it ships.',

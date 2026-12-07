@@ -48,3 +48,7 @@ export function validateBrief(form) {
 
   return errors
 }
+
+// Whether this build sends the contact form by email (VITE_WEB3FORMS_KEY set at build time) or
+// hands it to WhatsApp. Read by the privacy page so it always describes what the form really does.
+export const EMAIL_FORM = Boolean(import.meta.env?.VITE_WEB3FORMS_KEY)

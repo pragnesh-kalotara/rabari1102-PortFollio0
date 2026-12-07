@@ -23,7 +23,7 @@ export default function CommandPalette({ open, onClose }) {
     const out = (href) => () => window.open(href, '_blank', 'noopener')
     return [
       { group: 'Pages', label: 'Home', icon: Home, run: go('/') },
-      { group: 'Pages', label: 'Work', hint: `${projects.length} projects`, icon: ArrowUpRight, run: go('/work') },
+      { group: 'Pages', label: 'Work', hint: `${projects.length} portfolio entries`, icon: ArrowUpRight, run: go('/work') },
       { group: 'Pages', label: 'Services & pricing', icon: Wrench, run: go('/services') },
       { group: 'Pages', label: 'Pricing', icon: Calculator, run: go('/pricing') },
       { group: 'Pages', label: 'Rough estimate', icon: Calculator, run: go('/pricing#estimate') },

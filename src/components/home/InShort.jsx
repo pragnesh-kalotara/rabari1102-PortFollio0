@@ -6,8 +6,9 @@ import { inr } from '../ui/CountUp'
 import { landingPath, landingsIn } from '../../data/landing-links'
 import { profile } from '../../data/site'
 import { services } from '../../data/services'
-import { projects } from '../../data/projects'
+import { portfolioStats } from '../../data/projects'
 
+const stats = portfolioStats()
 const cheapest = Math.min(...services.map((s) => s.from))
 
 // The facts a person (or a search assistant summarising this page) needs, as short direct
@@ -15,7 +16,7 @@ const cheapest = Math.min(...services.map((s) => s.from))
 const answers = [
   {
     q: 'Who is Pragnesh Kalotara?',
-    a: `An independent full-stack software developer with ${profile.yearsExperience} years of production experience and a team lead since 2025. ${projects.length} shipped products across web, mobile and desktop.`,
+    a: `An independent full-stack software developer with ${profile.yearsExperience} years of production experience and a team lead since 2025. ${stats.entries} portfolio entries across web, mobile and desktop: ${stats.client} solo client projects, ${stats.team} team contributions and a set of personal experiments.`,
   },
   { q: 'Where is he based?', a: 'Ahmedabad, Gujarat, India. He works with clients across Gujarat and India, and remotely with clients abroad.' },
   {

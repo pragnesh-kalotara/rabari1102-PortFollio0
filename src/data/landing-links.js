@@ -5,14 +5,16 @@
 // Keep this in step with landing.js; tests/unit/landing.test.mjs fails if the two disagree.
 export const landingLinks = [
   { section: 'services', slug: 'website-development', crumb: 'Website development', label: 'Service · Websites', projects: ['president-hotel', 'krishna-stone', 'allmarc'] },
-  { section: 'services', slug: '3d-website-development', crumb: '3D websites', label: 'Service · 3D websites', projects: ['allmarc', 'president-hotel'] },
+  { section: 'services', slug: '3d-website-development', crumb: '3D websites', label: 'Service · 3D websites', projects: ['allmarc', 'aurra-green', 'president-hotel'] },
+  { section: 'services', slug: 'frontend-development', crumb: 'Frontend development', label: 'Service · Frontend', projects: ['allmarc', 'aurra-green', 'vidyalay', 'besecure'] },
   { section: 'services', slug: 'web-application-development', crumb: 'Web app development', label: 'Service · Web apps', projects: ['vidyalay', 'aarav-hospital', 'tripkoz', 'besecure'] },
   { section: 'services', slug: 'saas-development', crumb: 'SaaS development', label: 'Service · SaaS', projects: ['tripkoz', 'bazaartop', 'genzkrp', 'besecure'] },
   { section: 'services', slug: 'mobile-app-development', crumb: 'Mobile app development', label: 'Service · Mobile apps', projects: ['tripkoz', 'vidyalay'] },
+  { section: 'services', slug: 'android-app-development', crumb: 'Android app development', label: 'Service · Android apps', projects: ['tripkoz', 'vidyalay'] },
   { section: 'services', slug: 'desktop-software-development', crumb: 'Desktop software', label: 'Service · Desktop software', projects: ['pharmadesk', 'genzkrp', 'telep-ai'] },
   { section: 'services', slug: 'custom-software-development', crumb: 'Custom software', label: 'Service · Custom software', projects: ['vidyalay', 'pharmadesk', 'aarav-hospital', 'genzkrp'] },
   { section: 'services', slug: 'api-development', crumb: 'API & backend', label: 'Service · Backend & APIs', projects: ['besecure', 'qfact', 'telep-eco', 'bazaartop'] },
-  { section: 'services', slug: 'ai-development', crumb: 'AI & automation', label: 'Service · AI & automation', projects: ['genzkrp', 'telep-ai'] },
+  { section: 'services', slug: 'ai-development', crumb: 'AI & automation', label: 'Service · AI & automation', projects: ['genzkrp', 'experiments', 'velocity', 'telep-ai'] },
   { section: 'solutions', slug: 'hospital-management-software', crumb: 'Hospital software', label: 'Solution · Healthcare', projects: ['aarav-hospital', 'hms-enterprise'] },
   { section: 'solutions', slug: 'pharmacy-management-software', crumb: 'Pharmacy software', label: 'Solution · Pharmacy', projects: ['pharmadesk'] },
   { section: 'solutions', slug: 'school-management-software', crumb: 'School software', label: 'Solution · Education', projects: ['vidyalay', 'tripkoz'] },

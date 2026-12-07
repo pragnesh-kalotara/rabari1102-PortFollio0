@@ -33,6 +33,6 @@
 
 | Platform | Profile URL | Created | Links to site? | Added to `sameAs`? |
 | --- | --- | --- | --- | --- |
-| LinkedIn | https://www.linkedin.com/in/pragnesh-kalotara-23870116a | existing | check | ✅ |
+| LinkedIn | https://www.linkedin.com/in/pragnesh-kalotara/ | existing | check | ✅ |
 | GitHub | https://github.com/rabari1102 | existing | check | ✅ |
 | | | | | |
