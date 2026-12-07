@@ -21,7 +21,7 @@ export const heroCopy = {
   chipB: 'Team lead',
   roles: ['Builder', 'Engineer', 'Team lead'],
   // The one sentence a client reads first: what you get, said plainly.
-  pitch: 'I design, build and launch web apps, Android apps and business software, start to finish.',
+  pitch: 'I design, build and launch websites, web apps, mobile apps and business software, start to finish.',
 }
 
 // Scene two: the tools the products are actually built with (see toolbox in services.js).

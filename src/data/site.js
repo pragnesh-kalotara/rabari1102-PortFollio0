@@ -15,9 +15,9 @@ export const SITE_URL = 'https://www.thepragnesh.in'
 export const profile = {
   name: 'Pragnesh Kalotara',
   short: 'Pragnesh',
-  role: 'Freelance full-stack developer',
+  role: 'Freelance full-stack & mobile app developer',
   // The professional title in structured data (schema.org Person jobTitle).
-  jobTitle: 'Freelance Full-Stack Developer and Software Engineer',
+  jobTitle: 'Freelance Full-Stack and Mobile App Developer',
   city: 'Ahmedabad, India',
   timezone: 'Asia/Kolkata',
   languages: 'English, Hindi and Gujarati',
@@ -73,7 +73,7 @@ export const heroFacts = [
 
 // The short biography. Plain facts only: who, what, how. Used on the home page and /about.
 export const about = {
-  lead: 'I am Pragnesh, a full-stack developer in Ahmedabad who builds the whole product, not one slice of it.',
+  lead: 'I am Pragnesh, a freelance full-stack developer in Ahmedabad who builds the whole product, not one slice of it.',
   paragraphs: [
     `I have spent ${years} years building production software inside product companies, as a team lead since 2025, and I build complete products for my own clients.`,
     'My core is backend engineering: APIs, access control, real-time systems and the data behind them, mostly in Node.js, NestJS and PostgreSQL. Around that core I build the parts people actually touch: React and Next.js web apps, native Android apps in Kotlin, and Windows desktop software.',

@@ -116,7 +116,7 @@ const updatedOn = allPaths()
 
 const summary = `# ${profile.name}
 
-> Independent full-stack software developer in Ahmedabad, Gujarat, India. Builds business websites, web applications and SaaS, Android apps, Windows desktop software, backends/APIs and AI automation for clients in India and abroad. ${profile.yearsExperience} years of production experience, team lead since 2025. Portfolio: ${glance}.
+> Freelance full-stack and mobile app developer in Ahmedabad, Gujarat, India. Builds business websites, web applications and SaaS, Android apps, Windows desktop software, backends/APIs and AI automation for clients in India and abroad. ${profile.yearsExperience} years of production experience, team lead since 2025. Portfolio: ${glance}.
 
 - Location: Ahmedabad, Gujarat, India (IST, UTC+5:30). Works remotely with clients worldwide; no offices elsewhere.
 - Hire directly: free 30-minute call, fixed written quote within 48 hours, payment 30% / 40% / 30% by milestone, code in the client's GitHub from day one.

@@ -30,7 +30,7 @@ const pages = {
   '/': {
     title: 'Freelance Developer in Ahmedabad, Gujarat | Pragnesh Kalotara',
     description:
-      'Hire Pragnesh Kalotara, an independent full-stack developer in Ahmedabad, Gujarat, for websites, mobile apps, custom software, SaaS, desktop apps and AI automation.',
+      'Hire Pragnesh Kalotara, a freelance full-stack and mobile app developer in Ahmedabad, Gujarat, for websites, web apps, Android apps, custom software and SaaS.',
     type: 'WebPage',
     crumb: 'Home',
     priority: '1.0',
@@ -38,7 +38,7 @@ const pages = {
     updated: PROJECTS_UPDATED,
   },
   '/work': {
-    title: `Portfolio: ${stats.entries} software case studies | ${NAME}`,
+    title: `Freelance developer portfolio: ${stats.entries} case studies | ${NAME}`,
     description: `${stats.entries} portfolio entries: ${stats.client} solo client projects, ${stats.team} team contributions and ${stats.personal} of my own: school, hospital, fleet, POS, pharmacy and IoT software.`,
     type: 'CollectionPage',
     crumb: 'Work',
@@ -47,9 +47,9 @@ const pages = {
     updated: PROJECTS_UPDATED,
   },
   '/services': {
-    title: `Software development services & prices | ${NAME}`,
+    title: `Freelance developer services & prices | ${NAME}`,
     description:
-      'What I build and what it costs: web apps and SaaS, Android apps, Windows desktop software, websites, APIs and automation. Starting prices and a rough estimate.',
+      'What I build as a freelance developer and what it costs: websites, web apps and SaaS, mobile apps for Android, desktop software and APIs, with starting prices.',
     type: 'CollectionPage',
     crumb: 'Services',
     priority: '0.9',
@@ -87,7 +87,7 @@ const pages = {
     updated: PROJECTS_UPDATED,
   },
   '/about': {
-    title: `About ${NAME}: full-stack developer in Ahmedabad`,
+    title: `About ${NAME}: freelance full-stack developer, Ahmedabad`,
     description:
       `Who I am and how I work: ${profile.yearsExperience} years building production software, team lead since 2025, backend at the core. My experience, my toolbox and how AI fits into my work.`,
     type: 'ProfilePage',
@@ -97,7 +97,7 @@ const pages = {
     updated: PROJECTS_UPDATED,
   },
   '/contact': {
-    title: `Contact: discuss your project | ${NAME}`,
+    title: `Contact a freelance developer | ${NAME}`,
     description:
       'Tell me what you want to build. Send a short brief, email me or message me on WhatsApp. The first call is free and you get a fixed written quote after it.',
     type: 'ContactPage',
@@ -244,7 +244,7 @@ export function jsonLd(meta) {
     '@id': PERSON_ID,
     name: NAME,
     url: `${SITE}/`,
-    description: `Freelance full-stack developer and software engineer in Ahmedabad, Gujarat, India. Builds websites, web applications and SaaS, Android apps, Windows desktop software and backends for clients in India and abroad.`,
+    description: `Freelance full-stack and mobile app developer in Ahmedabad, Gujarat, India. Builds websites, web applications and SaaS, Android apps, Windows desktop software and backends for clients in India and abroad.`,
     jobTitle: profile.jobTitle,
     // The current employer, kept apart from the freelance work (src/data/experience.js).
     ...(currentJob ? { worksFor: { '@type': 'Organization', name: currentJob.company } } : {}),
@@ -259,6 +259,7 @@ export function jsonLd(meta) {
       'Frontend development',
       'SaaS development',
       'Backend and API engineering',
+      'Mobile app development',
       'Android app development',
       'Jetpack Compose',
       'Desktop software development',

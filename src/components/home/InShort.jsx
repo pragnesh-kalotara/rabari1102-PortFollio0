@@ -16,7 +16,7 @@ const cheapest = Math.min(...services.map((s) => s.from))
 const answers = [
   {
     q: 'Who is Pragnesh Kalotara?',
-    a: `An independent full-stack software developer with ${profile.yearsExperience} years of production experience and a team lead since 2025. ${stats.entries} portfolio entries across web, mobile and desktop: ${stats.client} solo client projects, ${stats.team} team contributions and a set of personal experiments.`,
+    a: `A freelance full-stack and mobile app developer in Ahmedabad with ${profile.yearsExperience} years of production experience and a team lead since 2025. ${stats.entries} portfolio entries across web, mobile and desktop: ${stats.client} solo client projects, ${stats.team} team contributions and ${stats.personal} of my own products and experiments.`,
   },
   { q: 'Where is he based?', a: 'Ahmedabad, Gujarat, India. He works with clients across Gujarat and India, and remotely with clients abroad.' },
   {

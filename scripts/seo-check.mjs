@@ -18,6 +18,9 @@ const dist = resolve(root, 'dist')
 const errors = []
 const warnings = []
 const fail = (path, msg) => errors.push(`${path}: ${msg}`)
+// The broad role phrases people search for, and how often one page may use each.
+const STUFFING_PHRASES = ['freelance developer', 'full-stack developer', 'mobile app developer', 'web developer', 'software developer']
+const STUFFING_MAX = 10
 
 const fileFor = (path) => (path === '/' ? resolve(dist, 'index.html') : resolve(dist, path.slice(1), 'index.html'))
 const attr = (html, re) => html.match(re)?.[1]
@@ -71,6 +74,18 @@ for (const path of paths) {
   const visible = `${head}\n${body.replace(/<script[\s\S]*?<\/script>/g, '')}`
   const placeholder = visible.match(/[^\n<>"]{0,40}\b(undefined|NaN)\b[^\n<>"]{0,20}|\[object Object\]|>\s*null\s*</)
   if (placeholder) fail(path, `placeholder value in the page: "${placeholder[0].trim()}"`)
+  // Keyword stuffing is a Google spam policy violation: the role phrases are used where they read
+  // naturally (title, description, intro), never repeated to game rankings. Today's maximum is 6.
+  const pageText = body
+    .replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .toLowerCase()
+  for (const phrase of STUFFING_PHRASES) {
+    const n = pageText.split(phrase).length - 1
+    if (n > STUFFING_MAX) fail(path, `"${phrase}" appears ${n} times (limit ${STUFFING_MAX}): this reads as keyword stuffing`)
+    if (title && title.toLowerCase().split(phrase).length - 1 > 1) fail(path, `"${phrase}" is repeated in the title`)
+  }
   if (!robots || /noindex/.test(robots)) fail(path, `robots is "${robots}" on an indexable page`)
   if ((head.match(/<title>/g) || []).length !== 1) fail(path, 'more than one <title>')
   for (const prop of ['og:title', 'og:description', 'og:url', 'og:image', 'twitter:card']) {

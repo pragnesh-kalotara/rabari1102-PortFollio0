@@ -1,6 +1,6 @@
 # Pragnesh Kalotara
 
-> Independent full-stack software developer in Ahmedabad, Gujarat, India. Builds business websites, web applications and SaaS, Android apps, Windows desktop software, backends/APIs and AI automation for clients in India and abroad. 3.8 years of production experience, team lead since 2025. Portfolio: 26 portfolio entries: 16 solo client projects (one entry groups six small business websites), 7 team contributions from employed roles, and 3 of my own: two products (BazaarTop, deployment paused; Velocity, pre-launch) and one entry grouping six personal experiments.
+> Freelance full-stack and mobile app developer in Ahmedabad, Gujarat, India. Builds business websites, web applications and SaaS, Android apps, Windows desktop software, backends/APIs and AI automation for clients in India and abroad. 3.8 years of production experience, team lead since 2025. Portfolio: 26 portfolio entries: 16 solo client projects (one entry groups six small business websites), 7 team contributions from employed roles, and 3 of my own: two products (BazaarTop, deployment paused; Velocity, pre-launch) and one entry grouping six personal experiments.
 
 - Location: Ahmedabad, Gujarat, India (IST, UTC+5:30). Works remotely with clients worldwide; no offices elsewhere.
 - Hire directly: free 30-minute call, fixed written quote within 48 hours, payment 30% / 40% / 30% by milestone, code in the client's GitHub from day one.
@@ -13,12 +13,12 @@
 
 ## Main pages
 - [Freelance Developer in Ahmedabad, Gujarat](https://www.thepragnesh.in/)
-- [About Pragnesh Kalotara: full-stack developer in Ahmedabad](https://www.thepragnesh.in/about)
-- [Software development services & prices](https://www.thepragnesh.in/services)
+- [About Pragnesh Kalotara: freelance full-stack developer, Ahmedabad](https://www.thepragnesh.in/about)
+- [Freelance developer services & prices](https://www.thepragnesh.in/services)
 - [Website & app development cost in India](https://www.thepragnesh.in/pricing)
-- [Portfolio: 26 software case studies](https://www.thepragnesh.in/work)
+- [Freelance developer portfolio: 26 case studies](https://www.thepragnesh.in/work)
 - [FAQ: hiring a freelance developer](https://www.thepragnesh.in/faq)
-- [Contact: discuss your project](https://www.thepragnesh.in/contact)
+- [Contact a freelance developer](https://www.thepragnesh.in/contact)
 
 ## Services
 - [Website Developer in Ahmedabad: Fast, SEO-Ready Sites](https://www.thepragnesh.in/services/website-development): from ₹15,000
@@ -41,7 +41,7 @@
 
 ## Hiring
 - [Freelance Developer in Ahmedabad & Gujarat](https://www.thepragnesh.in/hire/freelance-developer-ahmedabad)
-- [Hire a Remote Full-Stack Developer from India](https://www.thepragnesh.in/hire/remote-developer-india)
+- [Hire a Remote Freelance Full-Stack Developer from India](https://www.thepragnesh.in/hire/remote-developer-india)
 
 ## Portfolio at a glance
 - 26 portfolio entries: 16 solo client projects (one entry groups six small business websites), 7 team contributions from employed roles, and 3 of my own: two products (BazaarTop, deployment paused; Velocity, pre-launch) and one entry grouping six personal experiments.

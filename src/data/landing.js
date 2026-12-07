@@ -875,7 +875,7 @@ export const landings = [
     slug: 'remote-developer-india',
     crumb: 'Remote developer from India',
     serviceType: 'Remote software development',
-    title: 'Hire a Remote Full-Stack Developer from India | Direct',
+    title: 'Hire a Remote Freelance Full-Stack Developer from India',
     description:
       'Hire an independent full-stack developer from India for your startup or business: fixed quotes in USD, EUR or INR, weekly demos and overlap with UK, EU and US hours.',
     label: 'Hire · International',
