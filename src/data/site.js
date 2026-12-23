@@ -7,6 +7,10 @@ import { experienceYears } from './experience.js'
 // Rounded down to one decimal, so it never overstates and never goes stale between edits.
 const years = String(experienceYears())
 
+// One number for calls and WhatsApp. Both links below are made from it, so they cannot disagree.
+const PHONE = '+91 74360 61528'
+const digits = PHONE.replace(/\D/g, '')
+
 // The one production address of the site. The host redirects https://thepragnesh.in to it, so
 // every canonical tag, sitemap entry, robots.txt line, Open Graph URL, structured-data URL / @id
 // and llms.txt link is built from this value (src/seo/routes.js, scripts/gen-sitemap.mjs).
@@ -23,10 +27,11 @@ export const profile = {
   languages: 'English, Hindi and Gujarati',
   yearsExperience: years,
   email: 'pkb110201@gmail.com',
-  phone: '+91 74360 61528',
-  phoneHref: 'tel:+917436061528',
-  // WhatsApp uses the same number. Change it here if you use a different one.
-  whatsapp: '917436061528',
+  phone: PHONE,
+  phoneHref: `tel:+${digits}`,
+  // WhatsApp uses the same number. Put another one here (digits only, with the country code) if
+  // that ever changes.
+  whatsapp: digits,
   github: 'https://github.com/pragnesh-kalotara',
   linkedin: 'https://www.linkedin.com/in/pragnesh-kalotara/',
   resume: 'https://drive.google.com/file/d/1_IHmO_vryoPm7FxL2Gb22nzxygXhOrw9/view?usp=sharing',

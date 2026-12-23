@@ -27,8 +27,8 @@ export default function LandingPage() {
   const l = getLanding(section, slug)
   if (!l) return <NotFound />
   const example = l.example && getProject(l.example.project)
-  // The enquiry button carries the service over to the contact form (src/components/Contact.jsx).
-  const startEnquiry = () => setPendingBrief({ type: l.contact, service: l.crumb })
+  // The enquiry button carries the service over to the contact form (src/components/contact/BriefForm.jsx).
+  const startEnquiry = () => setPendingBrief({ type: l.contact, about: l.crumb, from: pathname })
 
   const crumbs = [{ to: '/', label: 'Home' }, ...(parents[section] ? [parents[section]] : []), { label: l.crumb }]
   const facts = [

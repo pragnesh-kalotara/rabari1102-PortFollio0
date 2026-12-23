@@ -1,21 +1,41 @@
 import { Link } from 'react-router-dom'
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowDown, ArrowUpRight, Mail, Phone } from 'lucide-react'
 import PageHead from '../components/ui/PageHead'
 import Reveal from '../components/ui/Reveal'
 import Contact from '../components/Contact'
+import { WhatsappIcon } from '../components/ui/Icons'
 import { process } from '../data/services'
+import { profile } from '../data/site'
 
 export default function ContactPage() {
   return (
     <main id="main">
+      {/* The title is smaller here than on other pages, so that every way to reach me is on the
+          first screen. They are plain links: they work before, and without, JavaScript. */}
       <PageHead
+        className="is-compact"
         crumbs={[{ to: '/', label: 'Home' }, { label: 'Contact' }]}
         label="Contact"
         title={'Have an idea worth building?\nLet’s make it *real.*'}
-        intro="Send a short brief, email me, or message me on WhatsApp. The first call is free, and a fixed written quote follows it."
-      />
+        intro="Message, call or email me now, or write a short brief below. The first call is free, and a fixed written quote follows it."
+      >
+        <div className="contact-now">
+          <a className="btn btn-primary" href={`https://wa.me/${profile.whatsapp}`} target="_blank" rel="noreferrer">
+            <WhatsappIcon width={18} height={18} /> WhatsApp
+          </a>
+          <a className="btn btn-ghost" href={profile.phoneHref}>
+            <Phone size={17} /> Call <span className="contact-now__detail">{profile.phone}</span>
+          </a>
+          <a className="btn btn-ghost" href={`mailto:${profile.email}`}>
+            <Mail size={17} /> Email <span className="contact-now__detail">{profile.email}</span>
+          </a>
+          <a className="btn btn-ghost" href="#brief">
+            Jump to brief <ArrowDown size={17} />
+          </a>
+        </div>
+      </PageHead>
 
-      <Contact showHead={false} />
+      <Contact />
 
       <section className="section next-steps">
         <div className="container">

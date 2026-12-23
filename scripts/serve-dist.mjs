@@ -1,8 +1,12 @@
-// A tiny static server for dist/ that behaves like the production host (Vercel with clean URLs):
+// A tiny static server for dist/ that behaves like the production host (deploy/nginx.conf):
 //   /work/tripkoz        → dist/work/tripkoz/index.html
 //   /work/tripkoz/       → 308 redirect to /work/tripkoz
 //   /anything-unknown    → dist/404.html with a real 404 status
-// Text files are gzip-compressed, as any real host would do (Vercel uses Brotli, which is smaller still).
+// Text files are gzip-compressed, and every answer carries the security headers production sends.
+//
+//   CSP=enforce node scripts/serve-dist.mjs     enforces the policy that production only proposes,
+//                                               to review the site (or run every test) under it
+//
 // `vite preview` cannot be used for this: it answers every unknown URL with index.html and 200.
 // Used by `npm run preview` and by the end-to-end tests.
 import { createReadStream } from 'node:fs'
@@ -11,9 +15,13 @@ import { createServer } from 'node:http'
 import { dirname, extname, join, normalize, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { gzipSync } from 'node:zlib'
+import { REPORT_ONLY, productionHeaders } from './headers.mjs'
 
 const dist = resolve(dirname(fileURLToPath(import.meta.url)), '..', 'dist')
 const port = Number(process.env.PORT || process.argv[2] || 4173)
+
+const { [REPORT_ONLY]: policy, ...security } = productionHeaders()
+security[process.env.CSP === 'enforce' ? 'Content-Security-Policy' : REPORT_ONLY] = policy
 
 const types = {
   '.html': 'text/html; charset=utf-8',
@@ -64,6 +72,7 @@ createServer(async (req, res) => {
   const status = file ? 200 : 404
   file ??= join(dist, '404.html')
   const headers = {
+    ...security,
     'Content-Type': types[extname(file)] || 'application/octet-stream',
     'Cache-Control': safe.startsWith('/assets/') && status === 200 ? 'public, max-age=31536000, immutable' : 'public, max-age=0, must-revalidate',
     Vary: 'Accept-Encoding',

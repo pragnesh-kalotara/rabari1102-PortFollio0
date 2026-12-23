@@ -48,6 +48,7 @@ const cols = [
     links: [
       { href: `https://wa.me/${profile.whatsapp}`, label: 'WhatsApp' },
       { href: profile.phoneHref, label: profile.phone, same: true },
+      { href: `mailto:${profile.email}`, label: 'Email', same: true },
     ],
   },
 ]

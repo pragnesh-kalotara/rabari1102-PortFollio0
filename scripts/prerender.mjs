@@ -24,14 +24,16 @@ if (!template.includes('<!--seo-->') || !template.includes('<div id="root"></div
   throw new Error('index.html lost its <!--seo--> markers or its empty #root; prerender cannot fill it in.')
 }
 
-// The body font is needed for the very first paint, so ask for it early.
+// Every page opens with a big title in Anton (--f-head) over text in Geist (--f-body), so both are
+// asked for early. A title font that arrives late changes where the title breaks, and the whole
+// page below it jumps.
 const assets = await readdir(resolve(dist, 'assets'))
-const bodyFont = assets.find((f) => /^geist-latin-wght-normal-.+\.woff2$/.test(f))
-const headFont = assets.find((f) => /^instrument-serif-latin-400-normal-.+\.woff2$/.test(f))
-// Both the body font and the headline serif are needed for the very first paint.
-const preload = [bodyFont, headFont]
-  .filter(Boolean)
-  .map((f) => `\n    <link rel="preload" href="/assets/${f}" as="font" type="font/woff2" crossorigin />`)
+const preload = ['anton-latin-400-normal', 'geist-latin-wght-normal']
+  .map((font) => {
+    const file = assets.find((f) => f.startsWith(`${font}-`) && f.endsWith('.woff2'))
+    if (!file) throw new Error(`${font} is not in the build; update the preloaded fonts in prerender.mjs`)
+    return `\n    <link rel="preload" href="/assets/${file}" as="font" type="font/woff2" crossorigin />`
+  })
   .join('')
 
 // Pages that live in their own chunk (see `split` in src/App.jsx). The browser fetches that

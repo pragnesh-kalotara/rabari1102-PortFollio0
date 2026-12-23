@@ -2,6 +2,7 @@ import React from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 import App, { preloadRoute } from './App'
+import Crash from './components/Crash'
 import './index.css'
 
 // Tells the safety net in index.html that the app is alive.
@@ -9,9 +10,11 @@ window.__app = true
 
 const container = document.getElementById('root')
 const app = (
-  <BrowserRouter>
-    <App />
-  </BrowserRouter>
+  <Crash>
+    <BrowserRouter>
+      <App />
+    </BrowserRouter>
+  </Crash>
 )
 
 // Production pages arrive as real HTML (see scripts/prerender.mjs), so React attaches to what is

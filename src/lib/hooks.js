@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useSyncExternalStore } from 'react'
 
 // Every hook here returns the same value on the server and on the first client render,
 // then updates after mount. That keeps the prerendered HTML and the hydrated page identical.
@@ -45,3 +45,14 @@ export function useMounted() {
   useEffect(() => setMounted(true), [])
   return mounted
 }
+
+// ── Is React in charge of this page yet? ─────────────────────────────────────
+// False in the prerendered HTML and until its event handlers are attached, true from then on, and
+// true from the very first render of a page reached by a link inside the site.
+const nothing = () => () => {}
+export const useHydrated = () =>
+  useSyncExternalStore(
+    nothing,
+    () => true,
+    () => false,
+  )

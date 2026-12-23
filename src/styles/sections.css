@@ -1020,11 +1020,104 @@
   box-shadow: var(--shadow);
 }
 
-.brief form {
+/* "Jump to brief" stops just below the header. */
+.brief {
+  scroll-margin-top: 4px;
+}
+
+.brief form,
+.brief-fields {
   position: relative;
   z-index: 2;
   display: grid;
   gap: 26px;
+}
+
+/* The fields are one switchable group: off in the prerendered page, on once the form works. */
+.brief-fields {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* Everything that needs the form to work is dimmed until it does. The links in between are not:
+   they work all along. */
+.needs-form {
+  transition: opacity 0.3s;
+}
+
+/* Two texts share one place, and only one shows, so nothing moves when the form becomes ready. The
+   notice waits a moment before it takes over: on most visits the form is ready first. (The wait is
+   not motion, so it also holds for visitors who asked for less motion: see base.css.) */
+.brief-state {
+  display: grid;
+  color: var(--text-2);
+  font-size: var(--fs-small);
+  line-height: 1.5;
+}
+
+.brief-state > * {
+  grid-area: 1 / 1;
+}
+
+.brief-state .is-waiting {
+  visibility: hidden;
+  color: var(--text);
+}
+
+.brief-state a,
+.form-note a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.js .brief form:not([data-ready]) :is(.is-waiting, .is-ready, .needs-form) {
+  animation: brief-show 0s forwards;
+  animation-delay: 1.2s !important;
+}
+
+.js .brief form:not([data-ready]) .is-ready {
+  animation-name: brief-hide;
+}
+
+.js .brief form:not([data-ready]) .needs-form {
+  animation-name: brief-dim;
+}
+
+/* Without JavaScript there is nothing to wait for. */
+html:not(.js) .brief form:not([data-ready]) .is-waiting {
+  visibility: visible;
+}
+
+html:not(.js) .brief form:not([data-ready]) .is-ready {
+  visibility: hidden;
+}
+
+html:not(.js) .brief form:not([data-ready]) .needs-form {
+  opacity: 0.55;
+}
+
+.brief-fields:disabled :is(input, textarea, button) {
+  cursor: not-allowed;
+}
+
+@keyframes brief-show {
+  to {
+    visibility: visible;
+  }
+}
+
+@keyframes brief-hide {
+  to {
+    visibility: hidden;
+  }
+}
+
+@keyframes brief-dim {
+  to {
+    opacity: 0.55;
+  }
 }
 
 .field-row {
@@ -1085,6 +1178,61 @@
   gap: 12px;
 }
 
+/* What happens to the brief is said right under the button that does it. */
+.brief-send {
+  display: grid;
+  gap: 14px;
+}
+
+.brief-next {
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.brief-paste {
+  display: grid;
+  gap: 14px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+
+.brief-paste p {
+  max-width: 64ch;
+  font-size: var(--fs-small);
+  line-height: 1.5;
+  color: var(--text-2);
+}
+
+/* Nothing here until there is something to say, so it takes no room and no gap. */
+.brief-status {
+  display: grid;
+  gap: 12px;
+  scroll-margin-block: 90px 24px;
+}
+
+.brief-status:not(:has(.form-status)) {
+  position: absolute;
+}
+
+.brief-manual {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line-3);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.94rem;
+  resize: vertical;
+}
+
+.text-button {
+  font: inherit;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 .form-status {
   padding: 12px 16px;
   border-radius: var(--radius);
@@ -1094,7 +1242,7 @@
   color: var(--text);
 }
 
-.form-status.is-missing,
+.form-status.is-manual,
 .form-status.is-err {
   background: color-mix(in srgb, var(--danger) 12%, transparent);
   border-color: color-mix(in srgb, var(--danger) 40%, transparent);
@@ -1169,6 +1317,40 @@
 .channel:hover {
   transform: translateY(-3px);
   border-color: var(--text-3);
+}
+
+/* The email line is a link with a small copy button lying on its right end. */
+.channel-with-copy {
+  position: relative;
+}
+
+.channel-with-copy .channel {
+  padding-right: 66px;
+}
+
+.channel-copy {
+  position: absolute;
+  top: 50%;
+  right: 7px;
+  width: 44px;
+  height: 44px;
+  margin-top: -22px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius);
+  color: var(--text-3);
+  transition:
+    color 0.18s,
+    transform 0.22s var(--ease);
+}
+
+.channel-copy:hover {
+  color: var(--accent);
+}
+
+.channel-with-copy:hover .channel,
+.channel-with-copy:hover .channel-copy {
+  transform: translateY(-3px);
 }
 
 .channel > svg:last-child {

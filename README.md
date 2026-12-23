@@ -7,10 +7,10 @@ React 18 + Vite + React Router + Framer Motion. Every page is prerendered to rea
 ```bash
 npm install
 npm run dev        # develop at localhost:5173
-npm run build      # sitemap + llms.txt → build → prerender every page + 404 → SEO check (fails on errors)
+npm run build      # sitemap + llms.txt → build → prerender every page + 404 → SEO and security policy checks (fails on errors)
 npm run preview    # serve dist/ the way production does (clean URLs, real 404) at localhost:4173
-npm test           # 38 unit tests
-npm run test:e2e   # 106 browser tests (run `npm run build` first)
+npm test           # unit tests
+npm run test:e2e   # browser tests (run `npm run build` first)
 npm run check:seo  # re-run the SEO check on dist/
 npm run indexnow   # list URLs changed since the last IndexNow submission (add -- --send after a deploy)
 ```
@@ -77,7 +77,15 @@ The design system is called Ink & Signal: see `docs/design-system.md`. Colours, 
 
 ## Contact form
 
-Set `VITE_WEB3FORMS_KEY` as a build variable in Coolify (free key from web3forms.com) and redeploy to receive the form by email. Without it, the form opens WhatsApp with the brief already written.
+The brief opens in WhatsApp as a draft, can be copied, or can go by email. The site can't know whether the visitor pressed Send, so it never says a message was sent. The form is switched off in the HTML until its script has started, and the direct WhatsApp, phone and email links work without any script. The code is in `src/components/contact/` and `src/lib/brief.js`; the number and the address come from `src/data/site.js`.
+
+**To receive the form by email instead** (optional): set `VITE_WEB3FORMS_KEY` as a build variable in Coolify (free key from web3forms.com), add `https://api.web3forms.com` to `connect-src` in `deploy/nginx.conf` and `vercel.json`, and redeploy. The build reminds you if you forget the second step.
+
+**Testing it:** use made-up details, and replace `window.open` first, as `tests/e2e/contact.spec.js` does. Nothing is delivered until someone presses Send in WhatsApp, but a test shouldn't open the real chat either.
+
+## Security headers
+
+`deploy/nginx.conf` sends HSTS, `X-Frame-Options`, `nosniff`, `Referrer-Policy` and `Permissions-Policy`, and proposes a Content Security Policy that blocks nothing yet: see [`docs/seo/CSP-PROPOSAL.md`](docs/seo/CSP-PROPOSAL.md). After editing an inline script in `index.html`, run `npm run csp:update`.
 
 ## Reports
 

@@ -7,6 +7,7 @@ import { services } from '../../src/data/services.js'
 import { allPaths } from '../../src/seo/routes.js'
 import { faqGroups } from '../../src/data/faq.js'
 import { posts } from '../../src/data/posts.js'
+import { TYPES } from '../../src/lib/brief.js'
 
 test('landing pages are unique and complete', () => {
   const paths = landings.map(landingPath)
@@ -45,14 +46,12 @@ test('related links point at real pages', () => {
   for (const s of services) assert.ok(serviceLanding[s.id], `no landing page for service ${s.id}`)
 })
 
-test('every page tells a buyer my role, a real example, the limits and the next step', async () => {
-  const src = await import('node:fs').then((fs) => fs.readFileSync(new URL('../../src/components/Contact.jsx', import.meta.url), 'utf8'))
-  const contactTypes = JSON.parse(src.match(/const types = (\[[^\]]+\])/)[1].replace(/'/g, '"'))
+test('every page tells a buyer my role, a real example, the limits and the next step', () => {
   for (const l of landings) {
     assert.ok(l.role && l.role.length > 40, `${l.slug}: role`)
     assert.ok(l.example && getProject(l.example.project), `${l.slug}: example must be a real project`)
     assert.ok(l.limits?.length >= 1, `${l.slug}: scope limits`)
-    assert.ok(contactTypes.includes(l.contact), `${l.slug}: contact type "${l.contact}" is not on the form`)
+    assert.ok(TYPES.includes(l.contact), `${l.slug}: contact type "${l.contact}" is not on the form`)
     assert.match(l.updated, /^\d{4}-\d{2}-\d{2}$/)
   }
 })

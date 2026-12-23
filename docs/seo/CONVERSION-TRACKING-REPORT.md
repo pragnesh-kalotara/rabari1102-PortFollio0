@@ -1,45 +1,54 @@
-# Conversion and tracking report (Phases 27, 28)
+# Conversion and tracking report
 
-## Conversion paths on the site
+**Updated:** 2026-12-23. **Analytics is off.** No analytics tool is installed, so nothing is counted, sent or stored. The events below are ready for the day you decide otherwise.
 
-- **Every landing page:** "Discuss your project" goes to `/contact`; "Estimate the cost" goes to `/pricing#estimate`. Both CTAs sit in the hero. Every page also reaches Contact through the header and the footer.
-- **Pricing page:** public starting prices → cost estimator → the estimate carries over into the contact form draft (existing feature, e2e-tested).
-- **Contact options** stay the same: the form (email via Web3Forms, or WhatsApp with the message pre-written), phone, email, WhatsApp.
-- **Trust near the CTAs:** fixed quote, milestone payments, code ownership, and the solo vs team labels on case studies.
+## Three different numbers
 
-## Events (implemented in `src/lib/track.js`)
+They are easy to mix up, and only the first can ever come from the website.
 
-| Event | Fired when | Parameters (no personal data) |
+| | What it is | Where the number comes from |
 | --- | --- | --- |
-| `contact_form_submit` | The form is sent successfully by email, or handed to WhatsApp | `channel` (`email` / `whatsapp`), `project_type`, `page_path` |
-| `cost_estimator_complete` | The estimator produces an estimate | `project_type`, `size`, `page_path` |
-| `phone_click` | Any `tel:` link is clicked | `page_path` |
-| `email_click` | Any `mailto:` link is clicked | `page_path` |
-| `whatsapp_click` | Any `wa.me` / `api.whatsapp.com` link is clicked | `page_path` |
-| `outbound_click` | Any other external link (e.g. a live client site, LinkedIn) | `link_domain`, `page_path` |
+| **1. Enquiry intent** | Someone started a brief, opened a draft, or clicked a phone, WhatsApp or email link. Many never press Send. | Website events, if analytics is ever turned on |
+| **2. Contacts received** | A message, call or email that reached you | Your WhatsApp, phone and inbox. Count them by hand. |
+| **3. Qualified opportunities** | A contact with a real project that fits: a need, a decision-maker, a rough time frame | Your own judgement after the first call |
 
-**How they are sent:**
-- `track()` forwards each event to `window.gtag` (GA4), `window.va` (Vercel Web Analytics) and/or `window.dataLayer` (Google Tag Manager), **whichever exists**.
-- **Today none is installed, so nothing is sent and no cookies are set.** This matches the privacy policy.
-- Analytics errors are caught and can never break the page.
+A rise in 1 without a rise in 2 is not more business. Never report intent as enquiries.
 
-## Turning analytics on (owner decision)
+## Ways to make contact
 
-1. **Vercel Web Analytics:** the simplest option. It is cookie-less, so it needs no consent banner under most interpretations.
-   - Enable it in the Vercel dashboard.
-   - Add `@vercel/analytics` and render `<Analytics />` in `App.jsx`.
-   - Custom events need a paid Vercel plan.
-2. **GA4:** add the gtag snippet (with your `G-…` ID) to `index.html`. GA4 sets cookies, so:
-   - update `/privacy` (it currently says no analytics cookies), and
-   - decide on consent (Consent Mode v2 if you serve EU/UK visitors).
-3. **Mark conversions:** in GA4, mark `contact_form_submit`, `whatsapp_click` and `phone_click` as **key events**.
+- **First screen of `/contact`:** WhatsApp, Call, Email and "Jump to brief", as plain links that work without JavaScript.
+- **The brief** opens in WhatsApp as a draft, can be copied, or can go by email. The site never says a message was sent, because it can't know.
+- **Every service page** carries its topic into the form, without putting it in the address.
+- **Footer, and the WhatsApp button** on the home page.
 
-## What to measure monthly
+## Events (`src/lib/track.js`)
+
+| Event | Kind | When |
+| --- | --- | --- |
+| `service_view`, `case_study_view` | Page view | A service, solution or hiring page, or a case study, is opened |
+| `consultation_click` | Intent | A link to `/contact` is clicked |
+| `contact_started` | Intent | The first field of the brief is used |
+| `whatsapp_draft_opened`, `brief_copied` | Intent | The visitor takes the brief along. Whether they send it is unknown. |
+| `whatsapp_click`, `phone_click`, `email_click` | Intent | A contact link anywhere on the site is clicked, "Email instead" on the form included |
+| `resume_click`, `demo_link_click`, `outbound_click` | Interest | Another link is clicked. Its address is not recorded. |
+| `contact_success` | **Received** | Only when the optional email service has confirmed the delivery (`VITE_WEB3FORMS_KEY`) |
+
+**What an event may carry:** its name, and addresses of this site's own pages (`page_path`, `landing_page`, `from`). Every address is checked against the list of real pages, so a query string, a mistyped address or anything a person wrote can never be in one. `tests/unit/track.test.mjs` and `tests/e2e/contact.spec.js` check this with made-up personal details.
+
+There is no error-reporting service either.
+
+## If you ever turn analytics on
+
+1. Decide it, and update `/privacy` first.
+2. Pick a tool that lets you send only the events above.
+3. **Switch off automatic link and form tracking.** Google Analytics calls it "enhanced measurement". It records the full address of every outside link clicked and of every page, query string included. A WhatsApp or email link can contain a whole message. The brief is never placed in a link on the page for exactly this reason, but the setting would still record more than the privacy notice allows.
+4. Mark `contact_success` as a conversion. Treat the intent events as intent.
+
+## Monthly review
 
 | Metric | Source |
 | --- | --- |
-| Organic clicks/impressions by page | Search Console |
-| Leads by channel (`contact_form_submit` by `channel`, `whatsapp_click`, `phone_click`) | analytics |
-| Lead rate per landing page (`page_path` on the events) | analytics |
-| Estimator usage → contact (`cost_estimator_complete` followed by `contact_form_submit`) | analytics |
-| Where leads say they found you | ask on the first call; keep a simple sheet |
+| Clicks and impressions, without searches for your name | Search Console (see [OWNER-ACTION-REQUIRED.md](OWNER-ACTION-REQUIRED.md)) |
+| Contacts received, by channel | Your own count |
+| Qualified calls, proposals sent, projects won | Your own count |
+| Where they found you | Ask on the first call |

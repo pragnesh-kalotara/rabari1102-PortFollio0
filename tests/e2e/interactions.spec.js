@@ -154,7 +154,7 @@ test('the contact form explains what is missing and never claims success on its 
   await page.goto('/contact')
   await ready(page)
   const form = page.getByRole('form', { name: 'Project brief' })
-  const submit = form.getByRole('button', { name: /Send/ })
+  const submit = form.getByRole('button', { name: 'Continue to WhatsApp' })
 
   await submit.click()
   await expect(form.getByText('Please tell me your name.')).toBeVisible()

@@ -26,7 +26,12 @@ export default function PrivacyPage() {
               <strong>The contact form.</strong> Only what you type: your name, how to reach you, the kind of project, timeline and message.{' '}
               {EMAIL_FORM
                 ? 'Pressing send delivers it to my inbox by email through the form service Web3Forms.'
-                : 'The form itself sends nothing: pressing send opens WhatsApp with your message written out, and it reaches me only when you press send there. The “Email instead” link does the same with your own email app.'}
+                : 'The form itself sends nothing, and this site never receives it. “Continue to WhatsApp” opens WhatsApp with your message as a draft, “Email instead” does the same in your own email app, and “Copy brief” puts it on your clipboard. It reaches me only when you press Send there.'}
+            </li>
+            <li>
+              <strong>WhatsApp and the link that opens it.</strong> WhatsApp is a separate service run by Meta. When you continue with a draft, your message is
+              part of the link that opens WhatsApp. If you would rather keep it out of the link, “Copy and open WhatsApp” opens an empty chat for you to paste
+              it into. A long message always goes that way.
             </li>
             <li>
               <strong>Email, phone and WhatsApp.</strong> If you contact me directly, I receive what you send through that service.
@@ -38,15 +43,16 @@ export default function PrivacyPage() {
           </ul>
           {ANALYTICS ? (
             <p>
-              <strong>Visit statistics.</strong> This site uses Vercel Web Analytics, which counts page views and a few anonymous actions (for example
-              “opened a case study” or “started the contact form”) without cookies and without identifying you. With each count it records the page you
-              arrived on and the kind of site that sent you (for example a search engine), never your name, email, phone number or what you type. For the
-              length of your visit, your browser keeps that first page and source in session storage. There are no advertising cookies or tracking pixels.
+              <strong>Visit statistics.</strong> This site uses Vercel Web Analytics, which counts page views and a few anonymous actions (for example “opened a
+              case study” or “started the contact form”) without cookies and without identifying you. With each count it records the page you arrived on, never
+              your name, email, phone number or what you type. Vercel’s own page counts also note the site that linked here, the country, the browser and the
+              kind of device. For the length of your visit, your browser keeps that first page in session storage. There are no advertising cookies or tracking
+              pixels.
             </p>
           ) : (
             <p>
-              There are no advertising cookies, no tracking pixels and no analytics on this site today. If privacy-friendly analytics is added, this page
-              will say so before it goes live.
+              There are no advertising cookies, no tracking pixels and no analytics on this site today. If privacy-friendly analytics is added, this page will
+              say so before it goes live.
             </p>
           )}
           <h2>Why, and for how long</h2>
@@ -57,7 +63,9 @@ export default function PrivacyPage() {
           <h2>Services involved</h2>
           <p>
             The site is hosted on a server at Hostinger.{' '}
-            {EMAIL_FORM ? 'Form emails pass through Web3Forms; messages you send on WhatsApp pass through WhatsApp (Meta).' : 'Messages you send on WhatsApp pass through WhatsApp (Meta); emails through your own email provider.'}{' '}
+            {EMAIL_FORM
+              ? 'Form emails pass through Web3Forms; messages you send on WhatsApp pass through WhatsApp (Meta).'
+              : 'Messages you send on WhatsApp pass through WhatsApp (Meta); emails through your own email provider.'}{' '}
             Each processes data under its own privacy policy.
           </p>
           <h2>Your rights</h2>

@@ -61,7 +61,7 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-/* Anton: the giant cinematic wordmark on the home page */
+/* Anton: every big title, and the giant wordmark on the home page */
 @font-face {
   font-family: 'Anton';
   font-style: normal;
@@ -69,6 +69,14 @@
   font-weight: 400;
   src: url('@fontsource/anton/files/anton-latin-400-normal.woff2') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Stands in for Anton until it has arrived. Any ordinary font at 70% is as wide as Anton at full
+   size, so the title breaks into the same lines before and after, and nothing below it jumps. */
+@font-face {
+  font-family: 'Anton Fallback';
+  src: local('Arial'), local('Roboto'), local('Helvetica'), local('Liberation Sans');
+  size-adjust: 70%;
 }
 
 /* Oswald: condensed captions and labels around the cinematic scenes */
@@ -79,4 +87,11 @@
   font-weight: 500;
   src: url('@fontsource/oswald/files/oswald-latin-500-normal.woff2') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* The same for Oswald, which sets the breadcrumb line above every title. */
+@font-face {
+  font-family: 'Oswald Fallback';
+  src: local('Arial'), local('Roboto'), local('Helvetica'), local('Liberation Sans');
+  size-adjust: 76%;
 }
