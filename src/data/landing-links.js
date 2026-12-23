@@ -13,7 +13,7 @@ export const landingLinks = [
   { section: 'services', slug: 'android-app-development', crumb: 'Android app development', label: 'Service · Android apps', projects: ['tripkoz', 'vidyalay'] },
   { section: 'services', slug: 'desktop-software-development', crumb: 'Desktop software', label: 'Service · Desktop software', projects: ['pharmadesk', 'genzkrp', 'telep-ai'] },
   { section: 'services', slug: 'custom-software-development', crumb: 'Custom software', label: 'Service · Custom software', projects: ['vidyalay', 'pharmadesk', 'aarav-hospital', 'genzkrp'] },
-  { section: 'services', slug: 'api-development', crumb: 'API & backend', label: 'Service · Backend & APIs', projects: ['besecure', 'qfact', 'telep-eco', 'bazaartop'] },
+  { section: 'services', slug: 'api-development', crumb: 'API & backend', label: 'Service · Backend & APIs', projects: ['tripkoz', 'bazaartop', 'experiments', 'besecure', 'qfact', 'telep-eco'] },
   { section: 'services', slug: 'ai-development', crumb: 'AI & automation', label: 'Service · AI & automation', projects: ['genzkrp', 'experiments', 'velocity', 'telep-ai'] },
   { section: 'services', slug: 'ecommerce-website-development', crumb: 'E-commerce websites', label: 'Service · E-commerce', projects: ['ganga-dairy', 'bazaartop'] },
   { section: 'services', slug: 'appointment-booking-system-development', crumb: 'Booking systems', label: 'Service · Booking systems', projects: ['vedhasaya', 'experiments', 'aarav-hospital'] },
@@ -24,7 +24,7 @@ export const landingLinks = [
   { section: 'solutions', slug: 'school-bus-tracking-software', crumb: 'Bus & fleet tracking', label: 'Solution · Transport', projects: ['tripkoz', 'telep-eco'] },
   { section: 'solutions', slug: 'restaurant-pos-software', crumb: 'Restaurant POS', label: 'Solution · Restaurants', projects: ['aapnu-kathiyawad'] },
   { section: 'solutions', slug: 'real-estate-website-development', crumb: 'Real-estate websites', label: 'Solution · Real estate', projects: ['aurra-green', 'allmarc'] },
-  { section: 'hire', slug: 'freelance-developer-ahmedabad', crumb: 'Freelance developer in Ahmedabad', label: 'Hire · Ahmedabad & Gujarat', projects: ['president-hotel', 'krishna-stone', 'pharmadesk', 'aarav-hospital'] },
+  { section: 'hire', slug: 'freelance-developer-ahmedabad', crumb: 'Freelance developer in Ahmedabad', label: 'Hire · Ahmedabad & Gujarat', projects: ['vedhasaya', 'aurra-green', 'president-hotel', 'krishna-stone', 'pharmadesk', 'aarav-hospital'] },
   { section: 'hire', slug: 'remote-developer-india', crumb: 'Remote developer from India', label: 'Hire · International', projects: ['tripkoz', 'bazaartop', 'besecure', 'qfact'] },
 ]
 

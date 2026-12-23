@@ -1,3 +1,5 @@
+import { existingProducts } from './projects.js'
+
 // The services offered. Prices are not published: every project is quoted after a free call.
 // problem      the situation the client is in, in their words
 // blurb        what gets built
@@ -40,10 +42,10 @@ export const services = [
   {
     id: 'desktop',
     title: 'Desktop software',
-    problem: 'The counter cannot stop when the internet does, and off-the-shelf software charges a licence fee every year.',
-    deliverables: ['Windows app with a one-click installer', 'Billing, stock and reports', 'Works offline, with automatic updates', 'Backup and restore'],
+    problem: 'Billing at the counter is slow, and the ready-made software does not fit how you work.',
+    deliverables: ['Windows app with a one-click installer', 'Billing, stock and reports', 'Data kept on the PC or on a server', 'Backups and automatic updates'],
     audience: 'Shops, pharmacies, clinics and offices',
-    blurb: 'Windows apps for shops, clinics and offices: billing, stock, automation. Works offline, installs in a click.',
+    blurb: 'Windows apps for shops, clinics and offices: billing, stock, automation. The data stays on the PC or on a server, as the work needs.',
     stack: ['Electron', 'Java', 'SQLite / PostgreSQL', 'Auto-update'],
     weeks: '4–8',
     examples: ['pharmadesk', 'genzkrp'],
@@ -59,7 +61,7 @@ export const services = [
       'A way to edit the content yourself',
     ],
     audience: 'Companies that win customers through their website',
-    blurb: 'Fast, good-looking sites that rank on Google: from a 5-page company site to 3D product showcases.',
+    blurb: 'Fast, good-looking sites that search engines can read: from a 5-page company site to 3D product showcases.',
     stack: ['Next.js', 'Three.js', 'GSAP', 'SEO', 'CMS'],
     weeks: '1–3',
     examples: ['allmarc'],
@@ -163,7 +165,7 @@ export const faqs = [
   },
   {
     q: 'Who owns the code?',
-    a: 'You do, fully. Source code, servers, domain, Play Store and payment accounts are all in your name, and the intellectual property is assigned to you in writing when the final milestone is paid. I sign your NDA first if you ask. No lock-in, no licence fees to me.',
+    a: `You do, fully, for everything I build for you. Source code, servers, domain, Play Store and payment accounts are all in your name, and the intellectual property is assigned to you in writing when the final milestone is paid. I sign your NDA first if you ask. No lock-in, no licence fees to me. ${existingProducts}`,
   },
   {
     q: 'What if you get sick or disappear?',

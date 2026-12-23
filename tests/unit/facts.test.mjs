@@ -3,7 +3,8 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { experience, employmentSpans, experienceYears } from '../../src/data/experience.js'
-import { SITE_URL, isAvailable, profile } from '../../src/data/site.js'
+import { SITE_URL, availabilityOn, isAvailable, profile } from '../../src/data/site.js'
+import { BUILD_DAY, dayInIndia } from '../../src/lib/today.js'
 import { portfolioStats, projects } from '../../src/data/projects.js'
 import { landings } from '../../src/data/landing.js'
 import { jsonLd, metaFor } from '../../src/seo/routes.js'
@@ -22,7 +23,8 @@ test('experience merges overlapping jobs and skips gaps', () => {
 test('every job period can be read and exactly one job is current', () => {
   assert.equal(experience.filter((e) => e.current).length, 1)
   for (const e of experience) assert.match(e.period, /^(\d{1,2} )?[A-Z][a-z]{2} \d{4} – ((\d{1,2} )?[A-Z][a-z]{2} \d{4}|Present)$/, e.company)
-  assert.equal(profile.yearsExperience, String(experienceYears()))
+  // Counted on the day of the build, so every page, the metadata and the text files agree.
+  assert.equal(profile.yearsExperience, String(experienceYears(Date.parse(BUILD_DAY))))
 })
 
 test('availability disappears after its date', () => {
@@ -33,6 +35,29 @@ test('availability disappears after its date', () => {
   assert.equal(isAvailable(end + 2 * DAY), false)
 })
 
+test('the day changes at midnight in India, wherever the visitor or the build is', () => {
+  const at = (time) => dayInIndia(Date.parse(time))
+  assert.equal(at('2026-12-31T23:59:59+05:30'), '2026-12-31')
+  assert.equal(at('2027-01-01T00:00:00+05:30'), '2027-01-01')
+  // The same second, written from London and New York.
+  assert.equal(at('2026-12-31T18:29:59Z'), '2026-12-31')
+  assert.equal(at('2026-12-31T13:30:00-05:00'), '2027-01-01')
+  // A leap day and the first of a month, for good measure.
+  assert.equal(at('2028-02-29T00:10:00+05:30'), '2028-02-29')
+  assert.equal(at('2027-02-28T19:00:00Z'), '2027-03-01')
+})
+
+test('after the last day the availability line is neutral, without a stale month', () => {
+  const last = Date.parse(`${profile.availableUntil}T23:59:59+05:30`)
+  assert.deepEqual(availabilityOn(dayInIndia(last)), { open: true, text: profile.availability })
+  const next = availabilityOn(dayInIndia(last + 1000))
+  assert.deepEqual(next, { open: false, text: profile.availabilityLater })
+  assert.doesNotMatch(next.text, /\d|January|February|March|April|May|June|July|August|September|October|November|December/)
+  // The month in the text and the date it ends on belong together: changing one means changing both.
+  const month = new Intl.DateTimeFormat('en', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(profile.availableUntil))
+  assert.ok(profile.availability.includes(month), `"${profile.availability}" ends in ${month}`)
+})
+
 test('live demo claims are dated, and only "live" links are published', () => {
   for (const p of projects) {
     if (!p.liveUrl) continue
@@ -40,7 +65,8 @@ test('live demo claims are dated, and only "live" links are published', () => {
     assert.match(p.liveChecked || '', /^\d{4}-\d{2}-\d{2}$/, `${p.id}: liveChecked`)
   }
   const llms = readFileSync(new URL('../../public/llms-full.txt', import.meta.url), 'utf8')
-  for (const p of projects.filter((x) => x.liveUrl && x.liveStatus !== 'live')) assert.ok(!llms.includes(p.liveUrl), `${p.id}: a non-working demo is advertised`)
+  for (const p of projects.filter((x) => x.liveUrl && x.liveStatus !== 'live'))
+    assert.ok(!llms.includes(p.liveUrl), `${p.id}: a non-working demo is advertised`)
 })
 
 test('the AI fact files state the same facts as the pages', () => {

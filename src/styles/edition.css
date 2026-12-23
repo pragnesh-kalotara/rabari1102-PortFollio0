@@ -320,6 +320,11 @@
     color 0.18s;
 }
 
+/* where the header is tight, the magnifier keeps its size */
+.nav-search svg {
+  flex: none;
+}
+
 .nav-search:hover {
   color: var(--text);
   border-color: var(--text);

@@ -1,6 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { SITE, allPaths, canonical, headHtml, jsonLd, metaFor } from '../../src/seo/routes.js'
+import { readFileSync } from 'node:fs'
+import { SITE, allPaths, canonical, headHtml, headTags, jsonLd, metaFor } from '../../src/seo/routes.js'
 import { projects } from '../../src/data/projects.js'
 import { landings } from '../../src/data/landing.js'
 import { publishedPosts } from '../../src/data/posts.js'
@@ -17,10 +18,20 @@ test('there is a URL for every page, landing page and project', () => {
   assert.equal(new Set(paths).size, paths.length)
 })
 
-test('the home page targets the main local query', () => {
+test('the home page says who, what and where', () => {
   const m = metaFor('/')
-  assert.match(m.title, /Freelance Developer in Ahmedabad, Gujarat/)
-  assert.match(m.description, /Ahmedabad, Gujarat/)
+  assert.match(m.title, /^Pragnesh Kalotara \| .*Developer in Ahmedabad$/)
+  assert.match(m.description, /freelance full-stack developer in Ahmedabad/)
+})
+
+test('`npm run dev` starts from the same title and description as the published home page', () => {
+  const dev = readFileSync(new URL('../../index.html', import.meta.url), 'utf8')
+  const built = headHtml(metaFor('/'))
+  const read = (html) =>
+    ['<title>([^<]*)<', 'name="description" content="([^"]*)"', 'property="og:title" content="([^"]*)"', 'name="twitter:description" content="([^"]*)"'].map(
+      (re) => html.match(new RegExp(re))[1],
+    )
+  assert.deepEqual(read(dev), read(built))
 })
 
 test('every indexable page has a lastmod date', () => {
@@ -46,6 +57,26 @@ test('the production address is the www host the domain redirects to', () => {
   for (const p of allPaths()) {
     const head = headHtml(metaFor(p))
     for (const m of head.matchAll(/https?:\/\/(www\.)?thepragnesh\.in[^"\s]*/g)) assert.ok(m[0].startsWith(SITE), `${p}: ${m[0]}`)
+  }
+})
+
+test('descriptions are whole sentences, never cut off', () => {
+  for (const p of allPaths()) assert.match(metaFor(p).description, /^[\p{Lu}\d][^…]*[.?]$/u, p)
+})
+
+test('the social card repeats the page, in the HTML and after a click', () => {
+  for (const p of [...allPaths(), '/nope']) {
+    const m = metaFor(p)
+    const tags = Object.fromEntries(headTags(m).map(([, name, content]) => [name, content]))
+    assert.equal(tags['og:title'], m.title, p)
+    assert.equal(tags['twitter:title'], m.title, p)
+    assert.equal(tags['og:description'], m.description, p)
+    assert.equal(tags['twitter:description'], m.description, p)
+    assert.equal(tags['og:url'], canonical(m), p)
+    assert.equal(tags['twitter:image'], tags['og:image'], p)
+    // Every tag of the list is in the built HTML, once.
+    const html = headHtml(m)
+    for (const [attr, name] of headTags(m)) assert.equal(html.split(`<meta ${attr}="${name}"`).length, 2, `${p}: ${name}`)
   }
 })
 

@@ -277,6 +277,11 @@ fieldset {
   border: 0;
 }
 
+/* Words that must not be split over two lines ("full-stack"). */
+.nowrap {
+  white-space: nowrap;
+}
+
 /* Serif-italic accent words: the one decorative voice on the site. */
 em {
   font-family: var(--f-serif);

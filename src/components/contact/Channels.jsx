@@ -2,14 +2,15 @@ import { useRef, useState } from 'react'
 import { ArrowUpRight, Check, Copy, FileText, Mail, Phone } from 'lucide-react'
 import Reveal from '../ui/Reveal'
 import { GithubIcon, LinkedinIcon, WhatsappIcon } from '../ui/Icons'
-import { isAvailable, profile } from '../../data/site'
+import { availabilityOn, profile } from '../../data/site'
 import { copyText } from '../../lib/copy'
-import { useClock } from '../../lib/hooks'
+import { useClock, useToday } from '../../lib/hooks'
 
 // Every way to reach me without the form. All of them are plain links, so they work in the
 // prerendered page; copying the email address is an extra on top.
 export default function Channels() {
   const clock = useClock(profile.timezone)
+  const availability = availabilityOn(useToday())
   const [copied, setCopied] = useState(false)
   const address = useRef(null)
 
@@ -84,7 +85,7 @@ export default function Channels() {
           <FileText size={18} /> CV
         </a>
       </div>
-      {isAvailable() && <p className="avail">{profile.availability}.</p>}
+      <p className="avail">{availability.text}.</p>
     </Reveal>
   )
 }

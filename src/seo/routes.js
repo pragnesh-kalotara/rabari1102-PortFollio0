@@ -12,9 +12,9 @@ import { services } from '../data/services.js'
 import { allFaqs } from '../data/faq.js'
 import { getLanding, landingPath, landings } from '../data/landing.js'
 import { getPost, publishedPosts } from '../data/posts.js'
+import { shareImage } from './share.js'
 
 export const SITE = SITE_URL
-export const OG_IMAGE = `${SITE}/og.jpg`
 export const NAME = profile.name
 export const PERSON_ID = `${SITE}/#pragnesh`
 export const WEBSITE_ID = `${SITE}/#website`
@@ -24,18 +24,21 @@ export const WEBSITE_ID = `${SITE}/#website`
 const SEO_RELEASE = '2026-12-04'
 // 7 Dec 2026: service-page evidence, new frontend and Android pages, facts and analytics events.
 const PROJECTS_UPDATED = '2026-12-07'
+// 23 Dec 2026: the home page's statement, the contact flow, release status and a next step on every
+// case study, how the Windows software keeps its data, and what using an existing product means.
+// Service pages carry their own date (`updated` in src/data/landing.js).
+const CONTENT_UPDATED = '2026-12-23'
 const stats = portfolioStats()
 
 const pages = {
   '/': {
-    title: 'Freelance Developer in Ahmedabad, Gujarat | Pragnesh Kalotara',
-    description:
-      'Hire Pragnesh Kalotara, an independent full-stack developer in Ahmedabad, Gujarat, for websites, mobile apps, custom software, SaaS, desktop apps and AI automation.',
+    title: `${NAME} | Freelance Full-Stack Developer in Ahmedabad`,
+    description: `${NAME} is a freelance full-stack developer in Ahmedabad who builds web apps, Android apps and business software for clinics, schools and local businesses.`,
     type: 'WebPage',
     crumb: 'Home',
     priority: '1.0',
     changefreq: 'weekly',
-    updated: PROJECTS_UPDATED,
+    updated: CONTENT_UPDATED,
   },
   '/work': {
     title: `Portfolio: ${stats.entries} software case studies | ${NAME}`,
@@ -54,7 +57,7 @@ const pages = {
     crumb: 'Services',
     priority: '0.9',
     changefreq: 'monthly',
-    updated: PROJECTS_UPDATED,
+    updated: CONTENT_UPDATED,
   },
   '/solutions': {
     title: 'Custom software for schools, hospitals, pharmacies & fleets',
@@ -74,7 +77,7 @@ const pages = {
     crumb: 'FAQ',
     priority: '0.7',
     changefreq: 'monthly',
-    updated: PROJECTS_UPDATED,
+    updated: CONTENT_UPDATED,
   },
   '/about': {
     title: `About ${NAME}: software engineer in Ahmedabad`,
@@ -94,7 +97,7 @@ const pages = {
     crumb: 'Contact',
     priority: '0.8',
     changefreq: 'yearly',
-    updated: PROJECTS_UPDATED,
+    updated: CONTENT_UPDATED,
   },
   '/privacy': {
     title: `Privacy policy | ${NAME}`,
@@ -104,7 +107,7 @@ const pages = {
     crumb: 'Privacy',
     priority: '0.2',
     changefreq: 'yearly',
-    updated: '2026-12-23',
+    updated: CONTENT_UPDATED,
   },
 }
 
@@ -124,7 +127,6 @@ const blogPage = () =>
 
 const sectionCrumb = { services: { name: 'Services', path: '/services' }, solutions: { name: 'Solutions', path: '/solutions' } }
 
-const clip = (text, max = 158) => (text.length <= max ? text : text.slice(0, text.lastIndexOf(' ', max - 1)).replace(/[,;:]$/, '') + '…')
 const normalise = (pathname) => (pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname)
 const withName = (title) => (`${title} | ${NAME}`.length <= 65 ? `${title} | ${NAME}` : title)
 const twoLevel = (name, path) => [
@@ -168,10 +170,10 @@ export function metaFor(rawPath) {
       type: 'WebPage',
       project,
       title: withName(`${project.title}: ${projectTopic(project)} case study`),
-      description: clip(`${project.tagline}. ${project.summary}`),
+      description: project.description,
       priority: '0.7',
       changefreq: 'monthly',
-      updated: project.updated || PROJECTS_UPDATED,
+      updated: project.updated || CONTENT_UPDATED,
       crumbs: [
         { name: 'Home', path: '/' },
         { name: 'Work', path: '/work' },
@@ -375,7 +377,7 @@ export function jsonLd(meta) {
       ...(p.updated || p.published ? { dateModified: p.updated || p.published } : {}),
       author: { '@id': PERSON_ID },
       publisher: { '@id': PERSON_ID },
-      image: OG_IMAGE,
+      image: abs(shareImage(meta.path).path),
       keywords: p.tags.join(', '),
       mainEntityOfPage: { '@id': page['@id'] },
     })
@@ -384,7 +386,34 @@ export function jsonLd(meta) {
   return { '@context': 'https://schema.org', '@graph': graph }
 }
 
-// The tags that differ from page to page, as an HTML string for the build to drop into <head>.
+// The <meta> tags of a page, as [attribute, name, content]. One list for the build (headHtml, below)
+// and for moving between pages in the browser (components/Seo.jsx), so a page's search summary and
+// its social card are the same whichever way it was reached.
+export function headTags(meta) {
+  const image = shareImage(meta.path)
+  return [
+    ['name', 'description', meta.description],
+    ['name', 'robots', meta.noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'],
+    ['property', 'og:type', meta.project || meta.post ? 'article' : 'website'],
+    ['property', 'og:site_name', NAME],
+    ['property', 'og:locale', 'en_IN'],
+    ['property', 'og:url', canonical(meta)],
+    ['property', 'og:title', meta.title],
+    ['property', 'og:description', meta.description],
+    ['property', 'og:image', abs(image.path)],
+    ['property', 'og:image:width', '1200'],
+    ['property', 'og:image:height', '630'],
+    ['property', 'og:image:alt', image.alt],
+    ...(meta.post?.published ? [['property', 'article:published_time', meta.post.published]] : []),
+    ...(meta.post ? [['property', 'article:author', `${SITE}/about`]] : []),
+    ['name', 'twitter:card', 'summary_large_image'],
+    ['name', 'twitter:title', meta.title],
+    ['name', 'twitter:description', meta.description],
+    ['name', 'twitter:image', abs(image.path)],
+    ['name', 'twitter:image:alt', image.alt],
+  ]
+}
+
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 
 // The opening figure is the one picture the home page needs at first paint: fetched first, at the
@@ -395,30 +424,12 @@ function heroPreload() {
   return `<link rel="preload" as="image" href="${sceneFigures.hero}" imagesrcset="${img.srcSet}" imagesizes="${HERO_FIGURE_SIZES}" fetchpriority="high" />`
 }
 
+// Everything in <head> that differs from page to page, as HTML for the build to drop in.
 export function headHtml(meta) {
-  const url = canonical(meta)
-  const isArticle = meta.project || meta.post
   const lines = [
     `<title>${esc(meta.title)}</title>`,
-    `<meta name="description" content="${esc(meta.description)}" />`,
-    `<meta name="robots" content="${meta.noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'}" />`,
-    meta.noindex ? '' : `<link rel="canonical" href="${url}" />`,
-    `<meta property="og:type" content="${isArticle ? 'article' : 'website'}" />`,
-    `<meta property="og:site_name" content="${esc(NAME)}" />`,
-    `<meta property="og:locale" content="en_IN" />`,
-    `<meta property="og:url" content="${url}" />`,
-    `<meta property="og:title" content="${esc(meta.title)}" />`,
-    `<meta property="og:description" content="${esc(meta.description)}" />`,
-    `<meta property="og:image" content="${OG_IMAGE}" />`,
-    `<meta property="og:image:width" content="1200" />`,
-    `<meta property="og:image:height" content="630" />`,
-    `<meta property="og:image:alt" content="${esc(NAME)}, freelance full-stack developer. I build software that turns ambitious ideas into real products." />`,
-    meta.post?.published ? `<meta property="article:published_time" content="${meta.post.published}" />` : '',
-    meta.post ? `<meta property="article:author" content="${SITE}/about" />` : '',
-    `<meta name="twitter:card" content="summary_large_image" />`,
-    `<meta name="twitter:title" content="${esc(meta.title)}" />`,
-    `<meta name="twitter:description" content="${esc(meta.description)}" />`,
-    `<meta name="twitter:image" content="${OG_IMAGE}" />`,
+    meta.noindex ? '' : `<link rel="canonical" href="${canonical(meta)}" />`,
+    ...headTags(meta).map(([attr, name, content]) => `<meta ${attr}="${name}" content="${esc(content)}" />`),
     meta.path === '/' ? heroPreload() : '',
     publishedPosts().length ? `<link rel="alternate" type="application/rss+xml" title="${esc(NAME)}: blog" href="${SITE}/feed.xml" />` : '',
     `<script type="application/ld+json">${JSON.stringify(jsonLd(meta)).replace(/</g, '\\u003c')}</script>`,

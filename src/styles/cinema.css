@@ -625,22 +625,27 @@
 @media (max-width: 760px) {
   .cine-hero {
     --fs: min(22.5vw, 34svh);
+    /* The name, its labels and the figure stand this much higher than the middle would put them, in
+       the empty space under the header, so the statement below never covers his jumper. */
+    --lift: clamp(3.5rem, 40svh - 9rem, 5.5rem);
+    --name-y: calc(40% - var(--lift));
   }
   .cine-name {
-    top: 40%;
+    top: var(--name-y);
   }
   .cine-welcome {
-    top: calc(40% - var(--fs) * 0.43 - 2.2rem);
+    top: calc(var(--name-y) - var(--fs) * 0.43 - 2.2rem);
     font-size: 0.72rem;
     letter-spacing: 0.22em;
   }
   .cine-chip--a {
-    top: calc(40% + var(--fs) * 0.52);
+    top: calc(var(--name-y) + var(--fs) * 0.52);
   }
   .cine-chip--b {
-    top: calc(40% + var(--fs) * 0.52);
+    top: calc(var(--name-y) + var(--fs) * 0.52);
   }
   .cine-hero__man {
+    bottom: var(--lift);
     height: min(66svh, 140vw);
   }
   .cine-arrows,
@@ -680,13 +685,6 @@
   .cine-hero__roles {
     display: none;
   }
-  .cine-hero__foot {
-    grid-template-columns: 1fr;
-  }
-  .cine-hero__cta {
-    grid-column: 1;
-    justify-self: center;
-  }
 }
 /* a phone held sideways: the welcome line keeps to one line, above the top of the cream panel
    (0.76 of --fs over the middle of the name) */
@@ -698,21 +696,10 @@
     white-space: nowrap;
   }
 }
-/* a small one: he stands between the pitch and the buttons, as on a desktop, so the pitch is never
-   printed over his jumper */
+/* a small one: the name and the figure stay where they are, and the buttons get narrower */
 @media (max-width: 760px) and (max-height: 480px) and (orientation: landscape) {
-  .cine-hero__foot {
-    grid-template-columns: 1fr 1fr;
-    column-gap: 7.5rem;
-    align-items: end;
-  }
-  .cine-hero .cine-hero__intro {
-    justify-items: start;
-    text-align: left;
-  }
-  .cine-hero__cta {
-    grid-column: 2;
-    justify-self: stretch;
+  .cine-hero {
+    --lift: 0px;
   }
   .cine-hero__cta .cine-btn {
     padding-inline: 0.9rem;
@@ -1631,6 +1618,11 @@
   z-index: 4;
 }
 
+/* the question and the buttons are placed one by one, except on a phone (below) */
+.cine-finale__end {
+  display: contents;
+}
+
 .cine-finale__ask {
   left: clamp(1rem, 5vw, 4.5rem);
   bottom: calc(clamp(4.5rem, 10svh, 6rem) + 112px);
@@ -1801,17 +1793,25 @@
     height: 50%;
     bottom: 12.5rem;
   }
-  .cine-finale__ask {
-    left: 1rem;
-    right: 1rem;
-    max-width: none;
+  /* one stack, so a question or a row of buttons that breaks onto a second line pushes, not covers */
+  .cine-finale__end {
+    position: absolute;
+    z-index: 4;
+    inset: auto 1rem 13rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2.2rem;
     text-align: center;
-    bottom: calc(13rem + 112px);
   }
+  .cine-finale__ask,
   .cine-finale__cta {
-    left: 50%;
-    transform: translateX(-50%);
-    bottom: 13rem;
+    position: static;
+    max-width: none;
+  }
+  /* one line on every phone, clear of his jumper */
+  .cine-finale__ask {
+    font-size: min(1.7rem, 6.8vw);
   }
   .cine-finale__bar {
     justify-content: center;
@@ -1821,6 +1821,13 @@
   }
   .cine-finale__bar nav {
     justify-content: center;
+  }
+}
+
+/* the smallest phones: the four links stay on one row, so the bar does not grow into the reply line */
+@media (max-width: 345px) {
+  .cine-finale__bar nav {
+    column-gap: 0.8rem;
   }
 }
 

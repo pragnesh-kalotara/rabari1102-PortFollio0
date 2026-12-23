@@ -1,11 +1,13 @@
 // Everything personal lives here, so updating the site never means hunting through components.
 import { portfolioStats } from './projects.js'
 import { experienceYears } from './experience.js'
+import { BUILD_DAY, dayInIndia } from '../lib/today.js'
 
 // Years of production experience: the employment periods in experience.js, merged so overlaps
 // are not counted twice and gaps are not counted at all, up to the day the site is built.
-// Rounded down to one decimal, so it never overstates and never goes stale between edits.
-const years = String(experienceYears())
+// Rounded down to one decimal, so it never overstates. Pages, structured data and llms.txt all take
+// this one value, and an open page keeps it, so no two places can show a different figure.
+const years = String(experienceYears(Date.parse(BUILD_DAY)))
 
 // One number for calls and WhatsApp. Both links below are made from it, so they cannot disagree.
 const PHONE = '+91 74360 61528'
@@ -22,6 +24,7 @@ export const profile = {
   role: 'Freelance full-stack developer',
   // The professional title in structured data (schema.org Person jobTitle).
   jobTitle: 'Freelance Full-Stack Developer and Software Engineer',
+  town: 'Ahmedabad',
   city: 'Ahmedabad, India',
   timezone: 'Asia/Kolkata',
   languages: 'English, Hindi and Gujarati',
@@ -35,12 +38,14 @@ export const profile = {
   github: 'https://github.com/pragnesh-kalotara',
   linkedin: 'https://www.linkedin.com/in/pragnesh-kalotara/',
   resume: 'https://drive.google.com/file/d/1_IHmO_vryoPm7FxL2Gb22nzxygXhOrw9/view?usp=sharing',
-  // Shown as a quiet note beside the contact form and in the hero, only while `available` is true
-  // AND today is on or before `availableUntil` (YYYY-MM-DD). After that date it disappears by
-  // itself, so an old "taking projects for December" can never outlive December. Update all three.
-  availability: 'Taking 2 new projects for December',
+  // Availability: the note in the opening, beside the contact form, on the local hiring page and in
+  // llms.txt. `availability` is shown up to and including `availableUntil` (YYYY-MM-DD, a day in
+  // India) and only while `available` is true. After that day `availabilityLater` takes its place by
+  // itself. Write the month and year into `availability`, and update it together with the date.
+  availability: 'Taking 2 new projects for December 2026',
   available: true,
   availableUntil: '2026-12-31',
+  availabilityLater: 'Ask me for the next start date',
   // Optional: a real photo of you (put the file in /public and set e.g. '/pragnesh.jpg').
   // A face is the single strongest trust signal on a freelancer site. Leave '' to hide it.
   photo: '',
@@ -51,12 +56,13 @@ export const profile = {
   portrait: '/pragnesh-kalotara.jpg',
 }
 
-// Whether the availability note may be shown today (see `availableUntil` above).
-export function isAvailable(now = Date.now()) {
-  if (!profile.available || !profile.availability) return false
-  if (!profile.availableUntil) return true
-  return now < Date.parse(`${profile.availableUntil}T23:59:59+05:30`)
+// What the site says about taking on work on a day in India ('YYYY-MM-DD'). Components pass
+// useToday() (src/lib/hooks.js), so the note changes on the right day without a new build.
+export function availabilityOn(day = BUILD_DAY) {
+  const open = Boolean(profile.available && profile.availability && (!profile.availableUntil || day <= profile.availableUntil))
+  return { open, text: open ? profile.availability : profile.availabilityLater }
 }
+export const isAvailable = (now = Date.now()) => availabilityOn(dayInIndia(now)).open
 
 // The hero. Wrap the accent words in *asterisks*; "\n" starts a new line on wide screens.
 export const hero = {
@@ -104,7 +110,7 @@ export const marqueeWords = [
 
 // ── "Don't trust me. Verify me." ─────────────────────────────────────────────
 // Things a stranger can check on their own, without taking my word for anything.
-// `href` values are filled from `profile` in the component (by `key`).
+// Where each one leads is in `verifyLinks` below, by `key`.
 export const verifyChecks = [
   {
     key: 'linkedin',
@@ -137,6 +143,14 @@ export const verifyChecks = [
     cta: 'Ask for a call',
   },
 ]
+
+export const verifyLinks = {
+  linkedin: profile.linkedin,
+  github: profile.github,
+  resume: profile.resume,
+  phone: `https://wa.me/${profile.whatsapp}`,
+  call: '/contact',
+}
 
 // How the client is protected once work starts. Every line here is a promise made elsewhere on
 // the site too (process, payment split, FAQ), so keep them in sync if you change one.

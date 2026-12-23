@@ -2,6 +2,7 @@
 // so the scenes never say anything the rest of the site does not back up.
 import { experience } from './experience.js'
 import { featuredIds, projects } from './projects.js'
+import { profile } from './site.js'
 
 export const wordmark = 'PRAGNESH'
 
@@ -20,8 +21,11 @@ export const heroCopy = {
   chipA: 'Full-stack Pragnesh',
   chipB: 'Team lead',
   roles: ['Builder', 'Engineer', 'Team lead'],
-  // The one sentence a client reads first: what you get, said plainly.
-  pitch: 'I design, build and launch web apps, Android apps and business software, start to finish.',
+  // What a client reads first, next to the button: who I am, what I build and for whom.
+  statement: {
+    lead: `I’m ${profile.name}, a ${profile.role.toLowerCase()} in ${profile.town}.`,
+    text: 'I build web apps, Android apps and business software for clinics, schools and local businesses. You work directly with me from the first call to launch.',
+  },
 }
 
 // Scene two: the tools the products are actually built with (see toolbox in services.js).

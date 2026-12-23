@@ -5,6 +5,7 @@ import Figure from './Figure'
 import { finaleCopy, wordmark } from '../../data/cinema'
 import { profile } from '../../data/site'
 import { rng, useCanvasScene, usePointerParallax, useRevealed } from '../../lib/cine'
+import { useToday } from '../../lib/hooks'
 
 const Lines = ({ lines }) =>
   lines.map((l, i) => (
@@ -24,7 +25,7 @@ export default function CineFinale() {
   usePointerParallax(section, 2)
   // the fog is pure blur, so a third of the resolution looks the same and costs a ninth
   useCanvasScene(canvas, section, fogFx, { scale: 0.34 })
-  const year = new Date().getFullYear()
+  const year = useToday().slice(0, 4)
 
   return (
     <section ref={section} id="finale" data-scene="Let's build" className={`cine-finale ${live ? 'is-live' : ''}`} aria-labelledby="finale-title">
@@ -37,19 +38,21 @@ export default function CineFinale() {
         <Figure facing="toward" scene="finale" />
       </div>
 
-      <h2 id="finale-title" className="cine-finale__ask">
-        Have something worth building?
-      </h2>
-      <div className="cine-finale__cta">
-        <div className="cine-finale__btns">
-          <Link to="/contact" className="cine-btn cine-btn--solid">
-            Start a project <ArrowUpRight size={18} aria-hidden="true" />
-          </Link>
-          <a href={`https://wa.me/${profile.whatsapp}`} className="cine-btn" target="_blank" rel="noopener noreferrer">
-            WhatsApp me
-          </a>
+      <div className="cine-finale__end">
+        <h2 id="finale-title" className="cine-finale__ask">
+          Have something worth building?
+        </h2>
+        <div className="cine-finale__cta">
+          <div className="cine-finale__btns">
+            <Link to="/contact" className="cine-btn cine-btn--solid">
+              Start a project <ArrowUpRight size={18} aria-hidden="true" />
+            </Link>
+            <a href={`https://wa.me/${profile.whatsapp}`} className="cine-btn" target="_blank" rel="noopener noreferrer">
+              WhatsApp me
+            </a>
+          </div>
+          <p className="cine-finale__reply">I reply within 24 hours · free first call</p>
         </div>
-        <p className="cine-finale__reply">I reply within 24 hours · free first call</p>
       </div>
 
       <p className="f-cap f-cap--tl" aria-hidden="true">

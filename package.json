@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "sitemap": "node scripts/gen-sitemap.mjs",
+    "share": "node scripts/gen-share.mjs",
     "build": "node scripts/gen-sitemap.mjs && vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr && node scripts/prerender.mjs && node scripts/seo-check.mjs && node scripts/csp-check.mjs",
     "preview": "node scripts/serve-dist.mjs",
     "test": "node --test \"tests/unit/*.test.mjs\"",

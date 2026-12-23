@@ -7,11 +7,11 @@ Every factual claim the site makes publicly, and where it comes from. If a claim
 | Claim on site | Source in repo | Originally from | Verified by |
 | --- | --- | --- | --- |
 | Name, city (Ahmedabad), languages, phone, email, LinkedIn, GitHub | `src/data/site.js` → `profile` | original site | owner (pre-existing) |
-| 3.8 years of experience | `site.js` → `yearsExperience` | original site | owner; goes stale |
+| Years of experience (3.8 in December 2026) | `src/data/experience.js` → `experienceYears()`, shown through `profile.yearsExperience` | the dates of each job | computed from the job dates on the day of the build, gaps left out, so every page and text file shows the same figure |
 | Team lead roles | `src/data/experience.js` | original site | owner (pre-existing) |
-| 16 shipped products: 9 solo client projects, 7 team | `src/data/projects.js` (`kind`) | original site | count computed from data |
-| Live client sites (tripkoz.com, bazaartop.in, krishnastonesupplyers.in, presidenthotel.vercel.app) | `projects.js` → `liveUrl` | original site | links present; live status not checked from here (network blocked) |
-| Starting prices and timelines per service | `src/data/services.js` → `from`, `weeks` | original site | landing, pricing, FAQ, JSON-LD and llms.txt all read the same values; unit test checks the landing prices |
+| 26 portfolio entries: 16 solo client projects, 7 team contributions, 3 of my own | `src/data/projects.js` (`kind`) → `portfolioStats()` | original site | counts computed from data |
+| Whether a client site can be opened today | `projects.js` → `liveUrl`, `liveStatus`, `liveChecked` | original site | checked by hand on 7 December 2026: four paused, one offline. They could not be reached from the build machine on 23 December. A link is shown only while the status is `live` |
+| Typical duration per service | `src/data/services.js` → `weeks` | original site | pages and llms.txt read the same value. The site shows no prices; a unit test keeps it that way |
 | Payment 30/40/30 by milestone, 30 days free fixes, optional care plan, code in client's GitHub, fixed quote in 48 h, free 30-min call | `services.js` (`payment`, `process`, `faqs`) | original site | pre-existing |
 | Invoices in INR / USD / EUR | `site.js`, `services.js` FAQ | original site | pre-existing |
 
@@ -20,10 +20,36 @@ Every factual claim the site makes publicly, and where it comes from. If a claim
 | Claim | File |
 | --- | --- |
 | White-label work for agencies, done openly | `landing.js` (remote-developer-india) |
-| Paid audit engagement model | `PricingPage.jsx` |
+| Paid audit before taking over existing code | `src/data/faq.js`, `src/data/landing.js` |
 | First call via Google Meet or WhatsApp | `landing.js` (freelance-developer-ahmedabad) |
 | Privacy-policy statements | `PrivacyPage.jsx` |
 | "Built before" capability lists per landing | `landing.js`, derived from the `projects.js` features |
+
+## Checked against the project data on 23 December 2026
+
+| Claim | What the data says | Where it is written, once |
+| --- | --- | --- |
+| "Works offline" for all Windows software | Only GenzKRP keeps its working data on the PC. PharmaDesk requires internet for billing; offline billing would need a separate design | `projects.js` → `windowsStorage`, and the `Internet` row of each project |
+| TripKoz has a driver app and a parent app | One Android app with driver and guardian roles. Not on the Play Store yet; the iPhone version is not released | `projects.js` → `status` of `tripkoz` |
+| Vidyalay has an Android app | Still in development | `projects.js` → `status` of `vidyalay` |
+| Aurra Green shows every flat | Sample availability; the site is not launched | `projects.js` → `status` of `aurra-green` |
+| The client owns the code | True for software built for the client. Using an existing product (TripKoz, PharmaDesk, GenzKRP) is a separate agreement, and its terms are **not** on the site because the repository does not state them | `projects.js` → `existingProducts`, `usingIt()` |
+| Public code: DataPilot, TelemetryOS, VoxDesk | The three repositories exist and are public | `projects.js` → `links` of `experiments` |
+| "Every product is linked" | No client product has a working public address at the moment; I show software on a call | `portfolioStats().live` |
+
+`tests/unit/proof.test.mjs` reads every text of the site and fails when one of these is said differently somewhere.
+
+Three descriptions of the handoff's draft were corrected before use:
+
+| Page | Draft | Used, and why |
+| --- | --- | --- |
+| `/work/krishna-stone` | buyers "compare materials, browse applications" | "browse materials and their uses": the site has no comparison |
+| `/work/velocity` | "a pre-launch sponsorship platform" | "my own pre-launch sponsorship platform": it is not client work |
+| `/work/bap-tool` | "a manufacturing project" | "a team project … for a manufacturer": it was built inside a company |
+
+Pictures: only eight projects have a real screenshot (listed in `proof.test.mjs`). All others are drawn from the project's features and carry the label "Interface preview". The invented web addresses that stood in their browser bars were removed.
+
+**Open question for the owner:** the screenshot of TripKoz shows marketing lines of the product's own site ("99.99% Live GPS Uptime", "WCAG AA & FERPA Compliant", "Trusted by 50+ schools"). The case study does not repeat them, and nothing in this repository supports them. Confirm them or replace the picture.
 
 ## Claims deliberately removed while drafting
 
@@ -40,7 +66,7 @@ Every factual claim the site makes publicly, and where it comes from. If a claim
 ## Claims never made (guarded)
 
 - **Ratings, reviews, awards, certifications, client counts and revenue figures:** none exist on the site. `scripts/seo-check.mjs` fails the build if `aggregateRating` or `Review` appears in JSON-LD.
-- **"Best", "top", "#1", "leading", "world-class", "guaranteed":** banned from the landing data by a unit test (`tests/unit/landing.test.mjs`).
+- **"Best", "No. 1", "#1", "top-rated", "guaranteed ranking":** banned from the landing data by a unit test (`tests/unit/landing.test.mjs`).
 - **Physical offices or addresses outside Ahmedabad:** the remote page says "No office abroad".
 
 ## Research claims in these documents

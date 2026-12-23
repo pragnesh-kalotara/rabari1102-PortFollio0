@@ -12,10 +12,10 @@ import { mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { SITE, abs, allPaths, metaFor } from '../src/seo/routes.js'
-import { isAvailable, profile } from '../src/data/site.js'
+import { availabilityOn, profile } from '../src/data/site.js'
 import { experience } from '../src/data/experience.js'
 import { services } from '../src/data/services.js'
-import { kindOf, liveLink, portfolioStats, projects } from '../src/data/projects.js'
+import { caseAction, getProject, kindOf, liveLink, portfolioStats, projects, statusOf } from '../src/data/projects.js'
 import { landingPath, landings, landingsIn } from '../src/data/landing.js'
 import { allFaqs } from '../src/data/faq.js'
 import { publishedPosts } from '../src/data/posts.js'
@@ -103,11 +103,13 @@ ${posts
 // ── llms.txt / llms-full.txt ──────────────────────────────────────────────
 // A plain-text summary of public facts with canonical links. It is an optional, informal
 // convention; search engines rank the HTML pages, not this file.
+const text = (t) => t.replace('{availability}', availability.text).replace(/\]\(\//g, `](${SITE}/`)
 const link = (path) => `[${metaFor(path).title.split(' | ')[0]}](${abs(path)})`
 const stats = portfolioStats()
 const glance = `${stats.entries} portfolio entries: ${stats.client} solo client projects (one entry groups six small business websites), ${stats.team} team contributions from employed roles, and ${stats.personal} of my own: two products (BazaarTop, deployment paused; Velocity, pre-launch) and one entry grouping six personal experiments`
 
 const job = experience.find((e) => e.current)
+const availability = availabilityOn()
 const updatedOn = allPaths()
   .map((p) => metaFor(p).updated)
   .sort()
@@ -123,7 +125,8 @@ const summary = `# ${profile.name}
 - Contact: ${profile.email} · ${profile.phone} (phone and WhatsApp) · ${SITE}/contact
 - Profiles: ${profile.linkedin} · ${profile.github}
 - Employment (separate from the freelance work): ${job ? `${job.role} at ${job.company} since ${job.period.split(' – ')[0]}` : 'not stated'}. Earlier roles and dates: ${SITE}/about
-${isAvailable() ? `- Availability: ${profile.availability} (stated until ${profile.availableUntil}).\n` : ''}- Facts last updated: ${updatedOn}
+- Availability: ${availability.open ? `${availability.text} (stated until ${profile.availableUntil})` : 'ask for the next start date'}.
+- Facts last updated: ${updatedOn}
 
 ## Main pages
 ${['/', '/about', '/services', '/work', '/faq', '/contact'].map((p) => `- ${link(p)}`).join('\n')}
@@ -155,6 +158,21 @@ ${projects.map((p) => `- [${p.title}](${SITE}/work/${p.id}): ${p.tagline} (${kin
 - [Full text version](${SITE}/llms-full.txt)
 `
 
+// The page-specific sections (`guides` in landing.js) as plain lines, in the order the page shows them.
+const guideText = (g) =>
+  [
+    `${g.title.replaceAll('*', '')} ${g.intro || ''}`.trim(),
+    ...(g.steps || g.items || []).map((c, i) => {
+      const parts = [c.text, ...(c.rows || []).map(([k, v]) => `${k}: ${v}`), ...(c.list || []), c.seen, c.link && `[${c.link.label}](${c.link.to})`, c.note]
+      return `${g.steps ? `${i + 1}.` : '-'} ${c.title}: ${parts.filter(Boolean).join('; ')}`
+    }),
+    ...(g.project ? statusOf(getProject(g.project)).map(([part, state]) => `- ${part}: ${state}`) : []),
+    g.close,
+  ]
+    .filter(Boolean)
+    .map(text)
+    .join('\n')
+
 const full = `${summary}
 ---
 
@@ -166,14 +184,18 @@ ${services.map((s) => `- ${s.title}: typically ${s.weeks} weeks. ${s.blurb}`).jo
 ${landings
   .map(
     (l) => `## ${l.crumb} (${abs(landingPath(l))})
-${l.answer}
-${l.role ? `\nMy role: ${l.role}\n` : ''}
+${l.answer}${l.more ? ` ${text(l.more)}` : ''}
+
+My role: ${l.role}
+
 What the client gets:
 ${l.offer.map((o) => `- ${o}`).join('\n')}
 
 Built before:
 ${l.capabilities.map((c) => `- ${c}`).join('\n')}
-${(l.extra || []).map((x) => `\n${x.heading}: ${x.text}${x.items ? `\n${x.items.map((i) => `- ${i}`).join('\n')}` : ''}`).join('\n')}
+
+${l.examples.map((x) => `Example, ${getProject(x.project).title}: ${x.text}`).join('\n')}
+${l.guides.map((g) => `\n${guideText(g)}\n`).join('')}${(l.extra || []).map((x) => `\n${x.heading}: ${text(x.text)}${x.items ? `\n${x.items.map((i) => `- ${text(i)}`).join('\n')}` : ''}\n`).join('')}
 ${l.limits?.length ? `\nNot included:\n${l.limits.map((x) => `- ${x}`).join('\n')}\n` : ''}
 ${l.faqs.map((f) => `Q: ${f.q}\nA: ${f.a}`).join('\n\n')}
 `,
@@ -183,9 +205,13 @@ ${l.faqs.map((f) => `Q: ${f.q}\nA: ${f.a}`).join('\n\n')}
 ${projects
   .map(
     (p) => `### ${p.title} (${SITE}/work/${p.id})
-${{ freelance: 'Solo client project.', team: 'Team contribution, built inside a company as engineer / team lead; confidential details left out.', personal: 'My own product or experiments, built alone; not client work.' }[p.kind]} ${p.sector}, ${p.year}.${liveLink(p) ? ` Live: ${liveLink(p)}` : ''}
-${p.summary}
-Stack: ${Object.values(p.stack).flat().join(', ')}
+${p.kindLabel || kindOf(p).label}. ${p.sector}, ${p.year}.${liveLink(p) ? ` Live: ${liveLink(p)}` : ''}
+${p.kind === 'team' ? `${caseAction(p).text}\n` : ''}${p.summary}
+${statusOf(p)
+  .map(([part, state]) => `${part}: ${state}\n`)
+  .join(
+    '',
+  )}${p.note ? `Note: ${p.note}\n` : ''}${p.links ? `Public code: ${p.links.map((x) => `${x.name} ${x.url}`).join(' · ')}\n` : ''}Stack: ${Object.values(p.stack).flat().join(', ')}
 `,
   )
   .join('\n')}

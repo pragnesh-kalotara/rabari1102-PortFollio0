@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowUpRight, Copy, Send } from 'lucide-react'
 import Magnetic from '../fx/Magnetic'
 import { WhatsappIcon } from '../ui/Icons'
+import { caseAction, getProject } from '../../data/projects'
 import { profile } from '../../data/site'
 import {
   EMAIL_FORM,
@@ -83,7 +84,10 @@ export default function BriefForm() {
       const b = takePendingBrief()
       if (!b) return
       setForm((f) => ({ ...f, type: b.type ?? f.type, message: b.brief ?? f.message }))
-      if (b.about) setOrigin({ about: b.about, from: b.from })
+      // A case study sends its id and nothing else; an id that is not in projects.js says nothing.
+      const project = b.project && getProject(b.project)
+      const about = project ? caseAction(project).about : b.about
+      if (about) setOrigin({ about, from: b.from })
     }
     apply()
     return onPendingBrief(apply)

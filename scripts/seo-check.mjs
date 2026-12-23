@@ -4,8 +4,10 @@
 //
 // Errors (fail the build): missing or duplicate titles and descriptions, wrong or missing
 // canonical, accidental noindex, not exactly one <h1>, invalid JSON-LD, internal links to pages
-// that do not exist, images without alt, sitemap out of step with the pages, robots.txt that
-// blocks the site or forgets the sitemap, a 404 page that is indexable, orphan pages.
+// that do not exist, images without alt, a share picture that is missing or the wrong size, sitemap
+// out of step with the pages, robots.txt that blocks the site or forgets the sitemap, a 404 page that
+// is indexable, orphan pages, a page with next to no text before JavaScript, FAQ data or a line of
+// llms-full.txt that the page itself does not say.
 import { existsSync, readFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -29,12 +31,31 @@ const decode = (s) =>
     .replace(/&gt;/g, '>')
     .replace(/&amp;/g, '&')
 
+// Width and height from a JPEG's frame header.
+function jpegSize(buf) {
+  for (let i = 2; i < buf.length - 9 && buf[i] === 0xff; i += 2 + buf.readUInt16BE(i + 2)) {
+    if (buf[i + 1] >= 0xc0 && buf[i + 1] <= 0xc3) return `${buf.readUInt16BE(i + 7)}x${buf.readUInt16BE(i + 5)}`
+  }
+  return 'not a JPEG'
+}
+
 const paths = allPaths()
 const titles = new Map()
 const descriptions = new Map()
 const inbound = new Map(paths.map((p) => [p, 0]))
 const ids = new Map()
 const fragments = []
+
+// What a visitor can read on a page, reduced to its letters and digits, so that markup between two
+// words, curly quotes or line breaks never hide a match.
+const readable = new Map()
+const letters = (s) =>
+  decode(s)
+    .normalize('NFKC')
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}\p{M}]+/gu, '')
+const visibleText = (html) => html.replace(/<(script|style|svg)\b[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ')
+const says = (path, words) => readable.get(path).includes(letters(words))
 
 const pageExists = (path) => paths.includes(path) || existsSync(resolve(dist, path.slice(1)))
 
@@ -73,8 +94,16 @@ for (const path of paths) {
   if (placeholder) fail(path, `placeholder value in the page: "${placeholder[0].trim()}"`)
   if (!robots || /noindex/.test(robots)) fail(path, `robots is "${robots}" on an indexable page`)
   if ((head.match(/<title>/g) || []).length !== 1) fail(path, 'more than one <title>')
-  for (const prop of ['og:title', 'og:description', 'og:url', 'og:image', 'twitter:card']) {
-    if (!head.includes(`"${prop}"`)) fail(path, `missing ${prop}`)
+  // The social card says what the page's own title and description say, and its picture is there.
+  const social = Object.fromEntries([...head.matchAll(/<meta (?:property|name)="((?:og|twitter):[^"]+)" content="([^"]*)"/g)].map((m) => [m[1], m[2]]))
+  for (const [tag, want] of Object.entries({ 'og:title': title, 'twitter:title': title, 'og:description': desc, 'twitter:description': desc, 'twitter:image': social['og:image'], 'twitter:image:alt': social['og:image:alt'], 'twitter:card': 'summary_large_image' })) {
+    if (!social[tag] || social[tag] !== want) fail(path, `${tag} is "${social[tag]}", expected "${want}"`)
+  }
+  const picture = social['og:image']?.startsWith(`${SITE}/`) ? resolve(dist, social['og:image'].slice(SITE.length + 1)) : ''
+  if (!picture || !existsSync(picture)) fail(path, `share picture missing: ${social['og:image']}`)
+  else {
+    const size = jpegSize(readFileSync(picture))
+    if (size !== `${social['og:image:width']}x${social['og:image:height']}`) fail(path, `share picture is ${size}`)
   }
 
   if (title) titles.set(title, [...(titles.get(title) || []), path])
@@ -83,12 +112,21 @@ for (const path of paths) {
   const h1s = (body.match(/<h1[\s>]/g) || []).length
   if (h1s !== 1) fail(path, `${h1s} <h1> elements`)
 
+  const main = body.match(/<main[\s\S]*<\/main>/)?.[0] || ''
+  const words = visibleText(main).split(/\s+/).filter(Boolean).length
+  if (words < 150) fail(path, `only ${words} words in <main> before any JavaScript runs`)
+  readable.set(path, letters(visibleText(body)))
+
   for (const m of head.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
     try {
       const data = JSON.parse(m[1])
       if (data['@context'] !== 'https://schema.org' || !Array.isArray(data['@graph'])) fail(path, 'JSON-LD has no schema.org @graph')
       for (const node of data['@graph']) if (!node['@type']) fail(path, 'JSON-LD node without @type')
       if (/aggregateRating|"Review"/.test(m[1])) fail(path, 'JSON-LD contains ratings or reviews; only add these with real, visible reviews')
+      // The questions given to search engines are the ones a visitor reads, answer included.
+      for (const q of data['@graph'].flatMap((n) => (n['@type'] === 'FAQPage' ? n.mainEntity : []))) {
+        for (const words of [q.name, q.acceptedAnswer.text]) if (!says(path, words)) fail(path, `FAQ data says something the page does not: "${words.slice(0, 80)}"`)
+      }
     } catch (e) {
       fail(path, `invalid JSON-LD: ${e.message}`)
     }
@@ -129,13 +167,10 @@ for (const path of paths) {
   }
 }
 
-// #fragment links must land on an element with that id. Sections that render only in the browser
-// (inside <Island>, the deferred-hydration wrapper) are not in the HTML, so they are listed in
-// CLIENT_IDS and checked by the end-to-end tests instead.
-const CLIENT_IDS = new Set(['contact', 'questions', 'verify'])
+// #fragment links must land on an element with that id.
 for (const { from, to, frag } of fragments) {
   if (!ids.has(to)) continue
-  if (!ids.get(to).has(frag) && !CLIENT_IDS.has(frag)) fail(from, `link to ${to}#${frag}, but that page has no id="${frag}"`)
+  if (!ids.get(to).has(frag)) fail(from, `link to ${to}#${frag}, but that page has no id="${frag}"`)
 }
 
 for (const [t, ps] of titles) if (ps.length > 1) fail(ps.join(', '), `duplicate title "${t}"`)
@@ -161,7 +196,7 @@ for (const m of sitemap.matchAll(/<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastm
 }
 
 // Facts that go stale on their own: say so at build time, so the owner updates them.
-if (profile.available && !isAvailable()) warnings.push(`availability "${profile.availability}" expired on ${profile.availableUntil}: it is hidden; update src/data/site.js`)
+if (profile.available && !isAvailable()) warnings.push(`availability "${profile.availability}" expired on ${profile.availableUntil}: the pages say "${profile.availabilityLater}" instead; update src/data/site.js`)
 for (const p of projects) {
   if (p.liveStatus === 'live' && (!p.liveChecked || Date.now() - Date.parse(p.liveChecked) > 120 * 864e5))
     warnings.push(`/work/${p.id}: live link last checked ${p.liveChecked || 'never'}; run npm run check:demos`)
@@ -184,6 +219,31 @@ if (!/<meta name="robots" content="noindex/.test(notFound)) fail('404.html', 'is
 if (/rel="canonical"/.test(notFound)) fail('404.html', 'has a canonical URL')
 
 for (const f of ['llms.txt', 'llms-full.txt']) if (!existsSync(resolve(dist, f))) warnings.push(`${f} missing`)
+
+// llms-full.txt repeats the pages in plain text. Every statement in a section headed "Title (URL)"
+// has to be on that page, so the file cannot drift into saying more than the site does.
+if (existsSync(resolve(dist, 'llms-full.txt'))) {
+  // Its own headings, and the labels in front of a line.
+  const own = ['---', 'What the client gets:', 'Not included:']
+  const label = /^(My role|Example, [^:]+|Note|Public code|Stack|Live|Q|A): /
+  for (const section of readFileSync(resolve(dist, 'llms-full.txt'), 'utf8').split(/^#{2,3} /m).slice(1)) {
+    const [heading, ...lines] = section.split('\n')
+    const path = heading.match(/\((https?:[^)]+)\)$/)?.[1].slice(SITE.length)
+    if (!path) continue
+    if (!readable.has(path)) {
+      fail('llms-full.txt', `describes ${path}, which is not a page`)
+      continue
+    }
+    for (const line of lines.map((l) => l.trim()).filter((l) => l && !own.includes(l))) {
+      const plain = line.replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/https?:\/\/\S+/g, '')
+      const body = plain.replace(/^(- |\d+\. )/, '').replace(label, '')
+      // A list line is joined from its parts ("name: state; next part"), so each part is looked up.
+      const parts = says(path, body) ? [] : body.split(/: |; | · |, |\. /)
+      const missing = parts.find((part) => !says(path, part))
+      if (missing) fail('llms-full.txt', `says "${missing.slice(0, 90)}" about ${path}, but the page does not`)
+    }
+  }
+}
 
 // The machine-readable files link only to SITE, never to the other form of the domain.
 const bareHost = new URL(SITE).host.replace(/^www\./, '')

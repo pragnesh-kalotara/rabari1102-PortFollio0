@@ -650,7 +650,8 @@ body::-webkit-scrollbar {
     column-gap: 0.5rem;
   }
 }
-@media (max-width: 420px) {
+/* every phone held upright, the widest included: next to a larger name the menu left the window */
+@media (max-width: 460px) {
   .logo-mark {
     width: 2.1rem;
     min-width: 2.1rem;
@@ -660,6 +661,15 @@ body::-webkit-scrollbar {
   }
   .logo-role {
     font-size: 0.5rem;
+  }
+}
+/* the smallest phones: the menu button keeps its full 44px inside the window */
+@media (max-width: 345px) {
+  .nav-inner {
+    gap: 0.8rem;
+  }
+  .logo {
+    gap: 0.5rem;
   }
 }
 /* the narrowest phones: the burger keeps its bars, the word goes, so nothing is pushed off screen */

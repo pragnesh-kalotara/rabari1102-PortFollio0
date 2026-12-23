@@ -8,11 +8,11 @@
 - Contact: pkb110201@gmail.com · +91 74360 61528 (phone and WhatsApp) · https://www.thepragnesh.in/contact
 - Profiles: https://www.linkedin.com/in/pragnesh-kalotara/ · https://github.com/pragnesh-kalotara
 - Employment (separate from the freelance work): Team Lead & Senior Full-Stack Developer at Pelicans Technologies since 1 Oct 2026. Earlier roles and dates: https://www.thepragnesh.in/about
-- Availability: Taking 2 new projects for December (stated until 2026-12-31).
+- Availability: Taking 2 new projects for December 2026 (stated until 2026-12-31).
 - Facts last updated: 2026-12-23
 
 ## Main pages
-- [Freelance Developer in Ahmedabad, Gujarat](https://www.thepragnesh.in/)
+- [Pragnesh Kalotara](https://www.thepragnesh.in/)
 - [About Pragnesh Kalotara: software engineer in Ahmedabad](https://www.thepragnesh.in/about)
 - [Software development services](https://www.thepragnesh.in/services)
 - [Portfolio: 26 software case studies](https://www.thepragnesh.in/work)
@@ -20,16 +20,16 @@
 - [Contact: discuss your project](https://www.thepragnesh.in/contact)
 
 ## Services
-- [Website Developer in Ahmedabad](https://www.thepragnesh.in/services/website-development)
+- [Freelance Web Developer in Ahmedabad](https://www.thepragnesh.in/services/website-development)
 - [3D Website Developer: Interactive Three.js Product Sites](https://www.thepragnesh.in/services/3d-website-development)
 - [Freelance React Developer for Hire](https://www.thepragnesh.in/services/frontend-development)
 - [Web Application Developer: Dashboards, Portals & CRMs](https://www.thepragnesh.in/services/web-application-development)
 - [Hire a SaaS Developer from India: MVP & SaaS Outsourcing](https://www.thepragnesh.in/services/saas-development)
 - [Freelance Mobile App Developer for Hire, Remote from India](https://www.thepragnesh.in/services/mobile-app-development)
 - [Freelance Android Developer for Hire, Remote from India](https://www.thepragnesh.in/services/android-app-development)
-- [Desktop Software Developer: Windows Billing & Offline Apps](https://www.thepragnesh.in/services/desktop-software-development)
+- [Desktop Software Developer: Windows Billing & Automation](https://www.thepragnesh.in/services/desktop-software-development)
 - [Custom Software Developer in Ahmedabad for Small Business](https://www.thepragnesh.in/services/custom-software-development)
-- [Backend Developer & Node.js Developer for Hire, Remote India](https://www.thepragnesh.in/services/api-development)
+- [Freelance Node.js & NestJS Developer](https://www.thepragnesh.in/services/api-development)
 - [AI Automation Developer: Chatbots, RAG & Workflow Tools](https://www.thepragnesh.in/services/ai-development)
 - [E-commerce Website Developer](https://www.thepragnesh.in/services/ecommerce-website-development)
 - [Online Appointment Booking System Developer](https://www.thepragnesh.in/services/appointment-booking-system-development)
@@ -44,7 +44,7 @@
 - [Real Estate Website Developer](https://www.thepragnesh.in/solutions/real-estate-website-development)
 
 ## Hiring
-- [Freelance Developer in Ahmedabad & Gujarat](https://www.thepragnesh.in/hire/freelance-developer-ahmedabad)
+- [Hire a Freelance Developer in Ahmedabad](https://www.thepragnesh.in/hire/freelance-developer-ahmedabad)
 - [Hire a Remote Full-Stack Developer from India](https://www.thepragnesh.in/hire/remote-developer-india)
 
 ## Portfolio at a glance
@@ -53,7 +53,7 @@
 - Public demo links: none online at the moment; each case study describes the build.
 
 ## Case studies
-- [TripKoz](https://www.thepragnesh.in/work/tripkoz): School bus & fleet tracking, with a driver app and a parent app (solo client work)
+- [TripKoz](https://www.thepragnesh.in/work/tripkoz): School bus & fleet tracking, with driver and guardian roles in one Android app (solo client work)
 - [Vidyalay](https://www.thepragnesh.in/work/vidyalay): School management system for admins, teachers and parents (solo client work)
 - [PharmaDesk](https://www.thepragnesh.in/work/pharmadesk): Desktop billing & stock software for Indian medical stores (solo client work)
 - [Aarav Hospital](https://www.thepragnesh.in/work/aarav-hospital): Hospital management for a children's hospital (solo client work)
@@ -90,13 +90,13 @@
 ## Services (every project gets a fixed written quote after a free call)
 - Web apps & SaaS: typically 4–8 weeks. Dashboards, portals, booking systems, CRMs, multi-tenant SaaS with subscriptions and payments.
 - Mobile apps: typically 6–10 weeks. Native Android apps with Kotlin & Compose, and the API behind them. iOS is planned with you, project by project.
-- Desktop software: typically 4–8 weeks. Windows apps for shops, clinics and offices: billing, stock, automation. Works offline, installs in a click.
-- Business websites: typically 1–3 weeks. Fast, good-looking sites that rank on Google: from a 5-page company site to 3D product showcases.
+- Desktop software: typically 4–8 weeks. Windows apps for shops, clinics and offices: billing, stock, automation. The data stays on the PC or on a server, as the work needs.
+- Business websites: typically 1–3 weeks. Fast, good-looking sites that search engines can read: from a 5-page company site to 3D product showcases.
 - APIs & backend: typically 3–6 weeks. The engine behind your app: APIs, auth, roles, queues, real-time, third-party integrations.
 - AI features & automation: typically 1–4 weeks. Chatbots on your own data, document reading, smart search, and scripts that kill repetitive work.
 
 ## Website development (https://www.thepragnesh.in/services/website-development)
-Pragnesh Kalotara is a website developer in Ahmedabad, Gujarat, who builds business websites by hand as an independent web developer. A small company site usually takes one to three weeks. Recent examples are a hotel and resort website, a stone supplier catalogue and a 237-page 3D industrial site.
+Pragnesh Kalotara is a freelance web developer in Ahmedabad, Gujarat, who builds business websites by hand. A small company site usually takes one to three weeks. Examples are an eight-page hotel and resort website, a catalogue site for a stone supplier and a 237-page industrial site with 3D models.
 
 My role: I plan the page structure, write the code, set up the search basics and deploy the site to your hosting account. Photos and copy come from you; anything still missing is marked as a placeholder until it arrives.
 
@@ -113,14 +113,25 @@ Built before:
 - Interactive Three.js 3D viewers for products and equipment
 - Multi-property sites, such as one website for a hotel and a resort
 
+Example, President Hotel & Resort: An eight-page site for a city hotel and a highway resort in Surendranagar: rooms, dining, weddings and events, with booking forms that open WhatsApp already filled in. Built alone, by hand, in HTML, CSS and JavaScript.
+
+Small site, catalogue or booking system? The difference is what a visitor can do on the page and what has to run behind it. That decides the work, so it decides the quote.
+- Small website: Tells people who you are, what you offer and how to reach you.; A visitor can: read about you, look at photos and send an enquiry that opens in WhatsApp; Behind it: plain files on your hosting account, no database; It fits when: what you offer fits on a few pages and changes a few times a year; The scope grows with: more pages or languages, more animation, and photos or text that still have to be made; [President Hotel & Resort: eight pages](https://www.thepragnesh.in/work/president-hotel)
+- Product catalogue: Shows what you sell, with a page for every product.; A visitor can: browse products and their uses, then ask for a quote by WhatsApp, phone or email; Behind it: one product list that all the pages are made from, so adding a product is one edit; It fits when: buyers ask “do you have this?” before they ask for the price; The scope grows with: more products and categories, search and filters, a list that changes often, or a screen where your staff edit it; [Krishna Stone Suppliers: a catalogue site](https://www.thepragnesh.in/work/krishna-stone); The entries and photographs are placeholders until the client supplies their own.
+- Booking system: Takes an appointment, checks it and puts it in your diary.; A visitor can: see which times are free and book one; Behind it: a server, a database and a sign-in for your staff, who set hours, breaks and holidays; It fits when: the phone rings for appointments all day, or after you have closed; The scope grows with: more doctors, rooms or branches, reminders, payment at booking, or records to move from an old system; [Vedhasaya: a pain clinic in Ahmedabad](https://www.thepragnesh.in/work/vedhasaya)
+Booking systems have [a page of their own](https://www.thepragnesh.in/services/appointment-booking-system-development), which shows how holidays and two people asking at once are handled.
+
 
 Not included:
 - I do not write long marketing copy or take product photographs.
 - No WordPress, Wix or Shopify builds: there are none in the portfolio, so I do not quote for them.
 - Nobody can promise a ranking. The technical groundwork can be promised, and is.
 
+Q: What is the difference between a small website, a catalogue and a booking system?
+A: A small website tells people who you are and how to reach you. A catalogue gives every product its own page, made from one list, so buyers can browse and ask for a quote. A booking system takes appointments, so it also needs a server, a database and a sign-in for your staff.
+
 Q: How is a business website priced?
-A: Every website is quoted on its scope: the number of pages, a catalogue of generated product pages, a booking flow or 3D product viewers. You get a fixed written quote within 48 hours of a free call.
+A: Every website is quoted on its scope: the number of pages and languages, whether the photos and text are ready, a catalogue of generated product pages, a booking flow or 3D product viewers. You get a fixed written quote within 48 hours of a free call.
 
 Q: How do I make a website for my business?
 A: Collect what you already have (logo, photos, product list, the questions customers ask) and book a free call. I turn that into a page plan and a fixed written quote, build it with a live link you can check every week, and launch it on your own domain and hosting account.
@@ -129,10 +140,10 @@ Q: Will the website rank on Google?
 A: Nobody can promise a ranking. What I do promise is the technical side: real HTML on every page, unique titles and descriptions, a sitemap, fast loading on phones and structured data. Content and reviews from your customers do the rest.
 
 Q: Can I edit the website myself?
-A: Yes, if you need to. Content can live in one simple file or a lightweight CMS. Many small businesses prefer to send changes over WhatsApp instead, which the monthly care plan covers.
+A: Yes, if you need to. Content can live in one simple file or a lightweight CMS. If you would rather send changes over WhatsApp, the monthly care plan covers that.
 
 Q: Do you redesign existing websites?
-A: Yes. I start by checking what the current site does well (pages that already rank, links other sites point to) and keep those URLs or redirect them, so a redesign does not lose search traffic.
+A: Yes. I start by checking what the current site does well (pages that already rank, links other sites point to) and keep those URLs or redirect them, so a redesign does not throw away the search traffic you have.
 
 ## 3D websites (https://www.thepragnesh.in/services/3d-website-development)
 Pragnesh Kalotara builds interactive 3D websites with Three.js, GSAP and Lenis. His work for Allmarc Industries combines 3D viewers of industrial equipment with 237 statically generated, search-friendly pages. 3D work is quoted per project after a free call.
@@ -149,6 +160,8 @@ Built before:
 - 3D viewers for plant modules, chambers and shoring systems (Allmarc Industries)
 - A custom static site generator that produced 237 pages from content files
 - Brotli and Gzip compression, HTTP 206 video streaming and ETag caching on a tiny Node server
+
+Example, Aurra Green: For a tower of 3 BHK flats in Vasna, Ahmedabad, with 3D assets I made myself: buyers hover the tower to see each floor as available, booked or sold, then walk through a furnished flat room by room. The camera moves through real doorways found by path-finding, in plain Three.js with no backend.
 
 
 Not included:
@@ -182,6 +195,8 @@ Built before:
 - A React 19 school portal with TanStack Query, React Hook Form and API mocking for tests (Vidyalay)
 - Admin dashboards in React, PrimeReact and ApexCharts for an access-governance platform, as team lead (BeSecure)
 
+Example, Allmarc Industries: A heavy-engineering company’s website: 237 pages generated from content files by a custom static generator, Three.js viewers for plant modules and chambers, GSAP scroll animation and instant search, served compressed from a small Node server.
+
 
 Not included:
 - I build from a design or a clear reference. I am not a brand or visual designer.
@@ -213,6 +228,8 @@ Built before:
 - A hospital app with OPD queue, prescriptions, bed board and vaccination schedule
 - Fine-grained permission engines with explicit-deny rules, built as a team lead
 - Real-time updates with Socket.io for live maps and dashboards
+
+Example, Vidyalay: Vidyalay runs a group of schools from one portal: admissions, attendance, fees, exams, timetable, library, transport and parent messaging, built for long days on modest PCs and weak internet. Vidyalay’s Android app is still in development.
 
 
 Not included:
@@ -246,6 +263,8 @@ Built before:
 - A licensing API that checks every sign-in against a paid subscription (GenzKRP)
 - Tenant context derived from authenticated membership across 30+ modules (BeSecure, team project)
 
+Example, TripKoz: TripKoz is a multi-organisation SaaS for school transport: plans and subscriptions billed through Razorpay, a demo-request funnel, onboarding for solo operators, a web console and one Android app for drivers and guardians, on one NestJS and PostgreSQL backend. Its public site is paused at the moment.
+
 
 Not included:
 - Marketing, pricing strategy and finding customers stay with you.
@@ -267,7 +286,7 @@ Q: Do you take equity instead of payment?
 A: I work on a fixed quote paid in milestones: 30% to start, 40% at the halfway demo and 30% on launch.
 
 ## Mobile app development (https://www.thepragnesh.in/services/mobile-app-development)
-Pragnesh Kalotara is a freelance mobile app developer in Ahmedabad, Gujarat. His mobile work is native Android in Kotlin and Jetpack Compose, such as the TripKoz app that switches between a driver mode and a parent mode with live GPS. An iOS build of TripKoz that shares the same Kotlin code is in progress, not released.
+Pragnesh Kalotara is a freelance mobile app developer in Ahmedabad, Gujarat. His mobile work is native Android in Kotlin and Jetpack Compose, such as the TripKoz app that switches between a driver mode and a parent mode with live GPS. The TripKoz Android app is not on the Play Store yet. An iPhone version of TripKoz is in progress, not released.
 
 My role: The app, its API and the admin panel, by one developer, with the Play Store release done in your own account.
 
@@ -284,13 +303,15 @@ Built before:
 - Pre-trip checklists, passenger manifests and one-tap SOS
 - A multi-module Kotlin app for teachers and parents (Vidyalay, in development)
 
+Example, TripKoz: One Android app with two modes. Drivers get a pre-trip checklist, a stop-by-stop passenger manifest, turn-by-turn route and one-tap SOS; parents see the bus on a live map with an ETA to their stop and boarding alerts.
+
 
 Not included:
 - There is no released iOS app in the portfolio yet, so iOS work is scoped project by project.
 - Store approval is decided by Google and Apple; I prepare the build and listing to their rules.
 
 Q: Do you build iOS apps?
-A: Yes, scoped project by project. My released mobile work is native Android, and an iOS build of TripKoz that shares its Kotlin code through Kotlin Multiplatform is in progress but not released yet. If you need iOS from day one, the quote says exactly how it will be built.
+A: Yes, scoped project by project. My mobile work so far is native Android. An iPhone version of TripKoz is in progress, not released. It shares its code with the Android app through Kotlin Multiplatform. If you need iOS from day one, the quote says exactly how it will be built.
 
 Q: How is a mobile app priced?
 A: Every app is quoted on its scope: the screens, live tracking, payments, an admin dashboard and whether iOS is needed. You get a fixed written quote within 48 hours of a free call.
@@ -308,7 +329,7 @@ Q: Who publishes the app on the Play Store?
 A: It is published under your own Google Play developer account. I handle the build, signing and listing, and you keep full ownership.
 
 ## Android app development (https://www.thepragnesh.in/services/android-app-development)
-Pragnesh Kalotara is a freelance, independent Android developer in Ahmedabad, Gujarat, who builds native Android apps in Kotlin and Jetpack Compose. His TripKoz app gives school-bus drivers a checklist, a passenger manifest and the route, and gives parents a live map, from one app that switches mode by account role. A multi-module Android app for the Vidyalay school system is in development.
+Pragnesh Kalotara is a freelance, independent Android developer in Ahmedabad, Gujarat, who builds native Android apps in Kotlin and Jetpack Compose. His TripKoz app gives school-bus drivers a checklist, a passenger manifest and the route, and gives parents a live map, from one app that switches mode by account role. The TripKoz Android app is not on the Play Store yet. Vidyalay’s Android app is still in development.
 
 My role: Kotlin app architecture, Compose screens, maps and notifications, and the backend the app talks to.
 
@@ -325,30 +346,32 @@ Built before:
 - Baseline Profiles and Maestro test flows in the TripKoz Android build
 - A 15-module Gradle project with its design system and network layer done, feature screens in progress (Vidyalay)
 
+Example, TripKoz: The TripKoz Android app switches between a driver mode and a parent mode by account role. The driver’s phone uploads live location, which the NestJS backend broadcasts to parents over Socket.io and Redis.
+
 
 Not included:
 - No Flutter or React Native projects are in the portfolio, so I do not quote for them.
-- TripKoz is not on the Play Store yet (its release is being prepared); the link is added to the case study once it is public.
+- The TripKoz Android app is not on the Play Store yet. It is built, and its release is being prepared. The link is added to the case study once it is public.
 
 Q: Why native Kotlin instead of Flutter or React Native?
 A: Native Kotlin gives direct access to location, background work and notifications, which tracking and field apps depend on. Flutter and React Native suit other apps; my mobile portfolio is native Android, so that is what I quote for.
 
 Q: Can the same code run on iPhone later?
-A: Partly. Kotlin Multiplatform can share business logic and, with Compose Multiplatform, screens. An iOS build of TripKoz that works this way is in progress and not released yet. Whether it suits your app is settled in the quote.
+A: Partly. Kotlin Multiplatform can share business logic and, with Compose Multiplatform, screens. An iPhone version of TripKoz is in progress, not released. Whether it suits your app is settled in the quote.
 
 Q: Who owns the Play Store listing?
 A: You do. The app is published under your own Google Play developer account. I handle the build, signing and listing, and you keep full ownership of the listing and the code.
 
 ## Desktop software (https://www.thepragnesh.in/services/desktop-software-development)
-Pragnesh Kalotara is a desktop software developer in Ahmedabad, Gujarat, who builds custom Windows software with Electron and Java. Examples are PharmaDesk, GST billing and batch-wise stock software for medical stores, and GenzKRP, a paid bulk-automation tool for bank staff. The software works offline.
+Pragnesh Kalotara is a desktop software developer in Ahmedabad, Gujarat, who builds custom Windows software with Electron and Java. GenzKRP, a paid bulk-automation tool for bank staff, stores its working data on the PC. PharmaDesk, GST billing and batch-wise stock software for medical stores, uses a server database, and its current version needs internet for billing.
 
 My role: The Windows app, its installer and auto-update, the local database, and the online admin console where the business needs one.
 
 What the client gets:
 - A Windows app with a one-click installer
 - Billing, stock and reports tailored to your business
-- Offline operation with automatic updates
-- Backup and restore of the whole database
+- Data stored on the PC or on a server, decided with you on the first call
+- Backup and restore of the whole database, and automatic updates
 - Admin and staff roles
 
 Built before:
@@ -357,19 +380,21 @@ Built before:
 - Bulk upload, approval and download from Excel against a government portal
 - Licensing and auto-update for every installed copy
 
+Example, GenzKRP: GenzKRP is a paid Windows tool for bank branch staff: bulk upload, approval and download of Kisan Credit Card loans and claims from Excel on a government portal, with maker and checker roles, a subscription check at sign-in and auto-update for installed copies.
+
 
 Not included:
 - Windows only: there are no macOS or Linux builds in the portfolio.
-- Offline use is designed per project. GenzKRP keeps its data in local SQLite; PharmaDesk connects each shop to a server database and needs internet.
+- Working through an internet outage is designed per project. The current version of PharmaDesk cannot do it.
 
 Q: Can custom software work without internet access?
-A: It can, and it is a design decision made on the first call. GenzKRP keeps its working data in a local SQLite file on the PC. PharmaDesk keeps each shop’s data in its own database on the server, so its counter needs an internet connection. Tell me whether billing must continue through an outage and the design follows from that.
+A: It can, if it is designed for that. I build Windows software with local storage or a server connection, depending on the workflow. GenzKRP stores its working data on the PC, and goes online for the government portal and the sign-in check. The current version of PharmaDesk requires internet for billing; offline billing would need a separate design. Tell me whether billing must continue through an outage, and the design follows from that.
 
 Q: How is desktop software priced?
 A: It is quoted on scope: billing with GST, stock with batches and expiry, the number of user roles and reports. You get a fixed written quote within 48 hours of a free call.
 
 Q: Is there a yearly licence fee?
-A: Not to me. You pay for the build; the software is yours. An optional care plan covers updates and support if you want it.
+A: Not for software I build for you: you pay for the build, the code is yours, and a care plan for updates and support is optional. Using a product that already exists, such as TripKoz, PharmaDesk or GenzKRP, is a separate agreement: ask me for its terms.
 
 ## Custom software (https://www.thepragnesh.in/services/custom-software-development)
 Pragnesh Kalotara is an independent custom software developer in Ahmedabad, Gujarat. He builds operations software for schools, clinics, pharmacies, transport operators and bank branches, as web apps, Windows desktop apps or Android apps.
@@ -389,7 +414,10 @@ Built before:
 - Hospital front desk, OPD and bed management (Aarav Hospital)
 - Quotation engines with PDF proposals (BAP-Tool, team project)
 
+Example, Aapnu Kathiyawad POS: A point of sale for one restaurant: table billing, kitchen tickets on a live kitchen screen, QR ordering by guests from their own phones, GST bills with a UPI QR, and printing straight to the shop’s thermal printer.
+
 Taking over unfinished or existing software: If another developer started the project, I begin with a short paid audit: what runs, what is safe to keep, what needs rewriting and what finishing it costs. You get that in writing before deciding anything else. After launch, an optional monthly care plan covers updates, backups, small changes and monitoring.
+
 
 Not included:
 - Ready-made accounting such as Tally is usually better than a custom ledger; I say so when it is.
@@ -411,9 +439,9 @@ Q: Who owns custom software after development?
 A: You own the source code, the repository and every account (server, domain, store listing, payment gateway). The code is in your GitHub from day one, and the intellectual property is assigned to you in writing on the final payment.
 
 ## API & backend (https://www.thepragnesh.in/services/api-development)
-Pragnesh Kalotara is a freelance backend developer and Node.js developer in Ahmedabad, Gujarat, working mainly in NestJS and PostgreSQL. He has architected a real-time IoT platform for 5,000+ devices, a Twilio voice call centre and a multi-tenant access-control engine.
+Pragnesh Kalotara is a freelance Node.js and NestJS developer in Ahmedabad, Gujarat, who builds backends, REST APIs and integrations, mostly on PostgreSQL. On his own he built the TripKoz API, with more than 30 modules. In employed team roles he worked on a platform for 5,000+ connected devices, a call centre on Twilio Voice and a multi-tenant access-control engine.
 
-My role: API design, authentication and roles, queues, real-time updates and third-party integrations, with documentation so other developers can build on it. Team projects on this page were built with colleagues, and each case study states my part.
+My role: API design, authentication and roles, queues, real-time updates and third-party integrations, with documentation so other developers can build on it. Client work I do alone; the team projects on this page were built with colleagues while I was employed, and each case study states my part.
 
 What the client gets:
 - Documented REST APIs (OpenAPI / Swagger)
@@ -423,18 +451,34 @@ What the client gets:
 - Integrations: Razorpay, Stripe, Twilio, FCM, Slack, Teams and IoT devices
 
 Built before:
-- MQTT ingestion from 5,000+ concurrent devices with live dashboards (Telep-Eco, team project)
-- NestJS microservices with BullMQ and Twilio Voice (QFACT, led a team of six)
-- Sub-millisecond permission checks with explicit-deny rules (BeSecure, team lead)
-- Signed, idempotent payment webhooks (BazaarTop, my own product)
+- A NestJS API with more than 30 modules, live GPS and subscriptions, built alone (TripKoz)
+- Signed payment webhooks that count a repeated message once, built alone (BazaarTop, my own product)
+- Fast permission checks with explicit-deny rules (BeSecure, as team lead)
+- NestJS services with BullMQ queues and Twilio Voice (QFACT, where I led a team of six)
+- Messages from 5,000+ connected devices over MQTT, shown on live dashboards (Telep-Eco, team project)
+
+Example, BazaarTop: BazaarTop, my own product, moves a seller up the board only when a signed Razorpay webhook arrives. The signature is checked on the raw request, and the payment and the total are updated in one database transaction, so a repeated delivery is credited once.
+
+How two systems get connected. A payment, a message or a reading from a device goes through the same six steps. Each one names a project where I have done it.
+1. Agree what each side sends: The fields, the errors and who starts the conversation are written down as an OpenAPI description, so both sides work from the same page.; Vidyalay: 150 documented endpoints, built alone
+2. Decide who may call it: Sign-in, roles and which customer the data belongs to are checked on the server, for every request.; BeSecure: the access-control engine, as team lead
+3. Check the sender: A payment webhook is accepted only if its signature fits the exact message that arrived.; BazaarTop: my own product
+4. Count it once: The same message can arrive twice. The payment and the total change together in one database transaction, so a repeat changes nothing.; BazaarTop: my own product
+5. Answer fast, work later: Slow work, such as handling a call or writing a report, goes into a queue, so the other system gets its reply at once.; QFACT: BullMQ queues, team project
+6. Log, retry, hand over: What was sent is logged and can be sent again. You get the documentation, and the code in your own repository.; Aarav Hospital: WhatsApp log and retry, built alone
+
+Public code you can open: Two of my personal reference builds show how I put a backend together. They are small, not client work and not load-tested:
+- [TelemetryOS](https://github.com/pragnesh-kalotara/TelemetryOS): device messages over MQTT and Kafka, a rule engine, anomaly detection and live alerts
+- [VoxDesk](https://github.com/pragnesh-kalotara/voxdesk): phone calls through Twilio, with transcription, a summary and an automatic support ticket
 
 Payments, webhooks and integrations I have wired up: Integration work is quoted as part of the backend, based on what has actually been connected before:
 - Razorpay subscriptions and payments (TripKoz for a client; BazaarTop, my own product) and Razorpay Route payouts (Velocity, my own product, pre-launch)
 - Stripe, PayPal and UPI payment integration through Cashfree, PhonePe or Paytm, with the account in your name
-- Twilio Voice call handling with automatic tickets (Qfact, team project)
+- Twilio Voice call handling with automatic tickets (QFACT, team project)
 - Slack and Microsoft Teams notifications from a helpdesk (team project)
 - WhatsApp Cloud API messages from a hospital app (Aarav Hospital)
 - MQTT device data and WebSocket dashboards (Telep-Eco, team project)
+
 
 Not included:
 - I do not build or maintain a CRM product such as Salesforce or Zoho; I connect your software to one through its API.
@@ -442,8 +486,14 @@ Not included:
 Q: Can you integrate my software with another system?
 A: Usually, yes, if the other system has an API or a reliable export. I have integrated payment gateways, Twilio Voice, push notifications, Slack and Microsoft Teams, IoT devices over MQTT and a government web portal.
 
+Q: What happens if the other system sends the same message twice?
+A: It is counted once. Payment gateways and messaging services repeat a message when they are not sure it arrived, so each one is stored with its own id and a repeat changes nothing. BazaarTop, my own product, credits its Razorpay payments this way.
+
 Q: Do you only build backends, or the frontend too?
 A: Both. Backend is my core, and I build the React, Next.js, Android or desktop app on top of it, so one person is accountable for the whole product.
+
+Q: Which of these projects did you build alone?
+A: TripKoz and BazaarTop. BeSecure, QFACT and Telep-Eco were built with colleagues while I was employed, and their case studies say what my part was. DataPilot, TelemetryOS and VoxDesk are personal reference builds with public code.
 
 ## AI & automation (https://www.thepragnesh.in/services/ai-development)
 Pragnesh Kalotara builds business automation and AI features from Ahmedabad, Gujarat. His GenzKRP tool, a paid Windows app that works like an RPA bot, lets bank staff process government portal records in bulk from Excel instead of one at a time. His AI work so far is document extraction and call summaries in his own reference builds, and AI drafting in a pre-launch marketplace.
@@ -464,11 +514,18 @@ Built before:
 - AI drafting with the Claude SDK behind a feature flag in a sponsorship marketplace (Velocity, my own product, pre-launch)
 - Real-time AI video alerts from IP cameras with an Electron app (Telep-AI, team project)
 
+Example, GenzKRP: Bank branch staff entered hundreds of crop-loan records one at a time on a slow government portal. GenzKRP uploads, approves and downloads them in bulk from Excel, with maker and checker roles. It is rule-based automation, not AI, and it is where most of the time savings in this kind of work come from.
+
+Public code you can open: Both reference builds named on this page are on GitHub. They are small, not client work and not load-tested:
+- [DataPilot](https://github.com/pragnesh-kalotara/DataPilot): invoices and PDFs read with OCR and GPT-4o, checked against a schema, with a confidence score for every field
+- [VoxDesk](https://github.com/pragnesh-kalotara/voxdesk): phone calls through Twilio, transcribed, summarised and turned into a support ticket
+
 AI agents and tool use: The closest shipped evidence is DataPilot, a personal reference build. It reads invoices and PDFs with OCR and GPT-4o, checks the result against a JSON schema and gives every field a confidence score, so a person can see which values to check before they are used. Velocity, my own pre-launch marketplace, uses the Claude SDK for drafting behind a feature flag. Neither is an autonomous agent acting on its own in production, and I describe them only as what they are.
 
 Calling and voice: Two different things are in the portfolio. Qfact (team project, as team lead) is telephony integration: Twilio Voice inbound and outbound calls for a human-staffed support line, with tickets created automatically. VoxDesk (personal reference build) adds live transcription and GPT-4o call summaries to Twilio calls. I have not shipped an autonomous voice agent that holds a phone conversation by itself.
 
 n8n and workflow automation: There are no n8n workflows in the portfolio. The automation so far is written in code: GenzKRP, a helpdesk that posts to Slack and Teams, and scheduled jobs. If you already run n8n, I can build the API endpoints and webhooks it calls.
+
 
 Not included:
 - No document-chat (RAG) system is in the published portfolio yet. It is quoted as new work and starts with a small proof of concept on your own documents.
@@ -508,6 +565,8 @@ Built before:
 - Batch-wise lab report search, so a buyer can check the batch they received
 - Signed, idempotent Razorpay webhooks, so a payment is credited exactly once (BazaarTop, my own product)
 
+Example, Ganga Dairy Farm: A Next.js 14 store and back office for a ghee brand, in one TypeScript app with 26 database models: pack-size variants, coupons, COD or online checkout, 7-stage order tracking and batch-wise lab reports. Online payment is simulated until the client connects their gateway.
+
 
 Not included:
 - No Shopify, WooCommerce or Magento builds are in the portfolio, so I build custom stores only.
@@ -526,7 +585,7 @@ Q: Can I start with a small catalogue?
 A: Yes. A store with ten products is the same build as one with a thousand: new products, sizes and prices are added from the admin panel, without new code.
 
 ## Booking systems (https://www.thepragnesh.in/services/appointment-booking-system-development)
-Pragnesh Kalotara builds custom online appointment booking systems in Ahmedabad, Gujarat. For Vedhasaya, a pain and spine clinic, patients book from 14 working days of live slots, checked in Indian time on the server so two people can never take the same slot, and the staff manage weekly schedules, holidays and appointments from an admin dashboard.
+Pragnesh Kalotara builds online appointment booking systems in Ahmedabad, Gujarat. For Vedhasaya, a pain and spine clinic in the city, patients choose from the next 14 working days, the server checks every slot in Indian time, and the staff manage weekly schedules, breaks, holidays and appointments from an admin dashboard. The patient side and the staff side are both described in the [Vedhasaya case study](https://www.thepragnesh.in/work/vedhasaya).
 
 My role: The booking rules, the server checks that enforce them, the booking screens and the admin dashboard, built alone.
 
@@ -540,20 +599,34 @@ What the client gets:
 
 Built before:
 - Slot booking over the next 14 working days, skipping Sundays and holidays (Vedhasaya)
-- Slot times checked on the server in Indian time, so two patients can never take the same slot
+- Every slot checked on the server, in Indian time, before the booking is saved (Vedhasaya)
 - Desk and room booking where PostgreSQL itself refuses overlapping bookings (a personal reference build)
 - WhatsApp messages from a hospital’s own number, with a log and retry (Aarav Hospital)
+
+Example, Vedhasaya Pain & Spine Center: A clinic website and outpatient booking system for a pain and spine specialist in Ahmedabad: 14 working days of live slots, weekly shift templates, holiday blocking, a booking questionnaire and an admin dashboard, with a CMS for treatments, FAQs and SEO.
+
+Holidays, breaks and two people at once. Most of the work in a booking system is in the days that are not normal. The clinic, the names and the times below are made up, to show how it behaves.
+- A holiday: Staff block the day once, and nobody has to explain it on the phone.; Normal week: Monday to Saturday, 10:00 to 13:00; Blocked by the staff: Thursday 14 January, for Uttarayan; What a patient sees: Wednesday the 13th, then Friday the 15th. The 14th has no slots
+- A break: The break is part of the weekly schedule, so it repeats by itself.; Shift: 10:00 to 13:00, 20 minutes for each patient; Break: 11:20 to 11:40; What a patient sees: 10:40, 11:00, 11:40, 12:00 and so on
+- Two people, one slot: The server decides, because the page on a phone can be a few minutes old.; 10:40 is free: Asha and Ravi both have it open on their phones; Asha books first: The server looks again, finds 10:40 free and saves it; Ravi books a moment later: The server finds it taken, says so and shows him what is still free
+Vedhasaya checks every slot on the server, in Indian time. Where many people book at the same second, the database can also refuse overlapping bookings by itself, as in my personal [co-working build](https://www.thepragnesh.in/work/experiments). No system prevents every mix-up, so staff can still confirm or cancel a booking in the dashboard.
 
 
 Not included:
 - Video consultations and telemedicine are not in the portfolio.
 - Two-way sync with Google or Outlook calendars is scoped and quoted per project.
 
+Q: What happens when two people ask for the same slot at the same moment?
+A: The first request the server saves gets the slot. The second person is told that the time has just been taken and sees the times that are still free. The decision is made on the server, because the page on a phone can be a few minutes old.
+
+Q: How are holidays and breaks handled?
+A: Staff block a date once in the admin dashboard, and the booking page then offers no slots for that day. Breaks belong to the weekly schedule, so they are left out of every day by themselves.
+
 Q: Should I use a ready-made booking tool or a custom booking system?
 A: If a ready-made scheduling tool fits how you work, it is cheaper, and I will tell you so. A custom system makes sense when the rules are your own (several doctors, rooms or branches, questionnaires, treatment pages), when you want your own branding and data, or when it must connect to software you already run.
 
 Q: Can it handle several doctors, staff or rooms?
-A: Yes. Each doctor, staff member or room gets its own weekly template and blocked dates, and the server checks every booking so one slot is booked once.
+A: Yes. Each doctor, staff member or room gets its own weekly template and blocked dates, and the server checks each request against them before it saves the booking.
 
 Q: Can customers pay when they book?
 A: Yes, through a payment gateway opened in your name; Razorpay is the one in my shipped work. Payment at booking is optional and is set per service.
@@ -578,6 +651,8 @@ Built before:
 - Gujarati font support in a school management portal (Vidyalay)
 - Per-page SEO, announcements and homepage banners managed from the admin
 - Images uploaded from the admin and served through Cloudinary
+
+Example, Vadwala Mandir, Dudhrej: A Gujarati-first website, with English, for Shri Vadwala Mandir at Dudhrej Dham: history, the Acharya Parampara, festivals, Gaushala, donations and Dhaja booking, with an admin screen for every content type and per-page SEO.
 
 
 Not included:
@@ -611,9 +686,11 @@ What the client gets:
 
 Built before:
 - IAP immunisation schedule generated from the child’s date of birth
-- Doctor appointment booking over the next 14 working days, where two patients can never take the same slot (Vedhasaya, a pain and spine clinic)
+- Doctor appointment booking over the next 14 working days, with every slot checked on the server before it is saved (Vedhasaya, a pain and spine clinic)
 - A performance pass that made every screen a single database round trip
 - ACID transactions across intake, appointments and billing (team project)
+
+Example, Aarav Hospital: Aarav Hospital’s app runs reception, the OPD queue, doctor consultations, prescriptions, the bed board and the full child vaccination schedule, and is kept fast and simple for busy front-desk staff.
 
 
 Not included:
@@ -626,7 +703,7 @@ Q: Is patient data kept private?
 A: Access is role-based and enforced on the server, so a doctor sees only their own patients. Hosting is in your own account. Specific legal compliance (for example under India’s DPDP Act) should be confirmed with your own adviser; I build the technical controls it requires.
 
 ## Pharmacy software (https://www.thepragnesh.in/solutions/pharmacy-management-software)
-Pragnesh Kalotara, a developer in Ahmedabad, Gujarat, built PharmaDesk, pharmacy management software for Indian medical stores with billing and pharmacy inventory. It does keyboard-first GST billing, batch-wise stock with FEFO allocation, expiry alerts, a Schedule H / H1 register, reports and one-click backup, with Admin and Cashier roles.
+Pragnesh Kalotara, a developer in Ahmedabad, Gujarat, built PharmaDesk, pharmacy management software for Indian medical stores with billing and pharmacy inventory. It does keyboard-first GST billing, batch-wise stock with FEFO allocation, expiry alerts, a Schedule H / H1 register, reports and one-click backup, with Admin and Cashier roles. The current version requires internet for billing. Screens, stack and what is finished are in the [PharmaDesk case study](https://www.thepragnesh.in/work/pharmadesk).
 
 My role: PharmaDesk was designed, built and is run by me: the Windows app each store installs and the web console that manages every shop.
 
@@ -643,18 +720,23 @@ Built before:
 - A local API inside the app with roles enforced on the server side
 - Tests that run against an in-memory PostgreSQL (PGlite)
 
+Example, PharmaDesk: Each medical store installs a Windows app for GST billing, batch-wise stock and expiry alerts, connected to a server database; every shop is managed from one web console.
+
 
 Not included:
-- PharmaDesk needs an internet connection; a fully offline version would be a different build, quoted separately.
+- The current version of PharmaDesk cannot bill without internet. Offline billing would need a separate design, quoted separately.
 
 Q: How do I get pharmacy billing software made for my store?
 A: Start with a free call where you show me your current billing and stock process. You get a written scope and fixed price within 48 hours, a working build to try every week, and the final software installed on your counter PCs.
 
 Q: Does it work without internet?
-A: Not in its current form. PharmaDesk runs on the counter PC, but each shop’s data lives in its own database on the server, so billing needs an internet connection. If your store must keep billing through outages, say so on the first call: that changes the design.
+A: Not in its current form. PharmaDesk runs on the counter PC, but each shop’s data lives in its own database on the server, so billing needs an internet connection. Offline billing would need a separate design, so if your store must keep billing through outages, say so on the first call.
+
+Q: Can we use PharmaDesk itself, or do you build a new one?
+A: PharmaDesk is an existing product that I run for medical stores, and a custom build starts from your own process. Using PharmaDesk itself is a separate agreement: ask me for its terms. A custom build is quoted like any other project, and its code and accounts are yours.
 
 ## School software (https://www.thepragnesh.in/solutions/school-management-software)
-Pragnesh Kalotara, a developer in Ahmedabad, Gujarat, built Vidyalay, a school ERP and student information system with 33 modules and 150 documented API endpoints: admissions, attendance, fees with an optional payment gateway, exams and report cards, timetable, library, transport and messaging. An Android app for teachers and parents is in development.
+Pragnesh Kalotara, a developer in Ahmedabad, Gujarat, built Vidyalay, a school ERP and student information system with 33 modules and 150 documented API endpoints: admissions, attendance, fees with an optional payment gateway, exams and report cards, timetable, library, transport and messaging. Vidyalay’s Android app is still in development.
 
 My role: Vidyalay is built alone: database, API, web portal and the Android app now in development.
 
@@ -671,9 +753,11 @@ Built before:
 - Multi-module Kotlin app for teachers and parents on the same API
 - A transport routes module, alongside a separate live bus tracking product (TripKoz)
 
+Example, Vidyalay: One portal for a group of schools: admissions, attendance, fees (with an optional payment gateway), exams and report cards, timetable, library, transport and parent messaging, with an audit log of every change.
+
 
 Not included:
-- The Vidyalay Android app is still in development; the web portal is the finished part.
+- Vidyalay’s web portal is the finished part. Vidyalay’s Android app is still in development. Its design system and network layer are done; the feature screens are being built.
 
 Q: Can we start with only a few modules?
 A: Yes, and it is usually the better choice. Most schools start with students, attendance and fees, then add exams, timetable and transport once staff are comfortable.
@@ -682,34 +766,54 @@ Q: Can parents use it on their phones?
 A: Yes. The portal works on any phone browser, and a native Android app for teachers and parents is being built on the same API.
 
 ## Bus & fleet tracking (https://www.thepragnesh.in/solutions/school-bus-tracking-software)
-Pragnesh Kalotara built TripKoz, a school bus and fleet tracking SaaS. It has a NestJS API with 30+ modules, a Next.js admin dashboard and one Android app that switches between Driver and Guardian mode. Live GPS flows over Socket.io in real time, and subscriptions are billed through Razorpay.
+Pragnesh Kalotara built TripKoz, a school bus and fleet tracking product: a NestJS API with 30+ modules, a Next.js console for the office and one Android app that opens in driver or guardian mode, depending on the account. The bus moves on the map in real time over Socket.io, and subscriptions are billed through Razorpay. The TripKoz Android app is not on the Play Store yet. What each person sees, screen by screen, is in the [TripKoz case study](https://www.thepragnesh.in/work/tripkoz).
 
-My role: TripKoz is built alone: backend, web console, and the Android app for drivers and parents.
+My role: TripKoz is built alone: backend, web console, and the Android app for drivers and guardians.
 
 What the client gets:
 - Route, stop and pickup-point planning with vehicle and driver assignment
-- Driver app: pre-trip checklist, stop-by-stop manifest, route and SOS
-- Parent app: live map, ETA, boarding alerts, trip history and absence reporting
+- Driver mode: pre-trip checklist, stop-by-stop passenger list, route and SOS
+- Guardian mode: live map, arrival time, boarding alerts, trip history and absence reporting
 - Inspections, maintenance logs and safety reports
-- Multi-organisation SaaS billing
+- Plans and billing for several schools or operators in one system
 
 Built before:
 - Real-time location upload and broadcast with Socket.io and Redis
-- 689 automated backend tests and 53 test suites green before release
+- 689 automated backend tests in 53 test suites
 - Baseline Profiles for a fast-starting Android app
+
+Example, TripKoz: The office plans routes and stops and assigns drivers and vehicles; drivers run a pre-trip checklist and a passenger list; parents watch the bus arrive on a live map and get boarding alerts.
+
+One Android app, two roles. Drivers and guardians install the same app. After sign-in, the role on the account decides which mode opens. The office works in a web console.
+- Driver mode: For the person at the wheel.; A safety checklist before the trip; The passenger list, stop by stop; The route, turn by turn; SOS with one tap
+- Guardian mode: For a parent or guardian.; The bus on a live map; The arrival time at their own stop; An alert when the child boards; Past trips, and a way to report an absence
+- Office console: For the school or the fleet operator, in a browser.; Routes, stops and pickup points; Drivers and vehicles for each route; Inspections, maintenance logs and safety reports; Plans and subscriptions
+
+What you can see today. TripKoz is the proof on this page, so here is exactly how far each part of it is.
+- Web console and API: Built and tested.
+- Android app: The TripKoz Android app is not on the Play Store yet. It is built, and its release is being prepared.
+- iPhone app: An iPhone version of TripKoz is in progress, not released. It shares its code with the Android app through Kotlin Multiplatform.
+- Public site: Its address is paused at the moment, so there is no link to open.
+- Using it: TripKoz is an existing product. Using it is a separate agreement from having software built: ask me for its terms.
 
 
 Not included:
 - GPS comes from the driver’s phone. Hardware trackers installed in the bus are integrated case by case and quoted separately.
 
+Q: Do drivers and parents need two different apps?
+A: No. TripKoz is one Android app with two modes. After sign-in, the role on the account decides whether it opens for a driver or for a guardian, so there is one app to install and update.
+
+Q: Is TripKoz on the Play Store?
+A: The TripKoz Android app is not on the Play Store yet. It is built, and its release is being prepared. An iPhone version of TripKoz is in progress, not released. It shares its code with the Android app through Kotlin Multiplatform. You can ask to see the app on a free call.
+
 Q: Can a school bus tracking system work in real time?
-A: Yes. In TripKoz the driver’s phone uploads its location continuously during a trip, the server broadcasts it over Socket.io, and parents see the bus move on the map with an updated arrival time.
+A: Yes. In TripKoz the driver’s phone uploads its location during a trip, the server broadcasts it over Socket.io, and parents see the bus move on the map with an updated arrival time.
 
 Q: Do we need GPS hardware in every bus?
 A: No. TripKoz uses the driver’s Android phone. Dedicated GPS devices can usually be connected if you already have them; I have built device ingestion over MQTT before.
 
 Q: Can we use TripKoz itself instead of custom software?
-A: TripKoz is its own SaaS product, built to be subscribed to rather than rebuilt for each school. Its public site is paused at the moment; the case study describes what it does. If you need something different, the same experience can be built around your own process.
+A: TripKoz is a product of its own, built to be subscribed to rather than rebuilt for each school. Its public site is paused at the moment. Using TripKoz itself is a separate agreement: ask me for its terms. Software built around your own process is quoted like any other project, and its code and accounts are yours.
 
 ## Restaurant POS (https://www.thepragnesh.in/solutions/restaurant-pos-software)
 Pragnesh Kalotara builds custom restaurant POS software in Ahmedabad, Gujarat. His Aapnu Kathiyawad POS covers table billing with KOT, a live kitchen display, QR code ordering by guests without an app or login, four staff roles, GST invoices with a UPI QR, and printing straight to a LAN thermal printer over ESC/POS.
@@ -730,6 +834,8 @@ Built before:
 - The waiter’s phone rings when food is ready for their table
 - Voids need a reason, so the owner sees what was cancelled and why
 
+Example, Aapnu Kathiyawad POS: A point of sale for one restaurant, opened in a browser on any phone, tablet or PC in the shop: 14 screens from billing to the QR menu, four staff roles and three ways to print a bill. Its public site is offline at the moment.
+
 
 Not included:
 - Orders from food-delivery apps are not integrated in the portfolio; they depend on each app’s partner access.
@@ -745,7 +851,7 @@ Q: Does it suit a café, a cloud kitchen or several outlets?
 A: Aapnu Kathiyawad is built for one restaurant, and a café uses the same screens. Several outlets with central menus and reports, or a cloud kitchen taking delivery-app orders, need extra work that is scoped and quoted separately; delivery-app orders depend on access to those apps’ partner APIs.
 
 Q: Can I see the POS working?
-A: Its online demo is offline at the moment. The case study shows what every screen does, and I can walk you through it on a free call.
+A: Its public site is offline at the moment. The case study shows what every screen does, and I can walk you through it on a free call.
 
 ## Real-estate websites (https://www.thepragnesh.in/solutions/real-estate-website-development)
 Pragnesh Kalotara builds real estate websites with interactive 3D walkthroughs in Ahmedabad, Gujarat. On Aurra Green, a tower of 3 BHK flats in Vasna, buyers hover the tower to see each floor as available, booked or sold, then walk through a furnished flat in 3D, room by room, on a site with no server to run.
@@ -765,6 +871,8 @@ Built before:
 - 3D assets made by me: the tower, the furnished interiors and the city around it
 - Interactive 3D viewers on fast, search-friendly pages (Allmarc Industries)
 
+Example, Aurra Green: A marketing site for 12 flats on 6 floors in Vasna, Ahmedabad: a floor picker on the tower render, a furnished 3D walkthrough in golden-hour light, 2D plans and WhatsApp enquiries. The RERA number and availability are placeholders until launch.
+
 
 Not included:
 - Print brochures and architectural renders for print are not offered.
@@ -783,44 +891,63 @@ Q: Do you build property listing portals?
 A: My shipped real-estate work is a project website for one builder. A listing portal with search, agents and lead management is a web application, and is scoped and quoted as one.
 
 ## Freelance developer in Ahmedabad (https://www.thepragnesh.in/hire/freelance-developer-ahmedabad)
-Pragnesh Kalotara is a freelance full-stack developer in Ahmedabad, Gujarat, and a software engineer with 3.8 years of production experience and team-lead experience since 2025. You can hire him directly, without Upwork or an agency, for websites, web applications, Android apps, Windows desktop software and backends. The first 30-minute call is free.
+Pragnesh Kalotara is a freelance full-stack developer in Ahmedabad, Gujarat, and a software engineer with 3.8 years of production experience, a team lead since 2025. You can hire him directly for websites, web applications, Android apps, Windows software and backends. The first 30-minute call is free, and a fixed written quote follows within 48 hours.
 
 My role: You hire me directly: one developer from the first call to launch, with no agency or marketplace in between.
 
 What the client gets:
-- A free first call on Google Meet or WhatsApp with a Gujarati-, Hindi- and English-speaking developer
+- A free first call on Google Meet or WhatsApp in Gujarati, Hindi or English
 - A fixed written quote within 48 hours
 - Payment in three milestones, never 100% upfront
 - A live link every week
 - You own the source code, the repository and every account (server, domain, store listing, payment gateway). The code is in your GitHub from day one, and the intellectual property is assigned to you in writing on the final payment.
 
 Built before:
-- Websites for Gujarat businesses: a hotel and resort in Surendranagar, a stone supplier
-- Operations software for schools, hospitals and pharmacies
+- In Ahmedabad: a booking system for a pain clinic and a 3D website for a tower of flats in Vasna
+- In Gujarat: a website for a hotel and a resort in Surendranagar, and a catalogue site for a stone supplier
+- Operations software for schools, a children’s hospital and medical stores
 - Earlier on-site roles at product companies in Ahmedabad
 
-How working together runs: These are the same terms that appear on the services and FAQ pages:
-- Based in Ahmedabad (IST, UTC+5:30); calls in Gujarati, Hindi or English
-- A free 30-minute first call on Google Meet or WhatsApp
-- A fixed written quote within 48 hours of that call
-- Payment in three milestones: 30% to start, 40% at the halfway demo, 30% on launch
+Example, Vedhasaya Pain & Spine Center: The website and booking system of a pain and spine clinic in Ahmedabad. Patients pick a free slot; the staff set the weekly schedule, breaks and holidays.
+Example, Aurra Green: A 3D website for a tower of flats in Vasna, Ahmedabad. The site is not launched yet. The flats shown as available, booked or sold are samples, not real stock, and the RERA number is a placeholder until launch.
+Example, President Hotel & Resort: Elsewhere in Gujarat: one website for a hotel and a resort in Surendranagar, with booking enquiries that land on WhatsApp.
+
+What to know before you call.
+- Languages and contact: Gujarati, Hindi or English; Phone, WhatsApp or email, answered by me; A reply within 24 hours; [Contact details](https://www.thepragnesh.in/contact)
+- Availability: Taking 2 new projects for December 2026.; The start date is agreed on the first call and written into the quote; I work in Indian time (IST)
+- How the work runs: A project with a fixed quote, part-time hours each week or a monthly retainer; Remote from Ahmedabad, by video call and WhatsApp; A live link to try every week; Code in your GitHub from day one; servers, domain and store accounts in your name
+- From call to quote: A free 30-minute call, where you explain the idea in your own words; A written quote within 48 hours; Nothing starts, and nothing is due, before you have agreed to it
+
+What to check before you pay. None of this depends on taking my word for it.
+- My work history, with dates: Five companies since January 2023, as a team lead since 2025. Colleagues and employers are right there to ask.; [Open LinkedIn](https://www.linkedin.com/in/pragnesh-kalotara/)
+- My code, in public: Repositories, commits and activity, including three personal builds: DataPilot, TelemetryOS and VoxDesk.; [Open GitHub](https://github.com/pragnesh-kalotara)
+- My CV, unedited: Roles, dates and projects on one page. Compare it with what you read here.; [Read the CV](https://drive.google.com/file/d/1_IHmO_vryoPm7FxL2Gb22nzxygXhOrw9/view?usp=sharing)
+- Case studies that say who did what: Each one says whether I worked alone or in a team, and whether its picture is a screenshot or an interface preview.; [Read the case studies](https://www.thepragnesh.in/work)
+- My face, before any money: The first 30 minutes are a free video call. You see who you are hiring and I walk you through a product I have shipped. No public demo is online at the moment, so I show the software on the call instead.; [Ask for a call](https://www.thepragnesh.in/contact)
+- Payment in steps: 30% to start, 40% at the halfway demo, 30% on launch. You pay the next part after you have seen the last one working.; [More about payment and ownership](https://www.thepragnesh.in/faq)
+
+What is agreed in writing: The quote is a document, not a number on WhatsApp. It covers:
+- The scope: screens, features, price and dates
+- Three milestones: 30% to start, 40% at the halfway demo, 30% on launch
+- Intellectual property assigned to you on the final payment, and an NDA before you share details if you ask
 - Invoices in INR, or USD and EUR for clients abroad, paid by SWIFT bank transfer, PayPal or Payoneer
-- An NDA signed before you share details, if you ask; intellectual property assigned to you on the final payment
-- Fixed-quote projects, or part-time hours and a monthly retainer for ongoing work
-- Code in your GitHub from day one; servers, domain and store accounts in your name
 - 30 days of free fixes after launch, then an optional monthly care plan
+
 
 Not included:
 - I work from a home studio, not an office open to visitors.
 
-Q: Who is a reliable independent developer in Ahmedabad?
-A: Judge any developer, including me, by what you can check: a work history with dates on LinkedIn, public code on GitHub, live products you can click through, and a payment plan that never asks for 100% upfront. All four are linked from this site.
+Q: How do I check a freelance developer in Ahmedabad before I pay?
+A: Check what does not depend on trust: a work history with dates, public code, case studies that say who did what, and working software shown on a call. For me that means LinkedIn, GitHub, the case studies on this site and a free 30-minute video call. No public demo is online at the moment, so I show the software on the call instead. Payment is split into three milestones, so you never pay 100% upfront.
+
+Q: Which languages can we talk in?
+A: Gujarati, Hindi or English, whichever suits you. Your first message can be in any of the three.
 
 Q: How are projects priced?
 A: Every project is quoted on its scope after a free 30-minute call. You get a fixed written quote with screens, features and dates within 48 hours, and pay in three milestones.
 
 Q: Can I hire a software developer in Ahmedabad for a small business?
-A: Yes. My client projects include a hotel and resort, a stone supplier, pharmacy billing software for medical stores, a children’s hospital and a pain clinic. You talk to the software developer who writes the code, and the scope starts with the part that costs you the most time.
+A: Yes. My client projects include a pain clinic, a hotel and resort, a stone supplier, billing software for medical stores and a children’s hospital. You talk to the developer who writes the code, and the scope starts with the part that costs you the most time.
 
 Q: Can I hire a developer without using Upwork?
 A: Yes. You contact me directly by email, phone or WhatsApp, agree a written quote and pay in milestones. There is no platform fee on either side.
@@ -853,6 +980,8 @@ Built before:
 - Backends and APIs for existing products
 - Enterprise multi-tenant platforms, built as a team lead
 
+Example, TripKoz: A complete SaaS product, web console, Android app and backend, built and documented by one developer, with the code in the client’s repository.
+
 Hiring from abroad: working hours by region: Businesses and companies in these countries can use offshore software development in India and hire an Indian developer directly, without an agency in between. India is UTC+5:30 all year, with no daylight saving, so the overlap stays predictable:
 - USA and Canada: your morning is my evening, and progress lands while you sleep
 - UK and Ireland: your morning is my afternoon
@@ -873,6 +1002,7 @@ Data protection by region: A compliant app or software product starts with the t
 - South Africa: POPIA
 - India: the Digital Personal Data Protection (DPDP) Act 2023
 
+
 Not included:
 - No office or legal entity outside India; I work remotely and say so up front.
 
@@ -883,7 +1013,7 @@ Q: Can I outsource app development to India from the UK, US, Canada, Australia, 
 A: Yes. Businesses in the UK, the US, Canada, Australia, Europe (including Germany) and the Middle East (including Dubai) can hire an Indian developer directly, without an agency in between. I quote and invoice in USD, EUR or INR, and you get a weekly live link and the code in your own GitHub.
 
 Q: Is it safe to outsource software development to India?
-A: It is safe when the protections do not depend on trust: a written scope, milestone payments instead of 100% upfront, the code in your own GitHub from day one and a live link every week. Check the developer’s public work history and shipped products before you start.
+A: It is safe when the protections do not depend on trust: a written scope, milestone payments instead of 100% upfront, the code in your own GitHub from day one and a live link every week. Check the developer’s public work history and code, and ask to see working software on a call, before you start.
 
 Q: How do I manage a remote developer in a different time zone?
 A: India is UTC+5:30. I overlap with UK and EU mornings and US evenings, so you can have a call at a reasonable hour and see progress overnight. A weekly demo and a short written update keep everyone on the same page without daily meetings.
@@ -892,7 +1022,7 @@ Q: Offshore or nearshore development: which should I choose?
 A: Nearshore means a developer in a neighbouring time zone; offshore means further away, such as India. Offshore works well when there is a few hours of overlap and progress is visible every week. If you need someone in your office or on your exact hours every day, nearshore is the better fit.
 
 Q: Are you an alternative to Upwork, Toptal or Fiverr?
-A: Yes, in the sense that you hire me directly instead of through a marketplace: no platform fee, no bidding, and you talk to the person who writes the code. You check my work history, code and live products yourself, which is what those platforms do for you.
+A: Yes, in the sense that you hire me directly instead of through a marketplace: no platform fee, no bidding, and you talk to the person who writes the code. You check my work history and public code yourself and see working software on a call, which is the part those platforms do for you.
 
 Q: Which roles can I hire you for remotely?
 A: As a remote full stack developer, software developer or software engineer; a remote web developer, frontend developer or backend developer; or a remote mobile app developer or Android developer; a part-time fractional CTO or tech lead; or for DevOps on the products I build. It is the same person either way, so the whole product stays consistent.
@@ -920,132 +1050,165 @@ A: No. I work remotely from Ahmedabad, India, and say so up front.
 
 ## Projects
 ### TripKoz (https://www.thepragnesh.in/work/tripkoz)
-Solo client project. Transport · Education, 2026.
+Client project · built solo. Transport · Education, 2026.
 TripKoz is a SaaS for schools and fleet operators. The office plans routes and stops and assigns drivers and vehicles, and parents watch the bus arrive on a live map.
+Web console and API: Built and tested.
+Android app: The TripKoz Android app is not on the Play Store yet. It is built, and its release is being prepared.
+iPhone app: An iPhone version of TripKoz is in progress, not released. It shares its code with the Android app through Kotlin Multiplatform.
+Public site: Its address is paused at the moment, so there is no link to open.
+Using it: TripKoz is an existing product. Using it is a separate agreement from having software built: ask me for its terms.
+Note: The backend passed typecheck, lint and all 53 test suites.
 Stack: Next.js 15, React 19, Tailwind CSS 4, TanStack Query, Leaflet, Kotlin, Jetpack Compose, Hilt, Retrofit, Google Maps SDK, Baseline Profiles, Maestro, NestJS 11, TypeScript, Prisma 7, Socket.io, Razorpay, Swagger, PostgreSQL, Redis, Cloudflare R2, Docker, Render
 
 ### Vidyalay (https://www.thepragnesh.in/work/vidyalay)
-Solo client project. Education, 2026.
+Client project · built solo. Education, 2026.
 Vidyalay is one portal that runs a group of schools. It covers admissions, attendance, fees, exams, the timetable, the library, transport and parent communication, and it is built for long days on modest PCs and weak internet.
+Web portal and API: Built.
+Android app: Vidyalay’s Android app is still in development. Its design system and network layer are done; the feature screens are being built.
 Stack: React 19, Tailwind CSS 4, Vite, TanStack Query, React Hook Form, MSW, Kotlin, Jetpack Compose, 15 Gradle modules, Node.js, Express, TypeScript, Prisma 7, Zod, OpenAPI, PostgreSQL, Docker Compose, Vitest, Supertest
 
 ### PharmaDesk (https://www.thepragnesh.in/work/pharmadesk)
-Solo client project. Retail · Healthcare, 2026.
+Client project · built solo. Retail · Healthcare, 2026.
 PharmaDesk is pharmacy software sold as a service. Each medical store installs a Windows app for GST billing, batch-wise stock and expiry alerts, and I run every shop from one web console.
+Windows app and web console: Built. I run every shop from the console.
+Internet: Needed for billing: each shop’s data is in its own database on the server. Offline billing would need a separate design.
+Using it: PharmaDesk is an existing product. Using it is a separate agreement from having software built: ask me for its terms.
 Stack: Electron, electron-vite, React 18, TypeScript, Tailwind, Radix UI, TanStack Query, Next.js, Express, Drizzle ORM, Zod, Vercel, PostgreSQL, Neon, PGlite for tests
 
 ### Aarav Hospital (https://www.thepragnesh.in/work/aarav-hospital)
-Solo client project. Healthcare, 2026.
+Client project · built solo. Healthcare, 2026.
 Aarav Hospital’s app runs reception, the OPD queue, doctor consultations, prescriptions, beds and the full child vaccination schedule. It is built to stay fast and simple for busy front-desk staff.
 Stack: React, Vite, html2pdf, Node.js, Express, JWT, WhatsApp Cloud API, PostgreSQL, Neon
 
 ### GenzKRP (https://www.thepragnesh.in/work/genzkrp)
-Solo client project. Banking · Agriculture, 2026.
+Client project · built solo. Banking · Agriculture, 2026.
 A paid Windows tool that lets bank branch staff upload, approve and download KCC crop loans and interest claims in bulk from Excel, instead of one at a time.
+Data: The working data stays in a file on the PC.
+Internet: Needed for the government portal and for the subscription check at sign-in.
+Using it: GenzKRP is an existing product. Using it is a separate agreement from having software built: ask me for its terms.
 Stack: Java, FlatLaf, Apache POI, SQLite, JNA, Node.js, Express, Vercel, React, Vite, PostgreSQL, Neon
 
 ### Allmarc Industries (https://www.thepragnesh.in/work/allmarc)
-Solo client project. Oil & gas · Civil engineering, 2026.
+Client project · built solo. Oil & gas · Civil engineering, 2026.
 A fast, cinematic website with interactive 3D models of industrial equipment, generated into hundreds of SEO-ready static pages.
 Stack: Three.js, GSAP, Lenis, HTML/CSS, Node.js, Cheerio, custom static generator, Vercel
 
 ### BazaarTop (https://www.thepragnesh.in/work/bazaartop)
-My own product or experiments, built alone; not client work. Marketplace · Advertising, 2026.
+My own product · built solo, not client work. Marketplace · Advertising, 2026.
 A directory where sellers on Instagram, WhatsApp or their own store list a product and pay to rank higher. Shoppers browse the board and buy directly from the seller.
+Public site: Its address is paused at the moment, so there is no link to open.
 Stack: Next.js 15, React 19, Tailwind CSS 4, NestJS 11, TypeScript, Prisma 6, Razorpay, PostgreSQL 16, Vercel, npm workspaces
 
 ### President Hotel & Resort (https://www.thepragnesh.in/work/president-hotel)
-Solo client project. Hospitality, 2026.
+Client project · built solo. Hospitality, 2026.
 An eight-page website for two properties, a city hotel and a highway resort, with rooms, dining, weddings and events, and booking enquiries that go straight to WhatsApp.
+Public site: Its address is paused at the moment, so there is no link to open.
 Stack: HTML, CSS, JavaScript, Lenis, Vercel
 
 ### Krishna Stone Suppliers (https://www.thepragnesh.in/work/krishna-stone)
-Solo client project. Construction materials, 2026.
+Client project · built solo. Construction materials, 2026.
 A fast static site with a materials catalogue, applications, a gallery and a quote request that hands the enquiry to WhatsApp, phone or email.
+Catalogue: The entries and photographs are placeholders until the client supplies their own.
+Public site: Its address is paused at the moment, so there is no link to open.
 Stack: Next.js 16, React 19, TypeScript, Tailwind CSS 4, Motion, Static export, Vercel
 
 ### Aapnu Kathiyawad POS (https://www.thepragnesh.in/work/aapnu-kathiyawad)
-Solo client project. Restaurant · Hospitality, 2026.
+Client project · built solo. Restaurant · Hospitality, 2026.
 A complete point of sale for one restaurant: billing, kitchen tickets, tables, QR ordering by guests, GST bills and reports, opened in a browser on any phone, tablet or PC in the shop.
+Public site: Its address is offline at the moment, so there is no link to open.
 Stack: React, Vite, Tailwind CSS 4, React Router, Node.js, Express, ESC/POS printing, PostgreSQL, Neon, Vercel
 
 ### Velocity (https://www.thepragnesh.in/work/velocity)
-My own product or experiments, built alone; not client work. Sports · Creator economy, 2026.
+My own product · pre-launch, not client work. Sports · Creator economy, 2026.
 An India-first marketplace where athletes and creators sell packages and logo space, and brands, agencies and event organisers run sponsorship campaigns, with an admin console for operations and finance.
+Launch: Not live yet. The core flows work end to end; going live waits on live payment keys and KYC, email, storage and a legal review.
 Stack: Next.js 16, React 19, TypeScript, Tailwind CSS 4, Radix UI, Better Auth, Hono, BullMQ, Razorpay Route, Anthropic SDK, PostgreSQL 16, Prisma 7, Redis, S3-compatible storage, Docker, Vitest, Playwright
 
 ### Aurra Green (https://www.thepragnesh.in/work/aurra-green)
-Solo client project. Real estate, 2026.
+Client project · built solo. Real estate, 2026.
 A marketing site for a tower of 3 BHK flats in Vasna, Ahmedabad. Buyers pick a floor on the tower and then walk through the flat in 3D, room by room.
+Launch: The site is not launched yet.
+Availability and RERA number: The flats shown as available, booked or sold are samples, not real stock, and the RERA number is a placeholder until launch.
 Stack: Three.js r160, JavaScript (ES modules), HTML, CSS, Static hosting
 
 ### Vadwala Mandir, Dudhrej (https://www.thepragnesh.in/work/vadwala-dham)
-Solo client project. Religious trust, 2026.
+Client project · built solo. Religious trust, 2026.
 A Gujarati-first website, with English, for Shri Vadwala Mandir at Dudhrej Dham and its trust. The temple team updates every page, from history to festivals to donations, without calling a developer.
 Stack: React, Vite, React Router, Node.js, Express, JWT, Cloudinary, MongoDB, Mongoose, Vercel
 
 ### RECT (https://www.thepragnesh.in/work/rect)
-Solo client project. Education · NGO, 2026.
+Client project · built solo. Education · NGO, 2026.
 A website and content system for the Raika Education Charitable Trust that publishes government exam information, results, announcements and video guides for students.
 Stack: Next.js, TypeScript, Radix UI, TanStack Query, React Hook Form, Express, TypeScript, Zod, Winston, MongoDB, Upstash Redis, Vercel Blob, Vercel
 
 ### Utkal Sanskritik Seva Samiti (https://www.thepragnesh.in/work/utkal-samaj)
-Solo client project. Community · Non-profit, 2026.
+Client project · built solo. Community · Non-profit, 2026.
 A website and member portal for an Odia cultural and social organisation, with events, its units and an interactive organisation chart.
 Stack: Next.js 14, React 18, Material UI 7, Tailwind CSS, Framer Motion, D3, Express, express-validator, AWS S3, Cloudinary, MongoDB, Mongoose, Vercel
 
 ### Ganga Dairy Farm (https://www.thepragnesh.in/work/ganga-dairy)
-Solo client project. Food · D2C e-commerce, 2026.
+Client project · built solo. Food · D2C e-commerce, 2026.
 A full online store for a ghee brand: pack-size variants, cart, coupons, checkout and order tracking, plus an admin back office for stock, orders and lab reports.
+Online payment: Simulated until the client connects a gateway.
 Stack: Next.js 14, TypeScript, Tailwind CSS, Prisma, JWT, Zod, SQLite, Vercel
 
 ### Vedhasaya Pain & Spine Center (https://www.thepragnesh.in/work/vedhasaya)
-Solo client project. Healthcare, 2026.
+Client project · built solo. Healthcare, 2026.
 A clinic website and outpatient booking system for a pain and spine specialist in Ahmedabad, with an admin portal for appointments, availability and content.
 Stack: React, Vite, Tailwind CSS 4, Node.js, Express, JWT, MongoDB, Mongoose, Vercel
 
 ### More business websites (https://www.thepragnesh.in/work/business-websites)
-Solo client project. Retail · Healthcare · Beauty, 2026.
+Six client websites · built solo. Retail · Healthcare · Beauty, 2026.
 Smaller sites for local businesses: three jewellers, a maternity hospital, a ladies’ salon and an animated wedding invitation with a personal link for every guest.
+Note: Some of these sites started from a generated design and were then customised by hand.
 Stack: Next.js, React, TypeScript, Tailwind CSS, shadcn/ui, Framer Motion, Prisma, JWT (jose), sharp, MongoDB, PostgreSQL, Vercel
 
 ### Experiments & open source (https://www.thepragnesh.in/work/experiments)
-My own product or experiments, built alone; not client work. Personal · Open source, 2026.
+Personal experiments · built solo. Personal · Open source, 2026.
 Smaller projects I build to try ideas end to end: an AI document pipeline, an IoT telemetry platform, an AI call-centre backend, a desk booking system and a family photo cloud.
+Note: These are reference implementations, from a few hundred to about two thousand lines each, not load-tested production systems.
+Public code: DataPilot https://github.com/pragnesh-kalotara/DataPilot · TelemetryOS https://github.com/pragnesh-kalotara/TelemetryOS · VoxDesk https://github.com/pragnesh-kalotara/voxdesk
 Stack: NestJS, Node.js, Express, BullMQ, Kafka, MQTT, Twilio, OpenAI, Gemini, ElevenLabs, Deepgram, PostgreSQL, TimescaleDB, MongoDB, Redis, Next.js, React, Docker, GitHub Actions, Vercel
 
 ### BeSecure (https://www.thepragnesh.in/work/besecure)
-Team contribution, built inside a company as engineer / team lead; confidential details left out. Enterprise B2B · Binstellar, 2026.
+Built inside a team · as engineer / lead. Enterprise B2B · Binstellar, 2026.
+This was built inside a company, so the product is not mine to show. I can explain what I did, how it works and what would carry over to your project.
 An enterprise IAM platform: fine-grained permissions, explicit-deny rules and strict tenant isolation across 30+ backend modules.
 Stack: React, Vite, Redux Toolkit, PrimeReact, Tailwind CSS, NestJS, TypeScript, TypeORM, SAML 2.0, OAuth 2.0, PostgreSQL
 
 ### QFACT Platform (https://www.thepragnesh.in/work/qfact)
-Team contribution, built inside a company as engineer / team lead; confidential details left out. SaaS · Qfact, 2025.
+Built inside a team · as engineer / lead. SaaS · Qfact, 2025.
+This was built inside a company, so the product is not mine to show. I can explain what I did, how it works and what would carry over to your project.
 A multi-tenant workflow platform with background queues and inbound / outbound call handling that creates tickets automatically.
 Stack: NestJS, Node.js, TypeScript, BullMQ, Twilio Voice, FCM, Sequelize, MySQL, Redis, Docker
 
 ### Hospital Management System (https://www.thepragnesh.in/work/hms-enterprise)
-Team contribution, built inside a company as engineer / team lead; confidential details left out. Healthcare · Qfact, 2025.
+Built inside a team · as engineer / lead. Healthcare · Qfact, 2025.
+This was built inside a company, so the product is not mine to show. I can explain what I did, how it works and what would carry over to your project.
 Patient records, appointments and billing as modular NestJS services on PostgreSQL.
 Stack: NestJS, TypeScript, TypeORM, JWT, PostgreSQL, Docker
 
 ### Telep-Eco (https://www.thepragnesh.in/work/telep-eco)
-Team contribution, built inside a company as engineer / team lead; confidential details left out. IoT · Rapidise, 2024.
+Built inside a team · as engineer / lead. IoT · Rapidise, 2024.
+This was built inside a company, so the product is not mine to show. I can explain what I did, how it works and what would carry over to your project.
 Ingests and monitors sensor streams from thousands of live devices with live dashboards.
 Stack: Node.js, MQTT, Socket.io, MongoDB, AWS S3
 
 ### Telep-AI (https://www.thepragnesh.in/work/telep-ai)
-Team contribution, built inside a company as engineer / team lead; confidential details left out. AI · Rapidise, 2024.
+Built inside a team · as engineer / lead. AI · Rapidise, 2024.
+This was built inside a company, so the product is not mine to show. I can explain what I did, how it works and what would carry over to your project.
 A cross-platform desktop app that reads IP camera streams and raises AI alerts in real time.
 Stack: Electron, Node.js, GStreamer, OpenCV, RTSP, SQLite
 
 ### Helpdesk System (https://www.thepragnesh.in/work/helpdesk)
-Team contribution, built inside a company as engineer / team lead; confidential details left out. Internal tools · Rapidise, 2024.
+Built inside a team · as engineer / lead. Internal tools · Rapidise, 2024.
+This was built inside a company, so the product is not mine to show. I can explain what I did, how it works and what would carry over to your project.
 Role-based IT ticketing with real-time notifications and chat-bot integrations.
 Stack: Node.js, TypeScript, WebSockets, Slack API, MS Teams, MongoDB
 
 ### BAP-Tool (https://www.thepragnesh.in/work/bap-tool)
-Team contribution, built inside a company as engineer / team lead; confidential details left out. Manufacturing · Rapidise, 2023.
+Built inside a team · as engineer / lead. Manufacturing · Rapidise, 2023.
+This was built inside a company, so the product is not mine to show. I can explain what I did, how it works and what would carry over to your project.
 Automated multi-stage pricing and PDF proposals for a manufacturer.
 Stack: Angular, Node.js, Express, TypeScript, JWT, MongoDB, AWS S3
 
@@ -1080,6 +1243,9 @@ A: Mostly React and Next.js for web screens, Node.js with NestJS or Express for 
 Q: Which industries have you worked with?
 A: Education, healthcare, pharmacy retail, transport and fleet, banking, hospitality, construction materials, heavy engineering, IoT and enterprise security.
 
+Q: Does your Windows software work without internet?
+A: It depends on the design. I build Windows software with local storage or a server connection, depending on the workflow. GenzKRP stores its working data on the PC, and goes online for the government portal and the sign-in check. The current version of PharmaDesk requires internet for billing; offline billing would need a separate design. If your counter has to keep going through an outage, say so on the first call.
+
 Q: Do you add AI to existing software?
 A: Yes, where it saves real time: chat and search over your own documents, document reading and extraction, and automation of repetitive data entry.
 
@@ -1111,13 +1277,13 @@ Q: How do I know you are not a scam?
 A: Do not take my word for it. Check my LinkedIn and GitHub, get on a free video call, and ask to see a product I have shipped. Then start small: you never pay 100% upfront, and the code sits in your own GitHub from day one, so you can walk away at any milestone with everything you have paid for.
 
 Q: Who owns the source code?
-A: You do, fully. Source code, servers, domain, Play Store and payment accounts are all in your name, and the intellectual property is assigned to you in writing when the final milestone is paid. I sign your NDA first if you ask. No lock-in, no licence fees to me.
+A: You do, fully, for everything I build for you. Source code, servers, domain, Play Store and payment accounts are all in your name, and the intellectual property is assigned to you in writing when the final milestone is paid. I sign your NDA first if you ask. No lock-in, no licence fees to me. Using a product that already exists, such as TripKoz, PharmaDesk or GenzKRP, is a separate agreement: ask me for its terms.
 
 Q: Will you sign an NDA to protect my idea before I share it?
 A: Yes. If you ask, I sign your non-disclosure agreement (NDA) before you share the details, so you can explain the idea freely on the first call.
 
 Q: Who owns the intellectual property?
-A: You do. The code sits in your GitHub from day one, and all intellectual property made for the project (code, designs and content) is assigned to you in writing when the final milestone is paid. That IP assignment is part of the written quote.
+A: You do, for everything made for your project. The code sits in your GitHub from day one, and all intellectual property made for the project (code, designs and content) is assigned to you in writing when the final milestone is paid. That IP assignment is part of the written quote.
 
 Q: What if you get sick or disappear?
 A: Code lives in your GitHub from day one, with a README that another developer can pick up. Weekly demos mean you always know exactly where things stand.
@@ -1126,13 +1292,13 @@ Q: Is it safe to hire a freelance developer?
 A: It is, if the protections are in place: a written scope, payment in milestones instead of 100% upfront, the code in your own GitHub from day one, and a live link every week. With those, you can stop at any milestone and keep everything you have paid for.
 
 Q: How do I find a good software developer?
-A: Look for shipped work you can check: products you can click through, a work history with dates, and public code. Then talk to them: a good developer asks about your business before talking about technology, and tells you what they would not build.
+A: Look for work you can check: software you can see working, in a browser or on a call, a work history with dates, and public code. Then talk to them: a good developer asks about your business before talking about technology, and tells you what they would not build.
 
 Q: How do I vet a freelance developer?
-A: Check what can be verified: a dated work history, public code, products you can click through, and how they answer on a first call. A reliable freelance developer asks about your business before the technology, puts the scope in writing and never asks for 100% upfront.
+A: Check what can be verified: a dated work history, public code, software shown to you while it runs, and how they answer on a first call. A reliable freelance developer asks about your business before the technology, puts the scope in writing and never asks for 100% upfront.
 
 Q: What should I ask before hiring a developer?
-A: Ask for a written scope listing screens and features, not a single number. Ask who owns the code and the accounts (it should be you), how payment is split (never 100% upfront), and to see a live product they built.
+A: Ask for a written scope listing screens and features, not a single number. Ask who owns the code and the accounts (it should be you), how payment is split (never 100% upfront), and to see something they built working.
 
 Q: Freelancer, agency or software company: which is better?
 A: For a focused product, an experienced freelancer is usually faster and cheaper because there is no sales or management layer. A company makes more sense when you need several people full time for months. I will tell you honestly if your project is the second kind.

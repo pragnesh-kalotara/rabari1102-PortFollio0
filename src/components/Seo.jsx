@@ -15,12 +15,18 @@ function meta(attr, key, content) {
   el.setAttribute('content', content)
 }
 
-function apply({ OG_IMAGE, canonical, jsonLd, metaFor }, pathname) {
+function apply({ canonical, headTags, jsonLd, metaFor }, pathname) {
   const m = metaFor(pathname)
-  const url = canonical(m)
   document.title = m.title
-  meta('name', 'description', m.description)
-  meta('name', 'robots', m.noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1')
+
+  // The same list the build writes into the HTML (headTags in seo/routes.js). A tag that only the
+  // previous page had, such as an article's date, goes.
+  const tags = headTags(m)
+  const names = new Set(tags.map(([, name]) => name))
+  for (const el of document.head.querySelectorAll('meta[property], meta[name^="twitter:"]')) {
+    if (!names.has(el.getAttribute('property') || el.getAttribute('name'))) el.remove()
+  }
+  for (const [attr, name, content] of tags) meta(attr, name, content)
 
   let link = document.head.querySelector('link[rel="canonical"]')
   if (m.noindex) link?.remove()
@@ -30,15 +36,8 @@ function apply({ OG_IMAGE, canonical, jsonLd, metaFor }, pathname) {
       link.setAttribute('rel', 'canonical')
       document.head.appendChild(link)
     }
-    link.setAttribute('href', url)
+    link.setAttribute('href', canonical(m))
   }
-
-  meta('property', 'og:title', m.title)
-  meta('property', 'og:description', m.description)
-  meta('property', 'og:url', url)
-  meta('property', 'og:image', OG_IMAGE)
-  meta('name', 'twitter:title', m.title)
-  meta('name', 'twitter:description', m.description)
 
   const ld = document.head.querySelector('script[type="application/ld+json"]')
   if (ld) ld.textContent = JSON.stringify(jsonLd(m))

@@ -5,10 +5,10 @@ import Reveal from '../components/ui/Reveal'
 import SectionHead from '../components/ui/SectionHead'
 import Island from '../components/ui/Island'
 import Faq from '../components/Faq'
-import { GroupLabel, PageCards, ProjectCards, TickList } from '../components/landing/Blocks'
+import { GroupLabel, Guide, PageCards, ProjectCards, RichText, TickList } from '../components/landing/Blocks'
 import NotFound from './NotFound'
 import { getLanding } from '../data/landing'
-import { getProject } from '../data/projects'
+import { getProject, usingIt } from '../data/projects'
 import { process, payment } from '../data/services'
 import { profile } from '../data/site'
 import { setPendingBrief } from '../lib/brief'
@@ -26,7 +26,6 @@ export default function LandingPage() {
   const [, section, slug] = pathname.split('/')
   const l = getLanding(section, slug)
   if (!l) return <NotFound />
-  const example = l.example && getProject(l.example.project)
   // The enquiry button carries the service over to the contact form (src/components/contact/BriefForm.jsx).
   const startEnquiry = () => setPendingBrief({ type: l.contact, about: l.crumb, from: pathname })
 
@@ -35,7 +34,7 @@ export default function LandingPage() {
     ['Price', 'Fixed quote after a free call'],
     ['Typical first version', `${l.weeks} weeks`],
     ['Built by', `${profile.name}, ${profile.city}`],
-    ['You own', 'All code and every account'],
+    ['You own', l.product ? `All code and every account of a custom build. ${usingIt(getProject(l.product))}` : 'All code and every account'],
   ]
 
   return (
@@ -55,6 +54,11 @@ export default function LandingPage() {
               In short
             </GroupLabel>
             <p className="lp-answer">{l.answer}</p>
+            {l.more && (
+              <p className="lp-more">
+                <RichText text={l.more} />
+              </p>
+            )}
           </div>
           <dl className="lp-facts">
             {facts.map(([k, v]) => (
@@ -84,6 +88,12 @@ export default function LandingPage() {
         </div>
       </section>
 
+      {l.guides
+        .filter((g) => !g.after)
+        .map((g) => (
+          <Guide key={g.label} guide={g} />
+        ))}
+
       <section className="section lp-proof">
         <div className="container">
           <SectionHead
@@ -99,28 +109,27 @@ export default function LandingPage() {
               </li>
             ))}
           </ol>
-          {(l.role || example) && (
-            <div className="lp-two lp-evidence">
-              {l.role && (
-                <div>
-                  <GroupLabel as="h3" note="who does what">
-                    My role
-                  </GroupLabel>
-                  <p>{l.role}</p>
-                </div>
-              )}
-              {example && (
-                <div>
+          <div className="lp-two lp-evidence">
+            <div>
+              <GroupLabel as="h3" note="who does what">
+                My role
+              </GroupLabel>
+              <p>{l.role}</p>
+            </div>
+            {l.examples.map((x) => {
+              const { id, title } = getProject(x.project)
+              return (
+                <div key={id}>
                   <GroupLabel as="h3" note="a real implementation">
-                    Example: {example.title}
+                    Example: {title}
                   </GroupLabel>
                   <p>
-                    {l.example.text} <Link to={`/work/${example.id}`}>Read the {example.title} case study</Link>.
+                    {x.text} <Link to={`/work/${id}`}>Read the {title} case study</Link>.
                   </p>
                 </div>
-              )}
-            </div>
-          )}
+              )
+            })}
+          </div>
           <GroupLabel as="h3" note="case studies">
             Related work
           </GroupLabel>
@@ -134,13 +143,21 @@ export default function LandingPage() {
             {l.extra.map((x) => (
               <div key={x.heading}>
                 <GroupLabel note="in detail">{x.heading}</GroupLabel>
-                <p>{x.text}</p>
+                <p>
+                  <RichText text={x.text} />
+                </p>
                 {x.items && <TickList items={x.items} />}
               </div>
             ))}
           </div>
         </section>
       )}
+
+      {l.guides
+        .filter((g) => g.after)
+        .map((g) => (
+          <Guide key={g.label} guide={g} />
+        ))}
 
       <section className="section lp-how">
         <div className="container">

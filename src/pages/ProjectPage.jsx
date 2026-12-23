@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, ExternalLink, PlayCircle } from 'l
 import ProjectCover from '../components/ProjectCover'
 import Reveal from '../components/ui/Reveal'
 import Kinetic from '../components/fx/Kinetic'
+import CaseAction from '../components/CaseAction'
 import NotFound from './NotFound'
 import { getProject, isSolo, kindOf, liveLink, platformLabels, projects, relatedProjects } from '../data/projects'
 import { landingPath, landingsForProject } from '../data/landing-links'
@@ -158,6 +159,15 @@ function ProjectView({ project }) {
             </Reveal>
           ))}
         </div>
+
+        <section className="pp-action" aria-labelledby="action-h">
+          <h2 className="group-label mono" id="action-h">
+            <b>What you can see today</b>
+            <span className="rule" aria-hidden="true" />
+            <span>said plainly</span>
+          </h2>
+          <CaseAction project={project} />
+        </section>
 
         {related.length > 0 && (
           <section className="pp-related" aria-labelledby="related-h">

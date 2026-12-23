@@ -3,7 +3,7 @@ import { ArrowUp, ArrowUpRight } from 'lucide-react'
 import Kinetic from './fx/Kinetic'
 import { WhatsappIcon } from './ui/Icons'
 import { profile } from '../data/site'
-import { useClock } from '../lib/hooks'
+import { useClock, useToday } from '../lib/hooks'
 import { blogLive, landingPath, landingsIn } from '../data/landing-links'
 
 // A plain index of every service, industry and hiring page, so each is linked from every page
@@ -58,6 +58,7 @@ const cols = [
 // wordmark belongs to the home page's opening only; the inner pages do not repeat it.)
 export default function Footer() {
   const clock = useClock(profile.timezone)
+  const today = useToday()
   // The home page and /contact already end on the contact form, so the invitation is not repeated.
   const { pathname } = useLocation()
   const invite = pathname !== '/' && pathname !== '/contact'
@@ -129,8 +130,8 @@ export default function Footer() {
       </div>
 
       <div className="container footer-bottom mono">
-        <span suppressHydrationWarning>
-          © {new Date().getFullYear()} {profile.name}
+        <span>
+          © {today.slice(0, 4)} {profile.name}
         </span>
         <span>
           {profile.city}

@@ -18,8 +18,20 @@
 //                                   Only 'live' links are shown anywhere (Live badge, demo button,
 //                                   project schema, llms.txt); see liveLink(). A paused or offline
 //                                   link stays here so it can be switched back on in one place.
-//   walkthrough: '/walkthroughs/…'  a real recorded walkthrough in /public (video). Shown on the case
-//                                   study only when set; never point it at a file that does not exist.
+//   description                     the page's summary for search results and shared links: one or two
+//                                   whole sentences, shown nowhere on the page. Never cut off.
+//   walkthrough: '/walkthroughs/…'  a real recorded walkthrough in /public (video) that the client has
+//                                   approved. Shown on the case study only when set; never point it at
+//                                   a file that does not exist.
+//   name:    'the Vedhasaya booking system'  how to say the title inside a sentence, where the plain
+//                                   title does not read well.
+//   links:   [{ name, url, text }]  other addresses a visitor can check, such as public code.
+//   status:  [['Android app', '…']] what is finished and what is not, part by part, in whole sentences.
+//                                   The first one must make sense alone: pages that mention the
+//                                   project quote it (statusLine), or all of it (statusText).
+//   product: true                   a product that others can use as it is, not only a build for one
+//                                   client. Using it and owning software built for you are different
+//                                   agreements, and the site says so (existingProducts, statusOf()).
 
 export const categories = [
   { id: 'all', label: 'Everything' },
@@ -31,14 +43,24 @@ export const categories = [
   { id: 'ai', label: 'AI' },
 ]
 
+// The public repositories of my personal builds. Checked on 23 December 2026: all three are public.
+export const repos = {
+  DataPilot: 'https://github.com/pragnesh-kalotara/DataPilot',
+  TelemetryOS: 'https://github.com/pragnesh-kalotara/TelemetryOS',
+  VoxDesk: 'https://github.com/pragnesh-kalotara/voxdesk',
+}
+
 export const projects = [
   {
     id: 'tripkoz',
     image: '/shots/tripkoz.webp',
     topic: 'school bus tracking app',
     kind: 'freelance',
+    product: true,
     title: 'TripKoz',
-    tagline: 'School bus & fleet tracking, with a driver app and a parent app',
+    tagline: 'School bus & fleet tracking, with driver and guardian roles in one Android app',
+    description:
+      'See how Pragnesh Kalotara built TripKoz for school transport, with route planning, live bus tracking and driver and guardian roles in one Android app.',
     sector: 'Transport · Education',
     year: '2026',
     platform: 'combo',
@@ -75,7 +97,12 @@ export const projects = [
       { value: '30+', label: 'API modules' },
       { value: '2-in-1', label: 'Android app, driver + parent' },
     ],
-    note: 'Audited with typecheck, lint and 53 test suites all green before release. An iOS version, built with Kotlin Multiplatform from the same Compose code, is in progress. The Android app is not on the Play Store yet; its release is being prepared.',
+    note: 'The backend passed typecheck, lint and all 53 test suites.',
+    status: [
+      ['Web console and API', 'Built and tested.'],
+      ['Android app', 'The TripKoz Android app is not on the Play Store yet. It is built, and its release is being prepared.'],
+      ['iPhone app', 'An iPhone version of TripKoz is in progress, not released. It shares its code with the Android app through Kotlin Multiplatform.'],
+    ],
   },
   {
     id: 'vidyalay',
@@ -84,6 +111,8 @@ export const projects = [
     kind: 'freelance',
     title: 'Vidyalay',
     tagline: 'School management system for admins, teachers and parents',
+    description:
+      'Explore Vidyalay, a school management portal that brings admissions, fees, attendance, exam records and parent communication into one system.',
     sector: 'Education',
     year: '2026',
     platform: 'combo',
@@ -117,7 +146,10 @@ export const projects = [
       { value: '150', label: 'API endpoints mapped' },
       { value: '38', label: 'backend test files' },
     ],
-    note: 'The Android app for teachers and parents has its skeleton, design system and network layer done; the feature screens are being built.',
+    status: [
+      ['Web portal and API', 'Built.'],
+      ['Android app', 'Vidyalay’s Android app is still in development. Its design system and network layer are done; the feature screens are being built.'],
+    ],
   },
   {
     id: 'pharmadesk',
@@ -125,8 +157,11 @@ export const projects = [
     imageKind: 'illustration',
     topic: 'pharmacy billing software',
     kind: 'freelance',
+    product: true,
     title: 'PharmaDesk',
     tagline: 'Desktop billing & stock software for Indian medical stores',
+    description:
+      'See how PharmaDesk handles GST billing, batch stock and expiry alerts for medical stores using a Windows app and a separate online database per shop.',
     sector: 'Retail · Healthcare',
     year: '2026',
     platform: 'desktop',
@@ -158,6 +193,10 @@ export const projects = [
       { value: '1', label: 'database per pharmacy' },
       { value: '34', label: 'automated test files' },
     ],
+    status: [
+      ['Windows app and web console', 'Built. I run every shop from the console.'],
+      ['Internet', 'Needed for billing: each shop’s data is in its own database on the server. Offline billing would need a separate design.'],
+    ],
   },
   {
     id: 'aarav-hospital',
@@ -165,7 +204,10 @@ export const projects = [
     topic: 'hospital management software',
     kind: 'freelance',
     title: 'Aarav Hospital',
+    name: 'the Aarav Hospital system',
     tagline: "Hospital management for a children's hospital",
+    description:
+      'See how the Aarav Hospital system connects reception, the outpatient queue, prescriptions and vaccination schedules for a children’s hospital.',
     sector: 'Healthcare',
     year: '2026',
     platform: 'web',
@@ -202,8 +244,11 @@ export const projects = [
     image: '/shots/genzkrp.webp',
     topic: 'bank automation tool',
     kind: 'freelance',
+    product: true,
     title: 'GenzKRP',
     tagline: 'Bulk automation for bank staff on the government Kisan Rin Portal',
+    description:
+      'Explore GenzKRP, a Windows application that helps bank staff process batches of Kisan Credit Card loan records and claims from Excel.',
     sector: 'Banking · Agriculture',
     year: '2026',
     platform: 'desktop',
@@ -234,6 +279,10 @@ export const projects = [
       { value: 'SaaS', label: 'licensed per user' },
       { value: 'Auto', label: 'updates to every install' },
     ],
+    status: [
+      ['Data', 'The working data stays in a file on the PC.'],
+      ['Internet', 'Needed for the government portal and for the subscription check at sign-in.'],
+    ],
   },
   {
     id: 'allmarc',
@@ -241,7 +290,10 @@ export const projects = [
     topic: '3D industrial website',
     kind: 'freelance',
     title: 'Allmarc Industries',
+    name: 'the Allmarc site',
     tagline: '3D product website for a heavy engineering company',
+    description:
+      'Explore the Allmarc Industries website, where 150 interactive 3D models help buyers inspect industrial equipment across a 237-page catalogue.',
     sector: 'Oil & gas · Civil engineering',
     year: '2026',
     platform: 'site',
@@ -282,6 +334,8 @@ export const projects = [
     kindLabel: 'My own product · built solo, not client work',
     title: 'BazaarTop',
     tagline: 'Paid featured-product leaderboard for Indian online sellers',
+    description:
+      'See how BazaarTop combined a seller directory and paid product rankings in a personal marketplace project whose deployment is currently paused.',
     sector: 'Marketplace · Advertising',
     year: '2026',
     platform: 'web',
@@ -323,7 +377,10 @@ export const projects = [
     topic: 'hotel website',
     kind: 'freelance',
     title: 'President Hotel & Resort',
+    name: 'the President Hotel site',
     tagline: 'Scroll-driven website for a hotel and a resort in Surendranagar',
+    description:
+      'See how President Hotel and Resort presents two properties on one website and sends booking enquiries to WhatsApp with guest details prefilled.',
     sector: 'Hospitality',
     year: '2026',
     platform: 'site',
@@ -363,7 +420,10 @@ export const projects = [
     topic: 'supplier website',
     kind: 'freelance',
     title: 'Krishna Stone Suppliers',
+    name: 'the Krishna Stone site',
     tagline: 'Catalogue website for a stone supplier in Gujarat',
+    description:
+      'Explore the Krishna Stone Suppliers website, where buyers browse materials and their uses and request a quote by WhatsApp, phone or email.',
     sector: 'Construction materials',
     year: '2026',
     platform: 'site',
@@ -394,7 +454,7 @@ export const projects = [
       { value: '0', label: 'servers or databases to maintain' },
       { value: '3', label: 'ways to enquire: WhatsApp, phone, email' },
     ],
-    note: 'The catalogue entries and photographs are placeholders until the client supplies their own.',
+    status: [['Catalogue', 'The entries and photographs are placeholders until the client supplies their own.']],
   },
   {
     id: 'aapnu-kathiyawad',
@@ -402,7 +462,10 @@ export const projects = [
     topic: 'restaurant billing and kitchen orders',
     kind: 'freelance',
     title: 'Aapnu Kathiyawad POS',
+    name: 'the Aapnu Kathiyawad POS',
     tagline: 'Restaurant point of sale with KOT, a live kitchen screen and QR ordering',
+    description:
+      'Follow a restaurant order from QR menu to kitchen ticket, table billing and GST receipt in the browser-based Aapnu Kathiyawad point-of-sale system.',
     sector: 'Restaurant · Hospitality',
     year: '2026',
     platform: 'web',
@@ -447,6 +510,8 @@ export const projects = [
     kindLabel: 'My own product · pre-launch, not client work',
     title: 'Velocity',
     tagline: 'Sponsorship marketplace for athletes, creators, brands and event organisers',
+    description:
+      'Explore Velocity, my own pre-launch sponsorship platform, where creators list packages and brands plan campaigns, with administration and finance tools.',
     sector: 'Sports · Creator economy',
     year: '2026',
     platform: 'web',
@@ -478,7 +543,7 @@ export const projects = [
       { value: '11/11', label: 'end-to-end tests on desktop, Pixel 7 and iPad' },
       { value: '5', label: 'kinds of user, one account' },
     ],
-    note: 'Pre-launch: the core flows work end to end. Going live waits on live payment keys and KYC, email, storage and a legal review.',
+    status: [['Launch', 'Not live yet. The core flows work end to end; going live waits on live payment keys and KYC, email, storage and a legal review.']],
   },
   {
     id: 'aurra-green',
@@ -487,7 +552,10 @@ export const projects = [
     topic: 'real-estate 3D walkthrough website',
     kind: 'freelance',
     title: 'Aurra Green',
+    name: 'the Aurra Green 3D site',
     tagline: 'Real-estate website with a live 3D walkthrough of every flat',
+    description:
+      'See a 3D walkthrough for Aurra Green in Vasna, Ahmedabad. The project lets buyers select a floor and explore furnished rooms using sample availability.',
     sector: 'Real estate',
     year: '2026',
     platform: 'site',
@@ -516,7 +584,10 @@ export const projects = [
       { value: '12', label: 'flats on 6 floors' },
       { value: '0', label: 'servers to run' },
     ],
-    note: 'The RERA number and sample availability are placeholders until launch.',
+    status: [
+      ['Launch', 'The site is not launched yet.'],
+      ['Availability and RERA number', 'The flats shown as available, booked or sold are samples, not real stock, and the RERA number is a placeholder until launch.'],
+    ],
   },
   {
     id: 'vadwala-dham',
@@ -524,7 +595,10 @@ export const projects = [
     topic: 'bilingual temple website and CMS',
     kind: 'freelance',
     title: 'Vadwala Mandir, Dudhrej',
+    name: 'the Vadwala Dham site',
     tagline: 'Bilingual temple website with an admin panel for every section',
+    description:
+      'See how the team at Vadwala Mandir manages temple news, festival information and other content across a Gujarati-first site with English support.',
     sector: 'Religious trust',
     year: '2026',
     platform: 'web',
@@ -562,7 +636,10 @@ export const projects = [
     topic: 'education trust website and admin',
     kind: 'freelance',
     title: 'RECT',
+    name: 'the Raika Trust site',
     tagline: 'Website and admin system for an education trust',
+    description:
+      'Explore the Raika Education Charitable Trust site and the publishing tools its team uses for exam notices, results, announcements and video guides.',
     sector: 'Education · NGO',
     year: '2026',
     platform: 'web',
@@ -600,7 +677,10 @@ export const projects = [
     topic: 'community member portal',
     kind: 'freelance',
     title: 'Utkal Sanskritik Seva Samiti',
+    name: 'the Utkal Samaj portal',
     tagline: 'Community portal with member logins, a blood-donor directory and an org chart',
+    description:
+      'See how the Utkal community portal brings member sign-in, events, local units and an interactive organisation chart into one website.',
     sector: 'Community · Non-profit',
     year: '2026',
     platform: 'web',
@@ -638,7 +718,10 @@ export const projects = [
     topic: 'dairy e-commerce store',
     kind: 'freelance',
     title: 'Ganga Dairy Farm',
+    name: 'the Ganga Dairy store',
     tagline: 'Direct-to-consumer store for a ghee and dairy brand, with its own back office',
+    description:
+      'Explore Ganga Dairy Farm’s online store, from selecting ghee pack sizes and applying coupons to managing stock, orders and lab reports.',
     sector: 'Food · D2C e-commerce',
     year: '2026',
     platform: 'web',
@@ -669,7 +752,7 @@ export const projects = [
       { value: '10', label: 'admin sections' },
       { value: '7', label: 'order tracking stages' },
     ],
-    note: 'Online payment is simulated until the client connects a gateway.',
+    status: [['Online payment', 'Simulated until the client connects a gateway.']],
   },
   {
     id: 'vedhasaya',
@@ -678,7 +761,10 @@ export const projects = [
     topic: 'clinic booking system',
     kind: 'freelance',
     title: 'Vedhasaya Pain & Spine Center',
+    name: 'the Vedhasaya booking system',
     tagline: 'Appointment booking and clinic website for a pain specialist',
+    description:
+      'See how an Ahmedabad pain clinic manages appointments, weekly schedules, breaks and holidays through the Vedhasaya website and admin portal.',
     sector: 'Healthcare',
     year: '2026',
     platform: 'web',
@@ -689,7 +775,7 @@ export const projects = [
     problem:
       'Patients booked by phone during clinic hours, slots got double-booked, and the doctor’s staff kept the diary on paper.',
     solution:
-      'A MERN app. Patients pick from the next 14 working days and see live availability. Slot times are checked in the Indian time zone on the server, so two people can never take the same slot. The admin sets weekly templates of shifts, slot lengths and breaks, and blocks holidays.',
+      'A MERN app. Patients pick from the next 14 working days and see live availability. The server checks every slot in the Indian time zone before it saves a booking, so a time that is already taken is refused. The admin sets weekly templates of shifts, slot lengths and breaks, and blocks holidays.',
     features: [
       'Doctor profile and a page per treatment: sciatica, back pain, neck pain, frozen shoulder and more',
       'Slot booking over the next 14 working days, skipping Sundays and holidays',
@@ -706,7 +792,7 @@ export const projects = [
     },
     numbers: [
       { value: '14', label: 'days of bookable slots' },
-      { value: '0', label: 'double bookings, checked in IST on the server' },
+      { value: 'IST', label: 'every slot checked on the server' },
       { value: '5', label: 'treatment pages' },
     ],
   },
@@ -719,7 +805,10 @@ export const projects = [
     group: 6,
     kindLabel: 'Six client websites · built solo',
     title: 'More business websites',
+    name: 'these websites',
     tagline: 'Jewellers, a hospital, a salon and a wedding invitation',
+    description:
+      'Explore six small website projects covering jewellery, maternity care, salon services and a personalised wedding invitation.',
     sector: 'Retail · Healthcare · Beauty',
     year: '2026',
     platform: 'site',
@@ -761,6 +850,8 @@ export const projects = [
     kindLabel: 'Personal experiments · built solo',
     title: 'Experiments & open source',
     tagline: 'AI pipelines, IoT telemetry, a call-centre backend and small tools',
+    description:
+      'Browse Pragnesh Kalotara’s personal reference builds for document extraction, IoT telemetry, call handling and shared-desk booking.',
     sector: 'Personal · Open source',
     year: '2026',
     platform: 'web',
@@ -789,10 +880,15 @@ export const projects = [
     },
     numbers: [
       { value: '6', label: 'reference projects' },
-      { value: '0', label: 'double bookings, enforced by the database' },
+      { value: '3', label: 'linked to public code on GitHub' },
       { value: 'Docker', label: 'one command to run each' },
     ],
     note: 'These are reference implementations, from a few hundred to about two thousand lines each, not load-tested production systems.',
+    links: [
+      { name: 'DataPilot', url: repos.DataPilot, text: 'Reads PDFs and invoices and returns checked, structured data.' },
+      { name: 'TelemetryOS', url: repos.TelemetryOS, text: 'Takes in device messages, applies rules and sends live alerts.' },
+      { name: 'VoxDesk', url: repos.VoxDesk, text: 'Handles phone calls, writes them down and opens support tickets.' },
+    ],
   },
 
   // Built while employed
@@ -804,6 +900,8 @@ export const projects = [
     kind: 'team',
     title: 'BeSecure',
     tagline: 'Multi-tenant security & access governance platform',
+    description:
+      'Read about Pragnesh Kalotara’s role on the BeSecure team, including permission checks and separation of data across customer accounts.',
     sector: 'Enterprise B2B · Binstellar',
     year: '2026',
     platform: 'web',
@@ -841,7 +939,10 @@ export const projects = [
     topic: 'call centre SaaS',
     kind: 'team',
     title: 'QFACT Platform',
+    name: 'the QFACT platform',
     tagline: 'Microservices SaaS with a Twilio voice call centre',
+    description:
+      'See Pragnesh Kalotara’s contribution to the QFACT workflow platform, including background queues and a call centre that creates support tickets.',
     sector: 'SaaS · Qfact',
     year: '2025',
     platform: 'web',
@@ -878,7 +979,10 @@ export const projects = [
     topic: 'hospital backend',
     kind: 'team',
     title: 'Hospital Management System',
+    name: 'the hospital system',
     tagline: 'Modular healthcare backend with strict data integrity',
+    description:
+      'Read about a team project connecting patient records, appointments and billing through modular NestJS services and PostgreSQL.',
     sector: 'Healthcare · Qfact',
     year: '2025',
     platform: 'web',
@@ -912,6 +1016,8 @@ export const projects = [
     kind: 'team',
     title: 'Telep-Eco',
     tagline: 'Real-time IoT telemetry for 5,000+ devices',
+    description:
+      'Explore the Telep-Eco team’s live sensor dashboards and the data pipeline that handles telemetry from thousands of connected devices.',
     sector: 'IoT · Rapidise',
     year: '2024',
     platform: 'web',
@@ -944,6 +1050,8 @@ export const projects = [
     kind: 'team',
     title: 'Telep-AI',
     tagline: 'AI video analytics with real-time alerts',
+    description:
+      'See how the Telep-AI team built cross-platform desktop software to process camera streams and send real-time alerts.',
     sector: 'AI · Rapidise',
     year: '2024',
     platform: 'desktop',
@@ -976,7 +1084,10 @@ export const projects = [
     topic: 'IT helpdesk',
     kind: 'team',
     title: 'Helpdesk System',
+    name: 'the helpdesk',
     tagline: 'IT ticketing with Slack and Teams integration',
+    description:
+      'Explore a team-built helpdesk that routes IT tickets, sends live notifications and connects support staff through chat integrations.',
     sector: 'Internal tools · Rapidise',
     year: '2024',
     platform: 'web',
@@ -1004,6 +1115,8 @@ export const projects = [
     kind: 'team',
     title: 'BAP-Tool',
     tagline: 'Quotation engine for manufacturing',
+    description:
+      'Read about BAP-Tool, a team project that automates multi-stage pricing for a manufacturer and creates PDF proposals.',
     sector: 'Manufacturing · Rapidise',
     year: '2023',
     platform: 'web',
@@ -1061,6 +1174,68 @@ export const projectTopic = (p) => p.topic || (platformLabels[p.platform] || 'so
 
 // The public link, only while it actually works (see liveStatus at the top of this file).
 export const liveLink = (p) => (p.liveUrl && p.liveStatus === 'live' ? p.liveUrl : null)
+
+// Whether a visitor can open it today, in one sentence. Pages that mention it use this, so switching
+// a project's liveStatus corrects all of them. '' for work that never had a public address.
+const reach = { live: 'online for anyone to open', paused: 'paused at the moment', offline: 'offline at the moment' }
+export const publicNote = (id) => {
+  const p = getProject(id)
+  return p.liveUrl ? `Its public site is ${reach[p.liveStatus]}.` : ''
+}
+
+// Owning software built for you and using a product that already exists are two different agreements.
+// The terms of the second are not published, so the site asks people to ask instead of guessing.
+const list = (names) => `${names.slice(0, -1).join(', ')} or ${names.at(-1)}`
+export const existingProducts = `Using a product that already exists, such as ${list(projects.filter((p) => p.product).map((p) => p.title))}, is a separate agreement: ask me for its terms.`
+export const usingIt = (p) => `Using ${p.title} itself is a separate agreement: ask me for its terms.`
+
+// How my Windows software keeps its data. Every page that speaks about working without internet uses
+// this, so none of them can promise more than the products do.
+export const windowsStorage =
+  'I build Windows software with local storage or a server connection, depending on the workflow. GenzKRP stores its working data on the PC, and goes online for the government portal and the sign-in check. The current version of PharmaDesk requires internet for billing; offline billing would need a separate design.'
+
+// What is finished, what is not, what can be opened and how it can be used: [part, state].
+export const statusOf = (p) => [
+  ...(p.status || []),
+  ...(p.liveUrl && !liveLink(p) ? [['Public site', `Its address is ${reach[p.liveStatus]}, so there is no link to open.`]] : []),
+  ...(p.product ? [['Using it', `${p.title} is an existing product. Using it is a separate agreement from having software built: ask me for its terms.`]] : []),
+]
+// The state of one part, e.g. statusText('tripkoz', 'Android app').
+export function statusText(id, part) {
+  const row = getProject(id).status?.find(([name]) => name === part)
+  if (!row) throw new Error(`projects.js: ${id} has no status "${part}"`)
+  return row[1]
+}
+// Only its first sentence, for a page that mentions the project in passing.
+export const statusLine = (id, part) => statusText(id, part).split(/(?<=\.) /)[0]
+
+// The step offered at the end of a case study, and wherever else one project is discussed. It offers
+// only what is possible: something I built myself can be shown on a call, a product that belongs to
+// a former employer cannot, and public code speaks for itself. `about` names the subject of the
+// enquiry on the contact form, which receives nothing but the project's id.
+export function caseAction(p) {
+  const name = p.name || p.title
+  if (p.kind === 'team')
+    return {
+      label: `Ask about my part in ${name}`,
+      text: 'This was built inside a company, so the product is not mine to show. I can explain what I did, how it works and what would carry over to your project.',
+      about: `Team project: ${p.title}`,
+    }
+  if (p.links)
+    return {
+      label: 'Ask about a build like these',
+      text: 'Read the code, or tell me which of these is close to what you need. I will say honestly what it would take to turn it into a product.',
+      about: p.title,
+    }
+  return {
+    label: `Request a walkthrough of ${name}`,
+    text:
+      p.kind === 'personal'
+        ? 'It is my own product. Ask to see it on a free 30-minute video call.'
+        : 'Ask to see it on a free 30-minute video call. If I cannot show this one, for example because of a client’s data, I say so and show you something else I built.',
+    about: `Walkthrough: ${p.title}`,
+  }
+}
 
 // The figures every page, the metadata and llms.txt quote. Counted here, once.
 // `entries` counts portfolio entries: two of them (business-websites, experiments) group several builds.

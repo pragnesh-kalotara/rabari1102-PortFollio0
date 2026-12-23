@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test'
 import { expectNoHorizontalOverflow, mainPaths } from './helpers.js'
 
 // The widths named in the brief, plus two awkward in-between sizes.
-const widths = [320, 360, 375, 390, 430, 600, 768, 900, 1024, 1280, 1440, 1920]
+const widths = [320, 360, 375, 390, 430, 450, 600, 768, 900, 1024, 1190, 1280, 1363, 1440, 1920]
 
 for (const width of widths) {
   test(`no sideways scroll and no clipped headline at ${width}px`, async ({ page }) => {
@@ -16,6 +16,15 @@ for (const width of widths) {
       expect(box.x, `${path} h1 left edge`).toBeGreaterThanOrEqual(0)
       expect(box.x + box.width, `${path} h1 right edge`).toBeLessThanOrEqual(width + 1)
 
+      // Nothing in the header leaves the window, and nothing in it is squeezed away.
+      const bar = await page.locator('.nav-inner').evaluate((nav) => {
+        const shown = [...nav.querySelectorAll('a, button')].filter((el) => el.getClientRects().length)
+        const edge = Math.max(...shown.map((el) => el.getBoundingClientRect().right))
+        return { room: window.innerWidth - edge, magnifier: nav.querySelector('.nav-search svg').getBoundingClientRect().width }
+      })
+      expect(bar.room, `${path} header, distance to the right edge`).toBeGreaterThanOrEqual(4)
+      expect(bar.magnifier, `${path} search icon`).toBeGreaterThanOrEqual(16)
+
       // Scroll to the very bottom: still nothing wider than the screen.
       await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight))
       await expectNoHorizontalOverflow(page)
@@ -23,16 +32,22 @@ for (const width of widths) {
   })
 }
 
-test.describe('laptops, tablets and phones held sideways', () => {
+test.describe('desktops, laptops, tablets and phones, upright and sideways', () => {
   test.use({ reducedMotion: 'reduce' }) // everything in its final place at once
 
   for (const [width, height] of [
     [1920, 950],
     [1536, 730],
+    [1440, 900],
     [1366, 650],
+    [1363, 768],
     [1280, 600],
     [1024, 768],
     [820, 1180],
+    [768, 1024],
+    [430, 932],
+    [390, 844],
+    [360, 640],
     [932, 430],
     [844, 390],
     [667, 375],

@@ -1,4 +1,5 @@
 import { useEffect, useState, useSyncExternalStore } from 'react'
+import { BUILD_DAY, dayInIndia } from './today'
 
 // Every hook here returns the same value on the server and on the first client render,
 // then updates after mount. That keeps the prerendered HTML and the hydrated page identical.
@@ -38,6 +39,20 @@ export function useClock(timeZone) {
   }, [timeZone])
   return clock
 }
+
+// ── Today, as a day in India ─────────────────────────────────────────────────
+// 'YYYY-MM-DD'. The day of the build while React attaches to the HTML, the real day from then on. A
+// tab that was left open looks again when the visitor comes back to it.
+const onReturn = (check) => {
+  document.addEventListener('visibilitychange', check)
+  return () => document.removeEventListener('visibilitychange', check)
+}
+export const useToday = () =>
+  useSyncExternalStore(
+    onReturn,
+    () => dayInIndia(),
+    () => BUILD_DAY,
+  )
 
 // ── Has this component mounted in a browser yet? ─────────────────────────────
 export function useMounted() {

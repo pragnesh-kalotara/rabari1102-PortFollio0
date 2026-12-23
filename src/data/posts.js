@@ -37,7 +37,7 @@ export const posts = [
       },
       { h: '3. The screen never touches the database' },
       {
-        p: 'The app is built with Electron and starts its own local Express API. The screen never talks to the database directly, and Admin and Cashier permissions are enforced on the server side, even though the server runs on the same PC.',
+        p: 'The app is built with Electron and starts its own local Express API. The screen never talks to the database directly, and Admin and Cashier permissions are enforced on the server side, even though that API runs on the same PC. The database itself is on a server, one for each shop, so the current version needs an internet connection for billing.',
       },
       { h: '4. Registers are part of the product' },
       {

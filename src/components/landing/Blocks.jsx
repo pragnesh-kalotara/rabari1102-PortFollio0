@@ -4,7 +4,11 @@
 import { Link } from 'react-router-dom'
 import { ArrowUpRight, Check } from 'lucide-react'
 import Reveal from '../ui/Reveal'
+import SectionHead from '../ui/SectionHead'
+import CaseAction from '../CaseAction'
 import { getProject, kindOf } from '../../data/projects'
+import { availabilityOn } from '../../data/site'
+import { useToday } from '../../lib/hooks'
 import { getLanding } from '../../data/landing'
 import { metaFor } from '../../seo/routes'
 
@@ -26,7 +30,9 @@ export function TickList({ items, className = '' }) {
           <span className="tick" aria-hidden="true">
             <Check size={12} strokeWidth={3} />
           </span>
-          {d}
+          <span>
+            <RichText text={d} />
+          </span>
         </li>
       ))}
     </ul>
@@ -88,6 +94,88 @@ export function PageCards({ paths }) {
   )
 }
 
+// A link inside a card or a sentence: to a page of this site, or to an address outside it.
+function GoLink({ to, children, ...rest }) {
+  return to.startsWith('/') ? (
+    <Link to={to} {...rest}>
+      {children}
+    </Link>
+  ) : (
+    <a href={to} target="_blank" rel="noreferrer" {...rest}>
+      {children}
+    </a>
+  )
+}
+
+// The part only this page has (`guides` in src/data/landing.js): a comparison, a set of made-up
+// examples, the steps of an integration, or how far one project is.
+export function Guide({ guide: g }) {
+  const { text: availability } = availabilityOn(useToday())
+  const fill = (text) => text.replace('{availability}', availability)
+  const cards = g.steps || g.items || []
+  const List = g.steps ? 'ol' : 'ul'
+  return (
+    <section className="section lp-guide">
+      <div className="container">
+        <SectionHead label={g.label} title={g.title} intro={g.intro} />
+        {cards.length > 0 && (
+          // cards with rows line up row by row on a wide screen, so they can be compared
+          <List
+            className={`guide ${cards.length % 3 ? 'guide--pairs' : ''}`}
+            style={{ '--rows': cards[0].rows?.length }}
+            data-compare={cards.every((c) => c.rows) || undefined}
+          >
+            {cards.map((c, i) => (
+              <Reveal as="li" className="guide-card" key={c.title} delay={(i % 3) * 0.05}>
+                {g.steps && (
+                  <span className="next-n" aria-hidden="true">
+                    {i + 1}
+                  </span>
+                )}
+                <h3>{c.title}</h3>
+                {c.text && !g.example && <p>{fill(c.text)}</p>}
+                {c.rows && (
+                  <dl>
+                    {c.rows.map(([k, v]) => (
+                      <div key={k}>
+                        <dt>{k}</dt>
+                        <dd>{v}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                )}
+                {c.text && g.example && <p>{c.text}</p>}
+                {c.list && <TickList items={c.list} />}
+                {c.seen && <p className="guide-seen">{c.seen}</p>}
+                {(c.link || c.note) && (
+                  <p className="guide-more">
+                    {c.link && (
+                      <GoLink to={c.link.to}>
+                        {c.link.label.replace(/\S+$/, '')}
+                        {/* the arrow stays on the line of the last word */}
+                        <span className="nowrap">
+                          {c.link.label.match(/\S+$/)[0]} <ArrowUpRight size={15} aria-hidden="true" />
+                        </span>
+                      </GoLink>
+                    )}
+                    {c.note && <span>{c.note}</span>}
+                  </p>
+                )}
+              </Reveal>
+            ))}
+          </List>
+        )}
+        {g.project && <CaseAction project={getProject(g.project)} />}
+        {g.close && (
+          <p className="guide-close">
+            <RichText text={g.close} />
+          </p>
+        )}
+      </div>
+    </section>
+  )
+}
+
 // Turns "[label](/path)" in plain text into links. Only site paths and https URLs become links.
 export function RichText({ text }) {
   const parts = []
@@ -98,15 +186,9 @@ export function RichText({ text }) {
     if (m.index > last) parts.push(text.slice(last, m.index))
     const [, label, href] = m
     parts.push(
-      href.startsWith('/') ? (
-        <Link key={m.index} to={href}>
-          {label}
-        </Link>
-      ) : (
-        <a key={m.index} href={href} target="_blank" rel="noreferrer">
-          {label}
-        </a>
-      ),
+      <GoLink key={m.index} to={href}>
+        {label}
+      </GoLink>,
     )
     last = m.index + m[0].length
   }

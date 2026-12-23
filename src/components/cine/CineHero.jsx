@@ -3,8 +3,9 @@ import { Link } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
 import Figure from './Figure'
 import { heroCopy, wordmark } from '../../data/cinema'
-import { isAvailable, profile } from '../../data/site'
+import { availabilityOn, profile } from '../../data/site'
 import { rng, useCanvasScene, usePointerParallax } from '../../lib/cine'
+import { useToday } from '../../lib/hooks'
 
 // Letters of the wordmark (by position) cut out in black on a tall cream panel: the A and the H.
 const PANEL_LETTERS = [2, 7]
@@ -20,6 +21,7 @@ export default function CineHero() {
   const canvas = useRef(null)
   usePointerParallax(section)
   useCanvasScene(canvas, section, heroFx)
+  const availability = availabilityOn(useToday())
 
   return (
     <section ref={section} id="opening" data-scene="Opening" className="hero cine-hero" aria-labelledby="cine-name">
@@ -75,12 +77,21 @@ export default function CineHero() {
 
       <div className="cine-hero__foot">
         <div className="cine-hero__intro">
-          <p className="cine-hero__pitch">{heroCopy.pitch}</p>
-          {isAvailable() && (
-            <p className="cine-hero__open">
-              <i aria-hidden="true" /> {profile.availability} · {profile.city.split(',')[0]}
-            </p>
-          )}
+          <p className="cine-hero__pitch">
+            <b>
+              {/* "full-stack" stays in one piece at the end of a line */}
+              {heroCopy.statement.lead.split(/(\S+-\S+)/).map((part, i) =>
+                i % 2 ? (
+                  <span key={i} className="nowrap">
+                    {part}
+                  </span>
+                ) : (
+                  part
+                ),
+              )}
+            </b>{' '}
+            {heroCopy.statement.text}
+          </p>
           <p className="cine-hero__roles">
             {heroCopy.roles.map((r) => (
               <span key={r}>{r}</span>
@@ -88,6 +99,9 @@ export default function CineHero() {
           </p>
         </div>
         <div className="cine-hero__cta">
+          <p className={`cine-hero__open ${availability.open ? '' : 'is-later'}`}>
+            <i aria-hidden="true" /> {availability.text}
+          </p>
           <Link to="/contact" className="cine-btn cine-btn--solid" data-cursor="Let’s talk">
             Discuss a project <ArrowUpRight size={18} aria-hidden="true" />
           </Link>

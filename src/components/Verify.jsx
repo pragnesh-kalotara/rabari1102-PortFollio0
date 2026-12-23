@@ -4,17 +4,9 @@ import { ArrowUpRight, FileSignature, GitBranch, KeyRound, LifeBuoy, MonitorPlay
 import SectionHead from './ui/SectionHead'
 import Reveal from './ui/Reveal'
 import { getProject } from '../data/projects'
-import { profile, protections, testimonials, verifyChecks } from '../data/site'
+import { protections, testimonials, verifyChecks, verifyLinks } from '../data/site'
 
 const icons = { split: PieChart, git: GitBranch, key: KeyRound, demo: MonitorPlay, doc: FileSignature, fix: LifeBuoy }
-
-const hrefs = {
-  linkedin: profile.linkedin,
-  github: profile.github,
-  resume: profile.resume,
-  phone: `https://wa.me/${profile.whatsapp}`,
-  call: '/contact',
-}
 
 // A checkbox that draws itself: the ring closes, then the tick is written in.
 function Tick({ delay }) {
@@ -45,7 +37,7 @@ function Tick({ delay }) {
 }
 
 function Check({ item, i }) {
-  const href = hrefs[item.key]
+  const href = verifyLinks[item.key]
   const internal = href.startsWith('/')
   const body = (
     <>

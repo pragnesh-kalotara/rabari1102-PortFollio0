@@ -1,8 +1,11 @@
 import { profile } from '../data/site.js'
 
-// Carries a short note from a service page or a case study to the contact form: which page it was,
-// and the project type to preselect. It stays in this tab's memory and never goes into a URL. The
-// form picks it up once, when it mounts or is on screen.
+// Carries a short note from a service page or a case study to the contact form. It stays in this
+// tab's memory and never goes into a URL. The form picks it up once, when it mounts or is on screen.
+//   from     the path of the page it started on
+//   type     the project type to preselect, from a service page (TYPES below)
+//   about    the service it is about, from a service page
+//   project  a project's id, from a case study: the form looks up what to call it
 let pending = null
 const listeners = new Set()
 

@@ -5,6 +5,7 @@
 //
 // The shorter FAQ on /services (services.js → faqs) stays as it is; the questions here that
 // repeat it reuse the same answer text so the two never contradict each other.
+import { windowsStorage } from './projects.js'
 import { faqs as serviceFaqs } from './services.js'
 import { profile } from './site.js'
 
@@ -62,6 +63,10 @@ export const faqGroups = [
         a: 'Education, healthcare, pharmacy retail, transport and fleet, banking, hospitality, construction materials, heavy engineering, IoT and enterprise security.',
       },
       {
+        q: 'Does your Windows software work without internet?',
+        a: `It depends on the design. ${windowsStorage} If your counter has to keep going through an outage, say so on the first call.`,
+      },
+      {
         q: 'Do you add AI to existing software?',
         a: 'Yes, where it saves real time: chat and search over your own documents, document reading and extraction, and automation of repetitive data entry.',
       },
@@ -117,7 +122,7 @@ export const faqGroups = [
       },
       {
         q: 'Who owns the intellectual property?',
-        a: 'You do. The code sits in your GitHub from day one, and all intellectual property made for the project (code, designs and content) is assigned to you in writing when the final milestone is paid. That IP assignment is part of the written quote.',
+        a: 'You do, for everything made for your project. The code sits in your GitHub from day one, and all intellectual property made for the project (code, designs and content) is assigned to you in writing when the final milestone is paid. That IP assignment is part of the written quote.',
       },
       { q: 'What if you get sick or disappear?', a: reuse('What if you get sick or disappear?') },
       {
@@ -126,15 +131,15 @@ export const faqGroups = [
       },
       {
         q: 'How do I find a good software developer?',
-        a: 'Look for shipped work you can check: products you can click through, a work history with dates, and public code. Then talk to them: a good developer asks about your business before talking about technology, and tells you what they would not build.',
+        a: 'Look for work you can check: software you can see working, in a browser or on a call, a work history with dates, and public code. Then talk to them: a good developer asks about your business before talking about technology, and tells you what they would not build.',
       },
       {
         q: 'How do I vet a freelance developer?',
-        a: 'Check what can be verified: a dated work history, public code, products you can click through, and how they answer on a first call. A reliable freelance developer asks about your business before the technology, puts the scope in writing and never asks for 100% upfront.',
+        a: 'Check what can be verified: a dated work history, public code, software shown to you while it runs, and how they answer on a first call. A reliable freelance developer asks about your business before the technology, puts the scope in writing and never asks for 100% upfront.',
       },
       {
         q: 'What should I ask before hiring a developer?',
-        a: 'Ask for a written scope listing screens and features, not a single number. Ask who owns the code and the accounts (it should be you), how payment is split (never 100% upfront), and to see a live product they built.',
+        a: 'Ask for a written scope listing screens and features, not a single number. Ask who owns the code and the accounts (it should be you), how payment is split (never 100% upfront), and to see something they built working.',
       },
       {
         q: 'Freelancer, agency or software company: which is better?',

@@ -8,11 +8,11 @@
 - Contact: pkb110201@gmail.com · +91 74360 61528 (phone and WhatsApp) · https://www.thepragnesh.in/contact
 - Profiles: https://www.linkedin.com/in/pragnesh-kalotara/ · https://github.com/pragnesh-kalotara
 - Employment (separate from the freelance work): Team Lead & Senior Full-Stack Developer at Pelicans Technologies since 1 Oct 2026. Earlier roles and dates: https://www.thepragnesh.in/about
-- Availability: Taking 2 new projects for December (stated until 2026-12-31).
+- Availability: Taking 2 new projects for December 2026 (stated until 2026-12-31).
 - Facts last updated: 2026-12-23
 
 ## Main pages
-- [Freelance Developer in Ahmedabad, Gujarat](https://www.thepragnesh.in/)
+- [Pragnesh Kalotara](https://www.thepragnesh.in/)
 - [About Pragnesh Kalotara: software engineer in Ahmedabad](https://www.thepragnesh.in/about)
 - [Software development services](https://www.thepragnesh.in/services)
 - [Portfolio: 26 software case studies](https://www.thepragnesh.in/work)
@@ -20,16 +20,16 @@
 - [Contact: discuss your project](https://www.thepragnesh.in/contact)
 
 ## Services
-- [Website Developer in Ahmedabad](https://www.thepragnesh.in/services/website-development)
+- [Freelance Web Developer in Ahmedabad](https://www.thepragnesh.in/services/website-development)
 - [3D Website Developer: Interactive Three.js Product Sites](https://www.thepragnesh.in/services/3d-website-development)
 - [Freelance React Developer for Hire](https://www.thepragnesh.in/services/frontend-development)
 - [Web Application Developer: Dashboards, Portals & CRMs](https://www.thepragnesh.in/services/web-application-development)
 - [Hire a SaaS Developer from India: MVP & SaaS Outsourcing](https://www.thepragnesh.in/services/saas-development)
 - [Freelance Mobile App Developer for Hire, Remote from India](https://www.thepragnesh.in/services/mobile-app-development)
 - [Freelance Android Developer for Hire, Remote from India](https://www.thepragnesh.in/services/android-app-development)
-- [Desktop Software Developer: Windows Billing & Offline Apps](https://www.thepragnesh.in/services/desktop-software-development)
+- [Desktop Software Developer: Windows Billing & Automation](https://www.thepragnesh.in/services/desktop-software-development)
 - [Custom Software Developer in Ahmedabad for Small Business](https://www.thepragnesh.in/services/custom-software-development)
-- [Backend Developer & Node.js Developer for Hire, Remote India](https://www.thepragnesh.in/services/api-development)
+- [Freelance Node.js & NestJS Developer](https://www.thepragnesh.in/services/api-development)
 - [AI Automation Developer: Chatbots, RAG & Workflow Tools](https://www.thepragnesh.in/services/ai-development)
 - [E-commerce Website Developer](https://www.thepragnesh.in/services/ecommerce-website-development)
 - [Online Appointment Booking System Developer](https://www.thepragnesh.in/services/appointment-booking-system-development)
@@ -44,7 +44,7 @@
 - [Real Estate Website Developer](https://www.thepragnesh.in/solutions/real-estate-website-development)
 
 ## Hiring
-- [Freelance Developer in Ahmedabad & Gujarat](https://www.thepragnesh.in/hire/freelance-developer-ahmedabad)
+- [Hire a Freelance Developer in Ahmedabad](https://www.thepragnesh.in/hire/freelance-developer-ahmedabad)
 - [Hire a Remote Full-Stack Developer from India](https://www.thepragnesh.in/hire/remote-developer-india)
 
 ## Portfolio at a glance
@@ -53,7 +53,7 @@
 - Public demo links: none online at the moment; each case study describes the build.
 
 ## Case studies
-- [TripKoz](https://www.thepragnesh.in/work/tripkoz): School bus & fleet tracking, with a driver app and a parent app (solo client work)
+- [TripKoz](https://www.thepragnesh.in/work/tripkoz): School bus & fleet tracking, with driver and guardian roles in one Android app (solo client work)
 - [Vidyalay](https://www.thepragnesh.in/work/vidyalay): School management system for admins, teachers and parents (solo client work)
 - [PharmaDesk](https://www.thepragnesh.in/work/pharmadesk): Desktop billing & stock software for Indian medical stores (solo client work)
 - [Aarav Hospital](https://www.thepragnesh.in/work/aarav-hospital): Hospital management for a children's hospital (solo client work)
