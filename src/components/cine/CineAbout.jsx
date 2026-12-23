@@ -28,7 +28,7 @@ export default function CineAbout() {
       </p>
 
       <div className="ca-man">
-        <Figure scene="hero" />
+        <Figure scene="hero" drawn="who" />
       </div>
 
       <div className="ca-copy">

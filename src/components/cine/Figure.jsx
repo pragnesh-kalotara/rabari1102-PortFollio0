@@ -1,12 +1,13 @@
 import { useId } from 'react'
 import { profile } from '../../data/site'
 import { sceneFigures } from '../../data/cinema'
-import { HERO_FIGURE_SIZES, figureImage } from '../../lib/images'
+import { FIGURE_SIZES, figureImage } from '../../lib/images'
 
 // The main character of every scene. If profile.photo points at a cut-out of you (a PNG with a
 // transparent background, in /public), that is used; until then a drawn silhouette stands in,
 // lit from behind by the scene's own colour (--rim).
-export default function Figure({ className = '', facing = 'away', scene, priority = false }) {
+// `drawn` names the place it stands in, if that is not its own scene (see FIGURE_SIZES).
+export default function Figure({ className = '', facing = 'away', scene, drawn = scene, priority = false }) {
   const id = useId().replace(/:/g, '')
   const styled = scene && sceneFigures[scene]
   const src = styled || profile.cutout
@@ -24,7 +25,7 @@ export default function Figure({ className = '', facing = 'away', scene, priorit
         <img
           src={src}
           srcSet={img?.srcSet}
-          sizes={img ? (hero ? HERO_FIGURE_SIZES : '(max-width: 760px) 50vw, 30vw') : undefined}
+          sizes={img ? FIGURE_SIZES[drawn] : undefined}
           width={img?.width}
           height={img?.height}
           alt=""

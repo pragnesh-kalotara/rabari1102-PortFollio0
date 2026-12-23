@@ -136,7 +136,7 @@ function ProjectView({ project }) {
 
         <div ref={coverRef} className="pp-cover in" style={{ '--d': '420ms' }}>
           <motion.div style={{ y: coverY }}>
-            <ProjectCover project={project} large sizes="(max-width: 1240px) 94vw, 1200px" eager />
+            <ProjectCover project={project} large sizes="(max-width: 1690px) 94vw, 1582px" eager />
           </motion.div>
         </div>
 

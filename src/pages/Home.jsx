@@ -37,12 +37,13 @@ export default function Home() {
 
   // The later scenes' figures wait (loading="lazy" in Figure.jsx) so that the opening loads fast.
   // Once the page has settled they are fetched anyway: a jump by the rail, or a quick flick on a
-  // phone, then finds each figure ready for its entrance instead of popping in after it.
+  // phone, then finds each figure ready for its entrance instead of popping in after it. A phone
+  // does not show two of them (no width), and those it never needs to fetch.
   useEffect(() => {
     let timer
     const settled = () => {
       timer = setTimeout(() => {
-        for (const img of main.current?.querySelectorAll('.cine-figure img[loading="lazy"]') ?? []) img.loading = 'eager'
+        for (const img of main.current?.querySelectorAll('.cine-figure img[loading="lazy"]') ?? []) if (img.offsetWidth) img.loading = 'eager'
       }, 1500)
     }
     if (document.readyState === 'complete') settled()

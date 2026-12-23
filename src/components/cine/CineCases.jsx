@@ -49,7 +49,7 @@ function Case({ project: p, index }) {
   return (
     <li ref={card} className={`cine-case ${live ? 'is-live' : ''}`} style={{ '--c': p.accent, '--i': index }}>
       <Link to={`/work/${p.id}`} className="cine-case__media" tabIndex={-1} aria-hidden="true">
-        <ProjectCover project={p} sizes="(max-width: 760px) 92vw, (max-width: 1100px) 45vw, 440px" />
+        <ProjectCover project={p} sizes="(max-width: 760px) 92vw, (max-width: 1000px) 45vw, (max-width: 1430px) 28vw, 392px" />
       </Link>
       <div className="cine-case__copy">
         <p className="cine-case__meta">

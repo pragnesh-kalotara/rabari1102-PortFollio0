@@ -94,7 +94,8 @@ export default function CineProjects() {
                   onFocus={() => look(i)}
                   onBlur={() => setHot(null)}
                 >
-                  <ProjectCover project={p} sizes="(max-width: 760px) 170px, 320px" />
+                  {/* the width of .cp-card: two columns up to 860px, then its place in the room */}
+                  <ProjectCover project={p} sizes={`(max-width: 860px) 45vw, (max-width: 1627px) ${(14.5 * s.s).toFixed(1)}vw, ${Math.round(236 * s.s)}px`} />
                   <span className="cp-card__cap">
                     <span className="cp-card__title">{p.title}</span>
                     <span className="cp-card__meta">
