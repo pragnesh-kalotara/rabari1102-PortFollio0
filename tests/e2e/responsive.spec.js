@@ -23,6 +23,99 @@ for (const width of widths) {
   })
 }
 
+test.describe('laptops, tablets and phones held sideways', () => {
+  test.use({ reducedMotion: 'reduce' }) // everything in its final place at once
+
+  for (const [width, height] of [
+    [1920, 950],
+    [1536, 730],
+    [1366, 650],
+    [1280, 600],
+    [1024, 768],
+    [820, 1180],
+    [932, 430],
+    [844, 390],
+    [667, 375],
+  ]) {
+    test(`nothing in the film is printed over anything else at ${width}x${height}`, async ({ page }) => {
+      await page.setViewportSize({ width, height })
+      await page.goto('/')
+      await page.evaluate(() => document.fonts.ready)
+      const clashes = await page.evaluate(() => {
+        const box = (r) => ({ l: r.left, r: r.right, t: r.top, b: r.bottom })
+        const text = (el) => {
+          const range = document.createRange()
+          range.selectNodeContents(el)
+          return box(range.getBoundingClientRect())
+        }
+        const $ = (sel) => document.querySelector(sel)
+        const visible = (el) => el && el.getClientRects().length > 0
+        const over = (a, b) => a.l < b.r && a.r > b.l && a.t < b.b && a.b > b.t
+        // The cream panels behind the A and the H are drawn as ::before.
+        const panels = [...document.querySelectorAll('.cine-letter.is-panel')].map((el) => {
+          const r = el.getBoundingClientRect()
+          const k = getComputedStyle(el, '::before')
+          const l = r.left + parseFloat(k.left)
+          const t = r.top + parseFloat(k.top)
+          return { l, t, r: l + parseFloat(k.width), b: t + parseFloat(k.height) }
+        })
+        const found = []
+        const welcome = text($('.cine-welcome'))
+        const pitch = text($('.cine-hero__pitch'))
+        if (panels.some((p) => over(welcome, p))) found.push('the welcome line runs under a panel')
+        if (panels.some((p) => over(pitch, p))) found.push('the pitch runs over a panel')
+        const letters = [...document.querySelectorAll('.cine-letter')].map((el) => box(el.getBoundingClientRect()))
+        if (letters.some((l) => over(welcome, l))) found.push('the welcome line is printed over the name')
+        // White text on his pale jumper cannot be read; on the dark trousers below it can.
+        const man = box($('.cine-hero__man').getBoundingClientRect())
+        if (over(pitch, { ...man, b: man.t + (man.b - man.t) * 0.45 })) found.push('the pitch is printed over his jumper')
+        const key = $('.nav-search kbd')
+        if (visible(key) && key.getBoundingClientRect().height > 24) found.push('the search shortcut wraps')
+        // The scene rail: its counter and its dashes, against what stands on the right of each scene.
+        const rail = $('.cine-rail')
+        if (visible(rail)) {
+          const edge = Math.min($('.cine-rail__now b').getBoundingClientRect().left, $('.cine-rail').getBoundingClientRect().right - 32)
+          const right = {
+            'the case covers': '.cine-case:last-child .cover',
+            'the figure in "Who I am"': '.ca-man img',
+            'the steps in "How we work"': '.cd-terms',
+            'the open service panel': '.cs-deck',
+            'the closing captions': '.f-cap--quote',
+          }
+          for (const [name, sel] of Object.entries(right))
+            if (visible($(sel)) && $(sel).getBoundingClientRect().right > edge) found.push(`${name} reach under the scene rail`)
+        }
+        // The closing shot's captions, question and buttons.
+        const parts = [...document.querySelectorAll('#finale .f-cap, #finale .cine-finale__ask, #finale .cine-finale__cta')].filter(visible)
+        parts.forEach((a, i) =>
+          parts.slice(i + 1).forEach((b) => {
+            if (over(text(a), text(b))) found.push(`"${a.textContent.trim()}" and "${b.textContent.trim()}" overlap`)
+          }),
+        )
+        return found
+      })
+      expect(clashes).toEqual([])
+    })
+  }
+})
+
+for (const [width, height] of [
+  [844, 390],
+  [667, 375],
+]) {
+  test(`landscape phone: every scene comes alive when it is reached, however tall it is, at ${width}x${height}`, async ({ page }) => {
+    await page.setViewportSize({ width, height })
+    await page.goto('/')
+    const scenes = await page.locator('[data-scene]:not(#opening)').evaluateAll((els) => els.map((el) => el.id))
+    expect(scenes).toHaveLength(7)
+    for (const id of scenes) {
+      const scene = page.locator(`#${id}`)
+      await scene.evaluate((el) => window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY, behavior: 'instant' }))
+      await expect(scene, id).toHaveClass(/is-live/)
+    }
+  })
+}
+
 test('landscape phone: the hero still shows the headline and both buttons', async ({ page }) => {
   await page.setViewportSize({ width: 844, height: 390 })
   await page.goto('/')

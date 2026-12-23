@@ -326,6 +326,7 @@
 }
 
 .nav-search kbd {
+  white-space: nowrap;
   font-family: var(--f-mono);
   font-size: 0.64rem;
   padding: 2px 5px;

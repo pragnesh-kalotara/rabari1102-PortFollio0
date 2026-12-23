@@ -9,8 +9,11 @@ export const damp = (from, to, rate, dt) => lerp(from, to, 1 - Math.exp(-rate * 
 
 const reduced = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-// True once the element has come on screen (it never goes back to false), so a scene's
-// entrance plays one time. Without IntersectionObserver the scene is simply shown.
+// True once the element has come on screen (it never goes back to false), so a scene's entrance
+// plays one time: when `threshold` of it is showing, or when it has reached the middle of the
+// window. The second is for a scene many windows tall (a phone held sideways, a zoomed-in page):
+// that share of it may never fit on screen, and it would stay hidden for good.
+// Without IntersectionObserver the scene is simply shown.
 export function useRevealed(ref, threshold = 0.25) {
   const [shown, setShown] = useState(false)
   useEffect(() => {
@@ -20,17 +23,15 @@ export function useRevealed(ref, threshold = 0.25) {
       setShown(true)
       return
     }
-    const io = new IntersectionObserver(
-      ([e]) => {
-        if (e.isIntersecting) {
-          setShown(true)
-          io.disconnect()
-        }
-      },
-      { threshold },
-    )
-    io.observe(el)
-    return () => io.disconnect()
+    const stop = () => observers.forEach((io) => io.disconnect())
+    const onChange = (entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return
+      setShown(true)
+      stop()
+    }
+    const observers = [{ threshold }, { rootMargin: '-50% 0px' }].map((options) => new IntersectionObserver(onChange, options))
+    observers.forEach((io) => io.observe(el))
+    return stop
   }, [ref, threshold])
   return shown
 }

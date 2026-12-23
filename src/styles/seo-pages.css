@@ -227,11 +227,18 @@
   text-decoration-color: currentColor;
 }
 
-/* Home: the quick answers and the way into every service. */
+/* Home: the quick answers and the way into every service. The same margin and width as the scenes
+   above it (--side comes from cine-scenes.css), so its edges line up with theirs. */
+.in-short .container {
+  max-width: calc(1240px + 2 * var(--side));
+  padding-inline: var(--side);
+}
+
 .in-short-grid {
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   gap: clamp(28px, 4vw, 72px);
+  margin-top: clamp(2.5rem, 6svh, 4rem);
 }
 
 .in-short-qa > div {
@@ -270,13 +277,48 @@
   gap: 2px 18px;
 }
 
-/* Footer index of every service and industry. */
+/* side by side with the answers there is room for two straight columns */
+@media (min-width: 1101px) {
+  .in-short-links ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    justify-items: start;
+  }
+  .in-short-links nav[aria-label='Hiring'] ul {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Footer index of every service and industry, on the same twelve columns as the row above it: the
+   services fill the half under the sentence, the industries start under "Site" and the hiring
+   pages under "Check me". */
 .footer-index {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: 24px;
   padding: clamp(28px, 3vw, 44px) 0 clamp(32px, 4vw, 56px);
   border-top: 1px solid var(--line);
+}
+
+.footer-index > :nth-child(1) {
+  grid-column: 1 / 7;
+}
+
+.footer-index > :nth-child(1) ul {
+  columns: 2;
+  column-gap: 24px;
+}
+
+.footer-index > :nth-child(2) {
+  grid-column: 7 / 9;
+}
+
+.footer-index > :nth-child(3) {
+  grid-column: 9 / 13;
+}
+
+.footer-index li {
+  break-inside: avoid;
 }
 
 .lp-fit {
@@ -470,14 +512,23 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .footer-index > :nth-child(1) {
+    grid-column: 1 / -1;
+  }
+
+  .footer-index > :nth-child(2),
+  .footer-index > :nth-child(3) {
+    grid-column: auto;
+  }
+
   .lp-steps {
     grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 560px) {
-  .footer-index {
-    grid-template-columns: 1fr;
+  .footer-index a {
+    font-size: 0.94rem;
   }
 
   .lp-facts > div {

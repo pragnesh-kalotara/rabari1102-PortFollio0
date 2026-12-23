@@ -15,7 +15,8 @@ export default function Figure({ className = '', facing = 'away', scene, priorit
     // added); otherwise the plain photo, graded here with a shade and a rim-light layer that are
     // clipped to the cut-out's own outline and take their colour from the scene's --rim.
     // Responsive copies with their true size, so the browser reserves the space and fetches only
-    // what it draws. The opening figure is the one picture needed at first paint; the rest wait.
+    // what it draws. The opening figure is the one picture needed at first paint; the rest wait
+    // until the page has settled (see Home.jsx).
     const img = figureImage(src)
     const hero = priority
     return (

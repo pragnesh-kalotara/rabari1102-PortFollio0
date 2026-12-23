@@ -2,7 +2,8 @@
 //   cover   six red shutters rise from the bottom one after another (left to right) and close
 //           over the old page; the slate along the top says where you are going and which scene
 //           that is, a big outlined scene number ghosts in, and the destination's name rises
-//           letter by letter in huge black type while a bar runs along the bottom.
+//           letter by letter in huge black type while a bar runs along the bottom. If the new
+//           page's file is still on its way, the shutter holds and the bar pulses until it lands.
 //   reveal  a beat later, with the new page already in place underneath, the name lifts away
 //           and the shutters open upward in the same order, uncovering the new page.
 // App.jsx decides when; this only draws it. Pure CSS animation, restarted per phase (App keys

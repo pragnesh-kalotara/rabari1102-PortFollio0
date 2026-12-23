@@ -47,19 +47,17 @@
         d.classList.add('js')
         // The site is shot in one look, dark and cinematic, on every page and every device.
         d.dataset.theme = 'dark'
-        // 4. The home page's opening walk waits for the figure (html.hero-wait, cleared by the
-        //    script at the start of <body>). The figure itself is preloaded in <head> by the build
-        //    (src/seo/routes.js), at the size the screen needs. Only decorative motion waits:
-        //    the name, the pitch and the buttons are on screen from the first paint.
+        // 4. The home page's opening waits for the figure (html.hero-wait, cleared by the script at
+        //    the start of <body>), so the walk is always seen from its first step. The figure itself
+        //    is preloaded in <head> by the build (src/seo/routes.js), at the size the screen needs.
         if (location.pathname === '/') d.classList.add('hero-wait')
-        // 5. The opening titles: once per visit, on the home page only, and only on a large screen
-        //    with a mouse. A phone goes straight to a readable page. Skipped with reduced motion and
-        //    under automated browsers, and never shown again in the same tab session.
+        // 5. The opening titles: once per visit, on the home page only, on every screen size.
+        //    Skipped with reduced motion and under automated browsers, and never shown again in the
+        //    same tab session.
         try {
           if (
             location.pathname === '/' &&
             !navigator.webdriver &&
-            matchMedia('(min-width: 1101px) and (hover: hover) and (pointer: fine)').matches &&
             !matchMedia('(prefers-reduced-motion: reduce)').matches &&
             !sessionStorage.getItem('pk-intro')
           ) {

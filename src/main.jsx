@@ -18,9 +18,12 @@ const app = (
 // already on screen. In `npm run dev` the root is empty and React renders from scratch.
 // The current page's code (if it lives in its own file) is fetched first, so React attaches to
 // the prerendered HTML instead of replacing it.
-preloadRoute(window.location.pathname)
-  .catch(() => {})
-  .then(() => {
+preloadRoute(window.location.pathname).then(
+  () => {
     if (container.hasChildNodes()) hydrateRoot(container, app)
     else createRoot(container).render(app)
-  })
+  },
+  // That file did not arrive. The prerendered page is complete and its links are real links, so it
+  // is left as plain HTML, with nothing waiting to be animated in.
+  () => document.documentElement.classList.remove('js'),
+)

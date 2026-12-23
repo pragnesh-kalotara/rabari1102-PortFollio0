@@ -117,37 +117,66 @@ const sceneOf = (pathname) => {
   return nameOf(pathname) === 'Not found' ? 'Lost reel' : 'Feature'
 }
 
+// How long the shutter may stay closed for a page's file before the page is loaded the ordinary way.
+const LOAD_LIMIT_MS = 8000
+
 export default function App() {
   const location = useLocation()
 
   // Page changes go through a shutter (fx/Curtain): close over the old page, swap, open on the new one.
-  // `shown` is the page currently rendered; it lags `location` by the length of the cover.
-  // Visitors who ask for reduced motion, and same-page #anchor jumps, swap at once.
+  // `shown` is the page currently rendered. It lags `location` until the shutter has closed AND the
+  // new page's own file (see `split` above) has arrived, so the shutter never opens on an empty page.
+  // Visitors who ask for reduced motion, and same-page #anchor jumps, get no shutter.
   const [shown, setShown] = useState(location)
   const [phase, setPhase] = useState(null) // null | 'cover' | 'reveal'
+  const closedAt = useRef(0) // while the shutter is closing: the moment it will be fully closed
   useEffect(() => {
     // `shown` here can be one render behind (a quick Back right after a click), so a same-path
     // location is always applied rather than compared by key: otherwise the old page could stay up.
-    if (location.pathname === shown.pathname) {
+    const samePage = location.pathname === shown.pathname
+    if (samePage) {
       setShown(location)
-      return
+      // Back to the page on screen while the shutter is still closing over it: carry on below, so
+      // the shutter finishes closing and opens again instead of staying shut.
+      if (!closedAt.current) return
     }
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setShown(location)
-      return
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (!still && !samePage) {
+      setPhase('cover')
+      closedAt.current = performance.now() + COVER_MS
     }
-    setPhase('cover')
-    const swap = setTimeout(() => {
+
+    let latest = true // false once another navigation has taken over
+    const swap = () => {
+      if (!latest) return
+      clearTimeout(limit)
+      closedAt.current = 0
       setShown(location)
-      setPhase('reveal')
-    }, COVER_MS)
-    const done = setTimeout(() => setPhase(null), COVER_MS + REVEAL_MS)
+      if (!still) setPhase('reveal')
+    }
+    // The file failed, or is taking too long: load the page the ordinary way. The address bar
+    // already points at it, and the server sends it as complete HTML.
+    const giveUp = () => {
+      if (latest) window.location.reload()
+    }
+    const limit = setTimeout(giveUp, LOAD_LIMIT_MS)
+    let shut
+    const closed = new Promise((resolve) => {
+      shut = setTimeout(resolve, still ? 0 : closedAt.current - performance.now())
+    })
+    Promise.all([closed, preloadRoute(location.pathname)]).then(swap, giveUp)
     return () => {
-      clearTimeout(swap)
-      clearTimeout(done)
+      latest = false
+      clearTimeout(shut)
+      clearTimeout(limit)
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [location])
+  useEffect(() => {
+    if (phase !== 'reveal') return
+    const done = setTimeout(() => setPhase(null), REVEAL_MS)
+    return () => clearTimeout(done)
+  }, [phase])
 
   // Ctrl / ⌘ + K, or the search button in the header, opens the command palette.
   const [palette, setPalette] = useState(false)

@@ -32,7 +32,7 @@ const TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty']
 const spell = (n) => (n < 20 ? ONES[n] : TENS[Math.floor(n / 10)] + (n % 10 ? `-${ONES[n % 10]}` : ''))
 const cap = (s) => s[0].toUpperCase() + s.slice(1)
 const stats = portfolioStats()
-const headTitle = `${cap(spell(stats.entries))} portfolio entries,\n*built.*`
+const headTitle = `${cap(spell(stats.entries))} portfolio\nentries, *built.*`
 const headIntro = `${cap(spell(stats.client))} are client work I built on my own, from a restaurant POS to a children's hospital system; one of them groups six small business websites. ${cap(spell(stats.team))} I built or led inside product companies. ${cap(spell(stats.personal))} are my own products and experiments, not client work. They are kept apart on purpose, so you always know which is which.`
 
 export default function WorkPage() {

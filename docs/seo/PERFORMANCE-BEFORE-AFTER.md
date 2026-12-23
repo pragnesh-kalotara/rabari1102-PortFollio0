@@ -19,6 +19,16 @@ Runs: before 7.82 / 7.51 / 7.51 s; final 1.36 / 2.15 / 2.16 s. Run 1 is usually 
 
 What fixed LCP: the visible pitch text is now painted in the first frame, instead of waiting for the letter-by-letter title animation. The hero image is responsive (180, 270 and 360 px WebP) and preloaded with `fetchpriority="high"`.
 
+**Update, 2026-12-23: the numbers above no longer describe the home page on a phone.** The owner asked for the full opening film back on every screen (titles, the walk-in, then the name and the pitch), so the pitch is no longer painted in the first frame. On a first visit the largest element is again a letter of the name. Measured with Playwright, not Lighthouse (412 px, slow 4G, 4x CPU slowdown, median of 4 runs per version, all three versions in the same session):
+
+| Version | LCP | CLS |
+| --- | --- | --- |
+| Original film (5 December) | 6.47 s | 0.004 |
+| Cut-down opening (7 December) | 2.38 s | 0.042 |
+| Restored film (23 December) | 4.91 s | 0.001 |
+
+The restored film is faster than the original because the responsive, preloaded figure stays. It is over the 2.5 s "good" threshold; that is a known cost of the animation, not a regression to fix by accident.
+
 ## 2. Home page, desktop
 
 | Metric | Final (median of 3) | Status |

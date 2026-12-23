@@ -164,7 +164,13 @@
 .cine-figure__shade {
   background:
     linear-gradient(to bottom, transparent 30%, rgba(8, 3, 2, 0.55) 100%),
-    linear-gradient(90deg, color-mix(in srgb, var(--rim, #e83220) 55%, #420e0a), rgba(30, 10, 6, 0.25) 35%, rgba(30, 10, 6, 0.25) 65%, color-mix(in srgb, var(--rim, #e83220) 55%, #420e0a));
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--rim, #e83220) 55%, #420e0a),
+      rgba(30, 10, 6, 0.25) 35%,
+      rgba(30, 10, 6, 0.25) 65%,
+      color-mix(in srgb, var(--rim, #e83220) 55%, #420e0a)
+    );
   mix-blend-mode: multiply;
   opacity: 0.75;
 }
@@ -301,9 +307,7 @@
   min-height: max(100svh, 560px);
   overflow: clip;
   isolation: isolate;
-  background:
-    radial-gradient(ellipse 60% 45% at 50% 62%, rgba(66, 14, 10, 0.55), transparent 70%),
-    #0a0808;
+  background: radial-gradient(ellipse 60% 45% at 50% 62%, rgba(66, 14, 10, 0.55), transparent 70%), #0a0808;
 }
 
 .cine-hero::after {
@@ -313,9 +317,7 @@
   inset: 0;
   z-index: 3;
   pointer-events: none;
-  background:
-    radial-gradient(ellipse 85% 75% at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.75)),
-    linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent 26%);
+  background: radial-gradient(ellipse 85% 75% at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.75)), linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent 26%);
 }
 
 .cine-hero__fx {
@@ -420,7 +422,8 @@
 }
 
 .cine-welcome {
-  /* an overline above the start of the name, clear of the figure in the middle */
+  /* an overline above the start of the name, clear of the figure in the middle. Its size follows
+     the name's, so it always ends before the cream panel behind the A (0.9 of --fs further on). */
   position: absolute;
   left: calc(50% - var(--fs) * 1.86);
   top: calc(52% - var(--fs) * 0.43 - 2.2rem);
@@ -428,7 +431,7 @@
   margin: 0;
   white-space: nowrap;
   font-family: var(--c-cond);
-  font-size: clamp(0.72rem, 1.1vw, 0.95rem);
+  font-size: clamp(0.66rem, calc(var(--fs) * 0.0435), 0.95rem);
   font-weight: 500;
   letter-spacing: 0.34em;
   text-transform: uppercase;
@@ -487,6 +490,34 @@
 
 .cine-arrows--r {
   right: clamp(0.6rem, 2vw, 2rem);
+}
+
+/* the scene rail lives on the right edge, so the right-hand markers stand just inside it; on
+   narrower windows both columns also drop a little, to stay clear of the label beside the H */
+@media (min-width: 901px) {
+  .cine-arrows--r {
+    right: calc(clamp(0.6rem, 1.4vw, 1.4rem) + 42px);
+  }
+}
+@media (min-width: 901px) and (max-width: 1279px) {
+  .cine-arrows {
+    top: calc(50% + 1.7rem);
+  }
+  .cine-welcome {
+    letter-spacing: 0.3em;
+  }
+}
+
+/* tablets held upright: no room for one line beside the panel, so it breaks in two and grows up */
+@media (min-width: 761px) and (max-width: 900px) {
+  .cine-welcome {
+    top: auto;
+    bottom: calc(48% + var(--fs) * 0.43 + 0.9rem);
+    width: calc(var(--fs) * 0.88);
+    white-space: normal;
+    text-wrap: balance;
+    line-height: 1.5;
+  }
 }
 
 .cine-arrows i {
@@ -600,6 +631,7 @@
   }
   .cine-welcome {
     top: calc(40% - var(--fs) * 0.43 - 2.2rem);
+    font-size: 0.72rem;
     letter-spacing: 0.22em;
   }
   .cine-chip--a {
@@ -656,6 +688,36 @@
     justify-self: center;
   }
 }
+/* a phone held sideways: the welcome line keeps to one line, above the top of the cream panel
+   (0.76 of --fs over the middle of the name) */
+@media (min-width: 761px) and (max-height: 480px) and (orientation: landscape) {
+  .cine-welcome {
+    top: auto;
+    bottom: calc(56% + var(--fs) * 0.76 + 0.7rem);
+    width: auto;
+    white-space: nowrap;
+  }
+}
+/* a small one: he stands between the pitch and the buttons, as on a desktop, so the pitch is never
+   printed over his jumper */
+@media (max-width: 760px) and (max-height: 480px) and (orientation: landscape) {
+  .cine-hero__foot {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 7.5rem;
+    align-items: end;
+  }
+  .cine-hero .cine-hero__intro {
+    justify-items: start;
+    text-align: left;
+  }
+  .cine-hero__cta {
+    grid-column: 2;
+    justify-self: stretch;
+  }
+  .cine-hero__cta .cine-btn {
+    padding-inline: 0.9rem;
+  }
+}
 
 /* ==========================================================================
    Scene 2 — the stack universe
@@ -667,9 +729,7 @@
   min-height: max(100svh, 720px);
   overflow: clip;
   isolation: isolate;
-  background:
-    radial-gradient(ellipse 70% 50% at 50% 55%, rgba(60, 22, 12, 0.6), transparent 70%),
-    #0a0808;
+  background: radial-gradient(ellipse 70% 50% at 50% 55%, rgba(60, 22, 12, 0.6), transparent 70%), #0a0808;
 }
 
 .cine-universe__fx {
@@ -779,9 +839,7 @@
   aspect-ratio: 1;
   border-radius: 20%;
   border: 1px solid rgba(255, 255, 255, 0.09);
-  background:
-    radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.08), transparent 55%),
-    linear-gradient(160deg, #2a2320, #0c0909 70%);
+  background: radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.08), transparent 55%), linear-gradient(160deg, #2a2320, #0c0909 70%);
   box-shadow:
     0 28px 50px -22px rgba(0, 0, 0, 0.9),
     inset 0 1px 0 rgba(255, 255, 255, 0.08),
@@ -855,8 +913,7 @@
   padding: clamp(5rem, 9vw, 7.5rem) clamp(1rem, 4vw, 3.5rem) clamp(3.5rem, 6vw, 5rem);
   background:
     radial-gradient(ellipse 55% 40% at 64% 8%, rgba(150, 80, 20, 0.28), transparent 70%),
-    radial-gradient(ellipse 70% 40% at 50% 95%, rgba(140, 40, 15, 0.3), transparent 70%),
-    #0a0808;
+    radial-gradient(ellipse 70% 40% at 50% 95%, rgba(140, 40, 15, 0.3), transparent 70%), #0a0808;
 }
 
 .cine-journey__title {
@@ -1038,9 +1095,7 @@
   border: 1px solid rgba(212, 166, 106, 0.22);
   border-radius: 6px;
   text-align: left;
-  background:
-    linear-gradient(180deg, rgba(255, 196, 120, 0.07), transparent 40%),
-    linear-gradient(180deg, #1d1410, #0b0808);
+  background: linear-gradient(180deg, rgba(255, 196, 120, 0.07), transparent 40%), linear-gradient(180deg, #1d1410, #0b0808);
   color: var(--c-ink);
   cursor: pointer;
   filter: sepia(0.5) brightness(0.72);
@@ -1247,8 +1302,7 @@
   isolation: isolate;
   background:
     radial-gradient(ellipse 60% 35% at 50% 88%, rgba(255, 106, 0, 0.2), transparent 70%),
-    radial-gradient(ellipse 80% 50% at 50% 30%, rgba(70, 26, 14, 0.4), transparent 70%),
-    #0a0808;
+    radial-gradient(ellipse 80% 50% at 50% 30%, rgba(70, 26, 14, 0.4), transparent 70%), #0a0808;
 }
 
 .cine-projects__room span {
@@ -1566,9 +1620,7 @@
   inset: 0;
   z-index: 3;
   pointer-events: none;
-  background:
-    radial-gradient(ellipse 80% 70% at 50% 45%, transparent 50%, rgba(0, 0, 0, 0.7)),
-    linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent 30%);
+  background: radial-gradient(ellipse 80% 70% at 50% 45%, transparent 50%, rgba(0, 0, 0, 0.7)), linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent 30%);
 }
 
 .cine-finale__ask,
@@ -1652,8 +1704,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.6rem 1.5rem;
-  /* room on the right for the WhatsApp button */
-  padding: 1.1rem calc(clamp(1rem, 5vw, 4.5rem) + 68px) 1.1rem clamp(1rem, 5vw, 4.5rem);
+  padding: 1.1rem clamp(1rem, 5vw, 4.5rem);
   border-top: 1px solid var(--c-line);
   font-family: var(--c-cond);
   font-size: 0.78rem;
@@ -1704,9 +1755,28 @@
   }
 }
 
+/* short laptop windows: the question takes two lines instead of three and the corner captions sit
+   tighter, so neither runs into the caption or the name beside it */
+@media (min-width: 761px) and (max-height: 780px) {
+  .cine-finale__ask {
+    max-width: 18ch;
+  }
+  .f-cap--tl,
+  .f-cap--tr {
+    top: 4.7rem;
+    line-height: 1.6;
+  }
+}
+
 @media (max-width: 760px) {
   .cine-finale {
     min-height: 760px;
+  }
+  /* the floor rises into the dark behind the question, the buttons and the reply line */
+  .cine-finale::after {
+    background:
+      radial-gradient(ellipse 80% 70% at 50% 45%, transparent 50%, rgba(0, 0, 0, 0.7)),
+      linear-gradient(to top, #060202 12.5rem, rgba(6, 2, 2, 0.85) 16rem, transparent 25rem);
   }
   .cine-finale__word {
     top: 30%;

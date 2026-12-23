@@ -21,7 +21,11 @@ test('the main navigation reaches every page and marks the current one', async (
   }
 
   // The logo in the header goes home (the footer no longer repeats the name as a link).
-  await page.locator('header').getByRole('link', { name: /Pragnesh Kalotara/ }).first().click()
+  await page
+    .locator('header')
+    .getByRole('link', { name: /Pragnesh Kalotara/ })
+    .first()
+    .click()
   await expect(page).toHaveURL('/')
   await expect(page.locator('footer .footer-mark')).toHaveCount(0)
   expect(errors, errors.join('\n')).toEqual([])
@@ -212,6 +216,8 @@ test.describe('without JavaScript', () => {
     await expect(page.locator('.cine-tile').first()).toHaveCSS('opacity', '1')
     await expect(page.locator('.cp-card').first()).toHaveCSS('opacity', '1')
     await expect(page.locator('.cine-finale__word')).toHaveCSS('opacity', '1')
+    await expect(page.locator('.cine-case__copy').first()).toHaveCSS('opacity', '1')
+    await expect(page.locator('.cine-case__media').first()).toHaveCSS('clip-path', 'none')
 
     await page.goto('/services')
     await expect(page.getByRole('heading', { name: 'Web apps & SaaS' })).toBeVisible()
@@ -274,6 +280,59 @@ test('moving between pages plays the curtain and lands on the new page', async (
   expect(await page.evaluate(() => window.scrollY)).toBe(0)
 })
 
+test.describe('page changes when the next page is slow, missing, or no longer wanted', () => {
+  // The service pages live in a file of their own, which these tests hold back or break.
+  const FILE = /\/assets\/LandingPage[^/]*\.js/
+  const NEXT = '/services/ai-development'
+  const fromServices = async (page) => {
+    await page.goto('/services')
+    await ready(page)
+    await page.locator('.services-directory').getByRole('link', { name: 'AI & automation', exact: true }).click()
+  }
+
+  test('the curtain stays closed until a slow page has arrived, so it never opens on an empty one', async ({ page }) => {
+    await page.route(FILE, async (route) => {
+      await new Promise((r) => setTimeout(r, 2000))
+      await route.continue()
+    })
+    await fromServices(page)
+    await expect(page.locator('.curtain.is-cover')).toBeVisible()
+    // The moment it starts to open: the new page must already be there.
+    const opened = await page.evaluate(
+      () =>
+        new Promise((resolve) => {
+          const look = () =>
+            document.querySelector('.curtain.is-cover')
+              ? requestAnimationFrame(look)
+              : resolve(document.querySelector('.route h1')?.getAttribute('aria-label') ?? 'nothing')
+          look()
+        }),
+    )
+    expect(opened).toBe('Automation that removes the repetitive work.')
+    await expect(page.locator('.curtain')).toHaveCount(0)
+    await expect(page).toHaveURL(NEXT)
+  })
+
+  test('Back while the curtain is still closing opens it again on the page that was there', async ({ page }) => {
+    await page.goto('/work')
+    await ready(page)
+    await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'About' }).click()
+    await expect(page.locator('.curtain')).toBeVisible()
+    await page.goBack()
+    await expect(page.locator('.curtain')).toHaveCount(0)
+    await expect(page).toHaveURL('/work')
+    await expect(page.locator('h1')).toHaveAttribute('aria-label', /Twenty-six portfolio entries/)
+  })
+
+  test('a page whose file fails to download is opened the ordinary way', async ({ page }) => {
+    await page.route(FILE, (route) => route.abort(), { times: 1 })
+    await fromServices(page)
+    await expect(page).toHaveURL(NEXT)
+    await expect(page.locator('h1')).toHaveAttribute('aria-label', 'Automation that removes the repetitive work.')
+    await expect(page.locator('.curtain')).toHaveCount(0)
+  })
+})
+
 test('the home scenes: every tool tile arrives at once and twelve projects stand on stage', async ({ page }) => {
   await page.goto('/')
   await ready(page)
@@ -312,24 +371,49 @@ test('the journey: the pointer drives the clock and the buttons work without it'
 test.describe('home page on a phone', () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true })
 
-  test('the full name, what I build and both buttons are readable at first paint, with no opening titles', async ({ page }) => {
-    // Behave like a real phone browser (not an automated one), so the opening titles would play if allowed.
+  test('the opening plays as on a desktop: titles once per visit, the walk-in, then the pitch and both buttons', async ({ page }) => {
+    // Behave like a real phone browser (not an automated one), so the opening titles play.
     await page.addInitScript(() => Object.defineProperty(navigator, 'webdriver', { get: () => false }))
-    await page.goto('/', { waitUntil: 'commit' })
-    await page.waitForSelector('.cine-hero__pitch', { state: 'attached' })
-    await expect(page.locator('html')).not.toHaveClass(/\bintro\b/)
-    // Nothing the visitor needs waits for an animation: these are fully opaque from the start.
-    for (const sel of ['.cine-hero__who', '.cine-hero__pitch', '.cine-hero__cta', '.cine-hero__foot']) {
-      expect(await page.locator(sel).evaluate((el) => getComputedStyle(el).opacity), sel).toBe('1')
-    }
-    await expect(page.locator('.cine-hero__who')).toContainText('Pragnesh Kalotara')
+    await page.goto('/')
+    const html = page.locator('html')
+    await expect(html).toHaveClass(/\bintro\b/)
+    // The titles end by themselves and the figure walks in.
+    await expect(html).not.toHaveClass(/\b(intro|hero-wait)\b/)
+    const moving = await page.locator('.cine-hero__man').evaluate((el) => el.getAnimations({ subtree: true }).length)
+    expect(moving).toBeGreaterThan(0)
+    // Then everything the visitor needs is in place, on the first screen.
+    for (const sel of ['.cine-hero__pitch', '.cine-hero__cta', '.cine-hero__foot']) await expect(page.locator(sel)).toHaveCSS('opacity', '1')
     await expect(page.locator('.cine-hero__pitch')).toBeInViewport()
     await expect(page.locator('.hero').getByRole('link', { name: 'Discuss a project' })).toBeInViewport()
     await expect(page.locator('.hero').getByRole('link', { name: 'See all the work' })).toBeInViewport()
     // The opening figure comes in a size that fits a phone, not the full original.
     const src = await page.locator('.cine-hero__man img').evaluate((img) => img.currentSrc)
     expect(src).toMatch(/hero-(180|270|360)w\.webp$/)
+
+    await page.reload()
+    await expect(page.locator('.cine-hero__pitch')).toBeInViewport()
+    await expect(html).not.toHaveClass(/\bintro\b/)
   })
+})
+
+test('once the home page has settled, every scene has its figure ready before it is reached', async ({ page }) => {
+  await page.goto('/')
+  await ready(page)
+  await expect
+    .poll(() => page.locator('.cine-figure img').evaluateAll((els) => els.filter((i) => i.getClientRects().length && !(i.complete && i.naturalWidth)).length))
+    .toBe(0)
+  expect(await page.evaluate(() => window.scrollY)).toBe(0)
+})
+
+test('the WhatsApp button follows down the home page and steps aside at the closing shot, which has its own', async ({ page }) => {
+  await page.goto('/')
+  await ready(page)
+  const button = page.getByRole('link', { name: 'Chat with Pragnesh on WhatsApp' })
+  await page.locator('#projects').scrollIntoViewIfNeeded()
+  await expect(button).toBeVisible()
+  await page.locator('#finale').evaluate((el) => el.scrollIntoView({ block: 'end', behavior: 'instant' }))
+  await expect(button).toHaveCount(0)
+  await expect(page.locator('#finale').getByRole('link', { name: 'WhatsApp me' })).toBeVisible()
 })
 
 test('on a desktop the opening titles still play once, and can be skipped', async ({ page }) => {
@@ -351,6 +435,14 @@ test('three featured cases sit right after the opening, each with my role and a 
     await expect(cases.nth(i).locator('.cine-case__role')).toContainText('My role:')
     await expect(cases.nth(i).getByRole('link', { name: 'Read the case study' })).toHaveAttribute('href', /^\/work\/[a-z0-9-]+$/)
   }
+  // They wait for the visitor, then each one plays its entrance: the picture opens and the words lift in.
+  const last = cases.nth(2)
+  await expect(last).not.toHaveClass(/is-live/)
+  await expect(last.locator('.cine-case__copy')).toHaveCSS('opacity', '0')
+  await last.scrollIntoViewIfNeeded()
+  await expect(last).toHaveClass(/is-live/)
+  await expect(last.locator('.cine-case__copy')).toHaveCSS('opacity', '1')
+  await expect(last.locator('.cine-case__media')).toHaveCSS('clip-path', 'inset(0px)')
   // Every deployment is paused or offline today, so no live link is offered.
   await expect(page.getByRole('link', { name: /live product|Live site/ })).toHaveCount(0)
   await cases.first().getByRole('link', { name: 'Read the case study' }).click()
@@ -369,7 +461,10 @@ test.describe('with reduced motion on a desktop', () => {
     await expect(page).toHaveURL(/\/work\/pharmadesk$/)
     await page.goBack()
     await expect(page).toHaveURL(/\/$/)
-    await page.locator('#projects').getByRole('link', { name: /Browse all \d+ portfolio entries/ }).click()
+    await page
+      .locator('#projects')
+      .getByRole('link', { name: /Browse all \d+ portfolio entries/ })
+      .click()
     await expect(page).toHaveURL('/work')
   })
 })
@@ -394,7 +489,10 @@ test('a service page states my role, a real example and its limits, and carries 
   await expect(page.getByRole('link', { name: 'Read the TripKoz case study' })).toHaveAttribute('href', '/work/tripkoz')
   await expect(page.getByRole('heading', { name: /What this does not include/ })).toBeVisible()
 
-  await page.getByRole('link', { name: /Discuss your project/ }).first().click()
+  await page
+    .getByRole('link', { name: /Discuss your project/ })
+    .first()
+    .click()
   await expect(page).toHaveURL(/\/contact$/)
   await expect(page.locator('.form-service')).toContainText('Android app development')
   await expect(page.getByRole('button', { name: 'Mobile app', exact: true })).toHaveAttribute('aria-pressed', 'true')

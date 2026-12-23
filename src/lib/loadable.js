@@ -9,9 +9,15 @@ export function loadable(factory) {
   let Component = null
   let promise = null
   const load = () =>
-    (promise ||= factory().then((m) => {
-      Component = m.default ?? m
-    }))
+    (promise ||= factory().then(
+      (m) => {
+        Component = m.default ?? m
+      },
+      (error) => {
+        promise = null // so a failed download can be tried again
+        throw error
+      },
+    ))
   function Loadable(props) {
     if (!Component) throw load() // caught by the <Suspense> around the routes
     return createElement(Component, props)

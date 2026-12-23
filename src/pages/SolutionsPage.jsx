@@ -11,7 +11,7 @@ export default function SolutionsPage() {
       <PageHead
         crumbs={[{ to: '/', label: 'Home' }, { label: 'Solutions' }]}
         label="Industry solutions"
-        title={'Software for the *places*\nthat run every day.'}
+        title={'Software for the *places* that run every day.'}
         intro="Schools, hospitals, pharmacies and transport operators need software that is fast, hard to break and easy for non-technical staff. These are the industries I have already shipped products for."
       />
       <section className="section">

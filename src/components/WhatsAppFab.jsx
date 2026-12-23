@@ -5,14 +5,15 @@ import { WhatsappIcon } from './ui/Icons'
 import { profile } from '../data/site'
 
 // A quiet shortcut to WhatsApp that appears once the visitor has scrolled a screen down,
-// and steps aside when a contact section (which has the same link) is on screen.
+// and steps aside when a contact section or the home page's closing shot (which have the same
+// link) is on screen.
 export default function WhatsAppFab() {
   const [show, setShow] = useState(false)
   const { pathname } = useLocation()
 
   useEffect(() => {
     const onScroll = () => {
-      const contact = document.getElementById('contact')
+      const contact = document.querySelector('#contact, #finale')
       const r = contact?.getBoundingClientRect()
       const contactOnScreen = r ? r.top < window.innerHeight * 0.9 && r.bottom > 0 : false
       setShow(window.scrollY > window.innerHeight * 0.9 && !contactOnScreen)

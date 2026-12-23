@@ -9,10 +9,10 @@ import { rng, useCanvasScene, usePointerParallax } from '../../lib/cine'
 // Letters of the wordmark (by position) cut out in black on a tall cream panel: the A and the H.
 const PANEL_LETTERS = [2, 7]
 
-// Scene one, the opening. The name, the one-line pitch and the two buttons are on screen from the
-// first paint; the film plays around them: he walks out of the dark toward the camera, step by
-// step, the name settles behind him, the labels and markers snap into place and the composition
-// breathes. With reduced motion everything is simply in place.
+// Scene one, the opening. Darkness, then he walks out of it toward the camera, step by step; as he
+// arrives the name rises up behind him (the A and H panels wipe down), the labels and markers snap
+// into place, the pitch and the buttons follow, and the composition settles and breathes. Plays on
+// every load, on every screen size. With reduced motion everything is simply in place.
 // The whole entrance is CSS, so it plays even before (or without) JavaScript; the canvas only
 // adds the living layer on top: sparks rising through the ember glow.
 export default function CineHero() {
@@ -30,7 +30,7 @@ export default function CineHero() {
       </p>
 
       {/* The giant wordmark is decoration; the heading's text is the full name and role, the same
-          words shown under it, so search engines and screen readers get one readable H1. */}
+          words as the logo in the header, so search engines and screen readers get one readable H1. */}
       <h1 id="cine-name" className="cine-name">
         <span className="sr-only">{`${profile.name}, ${profile.role.toLowerCase()} `}</span>
         <span className="cine-name__word" aria-hidden="true">
@@ -75,10 +75,6 @@ export default function CineHero() {
 
       <div className="cine-hero__foot">
         <div className="cine-hero__intro">
-          {/* Readable from the very first paint, with or without the animation: who, and what I build. */}
-          <p className="cine-hero__who">
-            <strong>{profile.name}</strong> · {profile.role}
-          </p>
           <p className="cine-hero__pitch">{heroCopy.pitch}</p>
           {isAvailable() && (
             <p className="cine-hero__open">

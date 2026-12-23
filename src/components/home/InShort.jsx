@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
-import SectionHead from '../ui/SectionHead'
+import Kinetic from '../fx/Kinetic'
+import Scramble from '../fx/Scramble'
 import Reveal from '../ui/Reveal'
 import { landingPath, landingsIn } from '../../data/landing-links'
 import { profile } from '../../data/site'
@@ -9,7 +10,8 @@ import { portfolioStats } from '../../data/projects'
 const stats = portfolioStats()
 
 // The facts a person (or a search assistant summarising this page) needs, as short direct
-// answers, followed by a way into every service and industry page.
+// answers, followed by a way into every service and industry page. Headed like the scenes around
+// it, but without a number: it is not one of the film's eight.
 const answers = [
   {
     q: 'Who is Pragnesh Kalotara?',
@@ -24,11 +26,16 @@ const answers = [
   { q: 'What does it cost?', a: 'Every project is quoted individually: a fixed written quote within 48 hours of a free call, based on the scope you need.' },
 ]
 
-export default function InShort({ num }) {
+export default function InShort() {
   return (
     <section className="section in-short" id="in-short">
       <div className="container">
-        <SectionHead num={num} label="In short" title={'The *quick* answers.'} />
+        <header className="cs-head">
+          <p className="cine-over">
+            <Scramble text="In short" />
+          </p>
+          <Kinetic text={'The *quick* answers'} />
+        </header>
         <div className="in-short-grid">
           <dl className="in-short-qa">
             {answers.map((x, i) => (
@@ -43,25 +50,27 @@ export default function InShort({ num }) {
               { title: 'Services', items: landingsIn('services') },
               { title: 'Industries', items: landingsIn('solutions') },
               { title: 'Hiring', items: landingsIn('hire') },
-            ].map((g) => (
-              <nav key={g.title} aria-label={g.title}>
-                <p className="mono">{g.title}</p>
-                <ul>
-                  {g.items.map((l) => (
-                    <li key={l.slug}>
-                      <Link to={landingPath(l)} className="tlink">
-                        {l.crumb} <ArrowUpRight size={14} />
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </nav>
+            ].map((g, i) => (
+              <Reveal key={g.title} delay={0.1 + i * 0.08}>
+                <nav aria-label={g.title}>
+                  <p className="mono">{g.title}</p>
+                  <ul>
+                    {g.items.map((l) => (
+                      <li key={l.slug}>
+                        <Link to={landingPath(l)} className="tlink">
+                          {l.crumb} <ArrowUpRight size={14} />
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+              </Reveal>
             ))}
-            <p>
+            <Reveal as="p" delay={0.3}>
               <Link to="/faq" className="tlink">
                 More questions answered <ArrowUpRight size={14} />
               </Link>
-            </p>
+            </Reveal>
           </div>
         </div>
       </div>
