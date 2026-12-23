@@ -97,7 +97,7 @@ export default function CineUniverse() {
         <Figure scene="universe" />
       </div>
 
-      <ul className="cine-tiles" aria-label="Tools I build with">
+      <ul className="cine-tiles" aria-label="Toolbox">
         {universeTools.map((t, i) => {
           const s = SPOTS[i]
           return (
@@ -119,7 +119,7 @@ export default function CineUniverse() {
           The second copy of each lane only closes the loop, so it is hidden from screen readers. */}
       <div className="cine-belt">
         <p className="cine-belt__label">And the rest of the toolbox · A to Z</p>
-        <ul className="cine-belt__list sr-only" aria-label="Everything I build with">
+        <ul className="cine-belt__list sr-only" aria-label="The rest of the toolbox, A to Z">
           {toolbelt.map((n) => (
             <li key={n}>{n}</li>
           ))}

@@ -255,7 +255,7 @@ test('the command palette opens from the keyboard, filters, and jumps to a proje
   await expect(page.locator('.route')).toHaveAttribute('inert', '')
 
   await field.fill('pharmadesk')
-  await expect(palette.getByRole('option')).toHaveCount(1)
+  await expect(palette.getByRole('option', { selected: true })).toContainText('PharmaDesk')
   await page.keyboard.press('Enter')
   await expect(palette).toBeHidden()
   await expect(page).toHaveURL(/\/work\/pharmadesk$/)

@@ -7,12 +7,14 @@
 // that do not exist, images without alt, a share picture that is missing or the wrong size, sitemap
 // out of step with the pages, robots.txt that blocks the site or forgets the sitemap, a 404 page that
 // is indexable, orphan pages, a page with next to no text before JavaScript, FAQ data or a line of
-// llms-full.txt that the page itself does not say.
+// llms-full.txt that the page itself does not say, and the text of the service pages in the script
+// that every visitor downloads.
 import { existsSync, readFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { SITE, abs, allPaths, metaFor } from '../src/seo/routes.js'
 import { isAvailable, profile } from '../src/data/site.js'
+import { landings } from '../src/data/landing.js'
 import { projects } from '../src/data/projects.js'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
@@ -255,6 +257,13 @@ for (const f of ['sitemap.xml', 'robots.txt', 'llms.txt', 'llms-full.txt']) {
   }
   if (/\bundefined\b|\[object Object\]/.test(text)) fail(f, 'contains a placeholder value (undefined / [object Object])')
 }
+
+// The text of the service pages is downloaded with them (landing.js). Imported by something that is on
+// every page, it would add some 40 KB to every visit; landing-links.js is the light list for that.
+const everyPage = attr(readFileSync(fileFor('/'), 'utf8'), /<script type="module"[^>]* src="\/([^"]+)"/)
+const main = everyPage && readFileSync(resolve(dist, everyPage), 'utf8')
+if (!main) fail('/', 'has no script')
+else if (landings.some((l) => main.includes(l.description.slice(0, 40)))) fail(everyPage, 'every visitor downloads the text of the service pages with it')
 
 for (const w of warnings) console.warn(`  warn  ${w}`)
 if (errors.length) {

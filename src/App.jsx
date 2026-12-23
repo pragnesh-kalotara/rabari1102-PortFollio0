@@ -90,8 +90,14 @@ function ScrollManager({ location }) {
   return null
 }
 
-// Downloaded the first time it is opened, so it costs nothing on a normal visit.
-const CommandPalette = lazy(() => import('./components/CommandPalette'))
+// Downloaded the first time it is opened, so it costs nothing on a normal visit. If its file does not
+// arrive, the services page stands in for it: it links to every page there is.
+const CommandPalette = lazy(() =>
+  import('./components/CommandPalette').catch(() => {
+    window.location.assign('/services')
+    return { default: () => null }
+  }),
+)
 
 const NAMES = {
   '/': 'Home',
@@ -181,8 +187,23 @@ export default function App() {
   // Ctrl / ⌘ + K, or the search button in the header, opens the command palette.
   const [palette, setPalette] = useState(false)
   const [paletteLoaded, setPaletteLoaded] = useState(false)
+  // Its first use has to wait for the download. What is typed in the meantime is kept here and handed
+  // over; null once the palette takes the keys itself.
+  const typed = useRef('')
   useEffect(() => {
     if (palette) setPaletteLoaded(true)
+    else if (typed.current) typed.current = ''
+    if (!palette) return
+    const onKey = (e) => {
+      if (typed.current === null || e.ctrlKey || e.metaKey || e.altKey) return
+      if (e.key === 'Escape') setPalette(false)
+      else if (e.key === 'Backspace') typed.current = typed.current.slice(0, -1)
+      else if (e.key.length === 1) typed.current += e.key
+      else return
+      e.preventDefault()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
   }, [palette])
   useEffect(() => {
     const onKey = (e) => {
@@ -251,7 +272,7 @@ export default function App() {
       <WhatsAppFab />
       {paletteLoaded && (
         <Suspense fallback={null}>
-          <CommandPalette open={palette} onClose={() => setPalette(false)} />
+          <CommandPalette open={palette} onClose={() => setPalette(false)} typed={typed} />
         </Suspense>
       )}
       {/* The home page draws its own scenes; every other page stands in the same dark room. */}

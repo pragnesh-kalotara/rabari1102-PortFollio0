@@ -10,7 +10,7 @@
 // tests/unit/track.test.mjs.
 import { projects } from '../data/projects.js'
 import { profile } from '../data/site.js'
-import { allPaths } from '../seo/routes.js'
+import { landingLinks, landingPath } from '../data/landing-links.js'
 
 const VIEWS = ['service_view', 'case_study_view']
 // Someone shows interest. A draft that was opened is not a message that was sent: whether the
@@ -32,7 +32,10 @@ const INTENT = [
 const RECEIVED = ['contact_success']
 const NAMES = new Set([...VIEWS, ...INTENT, ...RECEIVED])
 
-const PAGES = new Set(allPaths())
+// The addresses of this site's own pages, from the small lists every page has anyway. seo/routes.js
+// has them too, but it brings the full text of every page with it; a test compares the two.
+const MAIN = ['/', '/work', '/services', '/solutions', '/faq', '/about', '/contact', '/privacy']
+export const PAGES = new Set([...MAIN, ...projects.map((p) => `/work/${p.id}`), ...landingLinks.map(landingPath)])
 const page = (path) => (PAGES.has(path) ? path : undefined)
 
 // The page this visit started on, kept for the browser tab only.

@@ -37,3 +37,22 @@ for (const path of [...mainPaths, '/work/besecure', '/work/aapnu-kathiyawad', '/
     await context.close()
   })
 }
+
+for (const [what, text] of [
+  ['everything', ''],
+  ['results', 'pharmacy'],
+  ['nothing', 'zebra'],
+]) {
+  test(`axe: quick search showing ${what}`, async ({ browser }) => {
+    const context = await browser.newContext({ reducedMotion: 'reduce', viewport: { width: 1280, height: 900 } })
+    const page = await context.newPage()
+    await page.goto('/services')
+    await ready(page)
+    await page.keyboard.press('Control+k')
+    await page.getByRole('combobox').fill(text)
+    await page.waitForTimeout(300)
+    const results = await new AxeBuilder({ page }).include('.cmdk').withTags(tags).analyze()
+    expect(results.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([])
+    await context.close()
+  })
+}

@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import PageHead from '../components/ui/PageHead'
 import { FaqList } from '../components/Faq'
-import { GroupLabel } from '../components/landing/Blocks'
+import GroupLabel from '../components/landing/GroupLabel'
 import { faqGroups } from '../data/faq'
 
 export default function FaqPage() {

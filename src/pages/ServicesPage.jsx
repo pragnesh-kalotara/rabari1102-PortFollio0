@@ -5,8 +5,8 @@ import ServiceList from '../components/ServiceList'
 import Process from '../components/Process'
 import Faq from '../components/Faq'
 import Island from '../components/ui/Island'
-import { GroupLabel } from '../components/landing/Blocks'
-import { landingPath, landingsIn } from '../data/landing'
+import GroupLabel from '../components/landing/GroupLabel'
+import { landingPath, landingsIn } from '../data/landing-links'
 
 // The directory: every service, industry and hiring page, as plain links a visitor (and a
 // crawler) can follow from one place.
@@ -54,7 +54,7 @@ export default function ServicesPage() {
                   {g.items.map((l) => (
                     <li key={landingPath(l)}>
                       <Link to={landingPath(l)}>{l.crumb}</Link>
-                      <span>{l.intro.split('. ')[0].replace(/\.$/, '')}.</span>
+                      <span>{l.about}</span>
                     </li>
                   ))}
                 </ul>

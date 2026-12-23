@@ -28,7 +28,8 @@ export const heroCopy = {
   },
 }
 
-// Scene two: the tools the products are actually built with (see toolbox in services.js).
+// Scene two: the toolbox. Being here is not an offer: no project uses WordPress, Shopify, WooCommerce,
+// Flutter or React Native, and the service pages say that I do not quote for them (`limits`, landing.js).
 // `mark` is the short monogram drawn on the tile, `hue` its glow.
 // The first fourteen float as big tiles (on a phone, the first twelve); every name in `toolbelt`
 // runs along the floor of the scene, A to Z. Logos come from data/logos.js by name.

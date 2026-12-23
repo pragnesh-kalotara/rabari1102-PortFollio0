@@ -6,21 +6,12 @@ import { ArrowUpRight, Check } from 'lucide-react'
 import Reveal from '../ui/Reveal'
 import SectionHead from '../ui/SectionHead'
 import CaseAction from '../CaseAction'
+import GroupLabel from './GroupLabel'
 import { getProject, kindOf } from '../../data/projects'
 import { availabilityOn } from '../../data/site'
 import { useToday } from '../../lib/hooks'
 import { getLanding } from '../../data/landing'
 import { metaFor } from '../../seo/routes'
-
-export function GroupLabel({ children, note, id, as: Tag = 'h2' }) {
-  return (
-    <Tag className="group-label mono" id={id}>
-      <b>{children}</b>
-      <span className="rule" aria-hidden="true" />
-      {note && <span>{note}</span>}
-    </Tag>
-  )
-}
 
 export function TickList({ items, className = '' }) {
   return (

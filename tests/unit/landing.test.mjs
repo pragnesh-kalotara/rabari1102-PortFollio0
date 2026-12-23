@@ -159,5 +159,6 @@ test('the light link index matches the full landing data', async () => {
   const { publishedPosts } = await import('../../src/data/posts.js')
   const pick = (l) => ({ section: l.section, slug: l.slug, crumb: l.crumb, label: l.label, projects: l.projects })
   assert.deepEqual(landingLinks.map(pick), landings.map(pick))
+  for (const [i, l] of landings.entries()) assert.equal(landingLinks[i].about, `${l.intro.split('. ')[0].replace(/\.$/, '')}.`, `about of ${l.slug}`)
   assert.equal(blogLive, publishedPosts().length > 0, 'set blogLive in landing-links.js when the first article is published')
 })

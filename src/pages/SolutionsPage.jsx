@@ -1,6 +1,7 @@
 import PageHead from '../components/ui/PageHead'
-import { GroupLabel, PageCards } from '../components/landing/Blocks'
-import { landingPath, landingsIn } from '../data/landing'
+import { PageCards } from '../components/landing/Blocks'
+import GroupLabel from '../components/landing/GroupLabel'
+import { landingPath, landingsIn } from '../data/landing-links'
 
 // Industries I have shipped real products for. One page per industry, no more: a solution page
 // only exists when there is a case study behind it.
