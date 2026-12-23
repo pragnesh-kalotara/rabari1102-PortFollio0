@@ -35,6 +35,8 @@ const types = {
   '.png': 'image/png',
   '.webp': 'image/webp',
   '.woff2': 'font/woff2',
+  '.ico': 'image/x-icon',
+  '.webmanifest': 'application/manifest+json',
 }
 
 const compressible = new Set(['.html', '.js', '.css', '.json', '.xml', '.txt', '.svg'])
