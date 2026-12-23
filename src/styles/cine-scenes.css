@@ -395,11 +395,11 @@
       opacity 0.9s var(--c-ease) calc(0.7s + var(--i) * 0.14s),
       translate 0.9s var(--c-ease) calc(0.7s + var(--i) * 0.14s);
   }
-  .cine-about:not(.is-live) .ca-line > span {
+  :where(.js) .cine-about:not(.is-live) .ca-line > span {
     transform: translateY(108%);
   }
-  .cine-about:not(.is-live) .ca-beats li,
-  .cine-about:not(.is-live) .ca-facts div {
+  :where(.js) .cine-about:not(.is-live) .ca-beats li,
+  :where(.js) .cine-about:not(.is-live) .ca-facts div {
     opacity: 0;
     translate: 0 24px;
   }
@@ -408,7 +408,7 @@
       opacity 1.2s var(--c-ease) 0.3s,
       filter 1.2s var(--c-ease) 0.3s;
   }
-  .cine-about:not(.is-live) .ca-man .cine-figure {
+  :where(.js) .cine-about:not(.is-live) .ca-man .cine-figure {
     opacity: 0;
     filter: brightness(0);
   }
@@ -1167,7 +1167,7 @@
 }
 
 @media (scripting: enabled) {
-  .cine-services:not(.is-live) .cs-panel {
+  :where(.js) .cine-services:not(.is-live) .cs-panel {
     opacity: 0;
     translate: 0 60px;
   }
@@ -2213,10 +2213,10 @@ html.hero-wait .cine-hero *::after {
       opacity 0.8s var(--c-ease) calc(0.35s + var(--i) * 0.14s),
       translate 0.8s var(--c-ease) calc(0.35s + var(--i) * 0.14s);
   }
-  .cine-deal:not(.is-live) .cd-track::before {
+  :where(.js) .cine-deal:not(.is-live) .cd-track::before {
     transform: scaleX(0);
   }
-  .cine-deal:not(.is-live) .cd-step {
+  :where(.js) .cine-deal:not(.is-live) .cd-step {
     opacity: 0;
     translate: 0 28px;
   }
@@ -2252,7 +2252,7 @@ html.hero-wait .cine-hero *::after {
     background: linear-gradient(180deg, var(--c-red), #ff9a3c 50%, var(--c-red), transparent);
     transform-origin: 50% 0;
   }
-  .cine-deal:not(.is-live) .cd-track::before {
+  :where(.js) .cine-deal:not(.is-live) .cd-track::before {
     transform: scaleY(0);
   }
   .cd-step__n {

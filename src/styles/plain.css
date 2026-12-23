@@ -1,0 +1,103 @@
+/* ── The plain page ─────────────────────────────────────────────────────────────────────────
+   The script is what opens, reveals and switches things. index.html marks <html> with .js, and
+   takes the mark back if the app's script fails to arrive or has not started after five seconds;
+   with JavaScript off the mark is never there. Without it everything is laid out open, and the
+   controls that only a script can work make room for plain links.
+
+   Start states that hide something until it is reached belong under :where(.js), which adds no
+   weight to the rule (tests/unit/styles.test.mjs checks that they are). */
+
+/* The header: its links stand in for the menu and the search, on a phone too, and it always has
+   the background it otherwise gets once the page has been scrolled. */
+html:not(.js) :is(.burger, .nav-search) {
+  display: none;
+}
+html:not(.js) .nav {
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border-bottom-color: var(--line);
+}
+/* and nobody counts the scenes of the home page */
+html:not(.js) .cine-rail__now {
+  display: none;
+}
+@media (max-width: 940px) {
+  html:not(.js) .nav-inner {
+    gap: 14px;
+  }
+  html:not(.js) .nav-links {
+    display: flex;
+    gap: clamp(12px, 3.8vw, 28px);
+  }
+  html:not(.js) .nav-actions {
+    display: none;
+  }
+}
+@media (max-width: 560px) {
+  /* the logo stands for the name, which is still read out */
+  html:not(.js) .nav :is(.logo-name, .logo-role) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+}
+
+/* Questions and jobs: every answer is open, so the plus beside it goes. */
+html:not(.js) .acc {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  transition: none;
+}
+html:not(.js) :is(.faq-icon, .exp-toggle) {
+  display: none;
+}
+html:not(.js) :is(.faq-h button, .exp-head) {
+  cursor: auto;
+}
+
+/* The six kinds of product: side by side on a wide screen, one under the other on a small one. */
+html:not(.js) .cs-deck {
+  height: auto;
+}
+html:not(.js) .cs-panel .cs-panel__body {
+  position: static;
+  display: grid;
+  grid-template-columns: 1fr;
+  width: auto;
+  padding: 0 1.4rem 1.6rem;
+  visibility: visible;
+  opacity: 1;
+}
+html:not(.js) .cs-panel .cs-panel__head button {
+  position: relative;
+  inset: auto;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: baseline;
+  gap: 0.9rem;
+  width: 100%;
+  padding: 1.3rem 1.4rem;
+  cursor: auto;
+}
+html:not(.js) .cs-panel .cs-panel__head button::after {
+  content: none;
+}
+html:not(.js) .cs-panel .cs-name {
+  writing-mode: horizontal-tb;
+  rotate: none;
+  font-size: clamp(1.2rem, 4vw, 1.6rem);
+  color: var(--c-ink);
+}
+html:not(.js) .cs-ghost {
+  display: none;
+}
+@media (min-width: 1101px) {
+  html:not(.js) .cs-deck {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

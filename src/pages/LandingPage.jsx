@@ -210,7 +210,7 @@ export default function LandingPage() {
           )}
           <p className="lp-next-step">
             <Link to="/contact" className="btn btn-primary" onClick={startEnquiry}>
-              Ask about {l.crumb} <ArrowUpRight size={16} />
+              {section === 'hire' ? 'Tell me about your project' : `Ask about ${l.crumb}`} <ArrowUpRight size={16} />
             </Link>
           </p>
         </div>

@@ -157,6 +157,9 @@ export default function App() {
       if (!latest) return
       clearTimeout(limit)
       closedAt.current = 0
+      // A page that fell back to its plain form because the script was late (see index.html) stays
+      // that way while it is read. The next page has everything again.
+      if (!samePage) document.documentElement.classList.add('js')
       setShown(location)
       if (!still) setPhase('reveal')
     }

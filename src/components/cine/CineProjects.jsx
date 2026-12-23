@@ -43,7 +43,13 @@ export default function CineProjects() {
   usePointerParallax(section, 2.4)
 
   return (
-    <section ref={section} id="projects" data-scene="Projects" className={`cine-projects ${live ? 'is-live' : ''} ${hot !== null ? 'has-hot' : ''}`} aria-labelledby="projects-title">
+    <section
+      ref={section}
+      id="projects"
+      data-scene="Projects"
+      className={`cine-projects ${live ? 'is-live' : ''} ${hot !== null ? 'has-hot' : ''}`}
+      aria-labelledby="projects-title"
+    >
       <div className="cine-projects__room" aria-hidden="true">
         <span className="cp-floor" />
         <span className="cp-ring cp-ring--a" />

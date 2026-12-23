@@ -40,8 +40,9 @@
       // 1. Marks the page as "JavaScript is on", which lets the stylesheet hide the things that
       //    animate in on scroll. Without that mark (no JS at all) everything is simply visible.
       // 2. Sets the one theme the site has: dark.
-      // 3. Safety net: if the app has not started after five seconds (a blocked or failed
-      //    script), drop the mark so nothing stays hidden.
+      // 3. Safety net: if the app's script fails to arrive, or the app has not started after five
+      //    seconds, drop the mark so nothing stays hidden (src/styles/plain.css). It then stays off
+      //    until the next page: what a visitor is reading does not fold up again.
       ;(function () {
         var d = document.documentElement
         d.classList.add('js')
@@ -65,9 +66,11 @@
             sessionStorage.setItem('pk-intro', '1')
           }
         } catch (e) {}
-        setTimeout(function () {
-          if (!window.__app) d.classList.remove('js')
-        }, 5000)
+        function plain(e) {
+          if (!window.__app && (!e || e.target.tagName === 'SCRIPT')) d.classList.remove('js')
+        }
+        addEventListener('error', plain, true)
+        setTimeout(plain, 5000)
       })()
     </script>
     <style>

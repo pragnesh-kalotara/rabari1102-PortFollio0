@@ -40,7 +40,12 @@ for (const size of WINDOWS) {
         const opening = document.querySelector('.cine-hero__man img')
         // With width copies the browser reports the announced width as the natural one.
         return shown
-          .map((i) => ({ file: i.currentSrc.split('/').pop(), says: i.naturalWidth, drawn: i.offsetWidth, again: i !== opening && i.currentSrc === opening?.currentSrc }))
+          .map((i) => ({
+            file: i.currentSrc.split('/').pop(),
+            says: i.naturalWidth,
+            drawn: i.offsetWidth,
+            again: i !== opening && i.currentSrc === opening?.currentSrc,
+          }))
           .filter((i) => !i.again && (i.says > i.drawn * 1.12 + 4 || i.says < i.drawn * 0.9))
       })
       expect(wrong, path).toEqual([])

@@ -4,8 +4,9 @@
 
    Conventions
    - Entrances are CSS so they play before, or without, JavaScript.
-   - Pre-reveal hidden states sit inside @media (scripting: enabled), so a visitor
-     without JavaScript sees every scene in its finished state.
+   - Pre-reveal hidden states sit inside @media (scripting: enabled) and under :where(.js), so a
+     visitor without JavaScript, or whose script never arrives, sees every scene in its finished
+     state (see plain.css).
    - Pointer parallax arrives as --px / --py (-1..1) and is applied with the
      individual `translate` property, leaving `transform` free for animations.
    ========================================================================== */
@@ -853,7 +854,7 @@
 }
 
 @media (scripting: enabled) {
-  .cine-universe:not(.is-live) .cine-tile {
+  :where(.js) .cine-universe:not(.is-live) .cine-tile {
     opacity: 0;
     transform: translateY(70px) scale(0.86);
     filter: blur(12px);
@@ -1152,17 +1153,17 @@
 }
 
 @media (scripting: enabled) {
-  .cine-journey:not(.is-live) .jr-rail--line {
+  :where(.js) .cine-journey:not(.is-live) .jr-rail--line {
     stroke-dashoffset: 1;
   }
-  .cine-journey:not(.is-live) .jr-rail--glow {
+  :where(.js) .cine-journey:not(.is-live) .jr-rail--glow {
     opacity: 0;
   }
-  .cine-journey:not(.is-live) .cine-journey__deck li {
+  :where(.js) .cine-journey:not(.is-live) .cine-journey__deck li {
     opacity: 0;
     translate: 0 40px;
   }
-  .cine-journey:not(.is-live) .jr-clock {
+  :where(.js) .cine-journey:not(.is-live) .jr-clock {
     opacity: 0;
   }
 }
@@ -1490,7 +1491,7 @@
 }
 
 @media (scripting: enabled) {
-  .cine-projects:not(.is-live) .cp-card {
+  :where(.js) .cine-projects:not(.is-live) .cp-card {
     opacity: 0;
     transform: translateX(-50%) rotateY(var(--ry)) translateY(90px) rotateX(-14deg);
     filter: blur(10px);
@@ -1542,7 +1543,7 @@
 }
 
 @media (max-width: 860px) and (scripting: enabled) {
-  .cine-projects:not(.is-live) .cp-card {
+  :where(.js) .cine-projects:not(.is-live) .cp-card {
     transform: translateY(40px);
   }
 }
@@ -1738,11 +1739,11 @@
 }
 
 @media (scripting: enabled) {
-  .cine-finale:not(.is-live) .cine-finale__word {
+  :where(.js) .cine-finale:not(.is-live) .cine-finale__word {
     opacity: 0;
     filter: blur(22px);
   }
-  .cine-finale:not(.is-live) .cine-finale__man {
+  :where(.js) .cine-finale:not(.is-live) .cine-finale__man {
     opacity: 0;
   }
 }
@@ -1918,10 +1919,10 @@
 }
 
 @media (scripting: enabled) {
-  .cine-universe:not(.is-live) .cine-universe__man .cine-figure,
-  .cine-journey:not(.is-live) .cine-journey__man .cine-figure,
-  .cine-projects:not(.is-live) .cine-projects__man .cine-figure,
-  .cine-finale:not(.is-live) .cine-finale__man .cine-figure {
+  :where(.js) .cine-universe:not(.is-live) .cine-universe__man .cine-figure,
+  :where(.js) .cine-journey:not(.is-live) .cine-journey__man .cine-figure,
+  :where(.js) .cine-projects:not(.is-live) .cine-projects__man .cine-figure,
+  :where(.js) .cine-finale:not(.is-live) .cine-finale__man .cine-figure {
     opacity: 0;
   }
 }

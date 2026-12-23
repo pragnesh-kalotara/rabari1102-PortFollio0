@@ -47,7 +47,10 @@ export default function WorkIndex({ items, start = 0 }) {
             <ArrowUpRight className="irow-arrow" size={26} strokeWidth={1.2} aria-hidden="true" />
             <span className="irow-cover" aria-hidden="true">
               {/* beside the pointer on a wide screen, a thumbnail in the row everywhere else (.irow-cover) */}
-              <ProjectCover project={p} sizes="(hover: hover) and (pointer: fine) and (min-width: 1000px) min(31vw, 480px), (min-width: 733px) 220px, (min-width: 360px) 30vw, 108px" />
+              <ProjectCover
+                project={p}
+                sizes="(hover: hover) and (pointer: fine) and (min-width: 1000px) min(31vw, 480px), (min-width: 733px) 220px, (min-width: 360px) 30vw, 108px"
+              />
             </span>
           </Link>
         </li>

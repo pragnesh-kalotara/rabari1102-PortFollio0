@@ -334,6 +334,15 @@ em {
   transition: transform 0.22s var(--ease);
 }
 
+/* a long label takes a second line on a narrow phone, and never runs off its edge */
+@media (max-width: 480px) {
+  .btn {
+    max-width: 100%;
+    white-space: normal;
+    line-height: 1.2;
+  }
+}
+
 .btn:hover svg {
   transform: translate(2px, -2px);
 }
