@@ -10,7 +10,7 @@ export default function PrivacyPage() {
     <main id="main">
       <PageHead
         crumbs={[{ to: '/', label: 'Home' }, { label: 'Privacy' }]}
-        label="Privacy policy · last updated 7 December 2026"
+        label="Privacy policy · last updated 23 December 2026"
         title={'Your data, *briefly.*'}
         intro="This site collects as little as possible. Here is exactly what, why and how to have it removed."
       />
@@ -56,7 +56,7 @@ export default function PrivacyPage() {
           </p>
           <h2>Services involved</h2>
           <p>
-            The site is hosted on Vercel.{' '}
+            The site is hosted on a server at Hostinger.{' '}
             {EMAIL_FORM ? 'Form emails pass through Web3Forms; messages you send on WhatsApp pass through WhatsApp (Meta).' : 'Messages you send on WhatsApp pass through WhatsApp (Meta); emails through your own email provider.'}{' '}
             Each processes data under its own privacy policy.
           </p>

@@ -104,7 +104,7 @@ const pages = {
     crumb: 'Privacy',
     priority: '0.2',
     changefreq: 'yearly',
-    updated: PROJECTS_UPDATED,
+    updated: '2026-12-23',
   },
 }
 

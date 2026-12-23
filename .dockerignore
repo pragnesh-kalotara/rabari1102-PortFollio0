@@ -1,0 +1,18 @@
+# Built inside the image, so a stale local copy never ships.
+node_modules/
+dist/
+dist-ssr/
+
+# Never bake local settings into an image.
+.env*
+.vercel/
+
+# Not needed to build the site.
+.git/
+.github/
+.claude/
+docs/
+tests/
+test-results/
+playwright-report/
+*.md

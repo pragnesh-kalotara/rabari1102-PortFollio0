@@ -14,7 +14,7 @@ import { track } from '../lib/track'
 const types = ['Website', 'Web app / SaaS', 'Mobile app', 'Desktop software', 'API / backend', 'AI feature', 'Not sure yet']
 const timelines = ['As soon as possible', 'Within 1–3 months', '3 months or later', 'Just exploring']
 
-// Set VITE_WEB3FORMS_KEY in Vercel to receive the form by email. Without it, the form opens
+// Set VITE_WEB3FORMS_KEY at build time to receive the form by email. Without it, the form opens
 // WhatsApp with the brief written out, and says so. It never claims a message was sent
 // unless the email service has confirmed it. The privacy page reads EMAIL_FORM to describe
 // whichever of the two this build does.

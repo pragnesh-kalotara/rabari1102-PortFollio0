@@ -2,7 +2,7 @@
 
 thepragnesh.in: web, mobile, desktop and backend software from one senior engineer.
 
-React 18 + Vite + React Router + Framer Motion. Every page is prerendered to real HTML at build time, so it is fast, readable without JavaScript and has its own metadata. Deployed on Vercel.
+React 18 + Vite + React Router + Framer Motion. Every page is prerendered to real HTML at build time, so it is fast, readable without JavaScript and has its own metadata. Runs as a container on a Hostinger VPS, deployed by Coolify.
 
 ```bash
 npm install
@@ -62,13 +62,22 @@ Nothing on the site is invented, so these stay hidden until you fill them in:
 
 The production address is `SITE_URL` in `src/data/site.js` (`https://www.thepragnesh.in`; the host redirects the bare domain to it). Canonical tags, Open Graph URLs, structured data, `sitemap.xml`, `robots.txt` and both llms files are all generated from it. After a deploy, `node scripts/check-sitemap.mjs https://www.thepragnesh.in` confirms that every sitemap URL answers 200 directly and matches its canonical.
 
+## Hosting
+
+Coolify builds the `Dockerfile` on the VPS and runs the result: nginx serving the prerendered files, and nothing else. Coolify's own proxy holds the certificates and passes both `www.thepragnesh.in` and `thepragnesh.in` to the container on port 80.
+
+- **Clean URLs, redirects, headers and the 404** are in `deploy/nginx.conf`. They mirror `vercel.json`, which is kept only as a way back to Vercel: change both or neither.
+- **DNS** is at GoDaddy. `@` is an `A` record for the VPS and `www` is a `CNAME` for `thepragnesh.in`.
+- **Roll back** in Coolify: the application → Rollback → pick the previous image.
+- **Try the production container locally:** `docker build -t portfolio . && docker run --rm -p 4173:80 portfolio`. With it running on 4173, `npm run check:crawl` and `npm run test:e2e` test the container itself.
+
 ## Design
 
 The design system is called Ink & Signal: see `docs/design-system.md`. Colours, fonts, sizes and radii are CSS variables at the top of `src/styles/base.css`; the page layout is in `src/styles/edition.css`. There is a dark theme and a light theme; the site follows the visitor's system setting until they use the toggle.
 
 ## Contact form
 
-Set `VITE_WEB3FORMS_KEY` in Vercel (free key from web3forms.com) to receive the form by email. Without it, the form opens WhatsApp with the brief already written.
+Set `VITE_WEB3FORMS_KEY` as a build variable in Coolify (free key from web3forms.com) and redeploy to receive the form by email. Without it, the form opens WhatsApp with the brief already written.
 
 ## Reports
 

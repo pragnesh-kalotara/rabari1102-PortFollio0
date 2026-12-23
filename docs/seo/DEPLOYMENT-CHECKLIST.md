@@ -54,7 +54,7 @@ The branch `claude/kind-wright-ow2qlk` is **not deployed**. Deploying to product
 
 ## Rollback
 
-Vercel → Deployments → the previous production deployment → **Promote to Production**. This needs no code change. The branch adds no database or environment variables, so a rollback is safe.
+On the Hostinger VPS: Coolify → the application → **Rollback** → the previous image. This needs no code change. There is no database, so a rollback is safe.
 
 ## Every later content change
 
