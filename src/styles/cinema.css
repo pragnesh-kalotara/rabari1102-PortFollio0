@@ -86,8 +86,7 @@
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--c-ink);
-  background: rgba(10, 8, 8, 0.55);
-  backdrop-filter: blur(6px);
+  background: rgba(10, 8, 8, 0.72);
   transition:
     background 0.3s,
     color 0.3s,
@@ -185,11 +184,11 @@
 }
 
 /* the designed figures carry their own grade: no photo filter, no shade, a softer rim */
-/* The glow sits on the wrapper and the fade on the image, so the glow follows his outline
-   instead of being clipped into a box at the wrapper's edges. */
+/* The glow and the fade both sit on the image, which stands still inside the wrapper that moves, so they
+   are painted once. The image's box is 24px larger all round than the picture in it: room for the
+   glow to follow his outline instead of being cut off at the edges. */
 .cine-figure.is-styled {
   mask-image: none;
-  filter: drop-shadow(0 0 10px color-mix(in srgb, var(--rim, #e83220) 45%, transparent));
 }
 
 .cine-figure.is-styled::before {
@@ -197,9 +196,15 @@
 }
 
 .cine-figure.is-styled img {
-  filter: none;
+  filter: drop-shadow(0 0 10px color-mix(in srgb, var(--rim, #e83220) 45%, transparent));
+  box-sizing: border-box;
+  width: calc(100% + 48px);
+  max-width: none;
+  height: calc(100% + 48px);
+  margin: -24px;
+  padding: 24px;
   /* full-length drawings: only the very bottom melts into the floor */
-  mask-image: linear-gradient(to top, transparent 0, #0a0808 5%);
+  mask-image: linear-gradient(to top, transparent 24px, #0a0808 calc(5% + 24px));
 }
 
 .cine-figure.is-styled .cine-figure__shade {
@@ -207,6 +212,8 @@
 }
 
 .cine-figure.is-styled .cine-figure__light {
+  /* no blending: it would make the browser draw the whole scene apart first, on every frame */
+  mix-blend-mode: normal;
   opacity: 0.25;
 }
 
@@ -214,19 +221,18 @@
   width: 2.9em;
   height: 2.9em;
   fill: var(--hue);
-  filter: drop-shadow(0 0 0.45em color-mix(in srgb, var(--hue) 55%, transparent));
 }
 
+/* Every entrance moves and fades only: the graphics card does both on a picture it already holds. A blur
+   or a brightness in here is worked out again on each frame, just while the visitor scrolls past. */
 @keyframes cine-rise {
   from {
     opacity: 0;
     transform: translateY(38%) scale(1.04);
-    filter: blur(16px);
   }
   to {
     opacity: 1;
     transform: none;
-    filter: blur(0);
   }
 }
 
@@ -240,7 +246,6 @@
   from {
     opacity: 0;
     transform: translateY(-16px);
-    filter: blur(6px);
   }
 }
 
@@ -263,12 +268,10 @@
   from {
     opacity: 0;
     transform: translateY(5%) scale(0.94);
-    filter: brightness(0) blur(8px);
   }
   to {
     opacity: 1;
     transform: none;
-    filter: none;
   }
 }
 
@@ -802,15 +805,12 @@
   top: var(--y);
   width: calc(clamp(84px, 8.6vw, 148px) * var(--z));
   translate: calc(-50% + var(--px, 0) * var(--z) * 34px) calc(-50% + var(--py, 0) * var(--z) * 20px);
-  filter: blur(max(0px, calc((0.7 - var(--z)) * 6px)));
-  /* opacity is not transitioned: the scroll writes it every frame (it fades the tiles out as the
-     scene leaves) and a transition would restart on each write. The fade in is an animation. */
-  transition:
-    transform 1.6s var(--c-ease),
-    filter 1.4s;
+  transition: transform 1.6s var(--c-ease);
 }
 
-.cine-universe.is-live .cine-tile {
+/* The fade in is an animation, not a transition: the scroll writes the group's opacity every frame (it
+   fades the tiles out as the scene leaves) and a transition would restart on each write. */
+.cine-universe.is-live .cine-tiles {
   animation: cine-tile-in 1.4s var(--c-ease) backwards;
 }
 
@@ -821,6 +821,7 @@
 }
 
 .cine-tile__card {
+  position: relative;
   display: grid;
   place-items: center;
   align-content: center;
@@ -855,10 +856,11 @@
 }
 
 @media (scripting: enabled) {
-  :where(.js) .cine-universe:not(.is-live) .cine-tile {
+  :where(.js) .cine-universe:not(.is-live) .cine-tiles {
     opacity: 0;
+  }
+  :where(.js) .cine-universe:not(.is-live) .cine-tile {
     transform: translateY(70px) scale(0.86);
-    filter: blur(12px);
   }
 }
 
@@ -879,7 +881,6 @@
     left: var(--mx);
     top: var(--my);
     width: clamp(66px, 20vw, 96px);
-    filter: none;
   }
   .cine-tile__card {
     font-size: clamp(7px, 2.2vw, 10px);
@@ -948,6 +949,33 @@
   overflow: visible;
 }
 
+/* the part of the stage it covers: 800 x 120 of its 1000 x 600 units, from (100, 140) */
+.cine-journey__rail {
+  inset: 23.333% auto auto 10%;
+  width: 80%;
+  height: 20%;
+}
+
+/* and here 860 x 100 units, from (70, 510) */
+.cine-journey__floor {
+  inset: 85% auto auto 7%;
+  width: 86%;
+  height: 16.667%;
+}
+
+/* each drawing on a layer of its own, so a change in one repaints neither the others nor the scene */
+.cine-journey__svg,
+.jr-arm,
+.jr-spot {
+  will-change: transform;
+}
+
+.cine-journey__hands {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
 .jr-ring {
   fill: none;
   stroke: rgba(212, 166, 106, 0.38);
@@ -985,14 +1013,15 @@
   transition: stroke-dashoffset 2.2s var(--c-ease) 0.2s;
 }
 
-.jr-rail--glow {
+/* strokes laid over each other, from wide to narrow: together they fall off like a blurred line */
+.jr-glow {
+  fill: none;
   stroke: #d4a66a;
-  stroke-width: 9;
-  opacity: 0.45;
+  stroke-linecap: round;
 }
 
 .jr-node__halo {
-  fill: #d4a66a;
+  fill: url(#jr-halo);
   opacity: 0.25;
   transition: opacity 0.4s;
 }
@@ -1016,32 +1045,72 @@
   fill: #fff6e6;
 }
 
+/* Measured in the stage's 1000 x 600 units: 1 unit is 0.1% across. An arm hangs from the pivot at
+   (640, 34), 360 units long, and CineJourney.jsx turns and stretches it. */
+.jr-arm {
+  position: absolute;
+  left: 64%;
+  top: 5.667%;
+  width: var(--w);
+  height: 60%;
+  margin-left: calc(var(--w) / -2);
+  transform-origin: 50% 0;
+}
+
 .jr-beam {
-  stroke: rgba(255, 196, 120, 0.55);
-  stroke-width: 12;
-  stroke-linecap: round;
+  --w: 4%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 196, 120, 0.09) 20%,
+    rgba(255, 196, 120, 0.26) 35%,
+    rgba(255, 196, 120, 0.375) 50%,
+    rgba(255, 196, 120, 0.26) 65%,
+    rgba(255, 196, 120, 0.09) 80%,
+    transparent
+  );
 }
 
 .jr-hand {
-  stroke: #fff3df;
-  stroke-width: 3;
-  stroke-linecap: round;
+  --w: 0.3%;
+  background: #fff3df;
 }
 
 .jr-leg {
-  stroke: rgba(212, 166, 106, 0.75);
-  stroke-width: 2;
-  stroke-linecap: round;
+  --w: 0.2%;
+  background: rgba(212, 166, 106, 0.75);
 }
 
 .jr-spot {
-  fill: rgba(232, 50, 32, 0.75);
+  position: absolute;
+  inset: 0;
+}
+
+.jr-spot i {
+  position: absolute;
+  width: 7.6%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background: radial-gradient(
+    closest-side,
+    rgba(232, 50, 32, 0.75) 20%,
+    rgba(232, 50, 32, 0.6) 42%,
+    rgba(232, 50, 32, 0.345) 58%,
+    rgba(232, 50, 32, 0.1) 74%,
+    transparent
+  );
 }
 
 .jr-pivot {
-  fill: #ffd27a;
-  stroke: #3a2410;
-  stroke-width: 3;
+  position: absolute;
+  left: 64%;
+  top: 5.667%;
+  width: 2.1%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: #ffd27a;
+  border: 0.24rem solid #3a2410;
 }
 
 .cine-journey__man {
@@ -1157,7 +1226,7 @@
   :where(.js) .cine-journey:not(.is-live) .jr-rail--line {
     stroke-dashoffset: 1;
   }
-  :where(.js) .cine-journey:not(.is-live) .jr-rail--glow {
+  :where(.js) .cine-journey:not(.is-live) .jr-glow {
     opacity: 0;
   }
   :where(.js) .cine-journey:not(.is-live) .cine-journey__deck li {
@@ -1188,6 +1257,7 @@
     margin-top: 2rem;
   }
   .cine-journey__svg,
+  .cine-journey__hands,
   .cine-journey__man,
   .cine-journey__hint,
   .cine-journey__note {
@@ -1363,12 +1433,12 @@
   translate: calc(var(--px, 0) * var(--z) * -26px) calc(var(--py, 0) * var(--z) * -16px);
   transition:
     opacity 1.1s var(--c-ease),
-    transform 1.2s var(--c-ease),
-    filter 0.5s;
-  transition-delay: calc(var(--z) * 380ms), calc(var(--z) * 380ms), 0s;
+    transform 1.2s var(--c-ease);
+  transition-delay: calc(var(--z) * 380ms), calc(var(--z) * 380ms);
 }
 
 .cp-card__link {
+  position: relative;
   display: block;
   overflow: hidden;
   border-radius: 10px;
@@ -1414,7 +1484,7 @@
 .cp-card.is-hot {
   --lift: 50px;
   z-index: 30;
-  transition-duration: 1.1s, 0.5s, 0.5s;
+  transition-duration: 1.1s, 0.5s;
   transition-delay: 0s;
 }
 
@@ -1425,8 +1495,21 @@
     0 0 60px -8px var(--c);
 }
 
-.has-hot .cp-card:not(.is-hot) {
-  filter: brightness(0.55) saturate(0.7);
+/* The others step back under a shade that fades in. A brightness filter on eleven floating screens
+   would be worked out again on every frame. */
+.cp-card__link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #0a0808;
+  opacity: 0;
+  transition: opacity 0.5s;
+  pointer-events: none;
+}
+
+.has-hot .cp-card:not(.is-hot) .cp-card__link::after {
+  opacity: 0.5;
 }
 
 .cine-projects__man {
@@ -1502,7 +1585,6 @@
   :where(.js) .cine-projects:not(.is-live) .cp-card {
     opacity: 0;
     transform: translateX(-50%) perspective(1500px) rotateY(var(--ry)) translateY(90px) rotateX(-14deg);
-    filter: blur(10px);
   }
 }
 
@@ -1613,9 +1695,7 @@
   white-space: nowrap;
   color: #e83220;
   text-shadow: 0 0 0.3em rgba(255, 40, 20, 0.4);
-  transition:
-    opacity 2.2s ease-out,
-    filter 2.4s var(--c-ease);
+  transition: opacity 2.2s ease-out;
 }
 
 .cine-finale__man {
@@ -1770,7 +1850,6 @@
 @media (scripting: enabled) {
   :where(.js) .cine-finale:not(.is-live) .cine-finale__word {
     opacity: 0;
-    filter: blur(22px);
   }
   :where(.js) .cine-finale:not(.is-live) .cine-finale__man {
     opacity: 0;
@@ -1922,12 +2001,10 @@
   from {
     opacity: 0;
     transform: translateY(24%) scale(0.96);
-    filter: blur(10px);
   }
   to {
     opacity: 1;
     transform: none;
-    filter: none;
   }
 }
 

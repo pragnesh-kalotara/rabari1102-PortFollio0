@@ -30,7 +30,16 @@ export function TechMark({ name, className }) {
   if (name === 'AWS')
     return (
       <svg className={className} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-        <text x="12" y="13.2" textAnchor="middle" fontFamily="Arial, Helvetica, sans-serif" fontWeight="700" fontSize="9.4" letterSpacing="-0.3" fill="currentColor">
+        <text
+          x="12"
+          y="13.2"
+          textAnchor="middle"
+          fontFamily="Arial, Helvetica, sans-serif"
+          fontWeight="700"
+          fontSize="9.4"
+          letterSpacing="-0.3"
+          fill="currentColor"
+        >
           aws
         </text>
         <path d="M4.6 16.1c4.4 2.6 10.3 2.8 14.6.2" fill="none" stroke="#ff9900" strokeWidth="1.5" strokeLinecap="round" />
@@ -45,6 +54,10 @@ export function TechMark({ name, className }) {
     </svg>
   )
 }
+
+// Soft light needs no more than this, and it rests while only an edge of the scene is on screen.
+const FX = { scale: 0.6, visible: 0.25 }
+
 // Scene two, the stack universe: every tool tile materialises in ONE event, rises into place
 // and then drifts; a light trail circles the figure, cooling from white to deep red as it ages.
 export default function CineUniverse() {
@@ -55,8 +68,8 @@ export default function CineUniverse() {
   const live = useRevealed(section, 0.3)
   usePointerParallax(section)
   const fx = useMemo(() => universeFx(lamp), [])
-  useCanvasScene(canvas, section, () => fx.back)
-  useCanvasScene(canvasFront, section, () => fx.front)
+  useCanvasScene(canvas, section, () => fx.back, FX)
+  useCanvasScene(canvasFront, section, () => fx.front, FX)
 
   return (
     <section ref={section} id="universe" data-scene="Creative universe" className={`cine-universe ${live ? 'is-live' : ''}`} aria-labelledby="universe-title">
@@ -150,7 +163,14 @@ export default function CineUniverse() {
 function universeFx(lampRef) {
   const r = rng(29)
   const small = typeof window !== 'undefined' && window.innerWidth < 760
-  const embers = Array.from({ length: small ? 45 : 90 }, () => ({ x: r(), y: r(), s: 0.3 + r() * 1.3, v: 0.006 + r() * 0.02, p: r() * 6.28, a: 0.2 + r() * 0.6 }))
+  const embers = Array.from({ length: small ? 45 : 90 }, () => ({
+    x: r(),
+    y: r(),
+    s: 0.3 + r() * 1.3,
+    v: 0.006 + r() * 0.02,
+    p: r() * 6.28,
+    a: 0.2 + r() * 0.6,
+  }))
   const TRAIL = 5 // seconds of history each light leaves behind
   // Two lights on differently tilted orbits: the main one hot and wide, a second one thinner.
   const ribbons = [
@@ -265,10 +285,12 @@ function universeFx(lampRef) {
       // Advance the lights. A fresh (or resized) stage is filled with history at once, so the
       // trails are already there on the first frame, and in the still frame for reduced motion.
       // History is kept at 30 points a second (smooth at this size), plus a live head every frame.
+      // A late frame fills in the points it missed, so the trail never cuts a corner.
       for (const rb of ribbons) {
         if (!rb.pts.length) for (let s = t - TRAIL; s < t; s += 1 / 30) rb.pts.push(at(rb, s, w, h))
         rb.head = at(rb, t, w, h)
-        if (t - rb.pts[rb.pts.length - 1].t >= 1 / 30) rb.pts.push(rb.head)
+        const from = Math.max(rb.pts[rb.pts.length - 1].t, t - TRAIL)
+        for (let s = from + 1 / 30; s <= t; s += 1 / 30) rb.pts.push(at(rb, s, w, h))
         while (rb.pts.length && t - rb.pts[0].t > TRAIL) rb.pts.shift()
       }
       const hp = ribbons[0].head
@@ -291,9 +313,9 @@ function universeFx(lampRef) {
       // The lamp: a soft light that rides with the head, brighter when it swings toward you.
       const lamp = lampRef.current
       if (lamp) {
-        lamp.style.setProperty('--lx', `${((hp.x / w) * 100).toFixed(2)}%`)
-        lamp.style.setProperty('--ly', `${((hp.y / h) * 100).toFixed(2)}%`)
-        lamp.style.setProperty('--lz', (0.55 + hp.z * 0.35).toFixed(3))
+        // from its place in the style sheet: 50% across, 60% down
+        lamp.style.transform = `translate3d(${(hp.x - w * 0.5).toFixed(1)}px, ${(hp.y - h * 0.6).toFixed(1)}px, 0)`
+        lamp.style.opacity = (0.55 + hp.z * 0.35).toFixed(3)
       }
 
       ctx.globalCompositeOperation = 'lighter'

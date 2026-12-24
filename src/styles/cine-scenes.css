@@ -115,6 +115,9 @@
 /* Creative universe: on the way out the tiles fly outward past the camera, nearest first. */
 .cine-universe .cine-tile {
   scale: calc(1 + var(--sp, 0) * var(--z) * 0.7);
+}
+/* they fade as one group: fourteen tiles fading each on its own are fourteen extra passes a frame */
+.cine-universe .cine-tiles {
   opacity: calc(1 - var(--sp, 0) * 1.1);
 }
 
@@ -131,18 +134,19 @@
   /* only the back canvas carries the room's wall */
   background: none;
 }
+/* A disc of light painted once; CineUniverse.jsx moves it (from this resting place) and sets how strong it is. */
 .cine-universe__lamp {
   position: absolute;
-  inset: 0;
+  left: 50%;
+  top: 60%;
   z-index: 5;
+  width: 32vmax;
+  height: 32vmax;
+  margin: -16vmax 0 0 -16vmax;
   pointer-events: none;
-  mix-blend-mode: screen;
-  background: radial-gradient(
-    circle 22vmax at var(--lx, 50%) var(--ly, 60%),
-    rgba(255, 128, 60, calc(0.2 * var(--lz, 0.5))),
-    rgba(255, 70, 20, calc(0.06 * var(--lz, 0.5))) 45%,
-    transparent 70%
-  );
+  opacity: 0.5;
+  will-change: transform, opacity;
+  background: radial-gradient(circle closest-side, rgba(255, 128, 60, 0.2), rgba(255, 70, 20, 0.06) 64%, transparent);
 }
 
 /* ---- project focus panel ------------------------------------------------------------------- */
@@ -154,9 +158,8 @@
   width: min(330px, 22vw);
   padding: 1rem 1.1rem 1.05rem;
   border-left: 2px solid var(--c-red);
-  background: linear-gradient(90deg, rgba(10, 8, 8, 0.96), rgba(10, 8, 8, 0.86));
+  background: linear-gradient(90deg, rgba(10, 8, 8, 0.96), rgba(10, 8, 8, 0.9));
   box-shadow: 0 20px 50px -20px #0a0808;
-  backdrop-filter: blur(6px);
 }
 .cp-focus__kind {
   margin: 0;
@@ -367,8 +370,7 @@
 .ca-facts div {
   padding: 0.7rem 0.9rem;
   border-left: 1px solid rgba(212, 166, 106, 0.5);
-  background: rgba(10, 8, 8, 0.62);
-  backdrop-filter: blur(4px);
+  background: rgba(10, 8, 8, 0.8);
 }
 .ca-facts dt {
   font-family: var(--c-display);
@@ -404,13 +406,10 @@
     translate: 0 24px;
   }
   .cine-about .ca-man .cine-figure {
-    transition:
-      opacity 1.2s var(--c-ease) 0.3s,
-      filter 1.2s var(--c-ease) 0.3s;
+    transition: opacity 1.2s var(--c-ease) 0.3s;
   }
   :where(.js) .cine-about:not(.is-live) .ca-man .cine-figure {
     opacity: 0;
-    filter: brightness(0);
   }
 }
 
@@ -1339,16 +1338,25 @@
    Creative universe: sharp tiles and the A-to-Z toolbelt
    ========================================================================== */
 
-/* Depth by light and size, never blur: every logo stays crisp, on any screen. */
-.cine-universe .cine-tile {
-  filter: brightness(calc(0.5 + var(--z) * 0.5));
+/* Depth by light and size, never blur: every logo stays crisp, on any screen. The light is a shade over
+   the card, not a filter: fourteen filtered tiles that never stop floating cost a pass each, every frame. */
+.cine-tile__card::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: #000;
+  opacity: calc((1 - var(--z)) * 0.5);
+  pointer-events: none;
 }
 .cine-tile__logo {
   width: 3.1em;
   height: 3.1em;
   color: var(--c-ink);
   shape-rendering: geometricPrecision;
-  filter: drop-shadow(0 0 0.3em color-mix(in srgb, var(--hue) 45%, transparent));
+  /* its glow, painted once behind it */
+  overflow: visible;
+  background: radial-gradient(circle, color-mix(in srgb, var(--hue) 26%, transparent), transparent 70%);
 }
 
 .cine-belt {
@@ -1446,8 +1454,8 @@
   .cine-universe .cine-tile:nth-child(n + 13) {
     display: none;
   }
-  .cine-universe .cine-tile {
-    filter: none;
+  .cine-tile__card::after {
+    display: none;
   }
   .cine-universe__man {
     bottom: 10.5rem;
@@ -1813,18 +1821,13 @@
   0% {
     opacity: 0;
     transform: translateY(-7%) scale(0.5);
-    filter: brightness(0.05);
   }
-  12% {
+  35% {
     opacity: 1;
-  }
-  60% {
-    filter: brightness(0.75);
   }
   100% {
     opacity: 1;
     transform: none;
-    filter: none;
   }
 }
 /* the gait: a lift and a lean on each stride, a plant between them, smaller as he slows */
@@ -1915,7 +1918,7 @@ html.hero-wait .cine-hero *::after {
 @media (hover: none), (max-width: 1100px) {
   .cine-name__word,
   .cine-tile__logo,
-  .cine-figure.is-styled,
+  .cine-figure.is-styled img,
   .cine-figure.is-photo::before {
     filter: none;
   }

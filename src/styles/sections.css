@@ -1014,9 +1014,7 @@
   padding: clamp(22px, 3.4vw, 44px);
   border-radius: var(--radius-lg);
   border: 1px solid var(--line-2);
-  background: color-mix(in srgb, var(--surface) 86%, transparent);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
   box-shadow: var(--shadow);
 }
 
@@ -1305,9 +1303,7 @@ html:not(.js) .brief form:not([data-ready]) .needs-form {
   padding: 16px 18px;
   border-radius: var(--radius);
   border: 1px solid var(--line-2);
-  background: color-mix(in srgb, var(--surface) 86%, transparent);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
   text-align: left;
   transition:
     transform 0.22s var(--ease),

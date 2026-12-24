@@ -40,8 +40,9 @@ export function useRevealed(ref, threshold = 0.25) {
 
 // Runs `draw(ctx, t, dt, size)` on a canvas every frame while its section is on screen and the
 // tab is visible. The canvas is drawn at 1x pixel density (or `scale`), which keeps it cheap.
-// With reduced motion it draws one still frame and stops.
-export function useCanvasScene(canvasRef, sectionRef, setup, { scale = 1 } = {}) {
+// With reduced motion it draws one still frame and stops. `visible` is the share of the section that
+// has to be on screen for it to run, so a scene that is nearly gone leaves the time to the next one.
+export function useCanvasScene(canvasRef, sectionRef, setup, { scale = 1, visible = 0 } = {}) {
   useEffect(() => {
     const canvas = canvasRef.current
     const section = sectionRef.current
@@ -91,11 +92,15 @@ export function useCanvasScene(canvasRef, sectionRef, setup, { scale = 1 } = {})
     resize()
     const ro = new ResizeObserver(resize)
     ro.observe(canvas)
-    const io = new IntersectionObserver(([e]) => {
-      onScreen = e.isIntersecting
-      if (onScreen) start()
-      else stop()
-    })
+    const io = new IntersectionObserver(
+      (entries) => {
+        const e = entries[entries.length - 1]
+        onScreen = e.isIntersecting && e.intersectionRatio >= visible
+        if (onScreen) start()
+        else stop()
+      },
+      { threshold: visible },
+    )
     io.observe(section)
     const onVis = () => (document.hidden ? stop() : start())
     document.addEventListener('visibilitychange', onVis)
@@ -116,7 +121,7 @@ export function useCanvasScene(canvasRef, sectionRef, setup, { scale = 1 } = {})
 // are registered as non-inheriting in cine-scenes.css for the same reason.
 const PARALLAX_FX =
   '.cine-name, .cine-hero__man, .cine-universe__man, .cine-tile, .cp-card, .cine-projects__man, .cine-finale__word, .cine-finale__man, .ca-man'
-const SCROLL_FX = '.cine-name, .cine-hero__man, .cine-hero__fx, .cine-tile, .cp-deck, .ca-slab, .ca-stripes, .ca-ghost, .ca-man'
+const SCROLL_FX = '.cine-name, .cine-hero__man, .cine-hero__fx, .cine-tiles, .cine-tile, .cp-deck, .ca-slab, .ca-stripes, .ca-ghost, .ca-man'
 
 // Writes the pointer position over a section into --px / --py (-1..1, damped) on the layers
 // that move with it, so CSS can move each by its own depth. Only on devices with a real mouse,
@@ -172,6 +177,48 @@ export function usePointerParallax(ref, rate = 3) {
   }, [ref, rate])
 }
 
+// Where every scene ([data-scene] inside `root`) sits in the page, measured when the layout changes and
+// not while scrolling: asking an element for its place right after styles were written makes the
+// browser work the whole page out again, several times in one frame. Calls `onChange` after a change.
+// `list()` also notices scenes that were mounted late, inside lazy islands.
+function sceneMap(root, onChange) {
+  let els = []
+  let places = []
+  let stale = true
+  const changed = () => {
+    stale = true
+    onChange()
+  }
+  const ro = 'ResizeObserver' in window ? new ResizeObserver(changed) : null
+  ro?.observe(root)
+  window.addEventListener('resize', changed)
+  return {
+    list() {
+      const now = root.querySelectorAll('[data-scene]')
+      if (now.length !== els.length || els.some((el, i) => el !== now[i])) {
+        els.forEach((el) => ro?.unobserve(el))
+        els = [...now]
+        els.forEach((el) => ro?.observe(el))
+        stale = true
+      }
+      // without the observer nothing tells us about a change, so measure each time
+      if (stale || !ro) {
+        const y = window.scrollY
+        places = els.map((el) => {
+          const r = el.getBoundingClientRect()
+          return { el, top: r.top + y, height: r.height }
+        })
+        stale = false
+      }
+      return places
+    },
+    stop() {
+      ro?.disconnect()
+      window.removeEventListener('resize', changed)
+    },
+  }
+}
+
 // The one scroll controller for the film. On every scroll frame it works out two numbers for each
 // scene ([data-scene] inside `rootRef`) and writes them onto the scene's moving layers (SCROLL_FX)
 // for CSS to choreograph against:
@@ -190,18 +237,19 @@ export function useSceneScroll(rootRef) {
     const update = () => {
       raf = 0
       const vh = window.innerHeight
-      // queried each frame: scenes inside lazy islands mount after this hook runs
-      for (const el of root.querySelectorAll('[data-scene]')) {
-        const r = el.getBoundingClientRect()
+      const y = window.scrollY
+      for (const { el, top: at, height } of map.list()) {
+        const top = at - y
+        const bottom = top + height
         // Scenes well off screen hold all their animations still (CSS: [data-off]).
-        const off = r.bottom < -vh * 0.25 || r.top > vh * 1.25
+        const off = bottom < -vh * 0.25 || top > vh * 1.25
         if (off !== el.hasAttribute('data-off')) el.toggleAttribute('data-off', off)
-        if (r.bottom < -vh || r.top > vh * 2) continue
+        if (bottom < -vh || top > vh * 2) continue
         let c = cache.get(el)
         if (!c) cache.set(el, (c = { fx: [...el.querySelectorAll(SCROLL_FX)], se: '', sp: '' }))
         if (!c.fx.length) continue
-        const se = clamp(1 - r.top / vh).toFixed(3)
-        const sp = clamp(-r.top / Math.max(1, r.height)).toFixed(3)
+        const se = clamp(1 - top / vh).toFixed(3)
+        const sp = clamp(-top / Math.max(1, height)).toFixed(3)
         if (se === c.se && sp === c.sp) continue
         c.se = se
         c.sp = sp
@@ -214,13 +262,13 @@ export function useSceneScroll(rootRef) {
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update)
     }
+    const map = sceneMap(root, onScroll)
     update()
     window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('resize', onScroll)
     return () => {
       cancelAnimationFrame(raf)
+      map.stop()
       window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('resize', onScroll)
     }
   }, [rootRef])
 }
@@ -236,23 +284,23 @@ export function useActiveScene(rootRef) {
     let raf = 0
     const update = () => {
       raf = 0
-      const mid = window.innerHeight / 2
+      const mid = window.scrollY + window.innerHeight / 2
       let idx = 0
-      root.querySelectorAll('[data-scene]').forEach((el, i) => {
-        if (el.getBoundingClientRect().top <= mid) idx = i
+      map.list().forEach((s, i) => {
+        if (s.top <= mid) idx = i
       })
       setActive(idx)
     }
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update)
     }
+    const map = sceneMap(root, onScroll)
     update()
     window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('resize', onScroll)
     return () => {
       cancelAnimationFrame(raf)
+      map.stop()
       window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('resize', onScroll)
     }
   }, [rootRef])
   return active

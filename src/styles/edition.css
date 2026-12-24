@@ -199,9 +199,8 @@
 }
 
 .nav.is-scrolled {
-  background: color-mix(in srgb, var(--bg) 88%, transparent);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
+  /* nearly solid instead of frosted: the frost is worked out again for every frame of a scroll */
+  background: color-mix(in srgb, var(--bg) 95%, transparent);
   border-bottom-color: var(--line);
 }
 

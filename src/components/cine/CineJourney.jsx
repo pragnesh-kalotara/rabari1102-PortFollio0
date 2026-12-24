@@ -14,6 +14,10 @@ const NODES = journey.map((_, i) => {
   return { x: 110 + u * 780, y: 150 + 95 * (1 - (1 - u) ** 2) }
 })
 const PIVOT = { x: 640, y: 34 }
+const ARM = 360 // how long the hands are drawn, before they are stretched to reach a stop
+
+// A hand is drawn once, hanging straight down from the pivot; this turns and stretches it.
+const reach = (ang, len) => `rotate(${(ang - Math.PI / 2).toFixed(4)}rad) scaleY(${(len / ARM).toFixed(4)})`
 const START = Math.max(
   0,
   journey.findIndex((s) => s.current),
@@ -34,6 +38,13 @@ function railPath(pts) {
   return d
 }
 const RAIL = railPath(NODES)
+
+// The rail's glow, [width, opacity] from the outside in: strokes that add up to a soft fall-off.
+const GLOW = Array.from({ length: 14 }, (_, i) => {
+  const light = (w) => 0.25 * Math.exp(-((w / 2 / 7.2) ** 2) / 2)
+  const w = 40 - i * 2.8
+  return [+w.toFixed(1), +(light(w) - light(w + 2.8)).toFixed(4)]
+})
 
 // A position along the timeline (0 … N-1, continuous) back to a point on it.
 function pointAt(u) {
@@ -85,16 +96,14 @@ export default function CineJourney() {
       const p = pointAt(cur)
       const ang = Math.atan2(p.y - PIVOT.y, p.x - PIVOT.x)
       const len = Math.hypot(p.x - PIVOT.x, p.y - PIVOT.y)
-      hand.current?.setAttribute('x2', p.x)
-      hand.current?.setAttribute('y2', p.y)
-      beam.current?.setAttribute('x2', p.x)
-      beam.current?.setAttribute('y2', p.y)
-      // the companion leg hangs at a fixed angle from the main hand, like a pair of dividers
-      const a2 = ang + 0.9
-      leg.current?.setAttribute('x2', PIVOT.x + Math.cos(a2) * len * 0.62)
-      leg.current?.setAttribute('y2', PIVOT.y + Math.sin(a2) * len * 0.62)
-      spot.current?.setAttribute('cx', p.x)
-      spot.current?.setAttribute('cy', p.y)
+      if (hand.current) {
+        hand.current.style.transform = reach(ang, len)
+        beam.current.style.transform = reach(ang, len)
+        // the companion leg hangs at a fixed angle from the main hand, like a pair of dividers
+        leg.current.style.transform = reach(ang + 0.9, len * 0.62)
+        // the spot's frame is as large as the stage, so a share of it is a place on the stage
+        spot.current.style.transform = `translate(${((p.x / W) * 100).toFixed(3)}%, ${((p.y / H) * 100).toFixed(3)}%)`
+      }
       const idx = Math.round(cur)
       if (idx !== shown) {
         shown = idx
@@ -153,20 +162,6 @@ export default function CineJourney() {
 
       <div ref={stage} className="cine-journey__stage" onPointerMove={onMove} onPointerLeave={onLeave}>
         <svg className="cine-journey__svg" viewBox={`0 0 ${W} ${H}`} aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid meet">
-          <defs>
-            <radialGradient id="jr-floor" cx="50%" cy="50%" r="50%">
-              <stop offset="0" stopColor="#ff6a00" stopOpacity="0.32" />
-              <stop offset="1" stopColor="#ff6a00" stopOpacity="0" />
-            </radialGradient>
-            <filter id="jr-glow" x="-50%" y="-50%" width="200%" height="200%">
-              <feGaussianBlur stdDeviation="6" />
-            </filter>
-            <linearGradient id="jr-rail" x1="0" x2="1">
-              <stop offset="0" stopColor="#d4a66a" stopOpacity="0.5" />
-              <stop offset="1" stopColor="#d4a66a" />
-            </linearGradient>
-          </defs>
-
           {/* the clock face, mostly above the frame */}
           <g className="jr-clock">
             <circle cx={PIVOT.x} cy={PIVOT.y} r="300" className="jr-ring" />
@@ -188,34 +183,71 @@ export default function CineJourney() {
             })}
           </g>
 
-          {/* floor mechanism */}
-          <g className="jr-floor">
-            <ellipse cx="500" cy="560" rx="420" ry="46" fill="url(#jr-floor)" />
-            <ellipse cx="500" cy="560" rx="330" ry="34" className="jr-floor-ring" />
-            <ellipse cx="500" cy="560" rx="230" ry="24" className="jr-floor-ring jr-floor-ring--b" />
-            <ellipse cx="500" cy="560" rx="130" ry="14" className="jr-floor-ring" />
+          {/* the rail's glow */}
+          <g className="jr-glow">
+            {GLOW.map(([w, o]) => (
+              <path key={w} d={RAIL} strokeWidth={w} strokeOpacity={o} />
+            ))}
           </g>
+        </svg>
 
-          {/* the rail: a glow pass and a crisp pass */}
-          <path d={RAIL} className="jr-rail jr-rail--glow" filter="url(#jr-glow)" />
+        {/* The crisp rail draws itself as the scene arrives, and the years light up as the hand passes:
+            each is a drawing of its own, so neither redraws the clock behind it. */}
+        <svg className="cine-journey__svg cine-journey__rail" viewBox="100 140 800 120" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="jr-rail" x1="0" x2="1">
+              <stop offset="0" stopColor="#d4a66a" stopOpacity="0.5" />
+              <stop offset="1" stopColor="#d4a66a" />
+            </linearGradient>
+          </defs>
           <path d={RAIL} className="jr-rail jr-rail--line" pathLength="1" />
+        </svg>
+        <svg className="cine-journey__svg" viewBox={`0 0 ${W} ${H}`} aria-hidden="true" focusable="false">
+          <defs>
+            {/* soft light as a gradient: a blur filter would be redone on every change */}
+            <radialGradient id="jr-halo">
+              <stop offset="0" stopColor="#d4a66a" stopOpacity="0.97" />
+              <stop offset="0.31" stopColor="#d4a66a" stopOpacity="0.82" />
+              <stop offset="0.5" stopColor="#d4a66a" stopOpacity="0.45" />
+              <stop offset="0.69" stopColor="#d4a66a" stopOpacity="0.14" />
+              <stop offset="1" stopColor="#d4a66a" stopOpacity="0" />
+            </radialGradient>
+          </defs>
           {NODES.map((n, i) => (
             <g key={i} className={`jr-node ${i === active ? 'is-on' : ''}`}>
-              <circle cx={n.x} cy={n.y} r="16" className="jr-node__halo" filter="url(#jr-glow)" />
+              <circle cx={n.x} cy={n.y} r="32" className="jr-node__halo" />
               <circle cx={n.x} cy={n.y} r="6" className="jr-node__dot" />
               <text x={n.x + 10} y={n.y - 18} className="jr-node__year">
                 {journey[i].year}
               </text>
             </g>
           ))}
-
-          {/* the hands, the beam and where it lands */}
-          <line ref={beam} x1={PIVOT.x} y1={PIVOT.y} x2={PIVOT.x} y2={PIVOT.y + 100} className="jr-beam" filter="url(#jr-glow)" />
-          <line ref={leg} x1={PIVOT.x} y1={PIVOT.y} x2={PIVOT.x} y2={PIVOT.y + 60} className="jr-leg" />
-          <line ref={hand} x1={PIVOT.x} y1={PIVOT.y} x2={PIVOT.x} y2={PIVOT.y + 100} className="jr-hand" />
-          <circle ref={spot} cx={PIVOT.x} cy={PIVOT.y + 100} r="22" className="jr-spot" filter="url(#jr-glow)" />
-          <circle cx={PIVOT.x} cy={PIVOT.y} r="9" className="jr-pivot" />
         </svg>
+
+        {/* The floor turns all the time, so it is a drawing of its own: it does not redraw the clock and the rail. */}
+        <svg className="cine-journey__svg cine-journey__floor" viewBox="70 510 860 100" aria-hidden="true" focusable="false">
+          <defs>
+            <radialGradient id="jr-floor" cx="50%" cy="50%" r="50%">
+              <stop offset="0" stopColor="#ff6a00" stopOpacity="0.32" />
+              <stop offset="1" stopColor="#ff6a00" stopOpacity="0" />
+            </radialGradient>
+          </defs>
+          <ellipse cx="500" cy="560" rx="420" ry="46" fill="url(#jr-floor)" />
+          <ellipse cx="500" cy="560" rx="330" ry="34" className="jr-floor-ring" />
+          <ellipse cx="500" cy="560" rx="230" ry="24" className="jr-floor-ring jr-floor-ring--b" />
+          <ellipse cx="500" cy="560" rx="130" ry="14" className="jr-floor-ring" />
+        </svg>
+
+        {/* the hands, the beam and where it lands: painted once, then only turned, stretched and moved */}
+        <div className="cine-journey__hands" aria-hidden="true">
+          <i ref={beam} className="jr-arm jr-beam" />
+          <i ref={leg} className="jr-arm jr-leg" />
+          <i ref={hand} className="jr-arm jr-hand" />
+          <span ref={spot} className="jr-spot">
+            <i />
+          </span>
+          <i className="jr-pivot" />
+        </div>
 
         <div className="cine-journey__man">
           <Figure scene="journey" />
@@ -234,7 +266,9 @@ export default function CineJourney() {
                 <span className="jr-card__year">{s.year}</span>
                 <span className="jr-card__company">{s.company}</span>
                 <span className="jr-card__role">{s.role}</span>
-                <span className="sr-only">{s.period}, {s.location}</span>
+                <span className="sr-only">
+                  {s.period}, {s.location}
+                </span>
               </button>
             </li>
           ))}
