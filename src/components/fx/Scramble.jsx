@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useInView } from 'framer-motion'
-import { useReducedMotionPref } from '../../lib/hooks'
+import { useStill } from '../../lib/motion'
 
 // Small mono labels "decode" into place the first time they are seen.
 const GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#/+<>·'
@@ -8,7 +8,7 @@ const GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#/+<>·'
 export default function Scramble({ text, className = '', as: Tag = 'span', delay = 0 }) {
   const ref = useRef(null)
   const inView = useInView(ref, { once: true, margin: '-10% 0px' })
-  const reduced = useReducedMotionPref()
+  const reduced = useStill()
   const [out, setOut] = useState(text)
 
   useEffect(() => {

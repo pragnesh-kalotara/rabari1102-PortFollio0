@@ -24,9 +24,9 @@ export const landingLinks = [
     about: 'Windows apps for counters, clinics and back offices: billing, stock, reports and automation.' },
   { section: 'services', slug: 'custom-software-development', crumb: 'Custom software', label: 'Service · Custom software', projects: ['vidyalay', 'pharmadesk', 'aarav-hospital', 'genzkrp'],
     about: 'When ready-made software forces you to change your process, custom software changes to fit it.' },
-  { section: 'services', slug: 'api-development', crumb: 'API & backend', label: 'Service · Backend & APIs', projects: ['tripkoz', 'bazaartop', 'experiments', 'besecure', 'qfact', 'telep-eco'],
+  { section: 'services', slug: 'api-development', crumb: 'API & backend', label: 'Service · Backend & APIs', projects: ['tripkoz', 'bazaartop', 'kirana-desk', 'experiments', 'besecure', 'telep-eco'],
     about: 'APIs, access control, background jobs, and the links between your software and everyone else’s: payments, WhatsApp, voice calls and devices.' },
-  { section: 'services', slug: 'ai-development', crumb: 'AI & automation', label: 'Service · AI & automation', projects: ['genzkrp', 'experiments', 'velocity', 'telep-ai'],
+  { section: 'services', slug: 'ai-development', crumb: 'AI & automation', label: 'Service · AI & automation', projects: ['genzkrp', 'kirana-desk', 'experiments', 'velocity', 'telep-ai'],
     about: 'Most of the value is in the boring part: the clicks and copy-paste your staff repeat hundreds of times a day.' },
   { section: 'services', slug: 'ecommerce-website-development', crumb: 'E-commerce websites', label: 'Service · E-commerce', projects: ['ganga-dairy', 'bazaartop'],
     about: 'For brands that sell through marketplaces, Instagram or WhatsApp and want a store of their own: products, cart, checkout, order tracking and a back office for stock, without handing a cut of every order to a marketplace.' },
@@ -48,7 +48,7 @@ export const landingLinks = [
     about: 'For builders and property developers launching a residential project, in Gujarat or abroad, who want buyers to walk through a home online before they visit.' },
   { section: 'hire', slug: 'freelance-developer-ahmedabad', crumb: 'Freelance developer in Ahmedabad', label: 'Hire · Ahmedabad & Gujarat', projects: ['vedhasaya', 'aurra-green', 'president-hotel', 'krishna-stone', 'pharmadesk', 'aarav-hospital'],
     about: 'For businesses in Ahmedabad, Gandhinagar and the rest of Gujarat who want one accountable developer.' },
-  { section: 'hire', slug: 'remote-developer-india', crumb: 'Remote developer from India', label: 'Hire · International', projects: ['tripkoz', 'bazaartop', 'besecure', 'qfact'],
+  { section: 'hire', slug: 'remote-developer-india', crumb: 'Remote developer from India', label: 'Hire · International', projects: ['tripkoz', 'bazaartop', 'kirana-desk', 'besecure'],
     about: 'For founders and businesses in the UK, Europe, the US, the Middle East and Australia who want senior full-stack work from one person they can talk to directly.' },
 ]
 

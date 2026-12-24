@@ -82,8 +82,14 @@
   box-shadow: var(--shadow);
 }
 
+/* room for the drift (coverY in ProjectPage.jsx): 3% of the picture's height, as a share of its width */
 .pp-cover > div {
-  margin: -30px 0;
+  margin: -2.1% 0;
+}
+
+/* the frame has the shape of the picture, so a screenshot is shown whole */
+.pp-cover .cover.is-large.has-image {
+  aspect-ratio: 16 / 10;
 }
 
 .pp-cover .cover.is-large {
@@ -333,6 +339,21 @@
 
 .pp-pager-link.is-next:hover strong {
   transform: translateX(8px);
+}
+
+/* two cards side by side on a phone: a name such as PharmaDesk stays in one piece */
+@media (max-width: 480px) {
+  .pp-pager {
+    gap: 10px;
+  }
+
+  .pp-pager-link {
+    padding: 18px 14px;
+  }
+
+  .pp-pager-link strong {
+    font-size: clamp(1rem, 5.2vw, 1.2rem);
+  }
 }
 
 @media (max-width: 760px) {

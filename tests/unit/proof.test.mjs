@@ -128,7 +128,19 @@ test('every case study ends with a step that can really be taken', () => {
 
 test('drawn previews never pass as screenshots', () => {
   // Only these pictures show the running software. Adding one here is a statement of fact.
-  const screenshots = ['tripkoz', 'vidyalay', 'aarav-hospital', 'genzkrp', 'allmarc', 'president-hotel', 'aapnu-kathiyawad', 'vadwala-dham']
+  const screenshots = [
+    'tripkoz',
+    'vidyalay',
+    'aarav-hospital',
+    'genzkrp',
+    'allmarc',
+    'president-hotel',
+    'aapnu-kathiyawad',
+    'vadwala-dham',
+    'pharmadesk',
+    'aurra-green',
+    'kirana-desk',
+  ]
   assert.deepEqual(
     projects
       .filter((p) => p.image && p.imageKind !== 'illustration')

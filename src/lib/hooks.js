@@ -17,7 +17,6 @@ export function useMediaQuery(query) {
   return matches
 }
 
-export const useReducedMotionPref = () => useMediaQuery('(prefers-reduced-motion: reduce)')
 // A real mouse or trackpad. Touch screens never get cursor effects.
 export const useFinePointer = () => useMediaQuery('(hover: hover) and (pointer: fine)')
 

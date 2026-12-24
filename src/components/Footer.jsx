@@ -1,6 +1,7 @@
 import { Link, useLocation } from 'react-router-dom'
 import { ArrowUp, ArrowUpRight } from 'lucide-react'
 import Kinetic from './fx/Kinetic'
+import { MotionSwitch } from './fx/MotionOffer'
 import { WhatsappIcon } from './ui/Icons'
 import { profile } from '../data/site'
 import { useClock, useToday } from '../lib/hooks'
@@ -137,6 +138,7 @@ export default function Footer() {
           {profile.city}
           {clock && ` · ${clock.time} IST`}
         </span>
+        <MotionSwitch className="footer-up" />
         <button className="footer-up" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
           Back to top <ArrowUp size={15} />
         </button>

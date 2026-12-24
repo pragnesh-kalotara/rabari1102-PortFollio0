@@ -111,8 +111,8 @@ test('the work page filter narrows the list', async ({ page }) => {
   const rows = page.locator('.index').nth(1).locator('.irow')
   const own = page.locator('.index').nth(2).locator('.irow')
   await expect(cards).toHaveCount(16)
-  await expect(rows).toHaveCount(7)
-  await expect(own).toHaveCount(3)
+  await expect(rows).toHaveCount(6)
+  await expect(own).toHaveCount(4)
   // No project link is down: no Live badge is shown for a paused or offline deployment.
   await expect(page.locator('.live-tag')).toHaveCount(0)
 
@@ -129,6 +129,60 @@ test('the work page filter narrows the list', async ({ page }) => {
   await expect(page).toHaveURL(/\/work\/tripkoz$/)
   await expect(page.locator('h1')).toHaveAttribute('aria-label', 'TripKoz')
 })
+
+test('the work list: hovering never blanks another row, and the picture stays on screen beside the name', async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 700 })
+  await page.goto('/work')
+  await ready(page)
+  const rows = page.locator('.irow')
+  for (const [i, x] of [
+    [2, 0.15],
+    [3, 0.5],
+    [4, 0.9],
+  ]) {
+    await rows.nth(i).evaluate((el) => window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 300, behavior: 'instant' }))
+    const row = await rows.nth(i).boundingBox()
+    await page.mouse.move(1366 * x, row.y + row.height / 2)
+    const cover = rows.nth(i).locator('.irow-cover')
+    await expect(cover).toHaveCSS('opacity', '1')
+    // A half-transparent row that holds a fixed picture is not drawn again by Chrome: dim by colour only.
+    expect(await rows.evaluateAll((all) => all.filter((el) => getComputedStyle(el).opacity !== '1').length)).toBe(0)
+    await expect
+      .poll(async () => {
+        const c = await cover.boundingBox()
+        const name = await rows.nth(i).locator('.irow-title').boundingBox()
+        return c.x >= name.x + name.width - 4 && c.x + c.width <= 1366 && c.y >= 0 && c.y + c.height <= 700
+      })
+      .toBe(true)
+  }
+})
+
+for (const [width, height] of [
+  [1862, 865],
+  [1366, 650],
+  [1101, 800],
+  [1024, 768],
+]) {
+  test(`the projects stage at ${width}px: no project's name is covered`, async ({ page }) => {
+    await page.setViewportSize({ width, height })
+    await page.goto('/')
+    await ready(page)
+    await page.locator('#projects').scrollIntoViewIfNeeded()
+    await expect(page.locator('#projects')).toHaveClass(/is-live/)
+    const covered = () =>
+      page.locator('.cp-card').evaluateAll((cards) =>
+        cards
+          .filter((card) => {
+            const cap = card.querySelector('.cp-card__title')
+            cap.scrollIntoView({ block: 'center', behavior: 'instant' })
+            const r = cap.getBoundingClientRect()
+            return [0.05, 0.35, 0.65, 0.95].some((k) => !card.contains(document.elementFromPoint(r.left + r.width * k, r.top + r.height / 2)))
+          })
+          .map((card) => card.querySelector('.cp-card__title').textContent),
+      )
+    await expect.poll(covered).toEqual([])
+  })
+}
 
 test('a case study links to related projects, the next project and back to the list', async ({ page }) => {
   await page.goto('/work/tripkoz')

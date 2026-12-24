@@ -1,6 +1,6 @@
 # Pragnesh Kalotara
 
-> Independent full-stack software developer in Ahmedabad, Gujarat, India. Builds business websites, web applications and SaaS, Android apps, Windows desktop software, backends/APIs and AI automation for clients in India and abroad. 3.8 years of production experience, team lead since 2025. Portfolio: 26 portfolio entries: 16 solo client projects (one entry groups six small business websites), 7 team contributions from employed roles, and 3 of my own: two products (BazaarTop, deployment paused; Velocity, pre-launch) and one entry grouping six personal experiments.
+> Independent full-stack software developer in Ahmedabad, Gujarat, India. Builds business websites, web applications and SaaS, Android apps, Windows desktop software, backends/APIs and AI automation for clients in India and abroad. 3.8 years of production experience, team lead since 2025. Portfolio: 26 portfolio entries: 16 solo client projects (one entry groups six small business websites), 6 team contributions from employed roles, and 4 of my own: two products (BazaarTop, deployment paused; Velocity, pre-launch) and one entry grouping six personal experiments.
 
 - Location: Ahmedabad, Gujarat, India (IST, UTC+5:30). Works remotely with clients worldwide; no offices elsewhere.
 - Hire directly: free 30-minute call, fixed written quote within 48 hours, payment 30% / 40% / 30% by milestone, code in the client's GitHub from day one.
@@ -48,14 +48,15 @@
 - [Hire a Remote Full-Stack Developer from India](https://www.thepragnesh.in/hire/remote-developer-india)
 
 ## Portfolio at a glance
-- 26 portfolio entries: 16 solo client projects (one entry groups six small business websites), 7 team contributions from employed roles, and 3 of my own: two products (BazaarTop, deployment paused; Velocity, pre-launch) and one entry grouping six personal experiments.
-- By category (an entry can sit in more than one, as on https://www.thepragnesh.in/work): SaaS & web apps 18, Mobile apps 2, Desktop software 3, Websites 10, IoT & real-time 3, AI 3.
+- 26 portfolio entries: 16 solo client projects (one entry groups six small business websites), 6 team contributions from employed roles, and 4 of my own: two products (BazaarTop, deployment paused; Velocity, pre-launch) and one entry grouping six personal experiments.
+- By category (an entry can sit in more than one, as on https://www.thepragnesh.in/work): SaaS & web apps 18, Mobile apps 2, Desktop software 3, Websites 10, IoT & real-time 3, AI 4.
 - Public demo links: none online at the moment; each case study describes the build.
 
 ## Case studies
 - [TripKoz](https://www.thepragnesh.in/work/tripkoz): School bus & fleet tracking, with driver and guardian roles in one Android app (solo client work)
 - [Vidyalay](https://www.thepragnesh.in/work/vidyalay): School management system for admins, teachers and parents (solo client work)
 - [PharmaDesk](https://www.thepragnesh.in/work/pharmadesk): Desktop billing & stock software for Indian medical stores (solo client work)
+- [Kirana Desk](https://www.thepragnesh.in/work/kirana-desk): WhatsApp orders, packing and stock for neighbourhood grocery stores (my own project, not client work)
 - [Aarav Hospital](https://www.thepragnesh.in/work/aarav-hospital): Hospital management for a children's hospital (solo client work)
 - [GenzKRP](https://www.thepragnesh.in/work/genzkrp): Bulk automation for bank staff on the government Kisan Rin Portal (solo client work)
 - [Allmarc Industries](https://www.thepragnesh.in/work/allmarc): 3D product website for a heavy engineering company (solo client work)
@@ -73,7 +74,6 @@
 - [More business websites](https://www.thepragnesh.in/work/business-websites): Jewellers, a hospital, a salon and a wedding invitation (solo client work)
 - [Experiments & open source](https://www.thepragnesh.in/work/experiments): AI pipelines, IoT telemetry, a call-centre backend and small tools (my own project, not client work)
 - [BeSecure](https://www.thepragnesh.in/work/besecure): Multi-tenant security & access governance platform (team contribution, my part described)
-- [QFACT Platform](https://www.thepragnesh.in/work/qfact): Microservices SaaS with a Twilio voice call centre (team contribution, my part described)
 - [Hospital Management System](https://www.thepragnesh.in/work/hms-enterprise): Modular healthcare backend with strict data integrity (team contribution, my part described)
 - [Telep-Eco](https://www.thepragnesh.in/work/telep-eco): Real-time IoT telemetry for 5,000+ devices (team contribution, my part described)
 - [Telep-AI](https://www.thepragnesh.in/work/telep-ai): AI video analytics with real-time alerts (team contribution, my part described)

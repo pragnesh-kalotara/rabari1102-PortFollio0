@@ -37,8 +37,9 @@ export default function PrivacyPage() {
               <strong>Email, phone and WhatsApp.</strong> If you contact me directly, I receive what you send through that service.
             </li>
             <li>
-              <strong>One note in your browser.</strong> After the home page’s opening titles have played once, your browser remembers that for the rest of the
-              visit (session storage), so they are not shown again. It never leaves your device and is gone when you close the tab.
+              <strong>Small notes in your browser.</strong> After the home page’s opening titles have played once, your browser remembers that for the rest of
+              the visit (session storage), so they are not shown again. That note is gone when you close the tab. If your device has animations switched off and
+              you choose here whether to play them, your answer is kept until you clear it (local storage). Neither ever leaves your device.
             </li>
           </ul>
           {ANALYTICS ? (

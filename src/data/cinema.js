@@ -95,7 +95,7 @@ export const journey = [
 
 // Scene four: twelve projects, the featured four first, then a spread across client products,
 // websites and team work. Any id that is not in projects.js is skipped; the rest of the list fills up.
-const stagePicks = ['aapnu-kathiyawad', 'velocity', 'genzkrp', 'aurra-green', 'bazaartop', 'allmarc', 'besecure', 'qfact']
+const stagePicks = ['aapnu-kathiyawad', 'velocity', 'genzkrp', 'aurra-green', 'bazaartop', 'allmarc', 'besecure', 'kirana-desk']
 const stageIds = [...new Set([...featuredIds, ...stagePicks, ...projects.map((p) => p.id)])]
 export const stageProjects = stageIds
   .map((id) => projects.find((p) => p.id === id))

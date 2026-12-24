@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { isStill } from './motion'
 
 // Small shared helpers for the cinematic home page scenes.
 
@@ -7,7 +8,7 @@ export const lerp = (a, b, t) => a + (b - a) * t
 // Frame-rate independent smoothing: moves `from` toward `to` at `rate` per second.
 export const damp = (from, to, rate, dt) => lerp(from, to, 1 - Math.exp(-rate * dt))
 
-const reduced = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+const reduced = isStill
 
 // True once the element has come on screen (it never goes back to false), so a scene's entrance
 // plays one time: when `threshold` of it is showing, or when it has reached the middle of the

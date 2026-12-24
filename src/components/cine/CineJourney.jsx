@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import Figure from './Figure'
 import { journey } from '../../data/cinema'
 import { damp, useRevealed } from '../../lib/cine'
+import { isStill } from '../../lib/motion'
 
 // Geometry of the stage, in SVG units (1000 × 600). The rail is a curve that settles to the
 // right; one node per stop; the clock hangs above and its hand reaches down to the active year.
@@ -74,7 +75,7 @@ export default function CineJourney() {
   const live = useRevealed(section, 0.3)
 
   useEffect(() => {
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const reduced = isStill()
     let cur = reduced || !live ? target.current : 0
     let shown = -1
     let raf = 0

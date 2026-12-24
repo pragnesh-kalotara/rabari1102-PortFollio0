@@ -454,6 +454,11 @@
   isolation: isolate;
 }
 
+/* the shape of the pictures, so a screenshot is never cut at the sides */
+.cover.has-image {
+  aspect-ratio: 16 / 10;
+}
+
 .cover.has-image img {
   width: 100%;
   height: 100%;

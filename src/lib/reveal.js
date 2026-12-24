@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { isStill } from './motion'
 
 // Scroll reveals as a progressive enhancement.
 //
@@ -11,7 +12,7 @@ import { useEffect } from 'react'
 export function useScrollReveal(ref, controls, { hidden, shown, margin = '0px 0px -8% 0px' }) {
   useEffect(() => {
     const el = ref.current
-    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (!el || isStill()) return
     if (el.getBoundingClientRect().top < window.innerHeight) return
 
     controls.set(hidden)

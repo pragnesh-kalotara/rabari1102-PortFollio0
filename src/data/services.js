@@ -81,7 +81,7 @@ export const services = [
     blurb: 'The engine behind your app: APIs, auth, roles, queues, real-time, third-party integrations.',
     stack: ['Node.js', 'NestJS', 'Redis', 'BullMQ', 'Socket.io / MQTT'],
     weeks: '3–6',
-    examples: ['besecure', 'qfact', 'telep-eco'],
+    examples: ['besecure', 'kirana-desk', 'telep-eco'],
   },
   {
     id: 'ai',
@@ -97,7 +97,7 @@ export const services = [
     blurb: 'Chatbots on your own data, document reading, smart search, and scripts that kill repetitive work.',
     stack: ['OpenAI', 'Gemini', 'Claude', 'OCR', 'Python / Node'],
     weeks: '1–4',
-    examples: ['genzkrp', 'experiments'],
+    examples: ['genzkrp', 'kirana-desk', 'experiments'],
   },
 ]
 

@@ -20,7 +20,7 @@ export default function ProjectPage() {
 function ProjectView({ project }) {
   const coverRef = useRef(null)
   const { scrollYProgress } = useScroll({ target: coverRef, offset: ['start end', 'end start'] })
-  const coverY = useTransform(scrollYProgress, [0, 1], [-30, 30])
+  const coverY = useTransform(scrollYProgress, [0, 1], ['-3%', '3%'])
 
   const idx = projects.indexOf(project)
   const next = projects[(idx + 1) % projects.length]
