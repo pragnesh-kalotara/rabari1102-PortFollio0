@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { allPaths } from '../../src/seo/routes.js'
-import { expectNoHorizontalOverflow, mainPaths } from './helpers.js'
+import { expectNoHorizontalOverflow, mainPaths, pastTheEdge } from './helpers.js'
 
 // The widths named in the brief, plus two awkward in-between sizes.
 const widths = [320, 360, 375, 390, 430, 450, 600, 768, 900, 1024, 1190, 1280, 1363, 1440, 1920]
@@ -45,22 +45,7 @@ for (let part = 0; part < PARTS; part++) {
       await page.evaluate(() => document.fonts.ready)
       for (const width of [320, 390]) {
         await page.setViewportSize({ width, height: 800 })
-        const cut = await page.evaluate(() => {
-          // Things that are meant to pass through the window: moving belts, the film's tiles and cards.
-          const passing = '[aria-hidden="true"], .sr-only, .marquee, .cine-belt, .cine-universe, .cp-deck'
-          const scrolls = (el) => {
-            for (let x = el.parentElement; x && x !== document.body; x = x.parentElement) if (/auto|scroll/.test(getComputedStyle(x).overflowX)) return true
-            return false
-          }
-          return [...document.querySelectorAll('main :is(a, button, p, h1, h2, h3, li, dt, dd, td, label, span), footer :is(a, p)')]
-            .filter((el) => {
-              const r = el.getBoundingClientRect()
-              return r.width && (r.right > innerWidth + 1 || r.left < -1) && !el.closest(passing) && getComputedStyle(el).position !== 'fixed' && !scrolls(el)
-            })
-            .map((el) => `${el.tagName} "${el.textContent.trim().slice(0, 40)}"`)
-            .slice(0, 4)
-        })
-        expect(cut, `${path} at ${width}px`).toEqual([])
+        expect(await pastTheEdge(page), `${path} at ${width}px`).toEqual([])
       }
     }
     await page.close()

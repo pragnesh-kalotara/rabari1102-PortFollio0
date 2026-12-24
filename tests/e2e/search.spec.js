@@ -165,6 +165,21 @@ test.describe('the keyboard', () => {
   })
 })
 
+test('a choice that is a place on another page goes to that place', async ({ page }) => {
+  await page.goto('/faq')
+  await ready(page)
+  await page.keyboard.press('Control+k')
+  await page.getByRole('combobox').fill('toolbox')
+  await page.getByRole('option', { name: /^Tools/ }).click()
+  await expect(page).toHaveURL('/#universe')
+  await expect(page.getByRole('dialog')).toHaveCount(0)
+  // Under the header, not somewhere near it.
+  await expect
+    .poll(() => page.locator('#universe').evaluate((el) => Math.round(el.getBoundingClientRect().top)), { message: 'top of the scene' })
+    .toBeLessThan(120)
+  await expect(page.locator('#universe')).toBeInViewport()
+})
+
 test('what is typed goes nowhere: not into an address, a request or the browser’s storage', async ({ page, context }) => {
   const sent = []
   context.on('request', (r) => sent.push(r.url() + (r.postData() || '')))

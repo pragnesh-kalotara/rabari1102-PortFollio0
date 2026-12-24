@@ -13,13 +13,14 @@ const reduced = () => typeof window !== 'undefined' && window.matchMedia('(prefe
 // plays one time: when `threshold` of it is showing, or when it has reached the middle of the
 // window. The second is for a scene many windows tall (a phone held sideways, a zoomed-in page):
 // that share of it may never fit on screen, and it would stay hidden for good.
-// Without IntersectionObserver the scene is simply shown.
+// With reduced motion there is no entrance to wait for, so the whole page is in place at once. The
+// same goes for a browser without IntersectionObserver.
 export function useRevealed(ref, threshold = 0.25) {
   const [shown, setShown] = useState(false)
   useEffect(() => {
     const el = ref.current
     if (!el) return
-    if (!('IntersectionObserver' in window)) {
+    if (reduced() || !('IntersectionObserver' in window)) {
       setShown(true)
       return
     }
@@ -112,7 +113,8 @@ export function useCanvasScene(canvasRef, sectionRef, setup, { scale = 1 } = {})
 // are written onto these elements only, never onto the whole scene: custom properties inherit,
 // so a value set on a scene restyles every element inside it, every frame. The four properties
 // are registered as non-inheriting in cine-scenes.css for the same reason.
-const PARALLAX_FX = '.cine-name, .cine-hero__man, .cine-universe__man, .cine-tile, .cp-card, .cine-projects__man, .cine-finale__word, .cine-finale__man, .ca-man'
+const PARALLAX_FX =
+  '.cine-name, .cine-hero__man, .cine-universe__man, .cine-tile, .cp-card, .cine-projects__man, .cine-finale__word, .cine-finale__man, .ca-man'
 const SCROLL_FX = '.cine-name, .cine-hero__man, .cine-hero__fx, .cine-tile, .cp-deck, .ca-slab, .ca-stripes, .ca-ghost, .ca-man'
 
 // Writes the pointer position over a section into --px / --py (-1..1, damped) on the layers

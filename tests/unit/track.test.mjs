@@ -2,7 +2,8 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync, readdirSync } from 'node:fs'
-import { track, trackPage } from '../../src/lib/track.js'
+import { PAGES, track, trackPage } from '../../src/lib/track.js'
+import { allPaths } from '../../src/seo/routes.js'
 
 // A browser tab with an analytics tool in it.
 function visit(pathname, search = '') {
@@ -41,6 +42,10 @@ test('anything else is dropped, whoever passes it', () => {
     { event: 'contact_started', page_path: '/contact', landing_page: '/contact' },
     { event: 'contact_started', page_path: '/contact', landing_page: '/contact' },
   ])
+})
+
+test('the list of pages an event may name is the real list of pages', () => {
+  assert.deepEqual([...PAGES].sort(), allPaths().sort(), 'a page is missing from PAGES in src/lib/track.js, or no longer exists')
 })
 
 test('an address that is not a page of the site is never repeated', () => {
