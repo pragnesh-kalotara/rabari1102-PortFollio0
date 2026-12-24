@@ -1918,7 +1918,7 @@ html.hero-wait .cine-hero *::after {
 @media (hover: none), (max-width: 1100px) {
   .cine-name__word,
   .cine-tile__logo,
-  .cine-figure.is-styled img,
+  .cine-figure.is-styled .cine-figure__art,
   .cine-figure.is-photo::before {
     filter: none;
   }

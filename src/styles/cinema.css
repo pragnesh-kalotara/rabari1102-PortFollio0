@@ -150,6 +150,12 @@
   filter: blur(18px);
 }
 
+.cine-figure__art {
+  display: block;
+  box-sizing: border-box;
+  height: 100%;
+}
+
 .cine-figure__shade,
 .cine-figure__light {
   position: absolute;
@@ -184,9 +190,9 @@
 }
 
 /* the designed figures carry their own grade: no photo filter, no shade, a softer rim */
-/* The glow and the fade both sit on the image, which stands still inside the wrapper that moves, so they
-   are painted once. The image's box is 24px larger all round than the picture in it: room for the
-   glow to follow his outline instead of being cut off at the edges. */
+/* The glow and the fade sit on the art, which stands still inside the figure that moves, so they are
+   painted once. The art is 24px larger all round than the picture in it: room for the glow to follow
+   his outline instead of being cut off at the edges. The picture keeps its own size. */
 .cine-figure.is-styled {
   mask-image: none;
 }
@@ -196,13 +202,15 @@
 }
 
 .cine-figure.is-styled img {
-  filter: drop-shadow(0 0 10px color-mix(in srgb, var(--rim, #e83220) 45%, transparent));
-  box-sizing: border-box;
-  width: calc(100% + 48px);
-  max-width: none;
-  height: calc(100% + 48px);
-  margin: -24px;
+  filter: none;
+}
+
+.cine-figure.is-styled .cine-figure__art {
+  position: absolute;
+  inset: -24px;
+  height: auto;
   padding: 24px;
+  filter: drop-shadow(0 0 10px color-mix(in srgb, var(--rim, #e83220) 45%, transparent));
   /* full-length drawings: only the very bottom melts into the floor */
   mask-image: linear-gradient(to top, transparent 24px, #0a0808 calc(5% + 24px));
 }
@@ -1992,7 +2000,7 @@
   animation: cine-walk-in 2.4s cubic-bezier(0.25, 0.6, 0.3, 1) 0.4s both;
 }
 
-.cine-journey.is-live .cine-journey__man .cine-figure img {
+.cine-journey.is-live .cine-journey__man .cine-figure__art {
   animation: cine-step 0.48s ease-in-out 0.4s 5;
 }
 

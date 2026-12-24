@@ -22,19 +22,21 @@ export default function Figure({ className = '', facing = 'away', scene, drawn =
     const hero = priority
     return (
       <span className={`cine-figure is-photo ${styled ? 'is-styled' : ''} ${className}`} style={{ '--cut': `url("${img?.small || src}")` }} aria-hidden="true">
-        <img
-          src={src}
-          srcSet={img?.srcSet}
-          sizes={img ? FIGURE_SIZES[drawn] : undefined}
-          width={img?.width}
-          height={img?.height}
-          alt=""
-          draggable="false"
-          decoding="async"
-          loading={hero ? 'eager' : 'lazy'}
-          // lower-case: passed straight through as the HTML attribute by React 18
-          fetchpriority={hero ? 'high' : undefined}
-        />
+        <span className="cine-figure__art">
+          <img
+            src={src}
+            srcSet={img?.srcSet}
+            sizes={img ? FIGURE_SIZES[drawn] : undefined}
+            width={img?.width}
+            height={img?.height}
+            alt=""
+            draggable="false"
+            decoding="async"
+            loading={hero ? 'eager' : 'lazy'}
+            // lower-case: passed straight through as the HTML attribute by React 18
+            fetchpriority={hero ? 'high' : undefined}
+          />
+        </span>
         <i className="cine-figure__shade" />
         <i className="cine-figure__light" />
       </span>
