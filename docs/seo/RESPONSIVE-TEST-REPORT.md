@@ -18,7 +18,7 @@ Also: no word or button past the edge on any of the 57 pages at 320 and 390 pixe
 - With the script failing, five scenes of the home page stayed invisible. With JavaScript off, the answers on `/faq` and the service pages, the job details on `/about` and the service details on the home page stayed folded. The menu and search buttons did nothing, and phones had no page links at the top.
 - With reduced motion, the scenes of the home page stayed blank until a quarter of them was in view.
 - Clicking a link or opening the search while a slow phone was still starting the page made the browser throw most of the page away and draw it again.
-- Until the site's fonts had arrived, a phone on a slow connection showed the name on the home page cut off on both sides, and one label on the mobile app page ran off a 320-pixel screen.
+- Until the site's fonts had arrived, a phone on a slow connection showed the name on the home page cut off on both sides, and one label on the mobile app page and the link to the next project on four case studies ran off a 320-pixel screen.
 - Tapping a service, a question or a job on a phone could throw the heading just touched up to 967 pixels off the screen.
 - The menu button left the window between 421 and 449 pixels, the search icon was squeezed between 1181 and 1319 pixels, the closing headline lay under its button on 360-pixel phones, the main button of the Ahmedabad hiring page ran off 360 and 390-pixel phones, and the facts on `/about` did not fit 320 pixels.
 

@@ -322,6 +322,8 @@
   font-size: clamp(1.4rem, 3.4vw, 2.8rem);
   line-height: 1.05;
   letter-spacing: -0.045em;
+  /* A name that is one long word breaks rather than widening the card past the window. */
+  overflow-wrap: anywhere;
   transition: transform 0.4s var(--ease);
 }
 

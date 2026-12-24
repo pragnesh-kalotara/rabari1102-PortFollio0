@@ -36,6 +36,12 @@ for (const width of widths) {
 // A window that cuts off what sticks out does not scroll, so the test above cannot see a button that
 // runs past its edge. This one measures the words and the buttons themselves, on every page.
 // It does so twice: with the site's fonts, and with the phone's own, which a slow connection shows first.
+// Those differ from phone to phone, so the test takes a wide pair: what fits in them fits in the others.
+const WIDE = `:root {
+  --f-body: 'DejaVu Sans', Verdana, sans-serif !important;
+  --f-display: 'DejaVu Sans', Verdana, sans-serif !important;
+  --f-mono: 'DejaVu Sans Mono', monospace !important;
+}`
 const everyPath = [...allPaths(), '/no-such-page']
 const PARTS = 4
 for (const fonts of ['the site’s fonts', 'the phone’s own fonts']) {
@@ -45,6 +51,7 @@ for (const fonts of ['the site’s fonts', 'the phone’s own fonts']) {
       if (fonts !== 'the site’s fonts') await page.route(/\.woff2$/, (route) => route.abort())
       for (const path of everyPath.filter((_, i) => i % PARTS === part)) {
         await page.goto(path)
+        if (fonts !== 'the site’s fonts') await page.addStyleTag({ content: WIDE })
         await page.evaluate(() => document.fonts.ready)
         for (const width of [320, 390]) {
           await page.setViewportSize({ width, height: 800 })
