@@ -559,7 +559,7 @@ export const landings = [
     description:
       'Freelance Node.js and NestJS developer for REST APIs, payments, webhooks, queues and real-time backends, documented and delivered in your own repository.',
     label: 'Service · Backend & APIs',
-    h1: 'Node.js & NestJS *backends,* APIs and integrations.',
+    h1: 'Node.js & NestJS *backends* and APIs.',
     intro:
       'APIs, access control, background jobs, and the links between your software and everyone else’s: payments, WhatsApp, voice calls and devices. I build new backends, and audit or rescue existing ones.',
     answer:
@@ -1006,7 +1006,7 @@ export const landings = [
     description:
       'School bus and fleet tracking software: route planning for the office and one Android app with driver and guardian modes, live GPS and boarding alerts. See TripKoz.',
     label: 'Solution · Transport',
-    h1: 'School bus tracking: one app for *drivers* and parents.',
+    h1: 'School bus tracking: one app, two *roles.*',
     intro:
       'Transport software for schools and fleets: route and stop planning for the office, a checklist and passenger list for the driver, and a live map with arrival times and boarding alerts for parents.',
     answer: `Pragnesh Kalotara built TripKoz, a school bus and fleet tracking product: a NestJS API with 30+ modules, a Next.js console for the office and one Android app that opens in driver or guardian mode, depending on the account. The bus moves on the map in real time over Socket.io, and subscriptions are billed through Razorpay. ${statusLine('tripkoz', 'Android app')}`,
@@ -1473,7 +1473,7 @@ const decisions = {
     contact: 'Not sure yet',
   },
   'services/api-development': {
-    updated: '2026-12-23',
+    updated: '2026-12-24',
     role: 'API design, authentication and roles, queues, real-time updates and third-party integrations, with documentation so other developers can build on it. Client work I do alone; the team projects on this page were built with colleagues while I was employed, and each case study states my part.',
     example: {
       project: 'bazaartop',
@@ -1609,7 +1609,7 @@ const decisions = {
     contact: 'Web app / SaaS',
   },
   'solutions/school-bus-tracking-software': {
-    updated: '2026-12-23',
+    updated: '2026-12-24',
     role: 'TripKoz is built alone: backend, web console, and the Android app for drivers and guardians.',
     example: {
       project: 'tripkoz',

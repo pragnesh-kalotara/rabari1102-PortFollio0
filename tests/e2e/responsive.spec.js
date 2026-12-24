@@ -52,6 +52,22 @@ for (let part = 0; part < PARTS; part++) {
   })
 }
 
+// Whoever comes from a search to a service page sees what it is about and how to start, without
+// scrolling. On a laptop a heading of three lines pushes the button down: these two pages stay at two.
+test('the main button of a service page is on the first screen', async ({ browser, baseURL }) => {
+  const page = await browser.newPage({ baseURL, viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' })
+  const button = page.locator('.page-head .btn').first()
+  for (const path of allPaths().filter((p) => /^\/(services|solutions|hire)\/./.test(p))) {
+    await page.goto(path)
+    await page.evaluate(() => document.fonts.ready)
+    for (const [width, height] of [[360, 740], [390, 844], [430, 932], ...(/api-development|school-bus/.test(path) ? [[1440, 900]] : [])]) {
+      await page.setViewportSize({ width, height })
+      await expect(button, `${path} at ${width}px`).toBeInViewport({ ratio: 1 })
+    }
+  }
+  await page.close()
+})
+
 test.describe('desktops, laptops, tablets and phones, upright and sideways', () => {
   test.use({ reducedMotion: 'reduce' }) // everything in its final place at once
 

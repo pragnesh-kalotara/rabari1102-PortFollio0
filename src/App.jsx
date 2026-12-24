@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { Navigate, Routes, Route, useLocation, useNavigate } from 'react-router-dom'
 import { MotionConfig } from 'framer-motion'
 import Nav from './components/Nav'
@@ -126,6 +126,35 @@ const sceneOf = (pathname) => {
 // How long the shutter may stay closed for a page's file before the page is loaded the ordinary way.
 const LOAD_LIMIT_MS = 8000
 
+// The pages and the footer, written down once. The sections of a page start one after another (see
+// ui/Island.jsx), and React throws away the HTML of a section that is asked to change before it has
+// started. These elements never change, so opening the search or moving the shutter does not ask.
+const PAGES = (
+  <>
+    <Route path="/" element={<Home />} />
+    <Route path="/work" element={<WorkPage />} />
+    <Route path="/work/:id" element={<ProjectPage />} />
+    <Route path="/services" element={<ServicesPage />} />
+    <Route path="/about" element={<AboutPage />} />
+    <Route path="/contact" element={<ContactPage />} />
+    <Route path="/pricing" element={<Navigate to="/services" replace />} />
+    <Route path="/faq" element={<FaqPage />} />
+    <Route path="/privacy" element={<PrivacyPage />} />
+    <Route path="/solutions" element={<SolutionsPage />} />
+    <Route path="/services/:slug" element={<LandingPage />} />
+    <Route path="/solutions/:slug" element={<LandingPage />} />
+    <Route path="/hire/:slug" element={<LandingPage />} />
+    <Route path="/blog" element={<BlogIndex />} />
+    <Route path="/blog/:slug" element={<BlogPost />} />
+    <Route path="*" element={<NotFound />} />
+  </>
+)
+const FOOTER = (
+  <Island>
+    <Footer />
+  </Island>
+)
+
 export default function App() {
   const location = useLocation()
 
@@ -234,6 +263,15 @@ export default function App() {
   // The home page is a film that ends on its own closing shot, so it has no site footer.
   const isHome = shown.pathname === '/'
 
+  const page = useMemo(
+    () => (
+      <Suspense fallback={null}>
+        <Routes location={shown}>{PAGES}</Routes>
+      </Suspense>
+    ),
+    [shown],
+  )
+
   return (
     <MotionConfig reducedMotion="user">
       <Seo />
@@ -244,34 +282,9 @@ export default function App() {
       <Cursor />
       <ScrollManager location={shown} />
       <Nav />
-      <div className="route">
-        <Suspense fallback={null}>
-          <Routes location={shown}>
-            <Route path="/" element={<Home />} />
-            <Route path="/work" element={<WorkPage />} />
-            <Route path="/work/:id" element={<ProjectPage />} />
-            <Route path="/services" element={<ServicesPage />} />
-            <Route path="/about" element={<AboutPage />} />
-            <Route path="/contact" element={<ContactPage />} />
-            <Route path="/pricing" element={<Navigate to="/services" replace />} />
-            <Route path="/faq" element={<FaqPage />} />
-            <Route path="/privacy" element={<PrivacyPage />} />
-            <Route path="/solutions" element={<SolutionsPage />} />
-            <Route path="/services/:slug" element={<LandingPage />} />
-            <Route path="/solutions/:slug" element={<LandingPage />} />
-            <Route path="/hire/:slug" element={<LandingPage />} />
-            <Route path="/blog" element={<BlogIndex />} />
-            <Route path="/blog/:slug" element={<BlogPost />} />
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-        </Suspense>
-      </div>
+      <div className="route">{page}</div>
       {phase && <Curtain key={phase} phase={phase} label={nameOf(location.pathname)} scene={sceneOf(location.pathname)} />}
-      {!isHome && (
-        <Island>
-          <Footer />
-        </Island>
-      )}
+      {!isHome && FOOTER}
       <WhatsAppFab />
       {paletteLoaded && (
         <Suspense fallback={null}>

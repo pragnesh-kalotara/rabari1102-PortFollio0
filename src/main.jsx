@@ -8,10 +8,14 @@ import './index.css'
 // Tells the safety net in index.html that the app is alive.
 window.__app = true
 
+// A new address concerns every link on the page. As a transition it waits until the sections that have
+// not started yet are ready, instead of making React draw them again from nothing.
+const router = { v7_startTransition: true }
+
 const container = document.getElementById('root')
 const app = (
   <Crash>
-    <BrowserRouter>
+    <BrowserRouter future={router}>
       <App />
     </BrowserRouter>
   </Crash>

@@ -30,10 +30,32 @@ const SCENES = [
   { id: 'finale', name: 'Let’s build' },
 ]
 
+// Where the film stands, and a way to jump to any scene. It keeps its own state: moving from scene to
+// scene redraws this list and leaves the scenes themselves alone.
+function Rail({ film }) {
+  const active = useActiveScene(film)
+  return (
+    <nav className="cine-rail" aria-label="Scenes">
+      <p className="cine-rail__now" aria-hidden="true">
+        <b>{String(active + 1).padStart(2, '0')}</b> / {String(SCENES.length).padStart(2, '0')}
+        <span>{SCENES[active].name}</span>
+      </p>
+      <ol>
+        {SCENES.map((s, i) => (
+          <li key={s.id}>
+            <a href={`#${s.id}`} aria-current={active === i ? 'step' : undefined}>
+              <span className="sr-only">{s.name}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+  )
+}
+
 export default function Home() {
   const main = useRef(null)
   useSceneScroll(main)
-  const active = useActiveScene(main)
 
   // The later scenes' figures wait (loading="lazy" in Figure.jsx) so that the opening loads fast.
   // Once the page has settled they are fetched anyway: a jump by the rail, or a quick flick on a
@@ -56,21 +78,7 @@ export default function Home() {
 
   return (
     <main ref={main} id="main" className="cine">
-      <nav className="cine-rail" aria-label="Scenes">
-        <p className="cine-rail__now" aria-hidden="true">
-          <b>{String(active + 1).padStart(2, '0')}</b> / {String(SCENES.length).padStart(2, '0')}
-          <span>{SCENES[active].name}</span>
-        </p>
-        <ol>
-          {SCENES.map((s, i) => (
-            <li key={s.id}>
-              <a href={`#${s.id}`} aria-current={active === i ? 'step' : undefined}>
-                <span className="sr-only">{s.name}</span>
-              </a>
-            </li>
-          ))}
-        </ol>
-      </nav>
+      <Rail film={main} />
       <CineHero />
       <Island>
         <CineCases />
