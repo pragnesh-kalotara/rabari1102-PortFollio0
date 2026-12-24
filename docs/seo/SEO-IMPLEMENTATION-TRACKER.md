@@ -1,5 +1,7 @@
 # SEO implementation tracker
 
+> **History**, as of 4 December 2026. For the present state see [HANDOFF-REPORT.md](HANDOFF-REPORT.md) and [OWNER-ACTION-REQUIRED.md](OWNER-ACTION-REQUIRED.md).
+
 **Status key:**
 - ✅ **Done and verified:** a test, build check or measurement shows it.
 - 🟡 **Done, needs owner or production check.**

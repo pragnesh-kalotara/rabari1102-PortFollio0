@@ -1,18 +1,33 @@
 # SEO, AEO and GEO documentation: thepragnesh.in
 
-Written 2026-12-04 alongside the code changes on branch `claude/kind-wright-ow2qlk`. Everything here describes what is in the repository and what was measured in this environment. If something could not be checked, the document says so.
+Everything here describes what is in the repository and what was measured. If something could not be checked, the document says so.
 
 ## Start here
 
 | If you want to… | Read |
 | --- | --- |
-| Know what changed and what is still open | [FINAL-IMPLEMENTATION-REPORT.md](FINAL-IMPLEMENTATION-REPORT.md) |
-| Do the steps only the site owner can do (Search Console, Bing, profiles, publishing) | [MANUAL-ACTIONS-REQUIRED.md](MANUAL-ACTIONS-REQUIRED.md) |
-| Deploy safely | [DEPLOYMENT-CHECKLIST.md](DEPLOYMENT-CHECKLIST.md) |
-| Track status phase by phase | [SEO-IMPLEMENTATION-TRACKER.md](SEO-IMPLEMENTATION-TRACKER.md) |
+| Do the steps only the owner can do | [OWNER-ACTION-REQUIRED.md](OWNER-ACTION-REQUIRED.md) |
+| Know what the work of 23–24 December 2026 changed, how it was tested and what is open | [HANDOFF-REPORT.md](HANDOFF-REPORT.md) |
+| Publish a change | [DEPLOYMENT-CHECKLIST.md](DEPLOYMENT-CHECKLIST.md) |
+| Check the live site after publishing | [POST-DEPLOYMENT-CHECKLIST.md](POST-DEPLOYMENT-CHECKLIST.md) |
 | See the evidence behind each claim | [EVIDENCE-REGISTER.md](EVIDENCE-REGISTER.md) |
 
-## All documents
+## Round 3 (23–24 December 2026): the developer handoff
+
+| Document | What it holds |
+| --- | --- |
+| [HANDOFF-REPORT.md](HANDOFF-REPORT.md) | What was asked, what changed, results, open points |
+| [TITLE-TEST-VARIANTS.md](TITLE-TEST-VARIANTS.md) | Every changed title and description beside the previous one, and how to judge them |
+| [CSP-PROPOSAL.md](CSP-PROPOSAL.md) | The proposed security policy: what each part allows, and the three stages |
+| [CONVERSION-TRACKING-REPORT.md](CONVERSION-TRACKING-REPORT.md) | Interest, enquiries and good enquiries kept apart. Analytics is off. |
+| [SEO-REGRESSION-TESTS.md](SEO-REGRESSION-TESTS.md) | What each test guards |
+| [RESPONSIVE-TEST-REPORT.md](RESPONSIVE-TEST-REPORT.md) | Widths, pages and conditions tested |
+| [PERFORMANCE-BEFORE-AFTER.md](PERFORMANCE-BEFORE-AFTER.md) | Lab measurements, now with the pictures |
+| [CRAWL-LOCAL.csv](CRAWL-LOCAL.csv) | The current list of pages: title, description, words in the HTML |
+
+**Earlier rounds are dated.** Where an older document disagrees with one from round 3, round 3 is right: the site no longer has prices, an estimator or a light theme, and it no longer runs on Vercel.
+
+## Round 1 (4 December 2026)
 
 **Research**
 - [SEO-AUDIT.md](SEO-AUDIT.md)
@@ -25,8 +40,6 @@ Written 2026-12-04 alongside the code changes on branch `claude/kind-wright-ow2q
 - [AI-CRAWLER-AUDIT.md](AI-CRAWLER-AUDIT.md)
 - [PERFORMANCE-REPORT.md](PERFORMANCE-REPORT.md)
 - [SECURITY-TEST-REPORT.md](SECURITY-TEST-REPORT.md)
-- [RESPONSIVE-TEST-REPORT.md](RESPONSIVE-TEST-REPORT.md)
-- [CONVERSION-TRACKING-REPORT.md](CONVERSION-TRACKING-REPORT.md)
 
 **Visibility strategy**
 - [GEO-STRATEGY.md](GEO-STRATEGY.md)
@@ -47,7 +60,7 @@ Written 2026-12-04 alongside the code changes on branch `claude/kind-wright-ow2q
 - [GOOGLE-SEARCH-CONSOLE-SETUP.md](GOOGLE-SEARCH-CONSOLE-SETUP.md)
 - [BING-WEBMASTER-SETUP.md](BING-WEBMASTER-SETUP.md)
 - [AI-VISIBILITY-MONITORING.md](AI-VISIBILITY-MONITORING.md)
-- [DEPLOYMENT-CHECKLIST.md](DEPLOYMENT-CHECKLIST.md)
+- [FINAL-IMPLEMENTATION-REPORT.md](FINAL-IMPLEMENTATION-REPORT.md), [SEO-IMPLEMENTATION-TRACKER.md](SEO-IMPLEMENTATION-TRACKER.md) and [MANUAL-ACTIONS-REQUIRED.md](MANUAL-ACTIONS-REQUIRED.md): the state on 4 December
 
 **Regenerating:** `python3 scripts/gen-seo-docs.py` rewrites both CSV files.
 
@@ -67,9 +80,4 @@ Written 2026-12-04 alongside the code changes on branch `claude/kind-wright-ow2q
 | [STRUCTURED-DATA-AUDIT.md](STRUCTURED-DATA-AUDIT.md) | JSON-LD by page type, Person entity, rich results not used and why |
 | [CRAWLER-ACCESS-AUDIT.md](CRAWLER-ACCESS-AUDIT.md) | Search, user and training agents; robots.txt policy |
 | [EXTERNAL-LINK-AUDIT.md](EXTERNAL-LINK-AUDIT.md) | Demo sites, profiles, outbound links |
-| [PERFORMANCE-BEFORE-AFTER.md](PERFORMANCE-BEFORE-AFTER.md) | Lighthouse medians (lab), accessibility |
-| [OWNER-ACTION-REQUIRED.md](OWNER-ACTION-REQUIRED.md) | Facts to confirm, env vars, Google Business Profile eligibility, bios, n8n demo brief |
-| [POST-DEPLOYMENT-CHECKLIST.md](POST-DEPLOYMENT-CHECKLIST.md) | Day 0, 7, 30, 60 and 90 checks and a monthly report template |
 | [CONTENT-STRATEGY.md](CONTENT-STRATEGY.md) | Updated with the articles decision and a 90-day plan |
-| [SEO-REGRESSION-TESTS.md](SEO-REGRESSION-TESTS.md) | What each test guards; local vs external checks |
-| [CRAWL-LOCAL.csv](CRAWL-LOCAL.csv) | Latest local crawl of the built site |

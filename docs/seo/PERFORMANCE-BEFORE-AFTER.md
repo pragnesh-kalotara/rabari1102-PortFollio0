@@ -29,6 +29,25 @@ What fixed LCP: the visible pitch text is now painted in the first frame, instea
 
 The restored film is faster than the original because the responsive, preloaded figure stays. It is over the 2.5 s "good" threshold; that is a known cost of the animation, not a regression to fix by accident.
 
+### Pictures: what a visitor downloads (24 December 2026)
+
+Every picture of a page, read to its end in Chromium. "Before" is the version that was live on 23 December. Lab numbers, in kilobytes.
+
+| Page and screen | Before | After |
+| --- | --- | --- |
+| Home, phone (390 px, 3x) | 1,528 | 1,119 |
+| Home, phone (390 px, 2x) | 1,331 | 830 |
+| Home, desktop (1440 px, 1x) | 1,325 | 733 |
+| Home, desktop (1440 px, 2x) | 1,560 | 1,054 |
+| `/work`, phone (390 px, 3x) | 1,296 | 528 |
+| `/work`, desktop (1440 px, 1x) | 577 | 528 |
+
+- **`universe.webp`:** 562 × 1400 pixels, 136 KB. A phone draws it 152 pixels wide, but the page announced half the window's width, so the phone downloaded the whole file. Each figure now announces the size it is really drawn at, and there is a 480-pixel copy: 83 KB on a 3x phone, 53 KB on a 2x phone. The animation did not change.
+- Two figures that phones never show (138 and 118 KB) were downloaded there. They no longer are.
+- The main script is 110 KB compressed, down from 141 KB. The texts of the service pages now sit in a file of their own (40 KB), which only the pages that need them download.
+
+`tests/e2e/pictures.spec.js` fails when a picture is downloaded much larger than it is drawn.
+
 ## 2. Home page, desktop
 
 | Metric | Final (median of 3) | Status |

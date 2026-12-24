@@ -1,5 +1,32 @@
 # Responsive and accessibility test report (Phases 26, 27)
 
+## 24 December 2026
+
+Home, local hiring (`/hire/freelance-developer-ahmedabad`), a service page, a case study, contact and the error page, each at **360, 390, 430, 768, 1363 and 1440 pixels**, under each of these conditions:
+
+| Condition | What has to be true |
+| --- | --- |
+| Keyboard alone | Every stop is on screen, not covered, and has a visible ring. Nobody gets stuck. |
+| Reduced motion | Everything is in place within a second, without scrolling. Nothing keeps moving. |
+| Late script | The page and the contact links are there before it; the form waits, switched off; the page does not jump when the script arrives. |
+| JavaScript off, or the script fails | Every word can be read, nothing runs past the edge, no button does nothing, and the header shows its links. |
+
+Also: no word or button past the edge on any of the 57 pages at 320 and 390 pixels, no sideways scrolling at 15 widths, and automated WCAG 2.2 AA checks on every kind of page and in the quick search.
+
+**Found and fixed on the way.** All of these were on the live site:
+
+- With the script failing, five scenes of the home page stayed invisible. With JavaScript off, the answers on `/faq` and the service pages, the job details on `/about` and the service details on the home page stayed folded. The menu and search buttons did nothing, and phones had no page links at the top.
+- With reduced motion, the scenes of the home page stayed blank until a quarter of them was in view.
+- Clicking a link or opening the search while a slow phone was still starting the page made the browser throw most of the page away and draw it again.
+- Tapping a service, a question or a job on a phone could throw the heading just touched up to 967 pixels off the screen.
+- The menu button left the window between 421 and 449 pixels, the search icon was squeezed between 1181 and 1319 pixels, the closing headline lay under its button on 360-pixel phones, the main button of the Ahmedabad hiring page ran off 360 and 390-pixel phones, and the facts on `/about` did not fit 320 pixels.
+
+**Not covered:** real phones, Safari and Firefox, and a person using a screen reader. These tests run in Chromium. Open the site once on your own phone and on an iPhone.
+
+---
+
+*The report of 4 December follows. It still describes a pricing page and a light theme, which no longer exist.*
+
 **Date:** 2026-12-04
 **Suite:** Playwright (Chromium). Run with `npx playwright test --trace off`.
 **Result: 106 passed, 0 failed.**

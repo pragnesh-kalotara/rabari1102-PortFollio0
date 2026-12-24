@@ -1,85 +1,117 @@
-# Owner action required (2026-12-07)
+# What only you can do
 
-Only you can do these: they need your knowledge, your accounts or your decision. **Nothing here was done for you.** No profile was edited, nothing was published, nothing was submitted, DNS was not touched. The earlier list, [MANUAL-ACTIONS-REQUIRED.md](MANUAL-ACTIONS-REQUIRED.md), still applies. This file adds what came out of this round, ordered by impact.
+**Updated:** 2026-12-24. This is the one current list. It replaces the version of 7 December and [MANUAL-ACTIONS-REQUIRED.md](MANUAL-ACTIONS-REQUIRED.md), which is kept as history.
 
-## 1. Confirm facts before you deploy
+These points need your knowledge, your accounts or your decision. **None of them was done for you:** no profile was edited, no message was sent, nothing was submitted to a search engine.
 
-| # | Question | Where it is used | File to edit | Status |
-| --- | --- | --- | --- | --- |
-| 1 | Your job title at Pelicans Technologies | About page, llms.txt, Person `worksFor` | `src/data/experience.js` | IMPLEMENTED: "Team Lead & Senior Full-Stack Developer" (confirmed 2026-12-07) |
-| 2 | Your Binstellar title ("Team Lead & Full-Stack Developer (NestJS / React)") | About page | `src/data/experience.js` | NEEDS OWNER INPUT |
-| 3 | Does the new LinkedIn URL open your profile when signed out? | Person `sameAs`, footer, About | `src/data/site.js` | NEEDS OWNER INPUT |
-| 4 | Is TripKoz on the Play Store? | Android and mobile pages, TripKoz case study | `src/data/projects.js` | IMPLEMENTED: not yet, release being prepared (confirmed 2026-12-07); the pages now say so. NEEDS OWNER INPUT: send the link once it is public |
-| 5 | Are BazaarTop and Velocity client work? | Project labels, /work, the AI, SaaS, API and remote-hire pages, llms.txt | `src/data/projects.js`, `src/data/landing.js` | IMPLEMENTED: your own products, not client work (confirmed 2026-12-07). Client count is now 16, own work 3. |
-| 6 | Who made the Aurra Green 3D assets? | Aurra Green case study, 3D page | `src/data/projects.js`, `src/data/landing.js` | IMPLEMENTED: you did (confirmed 2026-12-07). The 3D page now offers modelling as part of a website; no tool is named. Tell me if it was Blender and it can be said. |
-| 7 | The estimator's "Android + iOS" add-on: keep it, given iOS is still in progress? | `/pricing` estimator | `src/components/Estimator.jsx` | NEEDS OWNER INPUT |
-| 8 | React Native is still in the skills universe on the home page, but no project uses it. Keep it as a skill you know, or remove it? | Home "universe" scene | `src/data/cinema.js` | NEEDS OWNER INPUT |
-| 9 | Availability ends **2026-12-31** and the note disappears by itself after that date. Extend it if you are still taking work. | Hero, contact, llms.txt | `availableUntil` in `src/data/site.js` | NEEDS OWNER INPUT |
-| 10 | Does your résumé (Google Drive) match the site's dates, titles and years? Earlier review found differences. The site counts 3.8 years from the employment records. | Résumé link | the Drive file | NEEDS OWNER INPUT |
+## 1. Soon
 
-## 2. Configuration (Vercel → Project → Settings → Environment Variables)
+| # | What | Where | Until then |
+| --- | --- | --- | --- |
+| 1 | **Your availability ends on 31 December 2026.** Write the new month and date if you are taking work in January. | `availability` and `availableUntil` in `src/data/site.js` | From 1 January, Indian time, every page says "Ask me for the next start date" by itself. |
+| 2 | **Terms for using your own products.** What does it cost to use TripKoz, PharmaDesk or GenzKRP? Who holds the data? What does support include? What happens when someone stops paying? | You, in writing, before the first call about one of them | The site says: "Using it is a separate agreement from having software built: ask me for its terms." It names no charge and no right. |
+| 3 | **Check the TripKoz screenshot.** It shows the product's own advertising text. Can every line of it be shown to be true? If not, replace the picture. The case study does not repeat it. | `public/shots/tripkoz.webp`, then `python scripts/gen-images.py tripkoz` | The picture stays as it is. |
+| 4 | **Five project sites do not open:** tripkoz.com, bazaartop.in, the President Hotel site, the Krishna Stone site and the Aapnu Kathiyawad site. Four were paused at Vercel and one was gone when they were last checked, on 7 December. They cannot be reached from where this work was done. | Bring them back, run `npm run check:demos`, then set `liveStatus: 'live'` and `liveChecked` in `src/data/projects.js` | The case studies say so and offer a walkthrough instead of a link. |
+| 5 | **Which client systems may you show on a call?** Eighteen case studies offer "Request a walkthrough". | You, and the clients | Client work carries the sentence "If I cannot show this one, for example because of a client's data, I say so and show you something else I built." |
 
-| Variable | What it does | Status |
+## 2. Statements to confirm
+
+| # | Question | Where it is used |
 | --- | --- | --- |
-| `VITE_WEB3FORMS_KEY` | Lets the contact form send email. Without it, the form hands off to WhatsApp or email. | NEEDS OWNER INPUT |
-| `VITE_VERCEL_ANALYTICS=1` | Turns on Vercel Web Analytics and the custom events. The privacy page text changes to match. Enable Web Analytics in the Vercel dashboard first. No measurement ID is invented or needed. | NEEDS OWNER INPUT |
+| 6 | The home page's toolbox scene shows WordPress, Shopify, WooCommerce, Flutter and React Native among your tools, and /about lists React Native. The service pages say that none of them is in the portfolio, "so I do not quote for them". Keep them as tools you know, or take them out? | `universeTools` and `toolbelt` in `src/data/cinema.js`, `toolbox` in `src/data/services.js` |
+| 7 | Your title at Binstellar: "Team Lead & Full-Stack Developer (NestJS / React)". Its first line still says "Serving as…", and that job ended on 30 September 2026. | `src/data/experience.js` |
+| 8 | Do you work for agencies under their name, with their client knowing it? | The FAQ of `/hire/remote-developer-india` |
+| 9 | Do you start with a short paid audit before you take over someone else's code? | `/faq`, `/services`, `/services/web-application-development`, `/services/custom-software-development` |
+| 10 | Is TripKoz on the Play Store? The site says not yet. | `status` of `tripkoz` in `src/data/projects.js` |
+| 11 | The privacy page is a legal text, and you answer for it. Read it once. It now explains the WhatsApp draft. | `src/pages/PrivacyPage.jsx` |
 
-No email, phone number, name or message text is ever sent to analytics. A unit test checks this.
+## 3. Your profiles
 
-## 3. Search engines and verification (on deploy day)
+- [ ] **GitHub** showed the location "Ahemdabad" and the time zone UTC−12:00. Correct both under Settings → Public profile: **Ahmedabad, India** and **(GMT+05:30)**. Write your name as **Pragnesh Kalotara**.
+- [ ] **LinkedIn:** open https://www.linkedin.com/in/pragnesh-kalotara/ while signed out. Does it open, and are the current job and the dates right? The site sends people there to check you.
+- [ ] **CV** (Google Drive): same dates, titles and years as `/about`. The site counts 3.8 years from the dates of your jobs, and that figure grows by itself.
+- [ ] **Everywhere:** the same name, city and role. That is what separates you from others called Pragnesh.
 
-See [POST-DEPLOYMENT-CHECKLIST.md](POST-DEPLOYMENT-CHECKLIST.md): Search Console (Domain property, verified by a DNS TXT record you add yourself), Bing Webmaster Tools (import from Search Console), resubmitting the sitemap, and IndexNow.
+**Short text (about 160 characters):**
+> Pragnesh Kalotara: freelance full-stack developer in Ahmedabad. I build web apps, Android apps and business software, from the first call to launch. thepragnesh.in
 
-## 4. Google Business Profile: are you eligible?
+**Longer text (about 60 words):**
+> I'm Pragnesh Kalotara, a full-stack developer in Ahmedabad, India. As a freelancer I design and build complete products on my own: school bus tracking (TripKoz), pharmacy billing (PharmaDesk), school management (Vidyalay) and hospital software. I work in Node.js, NestJS, React and Kotlin, and I quote a fixed scope in writing. Portfolio: https://www.thepragnesh.in
+
+Upwork, Contra, Clutch or a directory: only if you will answer the messages there. See [DIRECTORY-SUBMISSION-PLAN.md](DIRECTORY-SUBMISSION-PLAN.md).
+
+## 4. Your clients' consent
+
+- [ ] Ask each client before you use their **words, their data or their logo**. The site names 16 client projects and shows real screenshots of eight: TripKoz, Vidyalay, Aarav Hospital, GenzKRP, Allmarc, President Hotel, Aapnu Kathiyawad and Vadwala Dham. Make sure that no real person's data can be read in them.
+- [ ] A quote goes into `testimonials` in `src/data/site.js` exactly as the client wrote it, with their name and their permission. The section then appears by itself. Never write one yourself, and don't add rating markup: the build refuses it.
+- [ ] You may ask for a "Website by Pragnesh Kalotara" line on a client's site. It is their choice.
+
+## 5. Google Search Console
+
+Set it up first if you have not: [GOOGLE-SEARCH-CONSOLE-SETUP.md](GOOGLE-SEARCH-CONSOLE-SETUP.md). Then, once a month:
+
+1. **Performance → Search results.** Country: India. Look at mobile and desktop separately. Compare the last 28 complete days with the 28 before.
+2. Read the **Queries** and **Pages** tabs together: click a page first, then see which searches it was shown for.
+3. To look at one kind of search, use Query → Custom (regex) and paste one of these lines. In this order: your name, local hiring, technology, industry work.
+
+   ```text
+   (?i)(pragnesh|kalotara|thepragnesh)
+   (?i)(ahmedabad|amdavad|gujarat|gandhinagar)
+   (?i)(node[ .-]?js|nest[ .-]?js|react|full[ -]?stack|mern)
+   (?i)(school bus|fleet tracking|clinic|appointment|pharmacy|medical store)
+   ```
+
+4. For searches by people who don't know you yet, use your name's filter with "Doesn't match regex", or export the list and sort it yourself. The other groups overlap, so **never add their numbers up**.
+5. If your account shows a report on generative AI features, look at it too.
+6. Judge the new titles only after 28 complete days: [TITLE-TEST-VARIANTS.md](TITLE-TEST-VARIANTS.md) has the previous text of every page beside the new one.
+
+**Keep three lists of your own:** enquiries received, qualified calls, proposals sent. None of them can be read from the website or from Google. An opened WhatsApp draft is not an enquiry.
+
+## 6. After the next deployment
+
+- [ ] The checks in [POST-DEPLOYMENT-CHECKLIST.md](POST-DEPLOYMENT-CHECKLIST.md): about 15 minutes, once.
+- [ ] Send yourself **one** real test message through the form. All testing here used made-up details and never opened a real chat.
+
+## 7. Decisions that can wait
+
+| Decision | What to know |
+| --- | --- |
+| **Security policy** | The browser rules are proposed and block nothing. Enforce them after you have looked at them: [CSP-PROPOSAL.md](CSP-PROPOSAL.md), stages 2 and 3. |
+| **Size of the large headings** | On a laptop, the heading of 14 of the 22 service pages fills the first screen and the red button starts below it. It was like that before, and "Start a project" at the top right is on the first screen of every page. Phones show the red button on every service page. Smaller headings would bring it up on laptops too, and would change the look. |
+| **Counting visitors** | Off, and the privacy page says so. If you want it, change the privacy page first: [CONVERSION-TRACKING-REPORT.md](CONVERSION-TRACKING-REPORT.md). |
+| **The form by email** | Optional: `VITE_WEB3FORMS_KEY` as a build variable in Coolify. See "Contact form" in the main [README](../../README.md). |
+| **React Router 7** | `npm audit` reports known weaknesses in version 6. This site does not use the parts they are in, so the risk is low. The fix is a major version and deserves its own change: [SECURITY-TEST-REPORT.md](SECURITY-TEST-REPORT.md). |
+| **AI training crawlers** | Allowed today. The lines that would refuse them are in `public/robots.txt`, switched off: [AI-CRAWLER-AUDIT.md](AI-CRAWLER-AUDIT.md). |
+| **Articles** | Three drafts wait in `src/data/posts.js`. Publish one only after adding something that only you could write: [CONTENT-STRATEGY.md](CONTENT-STRATEGY.md). |
+
+## 8. Google Business Profile: are you eligible?
 
 Google requires in-person contact with customers during stated hours: either customers visit you, or you visit them. A business that operates only online is not eligible.
 
 - **If you meet clients in person in Ahmedabad** (at their premises): you can create a *service-area business* profile, hide your home address, and set Ahmedabad as the service area. Then add one sentence about it to `/hire/freelance-developer-ahmedabad`.
-- **If you work only remotely:** don't create one. A virtual office or a fake address breaks the guidelines and risks suspension.
+- **If you work only remotely:** don't create one. A virtual office or an invented address breaks the rules and risks suspension.
 
-Status: NEEDS OWNER INPUT. No profile was created.
+## 9. Proof you could add
 
-## 5. Profiles: checklist and bios (ready to paste; nothing was posted)
-
-Use exactly the same name, city and role everywhere. That consistency is what separates you from the other people named Pragnesh in search results.
-
-| Profile | Action | Link to |
+| Gap | What would count | What it unlocks |
 | --- | --- | --- |
-| LinkedIn | Headline and About from the bios below. Website field: `https://www.thepragnesh.in`. Add the TripKoz, PharmaDesk and Vidyalay case studies under Featured. | www |
-| GitHub (pragnesh-kalotara) | Profile README with the short bio and the site link. Pin repositories you are allowed to show. | www |
-| Upwork / Contra / Twine (optional) | Only if you will answer leads there. An empty profile does more harm than good. | www |
-| Clutch / GoodFirms | Only once you have at least two clients willing to give a verified review. Don't write reviews yourself. | www |
+| Working project sites | Point 4 above | Live links on the case studies and service pages |
+| Recordings | A short screen recording of a product, approved by the client: put the file in `public/walkthroughs/` and set `walkthrough` in `src/data/projects.js` | A video on the case study |
+| Client quotes | A quote with name and permission | A section on the home page |
+| iPhone | A released app or a public TestFlight link | An iPhone section that is no longer "in progress" |
+| Flutter, WordPress, Shopify, Spring Boot | One real project each | Until then the unit tests keep these claims off the service pages |
+| Automation with n8n | The demo below | A real example on the AI page |
 
-**Short bio (≈160 characters):**
-> Pragnesh Kalotara: freelance full-stack developer in Ahmedabad. I build web apps, SaaS, Android apps and desktop billing software end to end. thepragnesh.in
+### A demo for n8n, if you want to offer automation
 
-**Medium bio (≈60 words):**
-> I'm Pragnesh Kalotara, a full-stack developer in Ahmedabad, India. As a freelancer I design and build complete products on my own: school bus tracking (TripKoz), pharmacy billing (PharmaDesk), school management (Vidyalay) and hospital software. I work in Node.js, NestJS, React and Kotlin, and I quote fixed scopes. Portfolio and prices: https://www.thepragnesh.in
+- **Goal:** one honest example that a small business would recognise.
+- **Workflow:** a website enquiry comes in through a webhook. n8n checks it, adds a row to Google Sheets or a CRM, sends a confirmation from a template and alerts you.
+- **Must show:** retries, an error branch, secrets kept in n8n's credentials and not in the workflow file, and a log.
+- **Result:** the exported workflow (without credentials) in a public repository, a 60–90 second recording and a short write-up. Add it to `experiments`, labelled as a personal demo, never as client work.
 
-**Long bio (About page / LinkedIn About):** use the first two paragraphs of `/about`, so the wording matches the site exactly.
+## 10. Reaching people (by hand, nothing paid or exchanged)
 
-## 6. Evidence you could add (this unlocks pages that were deliberately not created)
+1. Answer real questions in communities you already use, and link only when it helps.
+2. Give a talk or write about something you built, such as PharmaDesk's expiry alerts, and link to the case study.
 
-| Gap | What would count as evidence | Unlocks |
-| --- | --- | --- |
-| Restored demos | Resume the paused Vercel projects, run `npm run check:demos`, then set `liveStatus: 'live'` | Live links on every service page |
-| Client testimonials | A quote with the client's name and permission, plus a link to their site or their LinkedIn | A testimonial block. Review markup stays off (self-serving). |
-| iOS | A shipped app or a public TestFlight link | An iOS section that is no longer "in progress" |
-| n8n | The demo below | An n8n section with a real example |
-| Spring Boot, Flutter, WordPress, Shopify, Blender | One real project each | A page each. Until then, the unit test keeps these claims off the site. |
-
-### n8n demo brief (if you want to offer automation)
-
-- **Goal:** one honest, reproducible example that a small business would recognise.
-- **Workflow:** a website enquiry comes in through a webhook. n8n validates it, creates a row in Google Sheets or a CRM record, sends a WhatsApp or email confirmation through a template, and posts a Slack or Telegram alert to you. If the enquiry is a pricing question, it attaches the matching price band from your pricing page.
-- **Must show:** retries, an error branch, secrets kept in n8n credentials (not in the workflow JSON), and a log.
-- **Deliverables:** the exported workflow JSON (without credentials) in a public GitHub repo, a 60–90 second screen recording, and a short write-up. Add it as an `experiments` entry labelled "personal demo". Don't present it as client work.
-- **Time:** about one day.
-
-## 7. Outreach (manual, no paid or exchanged links)
-
-1. Ask past clients whether their site can carry a "Website by Pragnesh Kalotara" credit linking to the matching case study. It's their choice, so ask; don't insist.
-2. Answer genuine questions in communities you already use, such as the Three.js forum or Kotlin Slack, and link only when it helps.
-3. Give a talk or write a post about something you actually built (for example PharmaDesk's expiry alerts), and link to the case study.
-
-Not to be done: buying links, link exchanges, directory spam, fake reviews, or profiles in someone else's name.
+Not to be done: buying or exchanging links, mass directory entries, invented reviews, or profiles in someone else's name.

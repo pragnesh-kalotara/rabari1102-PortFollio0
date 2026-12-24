@@ -15,12 +15,12 @@ Every factual claim the site makes publicly, and where it comes from. If a claim
 | Payment 30/40/30 by milestone, 30 days free fixes, optional care plan, code in client's GitHub, fixed quote in 48 h, free 30-min call | `services.js` (`payment`, `process`, `faqs`) | original site | pre-existing |
 | Invoices in INR / USD / EUR | `site.js`, `services.js` FAQ | original site | pre-existing |
 
-## Claims added in this branch (owner to confirm; see MANUAL-ACTIONS §1)
+## Claims for the owner to confirm (see [OWNER-ACTION-REQUIRED.md](OWNER-ACTION-REQUIRED.md) §2)
 
 | Claim | File |
 | --- | --- |
 | White-label work for agencies, done openly | `landing.js` (remote-developer-india) |
-| Paid audit before taking over existing code | `src/data/faq.js`, `src/data/landing.js` |
+| Paid audit before taking over existing code | `faqs` in `src/data/services.js` (shown on `/faq` and `/services`), and `src/data/landing.js` (web applications, custom software) |
 | First call via Google Meet or WhatsApp | `landing.js` (freelance-developer-ahmedabad) |
 | Privacy-policy statements | `PrivacyPage.jsx` |
 | "Built before" capability lists per landing | `landing.js`, derived from the `projects.js` features |
@@ -49,7 +49,9 @@ Three descriptions of the handoff's draft were corrected before use:
 
 Pictures: only eight projects have a real screenshot (listed in `proof.test.mjs`). All others are drawn from the project's features and carry the label "Interface preview". The invented web addresses that stood in their browser bars were removed.
 
-**Open question for the owner:** the screenshot of TripKoz shows marketing lines of the product's own site ("99.99% Live GPS Uptime", "WCAG AA & FERPA Compliant", "Trusted by 50+ schools"). The case study does not repeat them, and nothing in this repository supports them. Confirm them or replace the picture.
+**Open questions for the owner:**
+- The screenshot of TripKoz shows the product's own advertising text. The case study does not repeat it. Check that every line of it can be shown to be true, or replace the picture.
+- The toolbox scene of the home page shows WordPress, Shopify, WooCommerce, Flutter and React Native, and `/about` lists React Native. No project uses them, and the service pages say "so I do not quote for them". The scene was left as it is: tools you know and work you offer are two different things, but only you can say whether you know them.
 
 ## Claims deliberately removed while drafting
 
@@ -61,7 +63,7 @@ Pictures: only eight projects have a real screenshot (listed in `proof.test.mjs`
 | GPS hardware device integration | Not in project data; softened |
 | An NDA question and answer | No evidence that NDAs are signed |
 | "We speak…" | Pragnesh is one person; now "Calls in Gujarati, Hindi or English" |
-| iOS app experience | Shipped apps are native Android. The mobile page says so and offers React Native for iOS. |
+| iOS app experience | Shipped apps are native Android. The mobile page says so, and that an iPhone app is scoped project by project. |
 
 ## Claims never made (guarded)
 

@@ -2,60 +2,71 @@
 
 These protect the SEO, entity and honesty work from silent regressions. **Local checks** run in CI (`.github/workflows/seo-ci.yml`) and need no network. **External checks** contact real sites and are run by hand after a deploy, so CI never depends on, or sends traffic to, production, search engines or IndexNow.
 
+**Updated:** 2026-12-24.
+
 ## 1. Local checks (CI)
 
-| Command | What fails it | Last result (2026-12-07) |
-| --- | --- | --- |
-| `npm test` (55 unit tests, `tests/unit/*.test.mjs`) | see below | PASS 55/55 |
-| `npm run build` (prerender plus `scripts/seo-check.mjs`) | see below | PASS: 52 pages, 0 warnings |
-| `node scripts/crawl-site.mjs http://127.0.0.1:4173` (after `node scripts/serve-dist.mjs 4173`) | a sitemap URL not returning 200, a redirect, a canonical that differs from its URL, a missing title or H1, noindex, a broken internal link or #fragment, an unknown URL returning 200 (soft 404), a query-parameter URL without the clean canonical | PASS: 52/52 indexable |
-| `npx playwright test` (39 tests in 4 files, 114 runs counting per-route cases) | see below | PASS 114/114 |
+| Command | What it does |
+| --- | --- |
+| `npm test` | Unit tests, a second or two, no browser |
+| `npm run build` | Builds and prerenders every page, then runs `scripts/seo-check.mjs` and `scripts/csp-check.mjs`. Any error stops it. |
+| `node scripts/crawl-site.mjs http://127.0.0.1:4173`, while `npm run preview` runs | Opens every page over HTTP the way a visitor and a search engine get it |
+| `npm run test:e2e` | Browser tests against the built site, about three minutes |
 
-### Unit tests that matter for SEO
+The results of the last complete run are in [HANDOFF-REPORT.md](HANDOFF-REPORT.md).
+
+### Unit tests (`tests/unit/`)
 
 | File | Guards |
 | --- | --- |
-| `routes.test.mjs` | A URL for every page, landing page and project; unique titles and descriptions of a sensible length; no placeholder ("undefined") in any title or description; the production address is the www host; absolute canonicals without trailing slash; unknown URLs are noindex with no canonical; only supported structured-data types; breadcrumbs through the hub pages; drafts unpublished; every indexable page has a lastmod. |
-| `landing.test.mjs` | The light index and the full landing data agree. Every page has a role (> 40 chars), a real example project, limits, a valid contact type and an `updated` date. **Specialist claims stay within the evidence:** React Native, Flutter, Spring Boot, WordPress, Shopify and n8n claims fail the test; personal, pre-launch and team labels are required on the AI page. |
-| `facts.test.mjs` | Experience merges overlapping jobs (3.8 years on 2026-12-07). Exactly one current job. Availability expires. Every `liveUrl` has `liveStatus` and `liveChecked`, and non-live demos are absent from llms-full. llms.txt matches the page facts. Person `@id`, `sameAs`, `image`, `worksFor`. CreativeWork `creator` vs `contributor`. |
-| `track.test.mjs` | Source labels (AI referrers, search, social). "Direct" is never labelled as AI. **No personal data reaches `track()`** from the contact form. |
-| `content.test.mjs` | Project ids are unique and URL-safe; a public link is shown only while marked live; portfolio counts add up and separate client, team and personal work; the headline entry count matches the project list; services point at real projects. |
+| `routes.test.mjs` | An address for every page and project; titles and descriptions used once, complete and without placeholders; the www host; canonicals; unknown addresses not indexable; only supported structured data; breadcrumbs; drafts unpublished; dates. |
+| `landing.test.mjs` | The short and the full list of service pages agree. Every page states my role, a real example and its limits. **Specialist claims stay within the evidence:** React Native, Flutter, Spring Boot, WordPress, Shopify and n8n claims fail the test. No prices. |
+| `proof.test.mjs` | **One fact, said one way.** Reads every text of the site, the generated heads and the llms files for: working offline, what is released, who owns what, sample data, live links, and pictures that are drawn and not screenshots. |
+| `facts.test.mjs` | Experience in years from the dates of the jobs. Availability on both sides of 31 December, Indian time. Links that are not live stay out of the llms files. The Person in the structured data. |
+| `content.test.mjs` | Project ids, counts, and the kinds of work kept apart: client, team, own. |
+| `search.test.mjs` | The quick search: every question in the brief leads to the right page first; spelling, punctuation and scripts; every page can be found; unknown words. |
+| `brief.test.mjs` | The text of the brief, the WhatsApp and email links it becomes, long and non-Latin text. |
+| `track.test.mjs` | Events carry a name from a fixed list and addresses of this site's pages, and nothing else. No component talks to an analytics tool directly. |
+| `headers.test.mjs` | The security headers stay, the two configurations agree, and the content policy is proposed and not enforced. |
+| `share.test.mjs` | Each share card says what its page says, and its picture exists. |
+| `styles.test.mjs` | Nothing waits hidden for a script that may never arrive. |
 
-### Build gate (`scripts/seo-check.mjs`)
+### The build's own check (`scripts/seo-check.mjs`)
 
-It fails the build on any of these:
-- a missing or duplicate title or description, or duplicate sitemap URLs;
-- a placeholder value (`undefined`, `NaN`, `[object Object]`) in visible text;
-- invalid JSON-LD, or an `@id` reference that does not resolve;
-- an H1 shorter than 3 characters;
-- a local image file that is missing;
-- a #fragment link without a target;
-- a sitemap `lastmod` that is in the future or differs from the page's `updated` date.
+It stops the build on: a missing or repeated title or description; a placeholder (`undefined`, `NaN`, `[object Object]`) in visible text; a canonical that is not the page's own address; not exactly one H1; invalid structured data, an `@id` that leads nowhere, or any rating; a missing picture; a link or #fragment without a target; an orphan page; a sitemap that differs from the pages, or a date that is in the future or not the page's own. It warns when the availability note has run out, or when a project link was last checked more than 120 days ago.
 
-It warns (without failing) when the availability note has expired, or when a demo-link check is more than 120 days old.
+### Browser tests (`tests/e2e/`)
 
-### End-to-end tests added or changed in this round
+| File | Guards |
+| --- | --- |
+| `grid.spec.js` | **Every kind of page at every width:** home, local hiring, service, case study, contact and error page at 360, 390, 430, 768, 1363 and 1440 pixels, with the keyboard alone, with reduced motion, and with a script that comes late. |
+| `plain.spec.js` | The same pages and widths, and also `/faq` and `/about`, with JavaScript off and with a script that fails: every word visible, no button that does nothing. |
+| `contact.spec.js` | Contact links on the first screen; the form before, without and after its script; an empty brief, a wrong email, foreign numbers, non-Latin and very long text; the handoff to WhatsApp and email. `window.open` is replaced first, so no test opens a real chat. |
+| `search.spec.js` | The quick search with the keyboard, a mouse and on a phone; focus; unknown words; what is typed goes nowhere. |
+| `proof.spec.js` | The availability note at the turn of the year, seen from three time zones; a page opened by a click has the same head as a fresh one; the action at the end of every case study; the three public repositories; labels on drawn previews; share cards. |
+| `pictures.spec.js` | Every picture is downloaded at about the size it is drawn, and none that is not shown. |
+| `responsive.spec.js` | 15 widths without sideways scrolling; no word or button past the edge on any page at 320 and 390 pixels; the main button of every service page on a phone's first screen; nothing printed over anything else in the film on 15 screens. |
+| `start.spec.js` | A page can be used while a slow processor is still starting it: keyboard, scrolling, search and links, without anything being drawn a second time. |
+| `csp.spec.js` | Every page with the security policy enforced: nothing is blocked. |
+| `a11y.spec.js` | WCAG 2.2 AA, automated, on every kind of page and in the quick search. |
+| `interactions.spec.js` | Navigation, menu, page changes, the film, the work filter, folding lists, the contact form's topic. |
+| `routes.spec.js` | Every page answers 200 with its own head and text before any script; the 404; redirects; every internal link on the main pages. |
 
-- "a service page states my role, a real example and its limits, and carries the service into the contact form" (Android page)
-- "/services lists every service, industry and hiring page as plain links"
-- "the AI page separates telephony, voice summaries and automation honestly"
-- "the HTML itself carries the content and metadata, before any JavaScript": now reads the H1 text, including the visually hidden span on the home page
-- "landing pages link to the work that proves them": now checks the link back from the case study to `/solutions/pharmacy-management-software`
-- "with reduced motion on a desktop › the home page project links still work": now asserts the URL after Back, and covers the page-switch race fixed in `src/App.jsx`
-
-## 2. External checks (manual, after deploy)
+## 2. External checks (by hand, after a deployment)
 
 | Command | Purpose | Expected |
 | --- | --- | --- |
-| `npm run check:crawl -- https://www.thepragnesh.in --report docs/seo/CRAWL-PRODUCTION-AFTER.csv` | Crawl production from its sitemap | same as local, plus HTTPS headers |
-| `npm run check:demos` | Compare demo URLs with the recorded `liveStatus` | "All demo links match" (it never fails the build) |
-| `npm run indexnow` then `npm run indexnow -- --send` | Notify IndexNow engines of changed URLs | dry run lists the URLs; send logs to `scripts/indexnow-log.jsonl` |
-| Rich Results Test / Schema validator | Structured data as Google and Schema.org read it | no errors |
-| PageSpeed Insights | Field Core Web Vitals once there is enough traffic | LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1 at p75 |
+| `npm run check:crawl -- https://www.thepragnesh.in` | The same crawl, on the live site | "Crawl passed." |
+| `npm run check:demos` | Compares the project sites with the recorded `liveStatus` | "All demo links match" |
+| `npm run indexnow`, then `npm run indexnow -- --send` | Tells IndexNow engines what changed | The first lists the addresses, the second sends them |
+| Rich Results Test | Structured data as Google reads it | No errors |
+| PageSpeed Insights | Real visitors' numbers, once there are enough visitors | LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1 at the 75th percentile |
 
 ## 3. When a test fails
 
 - **A specialist-claim test fails:** don't loosen the regex. Either remove the claim, or add the project that proves it to `src/data/projects.js` and reference it.
-- **The availability warning appears:** update `availableUntil` in `src/data/site.js`, or let the note disappear.
+- **The availability warning appears:** update `availability` and `availableUntil` in `src/data/site.js`. Until then the pages say "Ask me for the next start date".
+- **A test in `proof.test.mjs` fails:** a text says a fact differently from the others. Correct the text, or the one place in `projects.js` or `site.js` where the fact is kept.
+- **"A page is missing from PAGES" or the search test names a page:** add the new page to `src/lib/track.js` and `src/data/search-index.js`.
 - **The lastmod check fails:** set the page's `updated` date to the day its content really changed.
-- **The crawl reports a soft 404:** an unknown URL returned 200. Check that `vercel.json` and `dist/404.html` are still deployed.
+- **The crawl reports a soft 404:** an unknown URL returned 200. Check `error_page` in `deploy/nginx.conf`, and that `dist/404.html` was built.

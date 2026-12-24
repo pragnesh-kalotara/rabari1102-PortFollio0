@@ -22,7 +22,7 @@ All tokens are CSS custom properties at the top of `src/styles/base.css`. The la
 | `--accent-strong` | `#ff6a2b` | `#ff6a2b` | Filled buttons (ink text on top, 7:1) |
 | `--ok` | `#a5dc8f` | `#1d6b33` | "Live", "verified" |
 
-The site follows the visitor's system theme until they use the toggle. Contrast is checked by the automated accessibility tests on every page type in both themes.
+The site has one theme, dark: `index.html` sets it, and there is no toggle. The light values are still in `base.css` but no page uses them. Contrast is checked by the automated accessibility tests on every page type.
 
 ## Type
 

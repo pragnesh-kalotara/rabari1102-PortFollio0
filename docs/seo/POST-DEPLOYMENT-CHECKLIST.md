@@ -1,71 +1,57 @@
-# Post-deployment checklist
+# After a deployment
 
-For the owner, after the pull request is merged and Vercel has deployed production. Each step says how to verify it. Mark each step VERIFIED IN PRODUCTION once it passes.
+For the owner, once a change is on `main` and Coolify has finished building it (two or three minutes). It takes about 15 minutes the first time.
 
-Nothing in this file asks for any search engine to guarantee indexing or ranking. Submitting a sitemap or an IndexNow ping only asks engines to crawl. They decide what to index and how to rank it.
+Nothing here makes a search engine index or rank a page. A sitemap or an IndexNow message only asks it to look.
 
-## Day 0: within an hour of deploy
+## The same day
 
-| # | Step | Command / place | Expected | Status |
-| --- | --- | --- | --- | --- |
-| 1 | Production crawl | `npm run check:crawl -- https://www.thepragnesh.in --report docs/seo/CRAWL-PRODUCTION-AFTER.csv` | 52 URLs, 200, no redirects, canonical = URL, no "undefined", every page indexable, unknown URL → 404 | NEEDS POST-DEPLOYMENT VERIFICATION |
-| 2 | Sitemap host | open https://www.thepragnesh.in/sitemap.xml | every `<loc>` starts with `https://www.` | NEEDS POST-DEPLOYMENT VERIFICATION |
-| 3 | robots.txt | open https://www.thepragnesh.in/robots.txt | `Allow: /` and the www sitemap line | NEEDS POST-DEPLOYMENT VERIFICATION |
-| 4 | Headers | `curl -sI https://www.thepragnesh.in/ ` | HSTS, nosniff, X-Frame-Options; **no** `X-Robots-Tag: noindex` | NEEDS POST-DEPLOYMENT VERIFICATION |
-| 5 | Non-www and slash redirects | `curl -sI https://thepragnesh.in/work/` | one 308 to `https://www.thepragnesh.in/work`, or two at most | NEEDS POST-DEPLOYMENT VERIFICATION |
-| 6 | Click-through | `/services` → Android page → "Ask about Android app development" → the contact form shows the service → Remove clears it | works on a phone and a desktop | NEEDS POST-DEPLOYMENT VERIFICATION |
-| 7 | Contact delivery | send one real test enquiry to yourself | arrives (Web3Forms or the WhatsApp / email handoff) | NEEDS POST-DEPLOYMENT VERIFICATION |
-| 8 | Analytics (if enabled) | Vercel → Analytics → Events | `service_view` and `contact_started` appear; no personal data in any property | NEEDS POST-DEPLOYMENT VERIFICATION |
-| 9 | Structured data | Rich Results Test on `/about`, `/services/android-app-development`, `/work/tripkoz` | no errors; Breadcrumb and ProfilePage detected | NEEDS POST-DEPLOYMENT VERIFICATION |
-
-## Day 0: search engines
-
-| # | Step | How | Status |
+| # | Check | How | You should see |
 | --- | --- | --- | --- |
-| 10 | Search Console | Add a **Domain** property for `thepragnesh.in`, verify it with the DNS TXT record (you add the record at your registrar), submit `https://www.thepragnesh.in/sitemap.xml` and remove any old non-www sitemap | NEEDS OWNER INPUT |
-| 11 | URL Inspection | Inspect `/`, `/services`, `/services/android-app-development` and `/services/frontend-development`, and request indexing for the two new pages only. The daily quota is small. | NEEDS OWNER INPUT |
-| 12 | Bing Webmaster Tools | Import the site from Search Console and confirm the sitemap. Then check Bing's AI Performance report as it fills. | NEEDS OWNER INPUT |
-| 13 | IndexNow (Bing, Yandex, Seznam and others) | `npm run indexnow` (a dry run: it lists the URLs it would send), then `npm run indexnow -- --send` | NEEDS POST-DEPLOYMENT VERIFICATION |
+| 1 | Every page | `npm run check:crawl -- https://www.thepragnesh.in` | "Indexable: 56/56" and "Crawl passed." It opens every page of the sitemap and checks the status, title, description, canonical, share card, structured data, dates, links, pictures and the text files. A made-up address must answer 404. |
+| 2 | Security headers | `curl -sI https://www.thepragnesh.in/` | `strict-transport-security`, `x-content-type-options`, `x-frame-options`, `referrer-policy`, `permissions-policy` and `content-security-policy-report-only`. No `x-robots-tag`. |
+| 3 | Addresses that lead on | Open `https://thepragnesh.in/work/` | `https://www.thepragnesh.in/work` |
+| 4 | Security policy | Open the home page, `/contact` and one case study in Chrome with the developer tools open (F12 → Console) | No line that mentions "Content Security Policy" |
+| 5 | Contact, on your phone | Open `/contact`, fill in made-up details and choose **Continue to WhatsApp** | WhatsApp opens with the text as a draft. **Nothing is sent until you press Send there.** Send yourself one, once. |
+| 6 | Service → contact | A service page → its contact button | The form names the service, the address stays `/contact`, and Remove clears the topic |
+| 7 | Quick search | Ctrl K (⌘ K on a Mac), type `clinic` | Appointment booking and Vedhasaya on top |
+| 8 | Share card | Send yourself the link of the home page and of `/work/tripkoz` on WhatsApp | A picture with the right words. WhatsApp keeps old cards for a while. |
+| 9 | Structured data | Google's Rich Results Test on `/about`, one service page and one case study | No errors |
 
-IndexNow safeguards built into `scripts/indexnow.mjs`:
-- It refuses any host other than `https://www.thepragnesh.in`, so preview and staging URLs are never sent.
-- It checks that the key file is live.
-- It sends only URLs whose `lastmod` in production matches the local build, so deploys that haven't finished are not sent.
-- It waits at least 5 minutes before resending the same URL.
-- It retries on network errors.
-- It appends each run to `scripts/indexnow-log.jsonl`.
+If something is wrong: Coolify → the application → **Rollback** → the previous image. No code change is needed.
 
-The Google Indexing API is **not** used. It is only for JobPosting and BroadcastEvent pages.
+## The same day: search engines
 
-## Day 7
+| # | Step | How |
+| --- | --- | --- |
+| 10 | Search Console | If you have not set it up: [GOOGLE-SEARCH-CONSOLE-SETUP.md](GOOGLE-SEARCH-CONSOLE-SETUP.md). If you have: Sitemaps should say "Success, 56 discovered". |
+| 11 | Ask for a few pages to be looked at again | URL Inspection → Request indexing for `/`, `/hire/freelance-developer-ahmedabad` and the service pages whose title changed. The daily quota is small. |
+| 12 | Bing | [BING-WEBMASTER-SETUP.md](BING-WEBMASTER-SETUP.md): import from Search Console |
+| 13 | IndexNow (Bing, Yandex, Seznam and others, not Google) | `npm run indexnow` lists what it would send. `npm run indexnow -- --send` sends it. Commit `scripts/indexnow-state.json` afterwards. |
+| 14 | Start the clock for the new titles | Write today's date at the top of [TITLE-TEST-VARIANTS.md](TITLE-TEST-VARIANTS.md). Judge them after 28 complete days. |
 
-- [ ] Search Console → Pages: the old non-www URLs move to "Page with redirect". The www URLs appear as discovered or indexed.
-- [ ] Search Console → Sitemaps: "Success", 52 discovered.
-- [ ] Rerun the crawl (step 1). Rerun `npm run check:demos`.
-- [ ] Manually run the 55 questions in [AI-VISIBILITY-BASELINE.csv](AI-VISIBILITY-BASELINE.csv) on at least ChatGPT (search on), Perplexity and Google, signed out, and fill in the rows marked "NOT TESTED". Record branded and unbranded results separately. Note the date and location. Don't change any row that has already been tested.
+`scripts/indexnow.mjs` sends only addresses on `https://www.thepragnesh.in`, checks that its key file is live, sends only pages whose date on the live site matches the local build, and waits at least five minutes before repeating an address. The Google Indexing API is **not** used: it is only for job postings and live streams.
 
-## Day 30
+## After 7 days
 
-- [ ] Search Console → Performance: impressions by page for the 17 service, solution and hire pages. Compare each page's queries with [SEO-KEYWORD-MAP.csv](SEO-KEYWORD-MAP.csv). If two pages share a query, see the cannibalisation note there.
-- [ ] PageSpeed Insights on `/`, `/services/android-app-development` and `/services/frontend-development`. Record the field data if it is shown, or "no field data".
-- [ ] Analytics: count `contact_started` → `contact_submitted` → `contact_success` by `source` (Google, Bing, ChatGPT, Perplexity, direct). Template in §"Monthly report" below.
-- [ ] Availability: extend `availableUntil` if needed (§1 #9 in [OWNER-ACTION-REQUIRED.md](OWNER-ACTION-REQUIRED.md)).
+- [ ] Search Console → Pages: no new errors. Old addresses without `www` move to "Page with redirect".
+- [ ] Run check 1 again, and `npm run check:demos` if you brought a project site back.
 
-## Day 60
+## After 28 complete days, then every month
 
-- [ ] Profiles are updated with the same bio and the site link ([OWNER-ACTION-REQUIRED.md](OWNER-ACTION-REQUIRED.md) §5).
-- [ ] At least one restored demo, or one testimonial, added and redeployed.
-- [ ] Rerun the AI visibility questions.
-- [ ] Review queries in Search Console that are reaching no page. If a recurring query is backed by real evidence, add a section to the matching page. Do not create a new thin page.
+- [ ] Search Console, as described in [OWNER-ACTION-REQUIRED.md](OWNER-ACTION-REQUIRED.md) §5: India, mobile and desktop separately, 28 days against the 28 before, without the searches for your name.
+- [ ] PageSpeed Insights on `/`, the Ahmedabad hiring page and one service page. Note the field data if there is any. The test score alone says little about real visitors.
+- [ ] Your own three lists: enquiries received, qualified calls, proposals sent.
+- [ ] Availability in `src/data/site.js`: still true?
+- [ ] If a search keeps coming back that no page answers, and you have real work to show for it, add a section to the closest page. Don't add a thin page.
 
-## Day 90
+| Month | Clicks, without your name | Impressions, without your name | Five most frequent searches | Enquiries received | Qualified calls | Proposals sent | Where they found you | Notes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| | | | | | | | | |
 
-- [ ] Full rerun: crawl, Lighthouse (three runs each, mobile and desktop), AI visibility.
-- [ ] Decide on the articles section using the conditions in [CONTENT-STRATEGY.md](CONTENT-STRATEGY.md).
-- [ ] Update [SEO-BASELINE.md](SEO-BASELINE.md) with a "90-day" column. Don't overwrite the original baseline.
+The columns are three different things: interest, enquiries, and good enquiries. Don't add them up.
 
-## Monthly report (copy into a sheet)
+## Every three months
 
-| Month | GSC clicks | GSC impressions | Top 5 queries | Pages with impressions / 52 | Bing clicks | `service_view` | `estimate_completed` | `contact_started` | `contact_success` | Leads by source (google / bing / chatgpt / perplexity / claude / linkedin / direct / other) | AI answers that cite the site (of 55 questions) | Notes |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| | | | | | | | | | | | | |
+- [ ] The questions in [AI-VISIBILITY-MONITORING.md](AI-VISIBILITY-MONITORING.md), signed out, on at least three assistants. Keep searches with your name apart from those without.
+- [ ] Decide on the articles, using the conditions in [CONTENT-STRATEGY.md](CONTENT-STRATEGY.md).

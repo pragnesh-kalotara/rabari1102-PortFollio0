@@ -1,4 +1,6 @@
-# Manual actions required
+# Manual actions required (4 December 2026)
+
+> **History.** The current list is [OWNER-ACTION-REQUIRED.md](OWNER-ACTION-REQUIRED.md). This one still speaks of Vercel, a pricing page and draft pages that have changed since.
 
 These need the owner's knowledge, accounts or decision. **None of them was done automatically.** They are ordered by impact.
 

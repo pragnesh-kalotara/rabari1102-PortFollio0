@@ -1,10 +1,12 @@
 # Titles and descriptions as test variants
 
+**Live since:** *write the date here on the day of publishing*
+
 Changed on 23 December 2026, following the developer handoff. No Search Console data was available when they were written, so **nothing here is proven to be better yet**: each line is a variant to measure, with the previous text kept beside it so that it can be put back.
 
 ## How to judge them
 
-1. Note the day the new version goes live.
+1. Write the day the new version goes live at the top of this page.
 2. Wait for 28 complete days after it. In Search Console → Performance, compare them with the 28 complete days before it (or with the same weeks last year if the season matters).
 3. Look at one page at a time: filter on the page, then read its **queries**. Do this for India, once for mobile and once for desktop.
 4. Leave out searches for the name itself with the query filter "Doesn't match regex" `(?i)(pragnesh|kalotara|thepragnesh)`. Do not add up the counts of filters that overlap.
@@ -55,7 +57,7 @@ Then run `npm test && npm run build`. The build stops on a duplicate, a missing 
 | --- | --- | --- |
 | Title | Backend Developer & Node.js Developer for Hire, Remote India | Freelance Node.js & NestJS Developer \| Pragnesh Kalotara |
 | Description | Backend and REST API development in Node.js and NestJS: authentication, roles, queues, real-time, payments, voice and IoT integrations. Audits and rescues too. | Freelance Node.js and NestJS developer for REST APIs, payments, webhooks, queues and real-time backends, documented and delivered in your own repository. |
-| Heading | The engine behind your app. | Node.js & NestJS backends, APIs and integrations. |
+| Heading | The engine behind your app. | Node.js & NestJS backends and APIs. |
 
 ### `/services/appointment-booking-system-development`
 
@@ -71,7 +73,7 @@ Then run `npm test && npm run build`. The build stops on a duplicate, a missing 
 | --- | --- | --- |
 | Title | School Bus Tracking App Developer \| Live GPS Fleet Software | *(not changed)* |
 | Description | School bus and fleet tracking software with live GPS, a driver app, a parent app, route planning, boarding alerts and subscription billing. See TripKoz. | School bus and fleet tracking software: route planning for the office and one Android app with driver and guardian modes, live GPS and boarding alerts. See TripKoz. |
-| Heading | Parents see the bus arrive on a live map. | School bus tracking: one app for drivers and parents. |
+| Heading | Parents see the bus arrive on a live map. | School bus tracking: one app, two roles. |
 
 ### `/hire/freelance-developer-ahmedabad`
 

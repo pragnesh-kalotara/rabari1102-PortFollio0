@@ -1,19 +1,20 @@
 # Content strategy (Phases 4, 6, 19, 20, 22)
 
+**Written on 4 December 2026; brought up to date on 24 December.** The site shows no prices since then, so there is no pricing page and no estimator.
+
 ## Information architecture (implemented)
 
 ```
-/                                   home: H1 + tagline, work, services, quick answers, FAQ, contact
-├── /work                           16 case studies (9 client projects built solo, 7 team projects)
+/                                   home: the film, three cases, services, quick answers, contact
+├── /work                           26 portfolio entries (16 for clients, 7 in a team, 3 of my own)
 │   └── /work/<id>
-├── /services                       overview and prices
-│   └── /services/<slug>            9 service landing pages
+├── /services                       overview, process, questions
+│   └── /services/<slug>            one page per kind of work
 ├── /solutions                      industry hub
-│   └── /solutions/<slug>           hospital, pharmacy, school, school-bus tracking
+│   └── /solutions/<slug>           hospital, pharmacy, school, school bus, restaurant, real estate
 ├── /hire/freelance-developer-ahmedabad
 ├── /hire/remote-developer-india
-├── /pricing                        every price, engagement models, cost estimator, cost FAQ
-├── /faq                            25 questions in 5 groups
+├── /faq                            questions in groups
 ├── /about  /contact  /privacy
 └── /blog, /blog/<slug>             built only when an article is published
 ```
@@ -21,24 +22,27 @@
 **Not created:**
 - `/case-studies`: `/work` already serves this.
 - Duplicate city pages.
-- `/tools`: the cost estimator already lives at `/pricing#estimate`. A tool needs a real use, not a page.
+- `/tools`: a tool needs a real use, not a page.
+
+No page is added or merged without the searches that call for it: look at query and page together in Search Console first.
 
 ## Landing page template
 
-All 15 landing pages use `src/pages/LandingPage.jsx` with data from `src/data/landing.js`. The order of sections follows the visitor's questions:
+All service, industry and hiring pages use `src/pages/LandingPage.jsx` with data from `src/data/landing.js`. The order of sections follows the visitor's questions:
 
 1. **H1 + intro + CTAs:** what this page is.
-2. **"In short":** a direct answer, plus facts (starting price, typical timeline, who builds it, who owns the code).
+2. **"In short":** a direct answer, plus facts (how long it takes, who builds it, who owns the code).
 3. **"Sound familiar?"** (problems) and **"What you get"** (deliverables).
 4. **Proof:** capabilities already shipped, plus case-study cards, with solo vs team labelled.
-5. **Process, stack, price and payment.**
+5. **What the work includes and what decides its size, the process, the stack and how payment runs.** No prices.
 6. **FAQ:** the answers are in the HTML, with FAQPage JSON-LD.
 7. **Related pages.**
 
 **The unit tests enforce data quality** (`tests/unit/landing.test.mjs`):
 - Every field is present.
 - Every referenced project exists.
-- Prices match the price list.
+- No prices anywhere.
+- Release status, availability and the sentence about working offline are said the same way everywhere (`proof.test.mjs`).
 - Related links resolve.
 - No superlatives ("best", "top", "#1", "leading", "world-class", "guaranteed").
 
@@ -53,7 +57,7 @@ The first drafts of the landing pages contained statements I could not verify fr
 - An NDA promise
 - "We speak…"
 
-The owner should confirm the rest; see MANUAL-ACTIONS.
+The owner should confirm the rest; see [OWNER-ACTION-REQUIRED.md](OWNER-ACTION-REQUIRED.md) §2.
 
 ## Blog and editorial process (Phase 20)
 
@@ -65,12 +69,13 @@ The owner should confirm the rest; see MANUAL-ACTIONS.
   3. Pragnesh fixes anything inaccurate.
   4. Pragnesh sets `status: 'published'` and `published: 'YYYY-MM-DD'`.
   5. Pragnesh sets `blogLive = true` in `src/data/landing-links.js` (this shows the footer link).
+  6. Pragnesh adds `/blog` and the article to the quick search (`src/data/search-index.js`) and to `PAGES` in `src/lib/track.js`. `npm test` fails until both are there, and says which page is missing.
 
   The build then creates `/blog`, the post page, `feed.xml` and the sitemap entries, and the SEO check verifies them.
 - **No automatic or bulk publishing.** The brief prohibits it, and so does Google's scaled-content-abuse policy.
 
 **Drafts written (3):**
-1. "How much do a website and an app cost in Ahmedabad? (2026)": ties to /pricing.
+1. "How much do a website and an app cost in Ahmedabad? (2026)": ties to `/faq`. The site shows no prices, so decide first whether you want to write about them.
 2. "Building pharmacy billing software: lessons from PharmaDesk": ties to the pharmacy solution and its case study.
 3. "Freelancer or agency for your software project?": ties to the hire pages.
 
@@ -89,15 +94,16 @@ The owner should confirm the rest; see MANUAL-ACTIONS.
 The site makes no claim that cannot be traced to the repository or to the owner. [EVIDENCE-REGISTER.md](EVIDENCE-REGISTER.md) lists each public claim and its source.
 
 **Trust signals now on the site:**
-- Public prices, payment terms and code ownership
+- Payment in three parts, who owns the code, and what using an existing product means
+- Where the software can be checked: public code, a walkthrough on a call, honest release status
 - A privacy policy
 - A real name, location, phone, email, LinkedIn and GitHub
 - Case studies that separate solo and team work
 
 **Missing (owner action):**
-- A photo
 - Real testimonials with client permission
-- Links to live client sites where clients agree (some are already linked: TripKoz, BazaarTop, Krishna Stone, President Hotel)
+- Links to live project sites: five are switched off at the moment
+- Approved recordings of the software (`walkthrough` in `src/data/projects.js`)
 
 ## Update 2026-12-07: decision and 90-day plan
 
@@ -116,7 +122,7 @@ The site makes no claim that cannot be traced to the repository or to the owner.
 | Weeks | Work | Tied to | Evidence needed from you |
 | --- | --- | --- | --- |
 | 1–2 | Finish "Building pharmacy billing software: lessons from PharmaDesk": add expiry-alert screenshots, the batch model, and one bug you fixed | `/solutions/pharmacy-management-software`, `/work/pharmadesk` | screenshots, numbers |
-| 3–4 | Finish "How much do a website and an app cost in Ahmedabad? (2026)", using only your own price bands and why they are what they are. Then go live with both articles. | `/pricing`, `/hire/freelance-developer-ahmedabad` | your real quotes, anonymised |
+| 3–4 | Finish "How much do a website and an app cost in Ahmedabad? (2026)", using only your own price bands and why they are what they are. Then go live with both articles. | `/faq`, `/hire/freelance-developer-ahmedabad` | your real quotes, anonymised, and your decision to speak about prices again |
 | 5–6 | New: "Live bus tracking that parents trust: what we learnt building TripKoz" (GPS accuracy, battery, notifications) | `/solutions/school-bus-tracking-software`, `/work/tripkoz` | measurements from the app |
 | 7–8 | Expand case studies rather than writing new posts: add "what I'd do differently" to TripKoz, Vidyalay and Aarav Hospital | the case studies | your notes |
 | 9–10 | "Freelancer or agency for your software project?": publish only if you can add a real handover or takeover story | `/hire/*`, `/services/custom-software-development` | one anonymised story |
