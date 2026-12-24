@@ -35,21 +35,25 @@ for (const width of widths) {
 
 // A window that cuts off what sticks out does not scroll, so the test above cannot see a button that
 // runs past its edge. This one measures the words and the buttons themselves, on every page.
+// It does so twice: with the site's fonts, and with the phone's own, which a slow connection shows first.
 const everyPath = [...allPaths(), '/no-such-page']
 const PARTS = 4
-for (let part = 0; part < PARTS; part++) {
-  test(`nothing runs past the edge of a phone, on any page (${part + 1} of ${PARTS})`, async ({ browser, baseURL }) => {
-    const page = await browser.newPage({ baseURL, viewport: { width: 390, height: 800 }, reducedMotion: 'reduce' })
-    for (const path of everyPath.filter((_, i) => i % PARTS === part)) {
-      await page.goto(path)
-      await page.evaluate(() => document.fonts.ready)
-      for (const width of [320, 390]) {
-        await page.setViewportSize({ width, height: 800 })
-        expect(await pastTheEdge(page), `${path} at ${width}px`).toEqual([])
+for (const fonts of ['the site’s fonts', 'the phone’s own fonts']) {
+  for (let part = 0; part < PARTS; part++) {
+    test(`nothing runs past the edge of a phone, on any page, with ${fonts} (${part + 1} of ${PARTS})`, async ({ browser, baseURL }) => {
+      const page = await browser.newPage({ baseURL, viewport: { width: 390, height: 800 }, reducedMotion: 'reduce' })
+      if (fonts !== 'the site’s fonts') await page.route(/\.woff2$/, (route) => route.abort())
+      for (const path of everyPath.filter((_, i) => i % PARTS === part)) {
+        await page.goto(path)
+        await page.evaluate(() => document.fonts.ready)
+        for (const width of [320, 390]) {
+          await page.setViewportSize({ width, height: 800 })
+          expect.soft(await pastTheEdge(page), `${path} at ${width}px`).toEqual([])
+        }
       }
-    }
-    await page.close()
-  })
+      await page.close()
+    })
+  }
 }
 
 // Whoever comes from a search to a service page sees what it is about and how to start, without

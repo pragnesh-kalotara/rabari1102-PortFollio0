@@ -502,6 +502,13 @@ a:hover > .round-arrow {
   white-space: nowrap;
 }
 
+/* On a phone a label longer than the line breaks, instead of pushing its column out of the window. */
+@media (max-width: 480px) {
+  .chip {
+    white-space: normal;
+  }
+}
+
 .icon-btn {
   width: 44px;
   height: 44px;

@@ -45,7 +45,7 @@ It stops the build on: a missing or repeated title or description; a placeholder
 | `search.spec.js` | The quick search with the keyboard, a mouse and on a phone; focus; unknown words; what is typed goes nowhere. |
 | `proof.spec.js` | The availability note at the turn of the year, seen from three time zones; a page opened by a click has the same head as a fresh one; the action at the end of every case study; the three public repositories; labels on drawn previews; share cards. |
 | `pictures.spec.js` | Every picture is downloaded at about the size it is drawn, and none that is not shown. |
-| `responsive.spec.js` | 15 widths without sideways scrolling; no word or button past the edge on any page at 320 and 390 pixels; the main button of every service page on a phone's first screen; nothing printed over anything else in the film on 15 screens. |
+| `responsive.spec.js` | 15 widths without sideways scrolling; no word or button past the edge on any page at 320 and 390 pixels, with the site's fonts and with the phone's own; the main button of every service page on a phone's first screen; nothing printed over anything else in the film on 15 screens. |
 | `start.spec.js` | A page can be used while a slow processor is still starting it: keyboard, scrolling, search and links, without anything being drawn a second time. |
 | `csp.spec.js` | Every page with the security policy enforced: nothing is blocked. |
 | `a11y.spec.js` | WCAG 2.2 AA, automated, on every kind of page and in the quick search. |

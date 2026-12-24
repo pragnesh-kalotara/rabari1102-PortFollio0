@@ -38,7 +38,7 @@ Nothing outside this repository was touched: no profile, no account, no message,
 | Unit tests, `npm test` | 91 of 91 |
 | Build with its own checks, `npm run build` | 56 pages, 0 errors, 0 warnings |
 | Every page over HTTP, `scripts/crawl-site.mjs` | 56 of 56 indexable; 56 link targets and 147 files checked; an unknown address answers 404 |
-| Browser tests, `npm run test:e2e` | 262 of 262 |
+| Browser tests, `npm run test:e2e` | 266 of 266 |
 | Among them: six widths × six kinds of page | with the keyboard, reduced motion, a late script, a failed script and JavaScript off |
 | Security policy, tried as if it were enforced | nothing blocked on any page |
 | Accessibility, automated (WCAG 2.2 AA) | no violations on any of the 57 pages, on a phone and on a desktop |

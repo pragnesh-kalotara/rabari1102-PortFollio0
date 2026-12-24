@@ -20,8 +20,9 @@
   --c-gold: #d4a66a;
   --c-line: rgba(245, 237, 224, 0.16);
   --c-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --c-cond: 'Oswald', 'Arial Narrow', 'Roboto Condensed', sans-serif;
-  --c-display: 'Anton', 'Impact', 'Oswald', sans-serif;
+  /* The second name of each is its stand-in until the font has arrived (fonts.css): just as wide. */
+  --c-cond: 'Oswald', 'Oswald Fallback', 'Arial Narrow', 'Roboto Condensed', sans-serif;
+  --c-display: 'Anton', 'Anton Fallback', 'Impact', 'Oswald', sans-serif;
 
   /* project covers keep their dark look here, even in the light theme */
   --cover-bg: #151513;
