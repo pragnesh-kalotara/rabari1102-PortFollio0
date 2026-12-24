@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { allPaths } from '../../src/seo/routes.js'
 import { expectNoHorizontalOverflow, mainPaths } from './helpers.js'
 
 // The widths named in the brief, plus two awkward in-between sizes.
@@ -29,6 +30,40 @@ for (const width of widths) {
       await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight))
       await expectNoHorizontalOverflow(page)
     }
+  })
+}
+
+// A window that cuts off what sticks out does not scroll, so the test above cannot see a button that
+// runs past its edge. This one measures the words and the buttons themselves, on every page.
+const everyPath = [...allPaths(), '/no-such-page']
+const PARTS = 4
+for (let part = 0; part < PARTS; part++) {
+  test(`nothing runs past the edge of a phone, on any page (${part + 1} of ${PARTS})`, async ({ browser, baseURL }) => {
+    const page = await browser.newPage({ baseURL, viewport: { width: 390, height: 800 }, reducedMotion: 'reduce' })
+    for (const path of everyPath.filter((_, i) => i % PARTS === part)) {
+      await page.goto(path)
+      await page.evaluate(() => document.fonts.ready)
+      for (const width of [320, 390]) {
+        await page.setViewportSize({ width, height: 800 })
+        const cut = await page.evaluate(() => {
+          // Things that are meant to pass through the window: moving belts, the film's tiles and cards.
+          const passing = '[aria-hidden="true"], .sr-only, .marquee, .cine-belt, .cine-universe, .cp-deck'
+          const scrolls = (el) => {
+            for (let x = el.parentElement; x && x !== document.body; x = x.parentElement) if (/auto|scroll/.test(getComputedStyle(x).overflowX)) return true
+            return false
+          }
+          return [...document.querySelectorAll('main :is(a, button, p, h1, h2, h3, li, dt, dd, td, label, span), footer :is(a, p)')]
+            .filter((el) => {
+              const r = el.getBoundingClientRect()
+              return r.width && (r.right > innerWidth + 1 || r.left < -1) && !el.closest(passing) && getComputedStyle(el).position !== 'fixed' && !scrolls(el)
+            })
+            .map((el) => `${el.tagName} "${el.textContent.trim().slice(0, 40)}"`)
+            .slice(0, 4)
+        })
+        expect(cut, `${path} at ${width}px`).toEqual([])
+      }
+    }
+    await page.close()
   })
 }
 

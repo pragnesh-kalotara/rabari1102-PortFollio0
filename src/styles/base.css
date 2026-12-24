@@ -453,6 +453,11 @@ em {
   font-size: 0.96rem;
   white-space: nowrap;
 }
+@media (max-width: 480px) {
+  .link-arrow {
+    white-space: normal;
+  }
+}
 
 .round-arrow {
   width: 42px;

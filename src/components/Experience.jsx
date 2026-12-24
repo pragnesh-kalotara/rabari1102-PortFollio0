@@ -6,6 +6,7 @@ import Reveal from './ui/Reveal'
 import { LinkedinIcon } from './ui/Icons'
 import { experience } from '../data/experience'
 import { profile } from '../data/site'
+import { FOLD_MS, hold } from '../lib/hold'
 
 export default function Experience() {
   const [open, setOpen] = useState(0)
@@ -34,7 +35,12 @@ export default function Experience() {
             const isOpen = open === i
             return (
               <Reveal as="li" key={e.company} className={`exp ${isOpen ? 'is-open' : ''}`} delay={i * 0.06}>
-                <button className="exp-head" onClick={() => setOpen(isOpen ? -1 : i)} aria-expanded={isOpen} aria-controls={`exp-${i}`}>
+                <button
+                  className="exp-head"
+                  onClick={(e) => hold(e.currentTarget, () => setOpen(isOpen ? -1 : i), FOLD_MS)}
+                  aria-expanded={isOpen}
+                  aria-controls={`exp-${i}`}
+                >
                   <span className="exp-period mono">
                     {e.current && <i className="pulse-dot" />}
                     {e.period}

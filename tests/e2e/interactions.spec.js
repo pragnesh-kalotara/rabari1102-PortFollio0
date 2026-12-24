@@ -200,6 +200,47 @@ test('keyboard users can skip straight to the content', async ({ page }) => {
   await expect(skip).toBeInViewport()
 })
 
+// Opening one item folds the one above it. The heading just touched used to leave the screen with it.
+test.describe('lists that keep one item open', () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true })
+
+  for (const [path, headings] of [
+    ['/', '.cs-panel__head button'],
+    ['/services', '.faq-h button'],
+    ['/about', '.exp-head'],
+  ]) {
+    test(`a heading that is tapped stays under the finger: ${path}`, async ({ page }) => {
+      await page.goto(path)
+      await ready(page)
+      const heading = page.locator(headings).nth(1)
+      await heading.evaluate((el) => window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 300, behavior: 'instant' }))
+      await page.waitForTimeout(1500) // its own entrance, which moves it a little
+      const top = () => heading.evaluate((el) => el.getBoundingClientRect().top)
+      const before = await top()
+      await expect(heading).toHaveAttribute('aria-expanded', 'false')
+      await heading.tap()
+      await expect(heading).toHaveAttribute('aria-expanded', 'true')
+      for (let i = 0; i < 6; i++) {
+        expect(Math.abs((await top()) - before), 'pixels moved').toBeLessThan(12)
+        await page.waitForTimeout(100)
+      }
+      expect(Math.abs((await top()) - before), 'pixels moved in the end').toBeLessThanOrEqual(2)
+    })
+  }
+
+  test('moving down the services with the keyboard keeps each heading on screen', async ({ page }) => {
+    await page.goto('/')
+    await ready(page)
+    const headings = page.locator('.cs-panel__head button')
+    await headings.first().focus()
+    for (let i = 1; i < (await headings.count()); i++) {
+      await page.keyboard.press('Tab')
+      await expect(headings.nth(i)).toBeFocused()
+      await expect(headings.nth(i)).toBeInViewport({ ratio: 1 })
+    }
+  })
+})
+
 test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false })
 

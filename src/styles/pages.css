@@ -292,7 +292,7 @@ html:not(.js) .vtick-mark {
 
 @media (max-width: 900px) {
   .about-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .about .section-head {

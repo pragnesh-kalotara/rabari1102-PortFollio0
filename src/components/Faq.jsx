@@ -4,6 +4,7 @@ import { Plus } from 'lucide-react'
 import SectionHead from './ui/SectionHead'
 import Reveal from './ui/Reveal'
 import { faqs } from '../data/services'
+import { FOLD_MS, hold } from '../lib/hold'
 
 // An accordion of questions. Every answer is always in the HTML (collapsed with CSS, see
 // .acc in pages.css), so search engines, answer engines and in-page search can read all of
@@ -18,7 +19,7 @@ export function FaqList({ items, idPrefix = 'faq', firstOpen = true }) {
         return (
           <Reveal key={f.q} className={`faq-item ${isOpen ? 'is-open' : ''}`} delay={Math.min(i, 8) * 0.04} y={18}>
             <h3 className="faq-h">
-              <button id={`${id}-q`} onClick={() => setOpen(isOpen ? -1 : i)} aria-expanded={isOpen} aria-controls={id}>
+              <button id={`${id}-q`} onClick={(e) => hold(e.currentTarget, () => setOpen(isOpen ? -1 : i), FOLD_MS)} aria-expanded={isOpen} aria-controls={id}>
                 <span className="faq-n mono">{String(i + 1).padStart(2, '0')}</span>
                 <span className="faq-q">{f.q}</span>
                 <motion.span animate={{ rotate: isOpen ? 45 : 0 }} className="faq-icon" aria-hidden="true">

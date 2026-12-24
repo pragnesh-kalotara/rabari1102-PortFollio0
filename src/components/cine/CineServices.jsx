@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
 import { services } from '../../data/services'
 import { useRevealed } from '../../lib/cine'
+import { hold as holdStill } from '../../lib/hold'
 
 // Scene six, what I build: an expanding deck, not a grid of cards. Six tall panels stand side by
 // side; one is open at a time and shows its own small machine (dashboards stack up, a phone
@@ -161,6 +162,11 @@ export default function CineServices() {
     return () => clearTimeout(t)
   }, [running, pick])
 
+  // Below 1100px the deck is a list that unfolds (cine-scenes.css), so the chosen heading is held.
+  const choose = (i, e) => {
+    if (i !== pick) holdStill(e.currentTarget.closest('.cs-panel').querySelector('button'), () => setPick(i))
+  }
+
   const spot = (e) => {
     const r = e.currentTarget.getBoundingClientRect()
     e.currentTarget.style.setProperty('--mx', `${e.clientX - r.left}px`)
@@ -168,7 +174,13 @@ export default function CineServices() {
   }
 
   return (
-    <section ref={section} id="capabilities" data-scene="What I build" className={`cine-services ${live ? 'is-live' : ''}`} aria-labelledby="capabilities-title">
+    <section
+      ref={section}
+      id="capabilities"
+      data-scene="What I build"
+      className={`cine-services ${live ? 'is-live' : ''}`}
+      aria-labelledby="capabilities-title"
+    >
       <header className="cs-head">
         <p className="cine-over">Scene 06 · Capabilities</p>
         <h2 id="capabilities-title">
@@ -192,11 +204,12 @@ export default function CineServices() {
               key={s.id}
               className={`cs-panel cs-panel--${s.id} ${on ? 'is-on' : ''}`}
               style={{ '--i': i }}
-              onPointerEnter={() => setPick(i)}
+              // a mouse only: a finger that lands on a panel may just be scrolling past
+              onPointerEnter={(e) => e.pointerType !== 'touch' && choose(i, e)}
               onPointerMove={spot}
             >
               <h3 className="cs-panel__head">
-                <button type="button" aria-expanded={on} aria-controls={`cs-body-${s.id}`} onClick={() => setPick(i)} onFocus={() => setPick(i)}>
+                <button type="button" aria-expanded={on} aria-controls={`cs-body-${s.id}`} onClick={(e) => choose(i, e)} onFocus={(e) => choose(i, e)}>
                   <span className="cs-n" aria-hidden="true">
                     0{i + 1}
                   </span>
