@@ -154,7 +154,6 @@ export const projects = [
   {
     id: 'pharmadesk',
     image: '/shots/pharmadesk.webp',
-    imageKind: 'illustration',
     topic: 'pharmacy billing software',
     kind: 'freelance',
     product: true,
@@ -196,6 +195,56 @@ export const projects = [
     status: [
       ['Windows app and web console', 'Built. I run every shop from the console.'],
       ['Internet', 'Needed for billing: each shop’s data is in its own database on the server. Offline billing would need a separate design.'],
+    ],
+  },
+  {
+    id: 'kirana-desk',
+    image: '/shots/kirana-desk.webp',
+    topic: 'WhatsApp ordering for grocery stores',
+    kind: 'personal',
+    // Shown instead of the generic label on the case-study page.
+    kindLabel: 'My own product · built solo, not client work',
+    title: 'Kirana Desk',
+    tagline: 'WhatsApp orders, packing and stock for neighbourhood grocery stores',
+    description:
+      'See how Kirana Desk turns WhatsApp messages in Gujarati, Hindi, Marathi and English into grocery orders, then runs packing, pickup and stock.',
+    sector: 'Retail · Grocery',
+    year: '2026',
+    platform: 'web',
+    accent: '#5B4BD6',
+    categories: ['saas', 'ai'],
+    summary:
+      'Kirana Desk turns the messages a grocery store gets on WhatsApp into confirmed orders, then takes them through packing, pickup and payment. It reads Gujarati, Hindi, Marathi and English, and the mixed spelling people really type.',
+    problem:
+      'A kirana store gets its orders as WhatsApp messages in several languages, while the same few people pack, hand over and keep the khata. Items get missed, stock runs out unnoticed, and a careless bulk message can get the shop’s number blocked.',
+    solution:
+      'A Next.js app on a NestJS API with PostgreSQL. AI reads the message and drafts the order; prices, stock and every change of status are decided by fixed rules on the server, never by the AI. When someone at the shop takes over a chat, the AI stops at once. Messages follow Meta’s rules by default: order updates only, to people who agreed, inside the 24-hour window. A practice mode lets the owner try everything without sending a message or touching real stock.',
+    features: [
+      'Understands Gujarati, Hindi, Marathi, English, Hinglish and Roman Gujarati, including quantities such as adhi, pav, sava and dodh',
+      'Finds the product in steps: exact name, other names, text search, close spelling, and AI only as the last one',
+      'Live WhatsApp inbox with staff notes, assignment and one-tap takeover from the AI',
+      'Order board and a packing checklist for a tablet, with substitutions approved by the customer and a pickup code',
+      'Cash, UPI, split and khata payments, with money counted in whole paise',
+      'Stock that cannot go below zero, and Excel import for products and customers',
+      'Bulk messages in seven steps, with quiet hours, pause and cancel, and consent checked again before each one is sent',
+      'Festival calendar and a poster maker in the browser',
+      'Staff roles, an audit log, encrypted keys and signed webhooks',
+    ],
+    stack: {
+      Web: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS 4', 'TanStack Query', 'Socket.io'],
+      Backend: ['NestJS 12', 'Prisma 7', 'BullMQ', 'WhatsApp Cloud API', 'Claude SDK'],
+      Data: ['PostgreSQL 17', 'Redis', 'S3 storage'],
+      Infra: ['Docker Compose', 'Caddy', 'Vitest', 'Playwright'],
+    },
+    numbers: [
+      { value: '6', label: 'ways of writing understood, from Gujarati to Hinglish' },
+      { value: '13', label: 'order statuses, each step checked by the server' },
+      { value: '33', label: 'pages in one app' },
+    ],
+    status: [
+      ['The app', 'Built, with a practice mode that works from the first message to pickup.'],
+      ['Live WhatsApp', 'Kirana Desk has been tested with simulated WhatsApp messages, not yet with a live shop number. Going live needs the shop’s own Meta account.'],
+      ['Voice notes and photos of lists', 'Prepared in the code and tested with simulated answers, not yet with a live service.'],
     ],
   },
   {
@@ -548,7 +597,6 @@ export const projects = [
   {
     id: 'aurra-green',
     image: '/shots/aurra-green.webp',
-    imageKind: 'illustration',
     topic: 'real-estate 3D walkthrough website',
     kind: 'freelance',
     title: 'Aurra Green',
@@ -933,46 +981,6 @@ export const projects = [
     ],
   },
   {
-    id: 'qfact',
-    image: '/shots/qfact.webp',
-    imageKind: 'illustration',
-    topic: 'call centre SaaS',
-    kind: 'team',
-    title: 'QFACT Platform',
-    name: 'the QFACT platform',
-    tagline: 'Microservices SaaS with a Twilio voice call centre',
-    description:
-      'See Pragnesh Kalotara’s contribution to the QFACT workflow platform, including background queues and a call centre that creates support tickets.',
-    sector: 'SaaS · Qfact',
-    year: '2025',
-    platform: 'web',
-    accent: '#7A4E9C',
-    categories: ['saas'],
-    summary:
-      'A multi-tenant workflow platform with background queues and inbound / outbound call handling that creates tickets automatically.',
-    problem:
-      'High-volume workflows and phone support needed async processing and automatic ticketing.',
-    solution:
-      'I led a team of 6 across backend, frontend and mobile, designed the NestJS microservices, BullMQ queues and the Twilio Voice integration.',
-    features: [
-      'NestJS microservices with BullMQ background workers',
-      'Twilio Voice inbound and outbound call management',
-      'Automatic ticket creation and real-time tracking',
-      'FCM push notifications',
-      'Secure media handling pipeline',
-    ],
-    stack: {
-      Backend: ['NestJS', 'Node.js', 'TypeScript', 'BullMQ', 'Twilio Voice', 'FCM', 'Sequelize'],
-      Data: ['MySQL', 'Redis'],
-      Infra: ['Docker'],
-    },
-    numbers: [
-      { value: '+40%', label: 'faster API responses' },
-      { value: '95%', label: 'sprints delivered on time' },
-      { value: '6', label: 'developers led' },
-    ],
-  },
-  {
     id: 'hms-enterprise',
     image: '/shots/hms-enterprise.webp',
     imageKind: 'illustration',
@@ -983,7 +991,7 @@ export const projects = [
     tagline: 'Modular healthcare backend with strict data integrity',
     description:
       'Read about a team project connecting patient records, appointments and billing through modular NestJS services and PostgreSQL.',
-    sector: 'Healthcare · Qfact',
+    sector: 'Healthcare · Team project',
     year: '2025',
     platform: 'web',
     accent: '#3F7D58',

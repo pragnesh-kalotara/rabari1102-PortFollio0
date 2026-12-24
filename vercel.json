@@ -5,7 +5,8 @@
     "cleanUrls": true,
     "trailingSlash": false,
     "redirects": [
-        { "source": "/pricing", "destination": "/services", "permanent": true }
+        { "source": "/pricing", "destination": "/services", "permanent": true },
+        { "source": "/work/qfact", "destination": "/work", "permanent": true }
     ],
     "headers": [
         {
@@ -19,7 +20,7 @@
                 { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
                 { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
                 { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" },
-                { "key": "Content-Security-Policy-Report-Only", "value": "default-src 'self'; script-src 'self' 'sha256-D7tjm+/KqWzT5VtezzLpoATT/WluHblrNLvmlhjgSkU=' 'sha256-ZsdNVnpJtUXKG2TCitw1pe851k3VGi8XPZMHcjSyVDo='; style-src 'self' 'unsafe-inline'; style-src-elem 'self' 'sha256-VO1x4ud5DTRPtcb/q+AO+PtgUs8IUJbjw5urQRhNy4M='; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'self'" }
+                { "key": "Content-Security-Policy-Report-Only", "value": "default-src 'self'; script-src 'self' 'sha256-MXpAtXy0HkACP0/0zOtOViem1BGk1Vy4ECC1FzTM21Q=' 'sha256-ZsdNVnpJtUXKG2TCitw1pe851k3VGi8XPZMHcjSyVDo='; style-src 'self' 'unsafe-inline'; style-src-elem 'self' 'sha256-VO1x4ud5DTRPtcb/q+AO+PtgUs8IUJbjw5urQRhNy4M='; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'self'" }
             ]
         }
     ]

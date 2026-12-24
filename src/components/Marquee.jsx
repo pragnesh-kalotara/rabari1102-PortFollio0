@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import { motion, useAnimationFrame, useInView, useMotionValue, useScroll, useSpring, useTransform, useVelocity } from 'framer-motion'
 import { marqueeWords } from '../data/site'
-import { useReducedMotionPref } from '../lib/hooks'
+import { useStill } from '../lib/motion'
 
 const wrap = (min, max, v) => {
   const range = max - min
@@ -12,7 +12,7 @@ const wrap = (min, max, v) => {
 function Row({ words, baseVelocity }) {
   const ref = useRef(null)
   const inView = useInView(ref)
-  const reduced = useReducedMotionPref()
+  const reduced = useStill()
   const baseX = useMotionValue(0)
   const { scrollY } = useScroll()
   const velocity = useSpring(useVelocity(scrollY), { damping: 50, stiffness: 400 })

@@ -11,19 +11,21 @@ import { usePointerParallax, useRevealed } from '../../lib/cine'
 // s is its size, ry its turn toward the centre, z its depth (1 = nearest).
 const stackOf = (p) => (Array.isArray(p.stack) ? p.stack : Object.values(p.stack || {}).flat()).slice(0, 5)
 
+// Each has a place of its own: a screen may stand close to another, but no name is ever covered,
+// not by a neighbour, the figure or the focus panel (bottom left).
 const SLOTS = [
-  { x: 50, y: 15, s: 1.35, ry: 0, z: 0.9 },
-  { x: 13, y: 38, s: 1.2, ry: 30, z: 1.1 },
-  { x: 87, y: 38, s: 1.2, ry: -30, z: 1.1 },
-  { x: 27, y: 19, s: 1.0, ry: 20, z: 0.8 },
-  { x: 73, y: 19, s: 1.0, ry: -20, z: 0.8 },
-  { x: 28, y: 47, s: 0.62, ry: 12, z: 0.55 },
-  { x: 39, y: 46, s: 0.62, ry: 6, z: 0.5 },
-  { x: 61, y: 46, s: 0.62, ry: -6, z: 0.5 },
-  { x: 72, y: 47, s: 0.62, ry: -12, z: 0.55 },
-  { x: 50, y: 41, s: 0.5, ry: 0, z: 0.4 },
-  { x: 19, y: 66, s: 1.0, ry: 22, z: 1.0 },
-  { x: 81, y: 66, s: 1.0, ry: -22, z: 1.0 },
+  { x: 50, y: 12, s: 1.3, ry: 0, z: 0.9 },
+  { x: 14, y: 34, s: 1.06, ry: 26, z: 1.1 },
+  { x: 86, y: 34, s: 1.06, ry: -26, z: 1.1 },
+  { x: 30, y: 8, s: 1.0, ry: 18, z: 0.8 },
+  { x: 70, y: 8, s: 1.0, ry: -18, z: 0.8 },
+  { x: 26, y: 41, s: 0.68, ry: 12, z: 0.55 },
+  { x: 36.5, y: 41, s: 0.68, ry: 6, z: 0.5 },
+  { x: 63.5, y: 41, s: 0.68, ry: -6, z: 0.5 },
+  { x: 74, y: 41, s: 0.68, ry: -12, z: 0.55 },
+  { x: 82.5, y: 71, s: 0.68, ry: -16, z: 0.7 },
+  { x: 34, y: 66, s: 1.0, ry: 16, z: 1.0 },
+  { x: 68, y: 66, s: 1.0, ry: -16, z: 1.0 },
 ]
 
 // Scene four, the projects: twelve real projects stand around the figure on a lit floor. They
@@ -100,8 +102,11 @@ export default function CineProjects() {
                   onFocus={() => look(i)}
                   onBlur={() => setHot(null)}
                 >
-                  {/* the width of .cp-card: two columns up to 860px, then its place in the room */}
-                  <ProjectCover project={p} sizes={`(max-width: 860px) 45vw, (max-width: 1627px) ${(14.5 * s.s).toFixed(1)}vw, ${Math.round(236 * s.s)}px`} />
+                  {/* the width of .cp-card: a grid up to 1100px, then its place in the room */}
+                  <ProjectCover
+                    project={p}
+                    sizes={`(max-width: 599px) 45vw, (max-width: 860px) 31vw, (max-width: 1100px) 23vw, min(${(12.7 * s.s).toFixed(1)}vw, ${Math.round(320 * s.s)}px)`}
+                  />
                   <span className="cp-card__cap">
                     <span className="cp-card__title">{p.title}</span>
                     <span className="cp-card__meta">

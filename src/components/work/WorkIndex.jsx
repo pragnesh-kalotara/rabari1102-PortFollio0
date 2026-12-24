@@ -23,8 +23,18 @@ export default function WorkIndex({ items, start = 0 }) {
   }
   const onMove = (e) => {
     if (e.pointerType !== 'mouse') return
-    list.current.style.setProperty('--cx', `${e.clientX}px`)
-    list.current.style.setProperty('--cy', `${e.clientY}px`)
+    // Beside the pointer, on the side that has room for it, never past the top or bottom edge
+    // and never over the name of the project it belongs to.
+    // The width is the one in .irow-cover; the pictures are 16 by 10.
+    const vw = document.documentElement.clientWidth
+    const vh = window.innerHeight
+    const w = Math.min(vw * 0.31, 480)
+    const half = w * 0.3125 + 20
+    const name = e.target.closest('.irow')?.querySelector('.irow-title').getBoundingClientRect().right ?? 0
+    const x = Math.max(name + 12, e.clientX + 30 + w > vw - 12 ? e.clientX - 30 - w : e.clientX + 30)
+    const y = Math.max(half, Math.min(vh - half, e.clientY))
+    list.current.style.setProperty('--cx', `${Math.round(x)}px`)
+    list.current.style.setProperty('--cy', `${Math.round(y)}px`)
   }
 
   return (

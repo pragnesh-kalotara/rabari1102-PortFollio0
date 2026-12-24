@@ -130,8 +130,8 @@ test('specialist claims stay within the evidence', () => {
     for (const c of l.capabilities) {
       if (/DataPilot|VoxDesk/.test(c)) assert.match(c, /personal/i, c)
       if (/Velocity/.test(c)) assert.match(c, /pre-launch/i, c)
-      // BazaarTop and Velocity are the owner's own products, never presented as client work.
-      if (/BazaarTop|Velocity/.test(c)) assert.match(c, /own product/i, c)
+      // BazaarTop, Velocity and Kirana Desk are the owner's own products, never presented as client work.
+      if (/BazaarTop|Velocity|Kirana/.test(c)) assert.match(c, /own product/i, c)
       if (/BeSecure|Qfact|Telep|HMS/.test(c)) assert.match(c, /team|as team lead/i, c)
     }
   }

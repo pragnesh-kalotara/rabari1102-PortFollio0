@@ -7,6 +7,9 @@ import { serviceLanding } from '../data/landing-links'
 
 const serviceIcons = { web: LayoutDashboard, mobile: Smartphone, desktop: AppWindow, website: Globe, backend: Server, ai: Sparkles }
 
+// Inside a sentence the title is written small, but SaaS, API and AI keep their capitals.
+const inSentence = (title) => title.replace(/\b[A-Z][a-z]+\b/g, (word) => word.toLowerCase())
+
 // The full description of every service, on /services. Each one has its own #anchor.
 export default function ServiceList() {
   return (
@@ -27,7 +30,7 @@ export default function ServiceList() {
               <p>{s.blurb}</p>
               <p>
                 <Link to={serviceLanding[s.id]} className="tlink">
-                  More about {s.title.toLowerCase()} <ArrowUpRight size={14} />
+                  More about {inSentence(s.title)} <ArrowUpRight size={14} />
                 </Link>
               </p>
 

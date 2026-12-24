@@ -1,6 +1,6 @@
 # Pragnesh Kalotara
 
-> Independent full-stack software developer in Ahmedabad, Gujarat, India. Builds business websites, web applications and SaaS, Android apps, Windows desktop software, backends/APIs and AI automation for clients in India and abroad. 3.8 years of production experience, team lead since 2025. Portfolio: 26 portfolio entries: 16 solo client projects (one entry groups six small business websites), 7 team contributions from employed roles, and 3 of my own: two products (BazaarTop, deployment paused; Velocity, pre-launch) and one entry grouping six personal experiments.
+> Independent full-stack software developer in Ahmedabad, Gujarat, India. Builds business websites, web applications and SaaS, Android apps, Windows desktop software, backends/APIs and AI automation for clients in India and abroad. 3.8 years of production experience, team lead since 2025. Portfolio: 26 portfolio entries: 16 solo client projects (one entry groups six small business websites), 6 team contributions from employed roles, and 4 of my own: two products (BazaarTop, deployment paused; Velocity, pre-launch) and one entry grouping six personal experiments.
 
 - Location: Ahmedabad, Gujarat, India (IST, UTC+5:30). Works remotely with clients worldwide; no offices elsewhere.
 - Hire directly: free 30-minute call, fixed written quote within 48 hours, payment 30% / 40% / 30% by milestone, code in the client's GitHub from day one.
@@ -48,14 +48,15 @@
 - [Hire a Remote Full-Stack Developer from India](https://www.thepragnesh.in/hire/remote-developer-india)
 
 ## Portfolio at a glance
-- 26 portfolio entries: 16 solo client projects (one entry groups six small business websites), 7 team contributions from employed roles, and 3 of my own: two products (BazaarTop, deployment paused; Velocity, pre-launch) and one entry grouping six personal experiments.
-- By category (an entry can sit in more than one, as on https://www.thepragnesh.in/work): SaaS & web apps 18, Mobile apps 2, Desktop software 3, Websites 10, IoT & real-time 3, AI 3.
+- 26 portfolio entries: 16 solo client projects (one entry groups six small business websites), 6 team contributions from employed roles, and 4 of my own: two products (BazaarTop, deployment paused; Velocity, pre-launch) and one entry grouping six personal experiments.
+- By category (an entry can sit in more than one, as on https://www.thepragnesh.in/work): SaaS & web apps 18, Mobile apps 2, Desktop software 3, Websites 10, IoT & real-time 3, AI 4.
 - Public demo links: none online at the moment; each case study describes the build.
 
 ## Case studies
 - [TripKoz](https://www.thepragnesh.in/work/tripkoz): School bus & fleet tracking, with driver and guardian roles in one Android app (solo client work)
 - [Vidyalay](https://www.thepragnesh.in/work/vidyalay): School management system for admins, teachers and parents (solo client work)
 - [PharmaDesk](https://www.thepragnesh.in/work/pharmadesk): Desktop billing & stock software for Indian medical stores (solo client work)
+- [Kirana Desk](https://www.thepragnesh.in/work/kirana-desk): WhatsApp orders, packing and stock for neighbourhood grocery stores (my own project, not client work)
 - [Aarav Hospital](https://www.thepragnesh.in/work/aarav-hospital): Hospital management for a children's hospital (solo client work)
 - [GenzKRP](https://www.thepragnesh.in/work/genzkrp): Bulk automation for bank staff on the government Kisan Rin Portal (solo client work)
 - [Allmarc Industries](https://www.thepragnesh.in/work/allmarc): 3D product website for a heavy engineering company (solo client work)
@@ -73,7 +74,6 @@
 - [More business websites](https://www.thepragnesh.in/work/business-websites): Jewellers, a hospital, a salon and a wedding invitation (solo client work)
 - [Experiments & open source](https://www.thepragnesh.in/work/experiments): AI pipelines, IoT telemetry, a call-centre backend and small tools (my own project, not client work)
 - [BeSecure](https://www.thepragnesh.in/work/besecure): Multi-tenant security & access governance platform (team contribution, my part described)
-- [QFACT Platform](https://www.thepragnesh.in/work/qfact): Microservices SaaS with a Twilio voice call centre (team contribution, my part described)
 - [Hospital Management System](https://www.thepragnesh.in/work/hms-enterprise): Modular healthcare backend with strict data integrity (team contribution, my part described)
 - [Telep-Eco](https://www.thepragnesh.in/work/telep-eco): Real-time IoT telemetry for 5,000+ devices (team contribution, my part described)
 - [Telep-AI](https://www.thepragnesh.in/work/telep-ai): AI video analytics with real-time alerts (team contribution, my part described)
@@ -433,7 +433,7 @@ Q: Are you a software development company?
 A: No. I am an independent developer, not a software development company. If you are comparing software development companies in Ahmedabad, the difference is that you talk to the person who writes the code, and the quote has no sales or management layer in it.
 
 Q: Who can develop software for my business?
-A: For a focused product, one experienced developer can: I have built school, hospital, pharmacy and fleet software on my own. My solo work includes inventory and billing software (PharmaDesk) and admin panels and dashboards (Vidyalay, TripKoz). As part of a team I have worked on IoT dashboards (Telep-Eco), call centre software (QFACT) and access control software (BeSecure). BazaarTop, a marketplace app, is my own product.
+A: For a focused product, one experienced developer can: I have built school, hospital, pharmacy and fleet software on my own. My solo work includes inventory and billing software (PharmaDesk) and admin panels and dashboards (Vidyalay, TripKoz). As part of a team I have worked on IoT dashboards (Telep-Eco) and access control software (BeSecure). BazaarTop, a marketplace app, and Kirana Desk, which takes grocery orders from WhatsApp, are my own products.
 
 Q: Who owns custom software after development?
 A: You own the source code, the repository and every account (server, domain, store listing, payment gateway). The code is in your GitHub from day one, and the intellectual property is assigned to you in writing on the final payment.
@@ -454,7 +454,7 @@ Built before:
 - A NestJS API with more than 30 modules, live GPS and subscriptions, built alone (TripKoz)
 - Signed payment webhooks that count a repeated message once, built alone (BazaarTop, my own product)
 - Fast permission checks with explicit-deny rules (BeSecure, as team lead)
-- NestJS services with BullMQ queues and Twilio Voice (QFACT, where I led a team of six)
+- WhatsApp orders and messages through BullMQ queues, with signed webhooks, built alone and tested in practice mode (Kirana Desk, my own product)
 - Messages from 5,000+ connected devices over MQTT, shown on live dashboards (Telep-Eco, team project)
 
 Example, BazaarTop: BazaarTop, my own product, moves a seller up the board only when a signed Razorpay webhook arrives. The signature is checked on the raw request, and the payment and the total are updated in one database transaction, so a repeated delivery is credited once.
@@ -464,7 +464,7 @@ How two systems get connected. A payment, a message or a reading from a device g
 2. Decide who may call it: Sign-in, roles and which customer the data belongs to are checked on the server, for every request.; BeSecure: the access-control engine, as team lead
 3. Check the sender: A payment webhook is accepted only if its signature fits the exact message that arrived.; BazaarTop: my own product
 4. Count it once: The same message can arrive twice. The payment and the total change together in one database transaction, so a repeat changes nothing.; BazaarTop: my own product
-5. Answer fast, work later: Slow work, such as handling a call or writing a report, goes into a queue, so the other system gets its reply at once.; QFACT: BullMQ queues, team project
+5. Answer fast, work later: Slow work, such as sending a batch of messages or writing a report, goes into a queue, so the other system gets its reply at once.; Kirana Desk: BullMQ queues, my own product
 6. Log, retry, hand over: What was sent is logged and can be sent again. You get the documentation, and the code in your own repository.; Aarav Hospital: WhatsApp log and retry, built alone
 
 Public code you can open: Two of my personal reference builds show how I put a backend together. They are small, not client work and not load-tested:
@@ -474,7 +474,7 @@ Public code you can open: Two of my personal reference builds show how I put a b
 Payments, webhooks and integrations I have wired up: Integration work is quoted as part of the backend, based on what has actually been connected before:
 - Razorpay subscriptions and payments (TripKoz for a client; BazaarTop, my own product) and Razorpay Route payouts (Velocity, my own product, pre-launch)
 - Stripe, PayPal and UPI payment integration through Cashfree, PhonePe or Paytm, with the account in your name
-- Twilio Voice call handling with automatic tickets (QFACT, team project)
+- WhatsApp orders, a shared inbox and order updates over the WhatsApp Cloud API, tested in practice mode (Kirana Desk, my own product)
 - Slack and Microsoft Teams notifications from a helpdesk (team project)
 - WhatsApp Cloud API messages from a hospital app (Aarav Hospital)
 - MQTT device data and WebSocket dashboards (Telep-Eco, team project)
@@ -493,7 +493,7 @@ Q: Do you only build backends, or the frontend too?
 A: Both. Backend is my core, and I build the React, Next.js, Android or desktop app on top of it, so one person is accountable for the whole product.
 
 Q: Which of these projects did you build alone?
-A: TripKoz and BazaarTop. BeSecure, QFACT and Telep-Eco were built with colleagues while I was employed, and their case studies say what my part was. DataPilot, TelemetryOS and VoxDesk are personal reference builds with public code.
+A: TripKoz, BazaarTop and Kirana Desk. BeSecure and Telep-Eco were built with colleagues while I was employed, and their case studies say what my part was. DataPilot, TelemetryOS and VoxDesk are personal reference builds with public code.
 
 ## AI & automation (https://www.thepragnesh.in/services/ai-development)
 Pragnesh Kalotara builds business automation and AI features from Ahmedabad, Gujarat. His GenzKRP tool, a paid Windows app that works like an RPA bot, lets bank staff process government portal records in bulk from Excel instead of one at a time. His AI work so far is document extraction and call summaries in his own reference builds, and AI drafting in a pre-launch marketplace.
@@ -520,9 +520,9 @@ Public code you can open: Both reference builds named on this page are on GitHub
 - [DataPilot](https://github.com/pragnesh-kalotara/DataPilot): invoices and PDFs read with OCR and GPT-4o, checked against a schema, with a confidence score for every field
 - [VoxDesk](https://github.com/pragnesh-kalotara/voxdesk): phone calls through Twilio, transcribed, summarised and turned into a support ticket
 
-AI agents and tool use: The closest shipped evidence is DataPilot, a personal reference build. It reads invoices and PDFs with OCR and GPT-4o, checks the result against a JSON schema and gives every field a confidence score, so a person can see which values to check before they are used. Velocity, my own pre-launch marketplace, uses the Claude SDK for drafting behind a feature flag. Neither is an autonomous agent acting on its own in production, and I describe them only as what they are.
+AI agents and tool use: The closest shipped evidence is DataPilot, a personal reference build. It reads invoices and PDFs with OCR and GPT-4o, checks the result against a JSON schema and gives every field a confidence score, so a person can see which values to check before they are used. Velocity, my own pre-launch marketplace, uses the Claude SDK for drafting behind a feature flag. Kirana Desk, my own product, goes furthest: its AI reads a grocery order written on WhatsApp in Gujarati, Hindi, Marathi or English and drafts it, while fixed rules on the server decide prices, stock and status, and a person can take over the chat at any moment. It has been tested in practice mode, not yet with a live shop number. None of them is an autonomous agent acting on its own in production, and I describe them only as what they are.
 
-Calling and voice: Two different things are in the portfolio. Qfact (team project, as team lead) is telephony integration: Twilio Voice inbound and outbound calls for a human-staffed support line, with tickets created automatically. VoxDesk (personal reference build) adds live transcription and GPT-4o call summaries to Twilio calls. I have not shipped an autonomous voice agent that holds a phone conversation by itself.
+Calling and voice: VoxDesk (personal reference build) takes phone calls through Twilio, transcribes them live, writes a GPT-4o summary and opens a support ticket. I have not shipped an autonomous voice agent that holds a phone conversation by itself.
 
 n8n and workflow automation: There are no n8n workflows in the portfolio. The automation so far is written in code: GenzKRP, a helpdesk that posts to Slack and Teams, and scheduled jobs. If you already run n8n, I can build the API endpoints and webhooks it calls.
 
@@ -674,7 +674,7 @@ A: Yes, if the site is planned for it from the start: content is stored per lang
 ## Hospital software (https://www.thepragnesh.in/solutions/hospital-management-software)
 Pragnesh Kalotara builds custom hospital and clinic management software in Ahmedabad, Gujarat. He built the Aarav Hospital system for a children’s (pediatric) hospital (OPD queue, consultations, printable prescriptions, live bed board and the IAP vaccination schedule) and worked on an enterprise hospital management backend as part of a team.
 
-My role: Aarav Hospital was built alone for a children’s hospital. HMS Enterprise was team work at Qfact, where I contributed to the backend.
+My role: Aarav Hospital was built alone for a children’s hospital. HMS Enterprise was team work, where I contributed to the backend.
 
 What the client gets:
 - Patient registration and the OPD queue
@@ -1075,6 +1075,14 @@ Internet: Needed for billing: each shop’s data is in its own database on the s
 Using it: PharmaDesk is an existing product. Using it is a separate agreement from having software built: ask me for its terms.
 Stack: Electron, electron-vite, React 18, TypeScript, Tailwind, Radix UI, TanStack Query, Next.js, Express, Drizzle ORM, Zod, Vercel, PostgreSQL, Neon, PGlite for tests
 
+### Kirana Desk (https://www.thepragnesh.in/work/kirana-desk)
+My own product · built solo, not client work. Retail · Grocery, 2026.
+Kirana Desk turns the messages a grocery store gets on WhatsApp into confirmed orders, then takes them through packing, pickup and payment. It reads Gujarati, Hindi, Marathi and English, and the mixed spelling people really type.
+The app: Built, with a practice mode that works from the first message to pickup.
+Live WhatsApp: Kirana Desk has been tested with simulated WhatsApp messages, not yet with a live shop number. Going live needs the shop’s own Meta account.
+Voice notes and photos of lists: Prepared in the code and tested with simulated answers, not yet with a live service.
+Stack: Next.js 16, React 19, TypeScript, Tailwind CSS 4, TanStack Query, Socket.io, NestJS 12, Prisma 7, BullMQ, WhatsApp Cloud API, Claude SDK, PostgreSQL 17, Redis, S3 storage, Docker Compose, Caddy, Vitest, Playwright
+
 ### Aarav Hospital (https://www.thepragnesh.in/work/aarav-hospital)
 Client project · built solo. Healthcare, 2026.
 Aarav Hospital’s app runs reception, the OPD queue, doctor consultations, prescriptions, beds and the full child vaccination schedule. It is built to stay fast and simple for busy front-desk staff.
@@ -1176,14 +1184,8 @@ This was built inside a company, so the product is not mine to show. I can expla
 An enterprise IAM platform: fine-grained permissions, explicit-deny rules and strict tenant isolation across 30+ backend modules.
 Stack: React, Vite, Redux Toolkit, PrimeReact, Tailwind CSS, NestJS, TypeScript, TypeORM, SAML 2.0, OAuth 2.0, PostgreSQL
 
-### QFACT Platform (https://www.thepragnesh.in/work/qfact)
-Built inside a team · as engineer / lead. SaaS · Qfact, 2025.
-This was built inside a company, so the product is not mine to show. I can explain what I did, how it works and what would carry over to your project.
-A multi-tenant workflow platform with background queues and inbound / outbound call handling that creates tickets automatically.
-Stack: NestJS, Node.js, TypeScript, BullMQ, Twilio Voice, FCM, Sequelize, MySQL, Redis, Docker
-
 ### Hospital Management System (https://www.thepragnesh.in/work/hms-enterprise)
-Built inside a team · as engineer / lead. Healthcare · Qfact, 2025.
+Built inside a team · as engineer / lead. Healthcare · Team project, 2025.
 This was built inside a company, so the product is not mine to show. I can explain what I did, how it works and what would carry over to your project.
 Patient records, appointments and billing as modular NestJS services on PostgreSQL.
 Stack: NestJS, TypeScript, TypeORM, JWT, PostgreSQL, Docker

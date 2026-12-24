@@ -51,6 +51,12 @@ export const shareCards = {
     sub: 'GST billing, batch stock and expiry alerts for medical stores',
     foot: 'Case study · Solo client project',
   },
+  '/work/kirana-desk': {
+    name: 'kirana-desk',
+    title: '*Kirana* Desk',
+    sub: 'WhatsApp orders, packing and stock for neighbourhood grocery stores',
+    foot: 'Case study · My own product',
+  },
   '/work/president-hotel': {
     name: 'president-hotel',
     title: 'President *Hotel* & Resort',

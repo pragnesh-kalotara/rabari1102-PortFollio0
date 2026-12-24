@@ -46,8 +46,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .acc,
-  .acc.is-open {
+  :where(html:not(.motion)) .acc,
+  :where(html:not(.motion)) .acc.is-open {
     transition: none;
   }
 }

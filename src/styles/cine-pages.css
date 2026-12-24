@@ -87,7 +87,8 @@ body::-webkit-scrollbar {
   content: '';
   position: absolute;
   border-radius: 50%;
-  filter: blur(40px);
+  /* soft enough as gradients: a blur this large would be redone on every frame of the drift */
+  will-change: transform;
 }
 
 .cine-ambient::before {
@@ -177,6 +178,8 @@ body::-webkit-scrollbar {
 .section-title,
 .contact-title {
   font-size: clamp(2.4rem, 6.4vw, 6.2rem);
+  /* room for a comma, which otherwise lands on the letters of the next line */
+  line-height: 1.06;
 }
 
 /* A line too long for the screen breaks into even halves, never leaving one word on its own. */
@@ -275,6 +278,7 @@ body::-webkit-scrollbar {
 }
 
 .contact-now {
+  container-type: inline-size;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
@@ -285,12 +289,16 @@ body::-webkit-scrollbar {
   padding: 0 14px;
 }
 
-/* On a phone the number and the address are still read out, but the button says only what it does. */
 @media (max-width: 700px) {
   .contact-now {
     gap: 10px;
   }
+}
 
+/* Where two buttons side by side have no room for them, the number and the address are still read
+   out, but the button says only what it does. The room is measured, not the window: on a small
+   laptop the buttons share the row with the title's empty column. */
+@container (max-width: 580px) {
   .contact-now__detail {
     position: absolute;
     width: 1px;
@@ -312,7 +320,6 @@ body::-webkit-scrollbar {
   from {
     opacity: 0;
     transform: translateY(70%) scale(1.04);
-    filter: blur(14px);
   }
   60% {
     opacity: 1;
@@ -320,7 +327,6 @@ body::-webkit-scrollbar {
   to {
     opacity: 1;
     transform: none;
-    filter: blur(0);
   }
 }
 
@@ -339,7 +345,6 @@ body::-webkit-scrollbar {
   from {
     opacity: 0;
     transform: translateY(22px);
-    filter: blur(8px);
   }
 }
 
@@ -587,14 +592,14 @@ body::-webkit-scrollbar {
 /* ── Reduced motion: the same look, standing still ─────────────────────── */
 
 @media (prefers-reduced-motion: reduce) {
-  .cine-ambient::before,
-  .cine-ambient::after,
-  .grain,
-  .kinetic.is-css .k-in,
-  .in,
-  .page-head::after,
-  .curtain *,
-  .curtain__shutters i {
+  :where(html:not(.motion)) .cine-ambient::before,
+  :where(html:not(.motion)) .cine-ambient::after,
+  :where(html:not(.motion)) .grain,
+  :where(html:not(.motion)) .kinetic.is-css .k-in,
+  :where(html:not(.motion)) .in,
+  :where(html:not(.motion)) .page-head::after,
+  :where(html:not(.motion)) .curtain *,
+  :where(html:not(.motion)) .curtain__shutters i {
     animation: none !important;
   }
 }
@@ -660,7 +665,8 @@ body::-webkit-scrollbar {
     font-size: 1.08rem;
   }
   .logo-role {
-    font-size: 0.5rem;
+    font-size: 0.62rem;
+    letter-spacing: 0.04em;
   }
 }
 /* the smallest phones: the menu button keeps its full 44px inside the window */

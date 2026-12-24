@@ -8,6 +8,7 @@ import Island from './components/ui/Island'
 import WhatsAppFab from './components/WhatsAppFab'
 import Curtain, { COVER_MS, REVEAL_MS } from './components/fx/Curtain'
 import Cursor from './components/fx/Cursor'
+import MotionOffer from './components/fx/MotionOffer'
 import ScrollProgress from './components/fx/ScrollProgress'
 import { useSpotlight } from './components/fx/spotlight'
 import Home from './pages/Home'
@@ -19,6 +20,7 @@ import ProjectPage from './pages/ProjectPage'
 import NotFound from './pages/NotFound'
 import { loadAnalytics, trackContactClicks, trackPage } from './lib/track'
 import { loadable } from './lib/loadable'
+import { isStill } from './lib/motion'
 import { findLink } from './data/landing-links'
 import { getProject } from './data/projects'
 
@@ -123,6 +125,9 @@ const sceneOf = (pathname) => {
   return nameOf(pathname) === 'Not found' ? 'Lost reel' : 'Feature'
 }
 
+// framer-motion follows the device, unless the visitor chose to play the animations (lib/motion.js).
+const PLAY = typeof document !== 'undefined' && document.documentElement.classList.contains('motion') ? 'never' : 'user'
+
 // How long the shutter may stay closed for a page's file before the page is loaded the ordinary way.
 const LOAD_LIMIT_MS = 8000
 
@@ -161,7 +166,7 @@ export default function App() {
   // Page changes go through a shutter (fx/Curtain): close over the old page, swap, open on the new one.
   // `shown` is the page currently rendered. It lags `location` until the shutter has closed AND the
   // new page's own file (see `split` above) has arrived, so the shutter never opens on an empty page.
-  // Visitors who ask for reduced motion, and same-page #anchor jumps, get no shutter.
+  // Visitors for whom the site holds still (lib/motion.js), and same-page #anchor jumps, get no shutter.
   const [shown, setShown] = useState(location)
   const [phase, setPhase] = useState(null) // null | 'cover' | 'reveal'
   const closedAt = useRef(0) // while the shutter is closing: the moment it will be fully closed
@@ -175,7 +180,7 @@ export default function App() {
       // the shutter finishes closing and opens again instead of staying shut.
       if (!closedAt.current) return
     }
-    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const still = isStill()
     if (!still && !samePage) {
       setPhase('cover')
       closedAt.current = performance.now() + COVER_MS
@@ -273,7 +278,7 @@ export default function App() {
   )
 
   return (
-    <MotionConfig reducedMotion="user">
+    <MotionConfig reducedMotion={PLAY}>
       <Seo />
       <a href="#main" className="skip-link">
         Skip to content
@@ -282,6 +287,7 @@ export default function App() {
       <Cursor />
       <ScrollManager location={shown} />
       <Nav />
+      <MotionOffer />
       <div className="route">{page}</div>
       {phase && <Curtain key={phase} phase={phase} label={nameOf(location.pathname)} scene={sceneOf(location.pathname)} />}
       {!isHome && FOOTER}

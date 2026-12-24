@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
 import { services } from '../../data/services'
 import { useRevealed } from '../../lib/cine'
+import { useStill } from '../../lib/motion'
 import { hold as holdStill } from '../../lib/hold'
 
 // Scene six, what I build: an expanding deck, not a grid of cards. Six tall panels stand side by
@@ -145,17 +146,18 @@ export default function CineServices() {
   const live = useRevealed(section, 0.15)
   const [pick, setPick] = useState(0)
   const [hold, setHold] = useState(false)
-  const [auto, setAuto] = useState(false)
+  const [wide, setWide] = useState(false)
+  const still = useStill()
 
   // The deck advances by itself only on wide screens, with motion allowed, while on screen.
   useEffect(() => {
-    const mq = window.matchMedia('(min-width: 1101px) and (prefers-reduced-motion: no-preference)')
-    const set = () => setAuto(mq.matches)
+    const mq = window.matchMedia('(min-width: 1101px)')
+    const set = () => setWide(mq.matches)
     set()
     mq.addEventListener?.('change', set)
     return () => mq.removeEventListener?.('change', set)
   }, [])
-  const running = auto && live && !hold
+  const running = wide && !still && live && !hold
   useEffect(() => {
     if (!running) return
     const t = setTimeout(() => setPick((p) => (p + 1) % services.length), STEP)

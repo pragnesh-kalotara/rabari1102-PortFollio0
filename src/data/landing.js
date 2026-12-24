@@ -541,7 +541,7 @@ export const landings = [
       },
       {
         q: 'Who can develop software for my business?',
-        a: 'For a focused product, one experienced developer can: I have built school, hospital, pharmacy and fleet software on my own. My solo work includes inventory and billing software (PharmaDesk) and admin panels and dashboards (Vidyalay, TripKoz). As part of a team I have worked on IoT dashboards (Telep-Eco), call centre software (QFACT) and access control software (BeSecure). BazaarTop, a marketplace app, is my own product.',
+        a: 'For a focused product, one experienced developer can: I have built school, hospital, pharmacy and fleet software on my own. My solo work includes inventory and billing software (PharmaDesk) and admin panels and dashboards (Vidyalay, TripKoz). As part of a team I have worked on IoT dashboards (Telep-Eco) and access control software (BeSecure). BazaarTop, a marketplace app, and Kirana Desk, which takes grocery orders from WhatsApp, are my own products.',
       },
       {
         q: 'Who owns custom software after development?',
@@ -580,10 +580,10 @@ export const landings = [
       'A NestJS API with more than 30 modules, live GPS and subscriptions, built alone (TripKoz)',
       'Signed payment webhooks that count a repeated message once, built alone (BazaarTop, my own product)',
       'Fast permission checks with explicit-deny rules (BeSecure, as team lead)',
-      'NestJS services with BullMQ queues and Twilio Voice (QFACT, where I led a team of six)',
+      'WhatsApp orders and messages through BullMQ queues, with signed webhooks, built alone and tested in practice mode (Kirana Desk, my own product)',
       'Messages from 5,000+ connected devices over MQTT, shown on live dashboards (Telep-Eco, team project)',
     ],
-    projects: ['tripkoz', 'bazaartop', 'experiments', 'besecure', 'qfact', 'telep-eco'],
+    projects: ['tripkoz', 'bazaartop', 'kirana-desk', 'experiments', 'besecure', 'telep-eco'],
     stack: ['Node.js', 'NestJS', 'Express', 'TypeScript', 'PostgreSQL', 'Redis', 'BullMQ', 'Socket.io', 'MQTT'],
     weeks: svc('backend').weeks,
     faqs: [
@@ -601,7 +601,7 @@ export const landings = [
       },
       {
         q: 'Which of these projects did you build alone?',
-        a: 'TripKoz and BazaarTop. BeSecure, QFACT and Telep-Eco were built with colleagues while I was employed, and their case studies say what my part was. DataPilot, TelemetryOS and VoxDesk are personal reference builds with public code.',
+        a: 'TripKoz, BazaarTop and Kirana Desk. BeSecure and Telep-Eco were built with colleagues while I was employed, and their case studies say what my part was. DataPilot, TelemetryOS and VoxDesk are personal reference builds with public code.',
       },
     ],
     related: ['/services/saas-development', '/services/web-application-development', '/services/ai-development'],
@@ -639,7 +639,7 @@ export const landings = [
       'AI drafting with the Claude SDK behind a feature flag in a sponsorship marketplace (Velocity, my own product, pre-launch)',
       'Real-time AI video alerts from IP cameras with an Electron app (Telep-AI, team project)',
     ],
-    projects: ['genzkrp', 'experiments', 'velocity', 'telep-ai'],
+    projects: ['genzkrp', 'kirana-desk', 'experiments', 'velocity', 'telep-ai'],
     stack: ['OpenAI API', 'Claude SDK', 'Gemini', 'Twilio', 'Python', 'Node.js', 'Java'],
     weeks: svc('ai').weeks,
     faqs: [
@@ -1275,7 +1275,7 @@ export const landings = [
       'Backends and APIs for existing products',
       'Enterprise multi-tenant platforms, built as a team lead',
     ],
-    projects: ['tripkoz', 'bazaartop', 'besecure', 'qfact'],
+    projects: ['tripkoz', 'bazaartop', 'kirana-desk', 'besecure'],
     stack: ['React', 'Next.js', 'NestJS', 'TypeScript', 'PostgreSQL', 'AWS', 'Docker'],
     weeks: '3–10',
     faqs: [
@@ -1494,7 +1494,7 @@ const decisions = {
         items: [
           'Razorpay subscriptions and payments (TripKoz for a client; BazaarTop, my own product) and Razorpay Route payouts (Velocity, my own product, pre-launch)',
           'Stripe, PayPal and UPI payment integration through Cashfree, PhonePe or Paytm, with the account in your name',
-          'Twilio Voice call handling with automatic tickets (QFACT, team project)',
+          'WhatsApp orders, a shared inbox and order updates over the WhatsApp Cloud API, tested in practice mode (Kirana Desk, my own product)',
           'Slack and Microsoft Teams notifications from a helpdesk (team project)',
           'WhatsApp Cloud API messages from a hospital app (Aarav Hospital)',
           'MQTT device data and WebSocket dashboards (Telep-Eco, team project)',
@@ -1524,11 +1524,11 @@ const decisions = {
       },
       {
         heading: 'AI agents and tool use',
-        text: 'The closest shipped evidence is DataPilot, a personal reference build. It reads invoices and PDFs with OCR and GPT-4o, checks the result against a JSON schema and gives every field a confidence score, so a person can see which values to check before they are used. Velocity, my own pre-launch marketplace, uses the Claude SDK for drafting behind a feature flag. Neither is an autonomous agent acting on its own in production, and I describe them only as what they are.',
+        text: 'The closest shipped evidence is DataPilot, a personal reference build. It reads invoices and PDFs with OCR and GPT-4o, checks the result against a JSON schema and gives every field a confidence score, so a person can see which values to check before they are used. Velocity, my own pre-launch marketplace, uses the Claude SDK for drafting behind a feature flag. Kirana Desk, my own product, goes furthest: its AI reads a grocery order written on WhatsApp in Gujarati, Hindi, Marathi or English and drafts it, while fixed rules on the server decide prices, stock and status, and a person can take over the chat at any moment. It has been tested in practice mode, not yet with a live shop number. None of them is an autonomous agent acting on its own in production, and I describe them only as what they are.',
       },
       {
         heading: 'Calling and voice',
-        text: 'Two different things are in the portfolio. Qfact (team project, as team lead) is telephony integration: Twilio Voice inbound and outbound calls for a human-staffed support line, with tickets created automatically. VoxDesk (personal reference build) adds live transcription and GPT-4o call summaries to Twilio calls. I have not shipped an autonomous voice agent that holds a phone conversation by itself.',
+        text: 'VoxDesk (personal reference build) takes phone calls through Twilio, transcribes them live, writes a GPT-4o summary and opens a support ticket. I have not shipped an autonomous voice agent that holds a phone conversation by itself.',
       },
       {
         heading: 'n8n and workflow automation',
@@ -1580,7 +1580,7 @@ const decisions = {
   },
   'solutions/hospital-management-software': {
     updated: '2026-12-23',
-    role: 'Aarav Hospital was built alone for a children’s hospital. HMS Enterprise was team work at Qfact, where I contributed to the backend.',
+    role: 'Aarav Hospital was built alone for a children’s hospital. HMS Enterprise was team work, where I contributed to the backend.',
     example: {
       project: 'aarav-hospital',
       text: 'Aarav Hospital’s app runs reception, the OPD queue, doctor consultations, prescriptions, the bed board and the full child vaccination schedule, and is kept fast and simple for busy front-desk staff.',
@@ -1803,8 +1803,8 @@ const guides = {
         },
         {
           title: 'Answer fast, work later',
-          text: 'Slow work, such as handling a call or writing a report, goes into a queue, so the other system gets its reply at once.',
-          seen: 'QFACT: BullMQ queues, team project',
+          text: 'Slow work, such as sending a batch of messages or writing a report, goes into a queue, so the other system gets its reply at once.',
+          seen: 'Kirana Desk: BullMQ queues, my own product',
         },
         {
           title: 'Log, retry, hand over',

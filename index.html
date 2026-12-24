@@ -48,18 +48,31 @@
         d.classList.add('js')
         // The site is shot in one look, dark and cinematic, on every page and every device.
         d.dataset.theme = 'dark'
+        // The device may ask for less motion, and the visitor may have chosen to play the animations
+        // all the same: .still or .motion, see src/lib/motion.js.
+        var less = matchMedia('(prefers-reduced-motion: reduce)')
+        var play = false
+        try {
+          play = localStorage.getItem('pk-motion') === 'on'
+        } catch (e) {}
+        function motion() {
+          d.classList.toggle('motion', less.matches && play)
+          d.classList.toggle('still', less.matches && !play)
+        }
+        motion()
+        if (less.addEventListener) less.addEventListener('change', motion)
         // 4. The home page's opening waits for the figure (html.hero-wait, cleared by the script at
         //    the start of <body>), so the walk is always seen from its first step. The figure itself
         //    is preloaded in <head> by the build (src/seo/routes.js), at the size the screen needs.
         if (location.pathname === '/') d.classList.add('hero-wait')
         // 5. The opening titles: once per visit, on the home page only, on every screen size.
-        //    Skipped with reduced motion and under automated browsers, and never shown again in the
+        //    Skipped while the site holds still and under automated browsers, and never shown again in the
         //    same tab session.
         try {
           if (
             location.pathname === '/' &&
             !navigator.webdriver &&
-            !matchMedia('(prefers-reduced-motion: reduce)').matches &&
+            !d.classList.contains('still') &&
             !sessionStorage.getItem('pk-intro')
           ) {
             d.classList.add('intro')

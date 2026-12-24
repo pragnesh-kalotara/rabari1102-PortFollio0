@@ -199,9 +199,8 @@
 }
 
 .nav.is-scrolled {
-  background: color-mix(in srgb, var(--bg) 88%, transparent);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
+  /* nearly solid instead of frosted: the frost is worked out again for every frame of a scroll */
+  background: color-mix(in srgb, var(--bg) 95%, transparent);
   border-bottom-color: var(--line);
 }
 
@@ -242,7 +241,7 @@
 }
 
 .logo-role {
-  font-size: 0.6rem;
+  font-size: 0.68rem;
   color: var(--text-3);
 }
 
@@ -1271,13 +1270,13 @@
 }
 
 /* Wide screens with motion allowed: the section pins and the strip travels sideways. */
-@media (min-width: 1000px) and (prefers-reduced-motion: no-preference) {
-  .js .process {
+@media (min-width: 1000px) {
+  .js:where(:not(.still)) .process {
     height: calc(100vh + 120vw);
     padding: 0;
   }
 
-  .js .proc-pin {
+  .js:where(:not(.still)) .proc-pin {
     position: sticky;
     top: 0;
     height: 100vh;
@@ -1288,15 +1287,15 @@
     padding-top: 72px;
   }
 
-  .js .proc-pin .section-head {
+  .js:where(:not(.still)) .proc-pin .section-head {
     margin-bottom: clamp(20px, 4.5vh, 56px);
   }
 
-  .js .proc-pin .section-title {
+  .js:where(:not(.still)) .proc-pin .section-title {
     font-size: clamp(2.4rem, min(5vw, 8vh), 5rem);
   }
 
-  .js .proc-track {
+  .js:where(:not(.still)) .proc-track {
     display: flex;
     width: max-content;
     max-width: none;
@@ -1304,7 +1303,7 @@
     will-change: transform;
   }
 
-  .js .proc-step {
+  .js:where(:not(.still)) .proc-step {
     flex: none;
     width: clamp(340px, 31vw, 520px);
     align-content: start;
@@ -1312,17 +1311,17 @@
     border-left: 1px solid var(--line-2);
   }
 
-  .js .proc-step.is-pay {
+  .js:where(:not(.still)) .proc-step.is-pay {
     width: clamp(420px, 40vw, 640px);
     align-content: end;
     border-right: 1px solid var(--line-2);
   }
 
-  .js .proc-n {
+  .js:where(:not(.still)) .proc-n {
     font-size: clamp(4rem, min(9vw, 17vh), 9.5rem);
   }
 
-  .js .proc-progress {
+  .js:where(:not(.still)) .proc-progress {
     display: block;
     margin-top: clamp(20px, 4vh, 48px);
     height: 1px;
@@ -1331,7 +1330,7 @@
     width: calc(100% - 2 * var(--gutter));
   }
 
-  .js .proc-progress span {
+  .js:where(:not(.still)) .proc-progress span {
     display: block;
     height: 3px;
     margin-top: -1px;
@@ -1691,9 +1690,7 @@
   align-items: center;
   padding: clamp(15px, 1.7vw, 24px) 0;
   border-bottom: 1px solid var(--line-2);
-  transition:
-    padding 0.4s var(--ease),
-    opacity 0.25s;
+  transition: padding 0.4s var(--ease);
 }
 
 .irow-idx,
@@ -1739,8 +1736,10 @@
 
 /* Mouse on a wide screen: the picture floats beside the pointer. */
 @media (hover: hover) and (pointer: fine) and (min-width: 1000px) {
-  .index:hover .irow:not(:hover) {
-    opacity: 0.42;
+  /* The other rows step back by colour, never by opacity: Chrome stops drawing a half-transparent
+     row that holds a fixed picture once the pointer has left it, and the row stays blank. */
+  .index:hover .irow:not(:hover) > :not(.irow-cover) {
+    color: color-mix(in srgb, var(--text) 40%, transparent);
   }
 
   .irow:hover,
@@ -1772,7 +1771,8 @@
     overflow: hidden;
     border-radius: var(--radius);
     box-shadow: var(--shadow);
-    transform: translate3d(calc(var(--cx, 50vw) + 30px), calc(var(--cy, 50vh) - 50%), 0) scale(0.86) rotate(-3deg);
+    /* --cx / --cy: where its left edge and its middle go (WorkIndex.jsx keeps it on the screen) */
+    transform: translate3d(var(--cx, 50vw), calc(var(--cy, 50vh) - 50%), 0) scale(0.86) rotate(-3deg);
     transition:
       opacity 0.25s,
       visibility 0.25s,
@@ -1782,7 +1782,7 @@
   .irow:hover .irow-cover {
     opacity: 1;
     visibility: visible;
-    transform: translate3d(calc(var(--cx, 50vw) + 30px), calc(var(--cy, 50vh) - 50%), 0) scale(1) rotate(-1.5deg);
+    transform: translate3d(var(--cx, 50vw), calc(var(--cy, 50vh) - 50%), 0) scale(1) rotate(-1.5deg);
   }
 }
 
@@ -1839,13 +1839,13 @@
 /* ── Motion preferences ───────────────────────────────────── */
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-ring svg:first-child {
+  :where(html:not(.motion)) .hero-ring svg:first-child {
     animation: none;
   }
 
-  .srow::before,
-  .irow-cover,
-  .mf-w {
+  :where(html:not(.motion)) .srow::before,
+  :where(html:not(.motion)) .irow-cover,
+  :where(html:not(.motion)) .mf-w {
     transition: none;
   }
 }

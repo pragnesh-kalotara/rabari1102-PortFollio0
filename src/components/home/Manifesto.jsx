@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import { AboutFacts } from '../AboutTeaser'
 import { about } from '../../data/site'
+import { isStill } from '../../lib/motion'
 
 const TEXT = `${about.lead} ${about.paragraphs[2]}`
 const WORDS = TEXT.split(' ')
@@ -15,7 +16,7 @@ export default function Manifesto({ num }) {
 
   useEffect(() => {
     const el = ref.current
-    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (!el || isStill()) return
     const words = [...el.querySelectorAll('.mf-w')]
     let lit = -1
     let raf = 0

@@ -1,11 +1,12 @@
 import { useEffect, useRef } from 'react'
-import { useFinePointer, useReducedMotionPref } from '../../lib/hooks'
+import { useFinePointer } from '../../lib/hooks'
+import { useStill } from '../../lib/motion'
 
 // A soft ring that trails the real cursor. The system cursor stays visible, this is decoration:
 // it grows over anything clickable, and shows a word over elements that carry data-cursor="View".
 export default function Cursor() {
   const fine = useFinePointer()
-  const reduced = useReducedMotionPref()
+  const reduced = useStill()
   const ring = useRef(null)
   const label = useRef(null)
 

@@ -12,15 +12,38 @@ export default function WhatsAppFab() {
   const { pathname } = useLocation()
 
   useEffect(() => {
+    // An observer watches the contact section, so scrolling never has to measure the page. The
+    // section can arrive late (the home page loads its scenes as they come), so it is looked up
+    // again on scroll.
+    let contact = null
+    let contactOnScreen = false
+    const update = () => setShow(window.scrollY > window.innerHeight * 0.9 && !contactOnScreen)
+    const io =
+      'IntersectionObserver' in window
+        ? new IntersectionObserver(
+            (entries) => {
+              contactOnScreen = entries[entries.length - 1].isIntersecting
+              update()
+            },
+            { rootMargin: '0px 0px -10% 0px' },
+          )
+        : null
     const onScroll = () => {
-      const contact = document.querySelector('#contact, #finale')
-      const r = contact?.getBoundingClientRect()
-      const contactOnScreen = r ? r.top < window.innerHeight * 0.9 && r.bottom > 0 : false
-      setShow(window.scrollY > window.innerHeight * 0.9 && !contactOnScreen)
+      const found = document.querySelector('#contact, #finale')
+      if (found !== contact) {
+        if (contact) io?.unobserve(contact)
+        contact = found
+        contactOnScreen = false
+        if (contact) io?.observe(contact)
+      }
+      update()
     }
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
+    return () => {
+      io?.disconnect()
+      window.removeEventListener('scroll', onScroll)
+    }
   }, [pathname])
 
   const text = encodeURIComponent("Hi Pragnesh, I found your website and I'd like to talk about a project.")

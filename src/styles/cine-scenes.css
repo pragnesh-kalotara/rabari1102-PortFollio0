@@ -115,6 +115,9 @@
 /* Creative universe: on the way out the tiles fly outward past the camera, nearest first. */
 .cine-universe .cine-tile {
   scale: calc(1 + var(--sp, 0) * var(--z) * 0.7);
+}
+/* they fade as one group: fourteen tiles fading each on its own are fourteen extra passes a frame */
+.cine-universe .cine-tiles {
   opacity: calc(1 - var(--sp, 0) * 1.1);
 }
 
@@ -131,18 +134,19 @@
   /* only the back canvas carries the room's wall */
   background: none;
 }
+/* A disc of light painted once; CineUniverse.jsx moves it (from this resting place) and sets how strong it is. */
 .cine-universe__lamp {
   position: absolute;
-  inset: 0;
+  left: 50%;
+  top: 60%;
   z-index: 5;
+  width: 32vmax;
+  height: 32vmax;
+  margin: -16vmax 0 0 -16vmax;
   pointer-events: none;
-  mix-blend-mode: screen;
-  background: radial-gradient(
-    circle 22vmax at var(--lx, 50%) var(--ly, 60%),
-    rgba(255, 128, 60, calc(0.2 * var(--lz, 0.5))),
-    rgba(255, 70, 20, calc(0.06 * var(--lz, 0.5))) 45%,
-    transparent 70%
-  );
+  opacity: 0.5;
+  will-change: transform, opacity;
+  background: radial-gradient(circle closest-side, rgba(255, 128, 60, 0.2), rgba(255, 70, 20, 0.06) 64%, transparent);
 }
 
 /* ---- project focus panel ------------------------------------------------------------------- */
@@ -151,12 +155,11 @@
   left: clamp(1rem, 3vw, 3rem);
   bottom: 1.6rem;
   z-index: 8;
-  width: min(330px, 30vw);
+  width: min(330px, 22vw);
   padding: 1rem 1.1rem 1.05rem;
   border-left: 2px solid var(--c-red);
-  background: linear-gradient(90deg, rgba(10, 8, 8, 0.96), rgba(10, 8, 8, 0.86));
+  background: linear-gradient(90deg, rgba(10, 8, 8, 0.96), rgba(10, 8, 8, 0.9));
   box-shadow: 0 20px 50px -20px #0a0808;
-  backdrop-filter: blur(6px);
 }
 .cp-focus__kind {
   margin: 0;
@@ -367,8 +370,7 @@
 .ca-facts div {
   padding: 0.7rem 0.9rem;
   border-left: 1px solid rgba(212, 166, 106, 0.5);
-  background: rgba(10, 8, 8, 0.62);
-  backdrop-filter: blur(4px);
+  background: rgba(10, 8, 8, 0.8);
 }
 .ca-facts dt {
   font-family: var(--c-display);
@@ -404,13 +406,10 @@
     translate: 0 24px;
   }
   .cine-about .ca-man .cine-figure {
-    transition:
-      opacity 1.2s var(--c-ease) 0.3s,
-      filter 1.2s var(--c-ease) 0.3s;
+    transition: opacity 1.2s var(--c-ease) 0.3s;
   }
   :where(.js) .cine-about:not(.is-live) .ca-man .cine-figure {
     opacity: 0;
-    filter: brightness(0);
   }
 }
 
@@ -1262,6 +1261,9 @@
    Smaller screens: a composition of their own, not the desktop shrunk
    ========================================================================== */
 @media (max-width: 1100px) {
+  .cp-focus {
+    display: none;
+  }
   .ca-beats {
     grid-template-columns: 1fr;
     max-width: 52ch;
@@ -1276,9 +1278,6 @@
 
 @media (max-width: 900px) {
   .cine-rail {
-    display: none;
-  }
-  .cp-focus {
     display: none;
   }
 }
@@ -1324,13 +1323,13 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cs-vis *,
-  .cs-panel *,
-  .cs-panel::before,
-  .ca-line--hot > span {
+  :where(html:not(.motion)) .cs-vis *,
+  :where(html:not(.motion)) .cs-panel *,
+  :where(html:not(.motion)) .cs-panel::before,
+  :where(html:not(.motion)) .ca-line--hot > span {
     animation: none !important;
   }
-  .ca-line--hot > span {
+  :where(html:not(.motion)) .ca-line--hot > span {
     background-position: 50% 0;
   }
 }
@@ -1339,16 +1338,25 @@
    Creative universe: sharp tiles and the A-to-Z toolbelt
    ========================================================================== */
 
-/* Depth by light and size, never blur: every logo stays crisp, on any screen. */
-.cine-universe .cine-tile {
-  filter: brightness(calc(0.5 + var(--z) * 0.5));
+/* Depth by light and size, never blur: every logo stays crisp, on any screen. The light is a shade over
+   the card, not a filter: fourteen filtered tiles that never stop floating cost a pass each, every frame. */
+.cine-tile__card::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: #000;
+  opacity: calc((1 - var(--z)) * 0.5);
+  pointer-events: none;
 }
 .cine-tile__logo {
   width: 3.1em;
   height: 3.1em;
   color: var(--c-ink);
   shape-rendering: geometricPrecision;
-  filter: drop-shadow(0 0 0.3em color-mix(in srgb, var(--hue) 45%, transparent));
+  /* its glow, painted once behind it */
+  overflow: visible;
+  background: radial-gradient(circle, color-mix(in srgb, var(--hue) 26%, transparent), transparent 70%);
 }
 
 .cine-belt {
@@ -1441,13 +1449,13 @@
     min-height: 900px;
   }
   .cine-universe .cine-tiles {
-    inset: 12.5rem 0 9.5rem;
+    inset: 13.4rem 0 9.5rem;
   }
   .cine-universe .cine-tile:nth-child(n + 13) {
     display: none;
   }
-  .cine-universe .cine-tile {
-    filter: none;
+  .cine-tile__card::after {
+    display: none;
   }
   .cine-universe__man {
     bottom: 10.5rem;
@@ -1458,22 +1466,22 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cine-belt {
+  :where(html:not(.motion)) .cine-belt {
     -webkit-mask-image: none;
     mask-image: none;
   }
-  .cine-belt__lane {
+  :where(html:not(.motion)) .cine-belt__lane {
     flex-wrap: wrap;
     width: auto;
     justify-content: center;
     padding: 0 1rem;
   }
-  .cine-belt__run {
+  :where(html:not(.motion)) .cine-belt__run {
     flex-wrap: wrap;
     justify-content: center;
     animation: none;
   }
-  .cine-belt__run + .cine-belt__run {
+  :where(html:not(.motion)) .cine-belt__run + .cine-belt__run {
     display: none;
   }
 }
@@ -1492,6 +1500,48 @@
   }
   .cine-universe .cine-side--r {
     right: calc(clamp(1rem, 3vw, 3rem) + 3.4rem);
+  }
+}
+
+/* Standing still, the toolbelt is many rows, not two running lanes. It gets a place of its own
+   under the scene, which keeps its height; otherwise the rows climb over the title and the tiles. */
+@media (prefers-reduced-motion: reduce) {
+  :where(html:not(.motion)) .cine-universe {
+    --scene: max(100svh, 760px);
+    --floor: 5.4rem;
+    --man: calc(var(--scene) * 0.58 - 3rem);
+    min-height: 0;
+    padding: calc(var(--scene) - 4.4rem) 0 2rem;
+  }
+  :where(html:not(.motion)) .cine-universe__fx {
+    height: var(--scene);
+  }
+  :where(html:not(.motion)) .cine-universe__man {
+    top: calc(var(--scene) - var(--floor) - var(--man));
+    bottom: auto;
+    height: var(--man);
+  }
+  :where(html:not(.motion)) .cine-universe .cine-tiles {
+    bottom: auto;
+    height: calc(var(--scene) - 6.6rem);
+  }
+  :where(html:not(.motion)) .cine-universe .cine-side {
+    top: calc(var(--scene) * 0.38);
+  }
+  :where(html:not(.motion)) .cine-belt {
+    position: relative;
+    bottom: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 760px) {
+  :where(html:not(.motion)) .cine-universe {
+    --scene: 900px;
+    --floor: 10.5rem;
+    --man: calc(var(--scene) * 0.42);
+    padding-top: calc(var(--scene) - 5.5rem);
+  }
+  :where(html:not(.motion)) .cine-universe .cine-tiles {
+    height: calc(var(--scene) - 22.9rem);
   }
 }
 
@@ -1531,7 +1581,12 @@
 .ca-beats__n {
   font-size: 1rem;
 }
+/* the beats run onto the red slab, where grey and red cannot be read */
+.ca-beats__n {
+  color: #ffe5b4;
+}
 .ca-beats p {
+  color: var(--c-ink);
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 4;
@@ -1542,6 +1597,15 @@
 }
 .ca-man {
   height: min(88%, 900px);
+}
+/* the slab starts to the right of the headline: its orange disappears on red */
+@media (min-width: 761px) {
+  .ca-slab {
+    left: 45%;
+  }
+  .ca-stripes {
+    left: 37%;
+  }
 }
 /* he stands just inside the scene rail, so its counter is not printed over him */
 @media (min-width: 901px) {
@@ -1588,13 +1652,23 @@
   .ca-title {
     font-size: min(5.6vw, 8svh);
   }
+  /* the words keep to the left of him: a smaller figure, and beats that stop before his arm */
+  .ca-man {
+    height: min(72%, 700px);
+  }
+  .ca-slab {
+    left: 57%;
+  }
+  .ca-stripes {
+    left: 50%;
+  }
   .ca-beats {
     grid-template-columns: 1fr;
-    max-width: 46ch;
+    max-width: min(46ch, 56vw);
   }
   .ca-beats p {
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
   }
   .ca-facts {
     grid-template-columns: repeat(4, 1fr);
@@ -1747,18 +1821,13 @@
   0% {
     opacity: 0;
     transform: translateY(-7%) scale(0.5);
-    filter: brightness(0.05);
   }
-  12% {
+  35% {
     opacity: 1;
-  }
-  60% {
-    filter: brightness(0.75);
   }
   100% {
     opacity: 1;
     transform: none;
-    filter: none;
   }
 }
 /* the gait: a lift and a lean on each stride, a plant between them, smaller as he slows */
@@ -1849,7 +1918,7 @@ html.hero-wait .cine-hero *::after {
 @media (hover: none), (max-width: 1100px) {
   .cine-name__word,
   .cine-tile__logo,
-  .cine-figure.is-styled,
+  .cine-figure.is-styled .cine-figure__art,
   .cine-figure.is-photo::before {
     filter: none;
   }
@@ -2204,19 +2273,19 @@ html.hero-wait .cine-hero *::after {
 }
 
 /* the entrance: the track draws across, the steps rise one after another */
-@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  .cd-track::before {
+@media (scripting: enabled) {
+  :where(html:not(.still)) .cd-track::before {
     transition: transform 1.4s var(--c-ease) 0.2s;
   }
-  .cd-step {
+  :where(html:not(.still)) .cd-step {
     transition:
       opacity 0.8s var(--c-ease) calc(0.35s + var(--i) * 0.14s),
       translate 0.8s var(--c-ease) calc(0.35s + var(--i) * 0.14s);
   }
-  :where(.js) .cine-deal:not(.is-live) .cd-track::before {
+  :where(.js:not(.still)) .cine-deal:not(.is-live) .cd-track::before {
     transform: scaleX(0);
   }
-  :where(.js) .cine-deal:not(.is-live) .cd-step {
+  :where(.js:not(.still)) .cine-deal:not(.is-live) .cd-step {
     opacity: 0;
     translate: 0 28px;
   }
@@ -2448,58 +2517,58 @@ html.hero-wait .cine-hero *::after {
    the page-change shutter, and lifts its words. Side by side they follow one another; stacked on a
    phone each waits until it is reached, so there is nothing to stagger. The hidden start is tied to
    html.js, which index.html drops if the app never starts, so the cases can never stay hidden. */
-@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  .cine-case {
+@media (scripting: enabled) {
+  :where(html:not(.still)) .cine-case {
     --at: calc(var(--i) * 0.14s);
   }
-  .cine-cases__head .cine-over {
+  :where(html:not(.still)) .cine-cases__head .cine-over {
     transition:
       opacity 0.8s var(--c-ease),
       translate 0.8s var(--c-ease);
   }
-  .cine-cases__line > span {
+  :where(html:not(.still)) .cine-cases__line > span {
     transition: transform 1.1s var(--c-ease) 0.1s;
   }
-  .cine-cases__line + .cine-cases__line > span {
+  :where(html:not(.still)) .cine-cases__line + .cine-cases__line > span {
     transition-delay: 0.22s;
   }
-  .cine-case::before {
+  :where(html:not(.still)) .cine-case::before {
     transform-origin: 0 50%;
     transition: transform 0.9s var(--c-ease) var(--at);
   }
-  .cine-case__media {
+  :where(html:not(.still)) .cine-case__media {
     /* spelled out, because a clip cannot be animated to "none" */
     clip-path: inset(0);
     transition: clip-path 0.95s cubic-bezier(0.76, 0, 0.24, 1) calc(var(--at) + 0.12s);
   }
-  .cine-case__media img {
+  :where(html:not(.still)) .cine-case__media img {
     transition:
       transform 0.4s var(--c-ease),
       scale 1.5s var(--c-ease) calc(var(--at) + 0.2s);
   }
-  .cine-case__copy {
+  :where(html:not(.still)) .cine-case__copy {
     transition:
       opacity 0.9s var(--c-ease) calc(var(--at) + 0.6s),
       translate 0.9s var(--c-ease) calc(var(--at) + 0.6s);
   }
 
-  .js .cine-cases__head:not(.is-live) .cine-over {
+  .js:where(:not(.still)) .cine-cases__head:not(.is-live) .cine-over {
     opacity: 0;
     translate: 0 -14px;
   }
-  .js .cine-cases__head:not(.is-live) .cine-cases__line > span {
+  .js:where(:not(.still)) .cine-cases__head:not(.is-live) .cine-cases__line > span {
     transform: translateY(108%);
   }
-  .js .cine-case:not(.is-live)::before {
+  .js:where(:not(.still)) .cine-case:not(.is-live)::before {
     transform: scaleX(0);
   }
-  .js .cine-case:not(.is-live) .cine-case__media {
+  .js:where(:not(.still)) .cine-case:not(.is-live) .cine-case__media {
     clip-path: inset(100% 0 0 0);
   }
-  .js .cine-case:not(.is-live) .cine-case__media img {
+  .js:where(:not(.still)) .cine-case:not(.is-live) .cine-case__media img {
     scale: 1.16;
   }
-  .js .cine-case:not(.is-live) .cine-case__copy {
+  .js:where(:not(.still)) .cine-case:not(.is-live) .cine-case__copy {
     opacity: 0;
     translate: 0 26px;
   }
@@ -2510,7 +2579,7 @@ html.hero-wait .cine-hero *::after {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .cine-case__media img {
+  :where(html:not(.motion)) .cine-case__media img {
     transition: none;
   }
 }
