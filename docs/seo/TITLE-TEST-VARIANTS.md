@@ -1,6 +1,6 @@
 # Titles and descriptions as test variants
 
-**Live since:** *write the date here on the day of publishing*
+**Live since:** 24 December 2026, late in the evening in India. The first complete day is 25 December, so the first 28 complete days end on 21 January 2027.
 
 Changed on 23 December 2026, following the developer handoff. No Search Console data was available when they were written, so **nothing here is proven to be better yet**: each line is a variant to measure, with the previous text kept beside it so that it can be put back.
 
