@@ -44,6 +44,10 @@ test.describe('on a device with animations switched off', () => {
           window.seen.push({ phase, on: location.pathname, name: getComputedStyle(c.querySelector('.curtain__shutters i')).animationName })
       }).observe(document.body, { childList: true, subtree: true, attributes: true })
     })
+    // The header slides away on the way down the page and comes back on the way up, so go back up for it.
+    // At once: a smooth scroll that is still running would take it away again.
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
+    await expect(page.locator('.nav')).not.toHaveClass(/\bis-hidden\b/)
     await page
       .getByRole('navigation', { name: 'Main' })
       .getByRole('link', { name: /^Services/ })
