@@ -1381,6 +1381,11 @@
   text-transform: uppercase;
   color: var(--c-gold);
 }
+.cine-belt__label a {
+  color: var(--c-ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
 .cine-belt__lane {
   display: flex;
   width: max-content;

@@ -32,6 +32,7 @@ const cols = [
     links: [
       { to: '/work', label: 'Work' },
       { to: '/services', label: 'Services' },
+      { to: '/technologies', label: 'Technologies' },
       { to: '/about', label: 'About' },
       { to: '/contact', label: 'Contact' },
     ],
@@ -41,7 +42,6 @@ const cols = [
     links: [
       { href: profile.linkedin, label: 'LinkedIn' },
       { href: profile.github, label: 'GitHub' },
-      { href: profile.resume, label: 'CV' },
     ],
   },
   {

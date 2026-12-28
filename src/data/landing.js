@@ -1921,7 +1921,6 @@ const guides = {
       items: [
         check('linkedin'),
         { ...check('github'), text: 'Repositories, commits and activity, including three personal builds: DataPilot, TelemetryOS and VoxDesk.' },
-        check('resume'),
         {
           title: 'Case studies that say who did what',
           text: 'Each one says whether I worked alone or in a team, and whether its picture is a screenshot or an interface preview.',

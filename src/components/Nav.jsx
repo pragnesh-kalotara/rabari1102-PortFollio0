@@ -10,6 +10,7 @@ import { useClock } from '../lib/hooks'
 const links = [
   { to: '/work', label: 'Work' },
   { to: '/services', label: 'Services' },
+  { to: '/technologies', label: 'Technologies' },
   { to: '/about', label: 'About' },
   { to: '/contact', label: 'Contact' },
 ]

@@ -667,6 +667,160 @@
   padding-bottom: 0;
 }
 
+/* Technologies page: a kind of tool on the left, its tools and the work they were used in as rows. */
+.tech-group {
+  padding-top: clamp(36px, 5vw, 72px);
+  padding-bottom: 0;
+}
+
+.tech-also {
+  padding-bottom: clamp(60px, 8vw, 120px);
+}
+
+.tech-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.32fr) minmax(0, 1fr);
+  gap: 20px clamp(24px, 5vw, 80px);
+  align-items: start;
+}
+
+.tech-about {
+  position: sticky;
+  top: 110px;
+}
+
+.tech-about .group-label {
+  margin-bottom: 14px;
+}
+
+.tech-about p {
+  max-width: 34ch;
+  color: var(--text-2);
+}
+
+.tech-about a {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.tech-list {
+  border-bottom: 1px solid var(--line);
+}
+
+.tech-row {
+  display: grid;
+  grid-template-columns: minmax(0, 250px) minmax(0, 1fr);
+  gap: 10px clamp(16px, 2.4vw, 36px);
+  align-items: start;
+  padding: 14px 10px;
+  border-top: 1px solid var(--line);
+}
+
+.tech-row h3 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 30px;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.tech-logo {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+}
+
+.tech-logo svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+/* No brand mark for this one. */
+.tech-logo:empty::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--line-3);
+}
+
+.tech-uses {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tech-uses .chip {
+  font-size: 0.76rem;
+  padding: 6px 12px;
+}
+
+.tech-job {
+  min-height: 30px;
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.9rem;
+  color: var(--text-3);
+}
+
+.tech-use {
+  transition:
+    color 0.18s,
+    border-color 0.18s;
+}
+
+.tech-use:hover,
+.tech-more summary:hover {
+  color: var(--text);
+  border-color: var(--text);
+}
+
+.tech-more summary {
+  display: inline-block;
+  cursor: pointer;
+  list-style: none;
+  color: var(--text);
+}
+
+.tech-more summary::-webkit-details-marker {
+  display: none;
+}
+
+.tech-more[open] {
+  flex-basis: 100%;
+}
+
+.tech-more .tech-uses {
+  margin-top: 8px;
+}
+
+@media (max-width: 940px) {
+  .tech-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tech-about {
+    position: static;
+  }
+
+  .tech-about p {
+    max-width: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .tech-row {
+    grid-template-columns: minmax(0, 1fr);
+    padding-inline: 2px;
+  }
+}
+
 /* Long-form text: articles and the privacy policy. */
 .prose {
   max-width: 70ch;

@@ -9,7 +9,6 @@
 // tags, query strings, referrers and the addresses of outgoing links have no way through. Tested in
 // tests/unit/track.test.mjs.
 import { projects } from '../data/projects.js'
-import { profile } from '../data/site.js'
 import { landingLinks, landingPath } from '../data/landing-links.js'
 
 const VIEWS = ['service_view', 'case_study_view']
@@ -23,7 +22,6 @@ const INTENT = [
   'whatsapp_click',
   'email_click',
   'phone_click',
-  'resume_click',
   'demo_link_click',
   'outbound_click',
 ]
@@ -34,7 +32,7 @@ const NAMES = new Set([...VIEWS, ...INTENT, ...RECEIVED])
 
 // The addresses of this site's own pages, from the small lists every page has anyway. seo/routes.js
 // has them too, but it brings the full text of every page with it; a test compares the two.
-const MAIN = ['/', '/work', '/services', '/solutions', '/faq', '/about', '/contact', '/privacy']
+const MAIN = ['/', '/work', '/services', '/technologies', '/solutions', '/faq', '/about', '/contact', '/privacy']
 export const PAGES = new Set([...MAIN, ...projects.map((p) => `/work/${p.id}`), ...landingLinks.map(landingPath)])
 const page = (path) => (PAGES.has(path) ? path : undefined)
 
@@ -72,7 +70,7 @@ export function trackPage(pathname) {
 const bare = (url) => url.replace(/\/$/, '')
 const demoUrls = new Set(projects.filter((p) => p.liveUrl).map((p) => bare(p.liveUrl)))
 
-// Clicks on contact, demo and CV links anywhere on the site, recorded once from one listener.
+// Clicks on contact and demo links anywhere on the site, recorded once from one listener.
 export function trackContactClicks() {
   const onClick = (e) => {
     const a = e.target.closest?.('a[href]')
@@ -81,7 +79,6 @@ export function trackContactClicks() {
     if (href.startsWith('tel:')) track('phone_click')
     else if (href.startsWith('mailto:')) track('email_click')
     else if (/^https:\/\/(wa\.me|api\.whatsapp\.com)\//.test(href)) track('whatsapp_click')
-    else if (href === profile.resume) track('resume_click')
     else if (demoUrls.has(bare(href))) track('demo_link_click')
     else if (/^\/contact(#|$)/.test(href)) track('consultation_click')
     else if (/^https?:\/\//.test(href) && !href.startsWith(window.location.origin)) track('outbound_click')

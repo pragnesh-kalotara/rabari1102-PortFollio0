@@ -1,6 +1,6 @@
 # Pragnesh Kalotara
 
-> Independent full-stack software developer in Ahmedabad, Gujarat, India. Builds business websites, web applications and SaaS, Android apps, Windows desktop software, backends/APIs and AI automation for clients in India and abroad. 3.8 years of production experience, team lead since 2025. Portfolio: 26 portfolio entries: 16 solo client projects (one entry groups six small business websites), 6 team contributions from employed roles, and 4 of my own: two products (BazaarTop, deployment paused; Velocity, pre-launch) and one entry grouping six personal experiments.
+> Independent full-stack software developer in Ahmedabad, Gujarat, India. Builds business websites, web applications and SaaS, Android apps, Windows desktop software, backends/APIs and AI automation for clients in India and abroad. 3.9 years of production experience, team lead since 2025. Portfolio: 26 portfolio entries: 16 solo client projects (one entry groups six small business websites), 6 team contributions from employed roles, and 4 of my own: two products (BazaarTop, deployment paused; Velocity, pre-launch) and one entry grouping six personal experiments.
 
 - Location: Ahmedabad, Gujarat, India (IST, UTC+5:30). Works remotely with clients worldwide; no offices elsewhere.
 - Hire directly: free 30-minute call, fixed written quote within 48 hours, payment 30% / 40% / 30% by milestone, code in the client's GitHub from day one.
@@ -9,12 +9,13 @@
 - Profiles: https://www.linkedin.com/in/pragnesh-kalotara/ · https://github.com/pragnesh-kalotara
 - Employment (separate from the freelance work): Team Lead & Senior Full-Stack Developer at Pelicans Technologies since 1 Oct 2026. Earlier roles and dates: https://www.thepragnesh.in/about
 - Availability: Taking 2 new projects for December 2026 (stated until 2026-12-31).
-- Facts last updated: 2026-12-24
+- Facts last updated: 2026-12-28
 
 ## Main pages
 - [Pragnesh Kalotara](https://www.thepragnesh.in/)
 - [About Pragnesh Kalotara: software engineer in Ahmedabad](https://www.thepragnesh.in/about)
 - [Software development services](https://www.thepragnesh.in/services)
+- [Technologies I work with](https://www.thepragnesh.in/technologies)
 - [Portfolio: 26 software case studies](https://www.thepragnesh.in/work)
 - [FAQ: hiring a freelance developer](https://www.thepragnesh.in/faq)
 - [Contact: discuss your project](https://www.thepragnesh.in/contact)
@@ -891,7 +892,7 @@ Q: Do you build property listing portals?
 A: My shipped real-estate work is a project website for one builder. A listing portal with search, agents and lead management is a web application, and is scoped and quoted as one.
 
 ## Freelance developer in Ahmedabad (https://www.thepragnesh.in/hire/freelance-developer-ahmedabad)
-Pragnesh Kalotara is a freelance full-stack developer in Ahmedabad, Gujarat, and a software engineer with 3.8 years of production experience, a team lead since 2025. You can hire him directly for websites, web applications, Android apps, Windows software and backends. The first 30-minute call is free, and a fixed written quote follows within 48 hours.
+Pragnesh Kalotara is a freelance full-stack developer in Ahmedabad, Gujarat, and a software engineer with 3.9 years of production experience, a team lead since 2025. You can hire him directly for websites, web applications, Android apps, Windows software and backends. The first 30-minute call is free, and a fixed written quote follows within 48 hours.
 
 My role: You hire me directly: one developer from the first call to launch, with no agency or marketplace in between.
 
@@ -921,7 +922,6 @@ What to know before you call.
 What to check before you pay. None of this depends on taking my word for it.
 - My work history, with dates: Five companies since January 2023, as a team lead since 2025. Colleagues and employers are right there to ask.; [Open LinkedIn](https://www.linkedin.com/in/pragnesh-kalotara/)
 - My code, in public: Repositories, commits and activity, including three personal builds: DataPilot, TelemetryOS and VoxDesk.; [Open GitHub](https://github.com/pragnesh-kalotara)
-- My CV, unedited: Roles, dates and projects on one page. Compare it with what you read here.; [Read the CV](https://drive.google.com/file/d/1_IHmO_vryoPm7FxL2Gb22nzxygXhOrw9/view?usp=sharing)
 - Case studies that say who did what: Each one says whether I worked alone or in a team, and whether its picture is a screenshot or an interface preview.; [Read the case studies](https://www.thepragnesh.in/work)
 - My face, before any money: The first 30 minutes are a free video call. You see who you are hiring and I walk you through a product I have shipped. No public demo is online at the moment, so I show the software on the call instead.; [Ask for a call](https://www.thepragnesh.in/contact)
 - Payment in steps: 30% to start, 40% at the halfway demo, 30% on launch. You pay the next part after you have seen the last one working.; [More about payment and ownership](https://www.thepragnesh.in/faq)
@@ -1216,7 +1216,7 @@ Stack: Angular, Node.js, Express, TypeScript, JWT, MongoDB, AWS S3
 
 ## Frequently asked questions
 Q: Who is Pragnesh Kalotara?
-A: Pragnesh Kalotara is an independent full-stack software developer based in Ahmedabad, Gujarat, India. He has 3.8 years of experience building production software in product companies, has been a team lead since 2025, and builds complete web, mobile, desktop and backend products for his own clients.
+A: Pragnesh Kalotara is an independent full-stack software developer based in Ahmedabad, Gujarat, India. He has 3.9 years of experience building production software in product companies, has been a team lead since 2025, and builds complete web, mobile, desktop and backend products for his own clients.
 
 Q: Where is he located?
 A: In Ahmedabad, Gujarat, India (IST, UTC+5:30). He works with clients across Gujarat and India by video call, and remotely with clients abroad.

@@ -1,4 +1,4 @@
-/* Work · Verify · AI honesty · Services · Process · Toolbox · Experience · FAQ · Contact */
+/* Work · Verify · AI honesty · Services · Process · Experience · FAQ · Contact */
 
 /* ── Verify ───────────────────────────────────────────────── */
 
@@ -681,58 +681,6 @@
   transform: rotate(45deg);
 }
 
-/* ── Technical expertise ──────────────────────────────────── */
-/* A plain table, on purpose: the sections around it are cards, and a skills list
-   reads faster as rows than as another grid of boxes. */
-
-.tool-grid {
-  border-bottom: 1px solid var(--line);
-}
-
-.tool-group {
-  display: grid;
-  grid-template-columns: minmax(170px, 0.28fr) minmax(0, 1fr);
-  align-items: baseline;
-  gap: 12px clamp(18px, 3vw, 44px);
-  padding: 20px 10px;
-  border-top: 1px solid var(--line);
-  transition: background-color 0.18s;
-}
-
-.tool-group:hover {
-  background: linear-gradient(90deg, var(--accent-soft), transparent 70%);
-}
-
-.tool-group h3 {
-  display: flex;
-  gap: 12px;
-  font-weight: 500;
-  color: var(--text);
-}
-
-.tool-group h3 span {
-  color: var(--text-3);
-}
-
-.tool-group .chip {
-  font-size: 0.78rem;
-  padding: 7px 12px;
-}
-
-/* Small text, so it needs 4.5:1. The brand red (#e83220, 4.67:1) renders a touch darker on some
-   systems (#e33120, 4.49:1 on the CI runner), so this label uses a slightly lighter red: 5.0:1. */
-.tool-group.is-ai h3,
-.tool-group.is-ai h3 span {
-  color: #ee3a26;
-}
-
-@media (max-width: 640px) {
-  .tool-group {
-    grid-template-columns: 1fr;
-    padding-inline: 2px;
-  }
-}
-
 /* ── Experience + FAQ (shared two-column accordion layout) ── */
 
 .experience {
@@ -1390,7 +1338,7 @@ html:not(.js) .brief form:not([data-ready]) .needs-form {
 
 .channel-row {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
 }
 

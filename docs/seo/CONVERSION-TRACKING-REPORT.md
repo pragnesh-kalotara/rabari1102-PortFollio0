@@ -30,7 +30,7 @@ A rise in 1 without a rise in 2 is not more business. Never report intent as enq
 | `contact_started` | Intent | The first field of the brief is used |
 | `whatsapp_draft_opened`, `brief_copied` | Intent | The visitor takes the brief along. Whether they send it is unknown. |
 | `whatsapp_click`, `phone_click`, `email_click` | Intent | A contact link anywhere on the site is clicked, "Email instead" on the form included |
-| `resume_click`, `demo_link_click`, `outbound_click` | Interest | Another link is clicked. Its address is not recorded. |
+| `demo_link_click`, `outbound_click` | Interest | Another link is clicked. Its address is not recorded. |
 | `contact_success` | **Received** | Only when the optional email service has confirmed the delivery (`VITE_WEB3FORMS_KEY`) |
 
 **What an event may carry:** its name, and addresses of this site's own pages (`page_path`, `landing_page`, `from`). Every address is checked against the list of real pages, so a query string, a mistyped address or anything a person wrote can never be in one. `tests/unit/track.test.mjs` and `tests/e2e/contact.spec.js` check this with made-up personal details.

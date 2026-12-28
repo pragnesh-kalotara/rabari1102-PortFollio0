@@ -3,7 +3,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { existsSync } from 'node:fs'
 import { categories, featured, featuredIds, getProject, liveLink, portfolioStats, projectTopic, projects, relatedProjects } from '../../src/data/projects.js'
-import { faqs, process as steps, services, toolbox } from '../../src/data/services.js'
+import { faqs, process as steps, services } from '../../src/data/services.js'
 import { heroFacts, protections, verifyChecks } from '../../src/data/site.js'
 import { experience } from '../../src/data/experience.js'
 
@@ -92,8 +92,7 @@ test('featured summaries are complete sentences', () => {
 test('supporting content is present', () => {
   assert.ok(faqs.length >= 5)
   assert.equal(steps.length, 5)
-  assert.ok(toolbox.length >= 6)
-  assert.equal(verifyChecks.length, 5)
+  assert.equal(verifyChecks.length, 4)
   assert.equal(protections.length, 6)
   assert.equal(experience.filter((e) => e.current).length, 1)
 })

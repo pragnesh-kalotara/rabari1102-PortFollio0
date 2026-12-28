@@ -573,7 +573,6 @@ test('the About page "verify me" link leads to the evidence on the same page', a
   await expect(verify).toBeInViewport()
   await expect(verify.getByRole('link', { name: /Open LinkedIn/ })).toBeVisible()
   await expect(verify.getByRole('link', { name: /Open GitHub/ })).toBeVisible()
-  await expect(verify.getByRole('link', { name: /Read the CV/ })).toBeVisible()
 })
 
 test('a service page states my role, a real example and its limits, and carries the service into the contact form', async ({ page }) => {
