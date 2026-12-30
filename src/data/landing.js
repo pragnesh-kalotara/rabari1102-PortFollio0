@@ -48,7 +48,7 @@ const ownership =
 // Whether a visitor can open any of the work today, counted from projects.js.
 const online = portfolioStats().live
 const demoNote = online
-  ? `${online} of my projects ${online === 1 ? 'is' : 'are'} online to open, and I can show others on the call.`
+  ? `${online === 1 ? 'One' : online} of my projects ${online === 1 ? 'is' : 'are'} online to open, and I can show others on the call.`
   : 'No public demo is online at the moment, so I show the software on the call instead.'
 
 export const landings = [
@@ -1163,7 +1163,7 @@ export const landings = [
       },
       {
         q: 'Can I see the POS working?',
-        a: publicNote('aapnu-kathiyawad') + ' The case study shows what every screen does, and I can walk you through it on a free call.',
+        a: 'The case study shows what every screen does, and I can walk you through it on a free call.',
       },
     ],
     related: ['/work/aapnu-kathiyawad', '/services/custom-software-development', '/solutions/pharmacy-management-software'],
@@ -1713,7 +1713,7 @@ const decisions = {
     role: 'Aapnu Kathiyawad POS was built alone: billing, the kitchen display, QR ordering, printing and reports.',
     example: {
       project: 'aapnu-kathiyawad',
-      text: 'A point of sale for one restaurant, opened in a browser on any phone, tablet or PC in the shop: 14 screens from billing to the QR menu, four staff roles and three ways to print a bill. ' + publicNote('aapnu-kathiyawad'),
+      text: 'A point of sale for one restaurant, opened in a browser on any phone, tablet or PC in the shop: 14 screens from billing to the QR menu, four staff roles and three ways to print a bill.',
     },
     extra: [
       {

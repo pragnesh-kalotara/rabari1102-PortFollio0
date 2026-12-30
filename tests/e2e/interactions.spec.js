@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { liveLink, projects } from '../../src/data/projects.js'
 import { SITE, ready, watchErrors } from './helpers.js'
 
 test('the main navigation reaches every page and marks the current one', async ({ page }) => {
@@ -113,8 +114,10 @@ test('the work page filter narrows the list', async ({ page }) => {
   await expect(cards).toHaveCount(16)
   await expect(rows).toHaveCount(6)
   await expect(own).toHaveCount(4)
-  // No project link is down: no Live badge is shown for a paused or offline deployment.
-  await expect(page.locator('.live-tag')).toHaveCount(0)
+  // A Live badge for each project that can be opened, and none for a paused or offline one.
+  const live = projects.filter(liveLink)
+  await expect(page.locator('.live-tag')).toHaveCount(live.length)
+  for (const p of live) await expect(page.locator(`.irow[href="/work/${p.id}"] .live-tag`)).toHaveCount(1)
 
   await page.getByRole('button', { name: /Desktop software/ }).click()
   await expect(page.getByRole('button', { name: /Desktop software/ })).toHaveAttribute('aria-pressed', 'true')
@@ -545,8 +548,14 @@ test('three featured cases sit right after the opening, each with my role and a 
   await expect(last).toHaveClass(/is-live/)
   await expect(last.locator('.cine-case__copy')).toHaveCSS('opacity', '1')
   await expect(last.locator('.cine-case__media')).toHaveCSS('clip-path', 'inset(0px)')
-  // Every deployment is paused or offline today, so no live link is offered.
-  await expect(page.getByRole('link', { name: /live product|Live site/ })).toHaveCount(0)
+  // The product can be opened from here only while its site is online.
+  for (let i = 0; i < 3; i++) {
+    const id = (await cases.nth(i).getByRole('link', { name: 'Read the case study' }).getAttribute('href')).split('/').pop()
+    const url = liveLink(projects.find((p) => p.id === id))
+    const open = cases.nth(i).getByRole('link', { name: 'Open the live product' })
+    await expect(open).toHaveCount(url ? 1 : 0)
+    if (url) await expect(open).toHaveAttribute('href', url)
+  }
   await cases.first().getByRole('link', { name: 'Read the case study' }).click()
   await expect(page).toHaveURL(/\/work\/tripkoz$/)
   await expect(page.locator('h1')).toHaveAttribute('aria-label', 'TripKoz')
