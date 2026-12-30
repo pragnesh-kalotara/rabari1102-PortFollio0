@@ -48,7 +48,7 @@ const ownership =
 // Whether a visitor can open any of the work today, counted from projects.js.
 const online = portfolioStats().live
 const demoNote = online
-  ? `${online} of my projects ${online === 1 ? 'is' : 'are'} online to open, and I can show others on the call.`
+  ? `${online === 1 ? 'One' : online} of my projects ${online === 1 ? 'is' : 'are'} online to open, and I can show others on the call.`
   : 'No public demo is online at the moment, so I show the software on the call instead.'
 
 export const landings = [

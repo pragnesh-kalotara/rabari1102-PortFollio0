@@ -6,7 +6,7 @@ Checked with `curl` from this machine and with `npm run check:demos`, which comp
 
 | Project | URL | Response | Recorded as | What the site does | Status |
 | --- | --- | --- | --- | --- | --- |
-| TripKoz | https://www.tripkoz.com | 402 (Vercel deployment paused) | paused | No "live" link; the case study says the deployment is paused | PASS (honest) / NEEDS OWNER INPUT to restore |
+| TripKoz | https://www.tripkoz.com | Online on the VPS, confirmed by the owner on 30 December 2026 | live | "Live" badge and link | PASS |
 | BazaarTop (own product) | https://www.bazaartop.in | 402 | paused | same | NEEDS OWNER INPUT |
 | President Hotel | https://presidenthotel.vercel.app | 402 | paused | same | NEEDS OWNER INPUT |
 | Krishna Stone Suppliers | https://krishnastonesupplyers.in | 402. The `www.` host also fails TLS verification (curl error 60). | paused | same | NEEDS OWNER INPUT (the client's TLS certificate on `www`) |

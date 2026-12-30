@@ -69,8 +69,8 @@ export const projects = [
     accent: '#E2552B',
     categories: ['saas', 'mobile', 'iot'],
     liveUrl: 'https://www.tripkoz.com',
-    liveStatus: 'paused', // Vercel answers 402: deployment paused
-    liveChecked: '2026-12-07',
+    liveStatus: 'live', // confirmed by the owner; it runs on the VPS now
+    liveChecked: '2026-12-30',
     summary:
       'TripKoz is a SaaS for schools and fleet operators. The office plans routes and stops and assigns drivers and vehicles, and parents watch the bus arrive on a live map.',
     problem:

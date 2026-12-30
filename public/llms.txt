@@ -52,7 +52,7 @@
 ## Portfolio at a glance
 - 26 portfolio entries: 16 solo client projects (one entry groups six small business websites), 6 team contributions from employed roles, and 4 of my own: two products (BazaarTop, deployment paused; Velocity, pre-launch) and one entry grouping six personal experiments.
 - By category (an entry can sit in more than one, as on https://www.thepragnesh.in/work): SaaS & web apps 18, Mobile apps 2, Desktop software 3, Websites 10, IoT & real-time 3, AI 4.
-- Public demo links: none online at the moment; each case study describes the build.
+- Public demo links: 1 working.
 
 ## Case studies
 - [TripKoz](https://www.thepragnesh.in/work/tripkoz): School bus & fleet tracking, with driver and guardian roles in one Android app (solo client work)

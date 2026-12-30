@@ -52,7 +52,7 @@
 ## Portfolio at a glance
 - 26 portfolio entries: 16 solo client projects (one entry groups six small business websites), 6 team contributions from employed roles, and 4 of my own: two products (BazaarTop, deployment paused; Velocity, pre-launch) and one entry grouping six personal experiments.
 - By category (an entry can sit in more than one, as on https://www.thepragnesh.in/work): SaaS & web apps 18, Mobile apps 2, Desktop software 3, Websites 10, IoT & real-time 3, AI 4.
-- Public demo links: none online at the moment; each case study describes the build.
+- Public demo links: 1 working.
 
 ## Case studies
 - [TripKoz](https://www.thepragnesh.in/work/tripkoz): School bus & fleet tracking, with driver and guardian roles in one Android app (solo client work)
@@ -265,7 +265,7 @@ Built before:
 - A licensing API that checks every sign-in against a paid subscription (GenzKRP)
 - Tenant context derived from authenticated membership across 30+ modules (BeSecure, team project)
 
-Example, TripKoz: TripKoz is a multi-organisation SaaS for school transport: plans and subscriptions billed through Razorpay, a demo-request funnel, onboarding for solo operators, a web console and one Android app for drivers and guardians, on one NestJS and PostgreSQL backend. Its public site is paused at the moment.
+Example, TripKoz: TripKoz is a multi-organisation SaaS for school transport: plans and subscriptions billed through Razorpay, a demo-request funnel, onboarding for solo operators, a web console and one Android app for drivers and guardians, on one NestJS and PostgreSQL backend. Its public site is online for anyone to open.
 
 
 Not included:
@@ -853,7 +853,6 @@ What you can see today. TripKoz is the proof on this page, so here is exactly ho
 - Web console and API: Built and tested.
 - Android app: The TripKoz Android app is not on the Play Store yet. It is built, and its release is being prepared.
 - iPhone app: An iPhone version of TripKoz is in progress, not released. It shares its code with the Android app through Kotlin Multiplatform.
-- Public site: Its address is paused at the moment, so there is no link to open.
 - Using it: TripKoz is an existing product. Using it is a separate agreement from having software built: ask me for its terms.
 
 
@@ -873,7 +872,7 @@ Q: Do we need GPS hardware in every bus?
 A: No. TripKoz uses the driver’s Android phone. Dedicated GPS devices can usually be connected if you already have them; I have built device ingestion over MQTT before.
 
 Q: Can we use TripKoz itself instead of custom software?
-A: TripKoz is a product of its own, built to be subscribed to rather than rebuilt for each school. Its public site is paused at the moment. Using TripKoz itself is a separate agreement: ask me for its terms. Software built around your own process is quoted like any other project, and its code and accounts are yours.
+A: TripKoz is a product of its own, built to be subscribed to rather than rebuilt for each school. Its public site is online for anyone to open. Using TripKoz itself is a separate agreement: ask me for its terms. Software built around your own process is quoted like any other project, and its code and accounts are yours.
 
 ## Restaurant POS (https://www.thepragnesh.in/solutions/restaurant-pos-software)
 Pragnesh Kalotara builds custom restaurant POS software in Ahmedabad, Gujarat. His Aapnu Kathiyawad POS covers table billing with KOT, a live kitchen display, QR code ordering by guests without an app or login, four staff roles, GST invoices with a UPI QR, and printing straight to a LAN thermal printer over ESC/POS.
@@ -987,7 +986,7 @@ What to check before you pay. None of this depends on taking my word for it.
 - My work history, with dates: Five companies since January 2023, as a team lead since 2025. Colleagues and employers are right there to ask.; [Open LinkedIn](https://www.linkedin.com/in/pragnesh-kalotara/)
 - My code, in public: Repositories, commits and activity, including three personal builds: DataPilot, TelemetryOS and VoxDesk.; [Open GitHub](https://github.com/pragnesh-kalotara)
 - Case studies that say who did what: Each one says whether I worked alone or in a team, and whether its picture is a screenshot or an interface preview.; [Read the case studies](https://www.thepragnesh.in/work)
-- My face, before any money: The first 30 minutes are a free video call. You see who you are hiring and I walk you through a product I have shipped. No public demo is online at the moment, so I show the software on the call instead.; [Ask for a call](https://www.thepragnesh.in/contact)
+- My face, before any money: The first 30 minutes are a free video call. You see who you are hiring and I walk you through a product I have shipped. One of my projects is online to open, and I can show others on the call.; [Ask for a call](https://www.thepragnesh.in/contact)
 - Payment in steps: 30% to start, 40% at the halfway demo, 30% on launch. You pay the next part after you have seen the last one working.; [More about payment and ownership](https://www.thepragnesh.in/faq)
 
 What is agreed in writing: The quote is a document, not a number on WhatsApp. It covers:
@@ -1002,7 +1001,7 @@ Not included:
 - I work from a home studio, not an office open to visitors.
 
 Q: How do I check a freelance developer in Ahmedabad before I pay?
-A: Check what does not depend on trust: a work history with dates, public code, case studies that say who did what, and working software shown on a call. For me that means LinkedIn, GitHub, the case studies on this site and a free 30-minute video call. No public demo is online at the moment, so I show the software on the call instead. Payment is split into three milestones, so you never pay 100% upfront.
+A: Check what does not depend on trust: a work history with dates, public code, case studies that say who did what, and working software shown on a call. For me that means LinkedIn, GitHub, the case studies on this site and a free 30-minute video call. One of my projects is online to open, and I can show others on the call. Payment is split into three milestones, so you never pay 100% upfront.
 
 Q: Which languages can we talk in?
 A: Gujarati, Hindi or English, whichever suits you. Your first message can be in any of the three.
@@ -1114,12 +1113,11 @@ A: No. I work remotely from Ahmedabad, India, and say so up front.
 
 ## Projects
 ### TripKoz (https://www.thepragnesh.in/work/tripkoz)
-Client project · built solo. Transport · Education, 2026.
+Client project · built solo. Transport · Education, 2026. Live: https://www.tripkoz.com
 TripKoz is a SaaS for schools and fleet operators. The office plans routes and stops and assigns drivers and vehicles, and parents watch the bus arrive on a live map.
 Web console and API: Built and tested.
 Android app: The TripKoz Android app is not on the Play Store yet. It is built, and its release is being prepared.
 iPhone app: An iPhone version of TripKoz is in progress, not released. It shares its code with the Android app through Kotlin Multiplatform.
-Public site: Its address is paused at the moment, so there is no link to open.
 Using it: TripKoz is an existing product. Using it is a separate agreement from having software built: ask me for its terms.
 Note: The backend passed typecheck, lint and all 53 test suites.
 Stack: Next.js 15, React 19, Tailwind CSS 4, TanStack Query, Leaflet, Kotlin, Jetpack Compose, Hilt, Retrofit, Google Maps SDK, Baseline Profiles, Maestro, NestJS 11, TypeScript, Prisma 7, Socket.io, Razorpay, Swagger, PostgreSQL, Redis, Cloudflare R2, Docker, Render
