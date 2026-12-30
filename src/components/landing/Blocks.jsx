@@ -156,6 +156,7 @@ export function Guide({ guide: g }) {
             ))}
           </List>
         )}
+        {g.table && <DataTable table={g.table} />}
         {g.project && <CaseAction project={getProject(g.project)} />}
         {g.close && (
           <p className="guide-close">
@@ -164,6 +165,35 @@ export function Guide({ guide: g }) {
         )}
       </div>
     </section>
+  )
+}
+
+// A plain table: { head: [column], rows: [[row name, cell, …]] }.
+export function DataTable({ table }) {
+  return (
+    <div className="table-wrap">
+      <table className="price-table">
+        <thead>
+          <tr>
+            {table.head.map((h) => (
+              <th scope="col" key={h}>
+                {h}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {table.rows.map(([name, ...cells]) => (
+            <tr key={name}>
+              <th scope="row">{name}</th>
+              {cells.map((c, i) => (
+                <td key={i}>{c}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   )
 }
 

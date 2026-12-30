@@ -1,15 +1,16 @@
 # Pragnesh Kalotara
 
-> Independent full-stack software developer in Ahmedabad, Gujarat, India. Builds business websites, web applications and SaaS, Android apps, Windows desktop software, backends/APIs and AI automation for clients in India and abroad. 3.8 years of production experience, team lead since 2025. Portfolio: 26 portfolio entries: 16 solo client projects (one entry groups six small business websites), 6 team contributions from employed roles, and 4 of my own: two products (BazaarTop, deployment paused; Velocity, pre-launch) and one entry grouping six personal experiments.
+> Independent full-stack software developer in Ahmedabad, Gujarat, India. Builds business websites, web applications and SaaS, Android apps, Windows desktop software, backends/APIs and AI automation for clients in India and abroad. 3.9 years of production experience, team lead since 2025. Portfolio: 26 portfolio entries: 16 solo client projects (one entry groups six small business websites), 6 team contributions from employed roles, and 4 of my own: two products (BazaarTop, deployment paused; Velocity, pre-launch) and one entry grouping six personal experiments.
 
+- What I can build: any software, mobile app or website a business needs. The industries in the portfolio (restaurants, clinics, schools, pharmacies and others) are examples, not limits.
 - Location: Ahmedabad, Gujarat, India (IST, UTC+5:30). Works remotely with clients worldwide; no offices elsewhere.
 - Hire directly: free 30-minute call, fixed written quote within 48 hours, payment 30% / 40% / 30% by milestone, code in the client's GitHub from day one.
 - Languages: English, Hindi and Gujarati. Invoices in INR, USD or EUR.
 - Contact: pkb110201@gmail.com · +91 74360 61528 (phone and WhatsApp) · https://www.thepragnesh.in/contact
 - Profiles: https://www.linkedin.com/in/pragnesh-kalotara/ · https://github.com/pragnesh-kalotara
 - Employment (separate from the freelance work): Team Lead & Senior Full-Stack Developer at Pelicans Technologies since 1 Oct 2026. Earlier roles and dates: https://www.thepragnesh.in/about
-- Availability: Taking 2 new projects for December 2026 (stated until 2026-12-31).
-- Facts last updated: 2026-12-24
+- Availability: Available for new projects — free 30-minute call, reply within 24 hours.
+- Facts last updated: 2026-12-30
 
 ## Main pages
 - [Pragnesh Kalotara](https://www.thepragnesh.in/)
@@ -26,25 +27,25 @@
 - [Web Application Developer: Dashboards, Portals & CRMs](https://www.thepragnesh.in/services/web-application-development)
 - [Hire a SaaS Developer from India: MVP & SaaS Outsourcing](https://www.thepragnesh.in/services/saas-development)
 - [Freelance Mobile App Developer for Hire, Remote from India](https://www.thepragnesh.in/services/mobile-app-development)
-- [Freelance Android Developer for Hire, Remote from India](https://www.thepragnesh.in/services/android-app-development)
+- [Android App Developer in Ahmedabad](https://www.thepragnesh.in/services/android-app-development)
 - [Desktop Software Developer: Windows Billing & Automation](https://www.thepragnesh.in/services/desktop-software-development)
 - [Custom Software Developer in Ahmedabad for Small Business](https://www.thepragnesh.in/services/custom-software-development)
-- [Freelance Node.js & NestJS Developer](https://www.thepragnesh.in/services/api-development)
+- [Hire a Node.js Developer from India (Remote)](https://www.thepragnesh.in/services/api-development)
 - [AI Automation Developer: Chatbots, RAG & Workflow Tools](https://www.thepragnesh.in/services/ai-development)
 - [E-commerce Website Developer](https://www.thepragnesh.in/services/ecommerce-website-development)
-- [Online Appointment Booking System Developer](https://www.thepragnesh.in/services/appointment-booking-system-development)
+- [Clinic Booking System Developer in India](https://www.thepragnesh.in/services/appointment-booking-system-development)
 - [Multilingual Website Developer](https://www.thepragnesh.in/services/multilingual-website-development)
 
 ## Industry solutions
 - [Hospital Management Software Developer](https://www.thepragnesh.in/solutions/hospital-management-software)
-- [Pharmacy Billing Software Developer](https://www.thepragnesh.in/solutions/pharmacy-management-software)
-- [School Management Software Developer](https://www.thepragnesh.in/solutions/school-management-software)
+- [Pharmacy Software Developer in Gujarat](https://www.thepragnesh.in/solutions/pharmacy-management-software)
+- [School Management Software Developer in India](https://www.thepragnesh.in/solutions/school-management-software)
 - [School Bus Tracking App Developer](https://www.thepragnesh.in/solutions/school-bus-tracking-software)
-- [Restaurant POS Software Developer](https://www.thepragnesh.in/solutions/restaurant-pos-software)
+- [Restaurant POS Software Developer in Ahmedabad](https://www.thepragnesh.in/solutions/restaurant-pos-software)
 - [Real Estate Website Developer](https://www.thepragnesh.in/solutions/real-estate-website-development)
 
 ## Hiring
-- [Hire a Freelance Developer in Ahmedabad](https://www.thepragnesh.in/hire/freelance-developer-ahmedabad)
+- [Freelance Full Stack Developer in Ahmedabad](https://www.thepragnesh.in/hire/freelance-developer-ahmedabad)
 - [Hire a Remote Full-Stack Developer from India](https://www.thepragnesh.in/hire/remote-developer-india)
 
 ## Portfolio at a glance

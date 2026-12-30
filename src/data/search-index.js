@@ -3,7 +3,7 @@
 //
 // Projects bring their own words (title, topic, sector, stack) from projects.js. What people call the
 // other pages is written here: roles, places, trades, tasks and tools. List only words that the page
-// itself deals with. That includes names it says I do not work with (WordPress, Shopify, Flutter): the
+// itself deals with. That includes names it says I do not work with (WordPress, WooCommerce, Flutter): the
 // page is then the honest answer. tests/unit/search.test.mjs fails when a page or one of its tools is
 // missing.
 //
@@ -122,7 +122,7 @@ const words = {
     tools: 'OpenAI API, Claude SDK, Gemini, Twilio, Python, Node.js, Java',
   },
   '/services/ecommerce-website-development': {
-    called: 'E-commerce, e-commerce developer, online store, online shop, shop, store, shopping cart, checkout, order tracking, cash on delivery, COD, payment gateway, UPI, PhonePe, Paytm, PayPal, Cashfree, sell online, D2C, Shopify, WooCommerce, Magento',
+    called: 'E-commerce, e-commerce developer, online store, online shop, shop, store, shopping cart, checkout, order tracking, cash on delivery, COD, payment gateway, UPI, PhonePe, Paytm, PayPal, Cashfree, sell online, D2C, WooCommerce, Magento',
     tools: 'Next.js, TypeScript, Tailwind CSS, Prisma, SQLite, PostgreSQL, Razorpay, Vercel',
   },
   '/services/appointment-booking-system-development': {

@@ -16,6 +16,9 @@
 //   title        <title> (≤ 65 characters is best)
 //   description  meta description (70–160 characters)
 //   h1           the visible H1; *asterisks* mark the accent word
+//   opening      the first paragraph of the page, when it should say more than `intro`; `intro` then
+//                follows further down and stays the summary on the cards that lead to the page
+//   showUpdated  true prints "Last updated" with the page's `updated` date
 //   answer       a short, direct answer at the top of the page (written to be quotable)
 //   problems     the situations clients describe
 //   offer        what the client receives
@@ -393,13 +396,15 @@ export const landings = [
     slug: 'android-app-development',
     crumb: 'Android app development',
     serviceType: 'Native Android app development',
-    title: 'Freelance Android Developer for Hire, Remote from India',
+    title: 'Android App Developer in Ahmedabad | Freelance Kotlin Developer',
     description:
-      'Native Android apps in Kotlin and Jetpack Compose by an independent Android app developer in Ahmedabad, Gujarat: live GPS, push alerts and the API behind them.',
+      'Freelance Android app developer in Ahmedabad building native Kotlin apps with their backend: live GPS, push alerts, payments and Play Store release under your account.',
     label: 'Service · Android apps',
     h1: 'Native Android apps in *Kotlin,* built with their backend.',
     intro:
       'For apps that need the phone itself: GPS, maps, push notifications and quick screens for people working on the move. Native Kotlin and Jetpack Compose, with the API and admin panel built by the same developer.',
+    opening:
+      'Looking for an Android app developer in Ahmedabad? I am Pragnesh Kalotara, an independent developer who builds native Android apps in Kotlin and Jetpack Compose together with the API behind them — one person, no agency hand-offs. TripKoz, a school-bus tracking app with driver and guardian roles, is a recent example.',
     answer:
       'Pragnesh Kalotara is a freelance, independent Android developer in Ahmedabad, Gujarat, who builds native Android apps in Kotlin and Jetpack Compose. His TripKoz app gives school-bus drivers a checklist, a passenger manifest and the route, and gives parents a live map, from one app that switches mode by account role. ' +
       `${statusLine('tripkoz', 'Android app')} ${statusLine('vidyalay', 'Android app')}`,
@@ -426,15 +431,19 @@ export const landings = [
     weeks: svc('mobile').weeks,
     faqs: [
       {
-        q: 'Why native Kotlin instead of Flutter or React Native?',
-        a: 'Native Kotlin gives direct access to location, background work and notifications, which tracking and field apps depend on. Flutter and React Native suit other apps; my mobile portfolio is native Android, so that is what I quote for.',
+        q: 'Native Kotlin or a cross-platform app: which should I choose?',
+        a: 'I build native Kotlin instead of Flutter or React Native. Native Kotlin gives direct access to location, background work and notifications, which tracking and field apps depend on. Flutter and React Native suit other apps; my mobile portfolio is native Android, so that is what I quote for.',
       },
       {
         q: 'Can the same code run on iPhone later?',
         a: `Partly. Kotlin Multiplatform can share business logic and, with Compose Multiplatform, screens. ${statusLine('tripkoz', 'iPhone app')} Whether it suits your app is settled in the quote.`,
       },
       {
-        q: 'Who owns the Play Store listing?',
+        q: 'Can you build the backend for the app too?',
+        a: 'Yes. The app, its API and the admin panel come from the same developer. For TripKoz I built both the Android app and the NestJS backend that sends the live location of the bus to parents, so one person answers for the whole path.',
+      },
+      {
+        q: 'Who owns the Play Store listing and the code?',
         a: 'You do. The app is published under your own Google Play developer account. I handle the build, signing and listing, and you keep full ownership of the listing and the code.',
       },
     ],
@@ -555,13 +564,15 @@ export const landings = [
     slug: 'api-development',
     crumb: 'API & backend',
     serviceType: 'Backend and API development',
-    title: 'Freelance Node.js & NestJS Developer | Pragnesh Kalotara',
+    title: 'Hire a Node.js Developer from India (Remote) | NestJS APIs',
     description:
-      'Freelance Node.js and NestJS developer for REST APIs, payments, webhooks, queues and real-time backends, documented and delivered in your own repository.',
+      'Hire a remote Node.js and NestJS developer from India for REST APIs, payments, webhooks, queues and real-time backends — documented, tested and delivered in your own repository.',
     label: 'Service · Backend & APIs',
     h1: 'Node.js & NestJS *backends* and APIs.',
     intro:
       'APIs, access control, background jobs, and the links between your software and everyone else’s: payments, WhatsApp, voice calls and devices. I build new backends, and audit or rescue existing ones.',
+    opening:
+      'Hiring a Node.js developer from India usually means an agency bench. With me you hire the developer directly: I build and document your API in your repository, demo weekly, and invoice in INR, USD or EUR from Ahmedabad (IST), overlapping UK/EU hours and US mornings.',
     answer:
       'Pragnesh Kalotara is a freelance Node.js and NestJS developer in Ahmedabad, Gujarat, who builds backends, REST APIs and integrations, mostly on PostgreSQL. On his own he built the TripKoz API, with more than 30 modules. In employed team roles he worked on a platform for 5,000+ connected devices, a call centre on Twilio Voice and a multi-tenant access-control engine.',
     problems: [
@@ -598,6 +609,18 @@ export const landings = [
       {
         q: 'Do you only build backends, or the frontend too?',
         a: 'Both. Backend is my core, and I build the React, Next.js, Android or desktop app on top of it, so one person is accountable for the whole product.',
+      },
+      {
+        q: 'How do your hours overlap with the UK and the US?',
+        a: 'I work in Indian time (UTC+5:30). UK and EU mornings fall in my afternoon, and US mornings fall in my evening, so a call is at a reasonable hour on both sides.',
+      },
+      {
+        q: 'Do I own the code, and when do I get access to the repository?',
+        a: 'The code is written in your own repository, so you have access from day one. The intellectual property is assigned to you in writing on the final payment.',
+      },
+      {
+        q: 'Do you work for a fixed quote or by the hour?',
+        a: 'A project gets a fixed written quote, paid in three milestones. For ongoing work you can book a set number of hours each week or a monthly retainer, agreed in writing.',
       },
       {
         q: 'Which of these projects did you build alone?',
@@ -707,7 +730,7 @@ export const landings = [
     faqs: [
       {
         q: 'Custom online store or a hosted platform: which should I choose?',
-        a: 'If a standard store that runs this week is enough, a hosted platform is quicker, and I will say so. A custom store makes sense when you need rules of your own (pack-size variants, batch reports, wholesale prices), want to own the code and the customer data, or want no monthly app fees. There are no Shopify or WooCommerce builds in my portfolio, so I build custom stores only.',
+        a: 'If a standard store that runs this week is enough, a hosted platform is quicker, and I will say so. A custom store makes sense when you need rules of your own (pack-size variants, batch reports, wholesale prices), want to own the code and the customer data, or want no monthly app fees. There are no WooCommerce builds in my portfolio: what I build is a custom online store.',
       },
       {
         q: 'Which payment gateway can my store use?',
@@ -729,13 +752,15 @@ export const landings = [
     slug: 'appointment-booking-system-development',
     crumb: 'Booking systems',
     serviceType: 'Online appointment booking system development',
-    title: 'Online Appointment Booking System Developer | Clinics & Services',
+    title: 'Clinic Booking System Developer in India | Online Appointments',
     description:
-      'Appointment booking systems for clinics and service businesses: live slots, weekly schedules, breaks, holidays and an admin dashboard, as built for Vedhasaya.',
+      'Clinic appointment booking systems built in India: live slots, doctor schedules, breaks and holidays, and an admin dashboard — as built for Vedhasaya Pain & Spine Center.',
     label: 'Service · Booking systems',
     h1: 'Appointment booking that follows your *real* schedule.',
     intro:
       'For clinics, doctors, consultants, salons, coaches and co-working spaces that take bookings by phone and keep the diary on paper.',
+    opening:
+      'Clinics across India lose booked slots to phone-tag and no-shows. I build online booking systems that follow your real schedule — doctor timings, breaks, holidays — with reminders for patients and one clear day view for the front desk.',
     answer:
       'Pragnesh Kalotara builds online appointment booking systems in Ahmedabad, Gujarat. For Vedhasaya, a pain and spine clinic in the city, patients choose from the next 14 working days, the server checks every slot in Indian time, and the staff manage weekly schedules, breaks, holidays and appointments from an admin dashboard.',
     more: 'The patient side and the staff side are both described in the [Vedhasaya case study](/work/vedhasaya).',
@@ -776,8 +801,12 @@ export const landings = [
         a: 'If a ready-made scheduling tool fits how you work, it is cheaper, and I will tell you so. A custom system makes sense when the rules are your own (several doctors, rooms or branches, questionnaires, treatment pages), when you want your own branding and data, or when it must connect to software you already run.',
       },
       {
-        q: 'Can it handle several doctors, staff or rooms?',
-        a: 'Yes. Each doctor, staff member or room gets its own weekly template and blocked dates, and the server checks each request against them before it saves the booking.',
+        q: 'Can patients book without creating an account?',
+        a: 'Yes, if you want it that way. The booking page can ask for a name, a phone number and the questions your clinic needs, and nothing more. Patient accounts can be added when you need them, and are part of the quote.',
+      },
+      {
+        q: 'Can it handle several doctors, rooms or branches?',
+        a: 'Yes, as part of your build; Vedhasaya itself was made for one specialist. Each doctor, staff member, room or branch gets its own weekly template and blocked dates, and the server checks each request against them before it saves the booking.',
       },
       {
         q: 'Can customers pay when they book?',
@@ -902,13 +931,15 @@ export const landings = [
     product: 'pharmadesk',
     crumb: 'Pharmacy software',
     serviceType: 'Pharmacy billing and stock software development',
-    title: 'Pharmacy Billing Software Developer | GST & Expiry Tracking',
+    title: 'Pharmacy Software Developer in Gujarat | GST Billing & Expiry Alerts',
     description:
-      'Custom pharmacy management software for medical stores: GST billing, pharmacy inventory with batch-wise stock, FEFO, expiry alerts and Schedule H registers.',
+      'Pharmacy billing and stock software for medical stores in Gujarat: GST billing, batch-wise inventory, FEFO, expiry alerts and Schedule H registers, built by a developer in Ahmedabad.',
     label: 'Solution · Pharmacy',
     h1: 'Pharmacy billing that *catches* expiry early.',
     intro:
       'Fast GST billing at the counter, batch-wise stock, expiry alerts before stock goes bad and the registers the drug inspector asks for, in a Windows app for the counter PC.',
+    opening:
+      'Medical stores in Gujarat lose money quietly to expired stock and billing mistakes. PharmaDesk, my desktop billing and stock software for Indian medical stores, tracks batches and expiry so the counter team sees problems before they cost money.',
     answer:
       'Pragnesh Kalotara, a developer in Ahmedabad, Gujarat, built PharmaDesk, pharmacy management software for Indian medical stores with billing and pharmacy inventory. It does keyboard-first GST billing, batch-wise stock with FEFO allocation, expiry alerts, a Schedule H / H1 register, reports and one-click backup, with Admin and Cashier roles. The current version requires internet for billing.',
     more: 'Screens, stack and what is finished are in the [PharmaDesk case study](/work/pharmadesk).',
@@ -939,8 +970,16 @@ export const landings = [
         a: 'Start with a free call where you show me your current billing and stock process. You get a written scope and fixed price within 48 hours, a working build to try every week, and the final software installed on your counter PCs.',
       },
       {
-        q: 'Does it work without internet?',
-        a: 'Not in its current form. PharmaDesk runs on the counter PC, but each shop’s data lives in its own database on the server, so billing needs an internet connection. Offline billing would need a separate design, so if your store must keep billing through outages, say so on the first call.',
+        q: 'Does it handle GST billing and the Schedule H register?',
+        a: 'Yes. PharmaDesk makes GST bills at the counter, keeps a Schedule H / H1 register, and prepares GST returns with a Tally export. In a custom build, the registers and reports are the ones your store needs.',
+      },
+      {
+        q: 'How does it track batches and expiry dates?',
+        a: 'Stock is kept by batch, each with its expiry date. When you bill, the batch that expires first is used first (FEFO: first expiry, first out), and expiry alerts show the stock to act on.',
+      },
+      {
+        q: 'Desktop or cloud: what happens if the internet goes down?',
+        a: 'PharmaDesk is a mix of both: it runs on the counter PC, but each shop’s data lives in its own database on the server, so billing needs an internet connection. Offline billing would need a separate design, so if your store must keep billing through outages, say so on the first call.',
       },
       {
         q: 'Can we use PharmaDesk itself, or do you build a new one?',
@@ -954,13 +993,15 @@ export const landings = [
     slug: 'school-management-software',
     crumb: 'School software',
     serviceType: 'School management software development',
-    title: 'School Management Software Developer | Fees, Exams, Attendance',
+    title: 'School Management Software Developer in India | ERP, Fees & Attendance',
     description:
-      'Custom school management software, school ERP and edtech app development: admissions, student records, attendance, fees, exams, report cards and transport.',
+      'Custom school management software for schools in India: admissions, student records, attendance, fees, exams, report cards and transport — built by an independent developer in Ahmedabad.',
     label: 'Solution · Education',
     h1: 'One portal that *runs* the school.',
     intro:
       'Admissions, attendance, fees, exams, timetable, library, transport and parent communication, with one login for the whole school and an app for teachers and parents that is in development.',
+    opening:
+      'Schools in India run on registers, spreadsheets and phone calls. I build school management software that puts admissions, attendance, fees, exams and parent communication in one portal — Vidyalay is a working example for admins, teachers and parents.',
     answer:
       'Pragnesh Kalotara, a developer in Ahmedabad, Gujarat, built Vidyalay, a school ERP and student information system with 33 modules and 150 documented API endpoints: admissions, attendance, fees with an optional payment gateway, exams and report cards, timetable, library, transport and messaging. ' + statusLine('vidyalay', 'Android app'),
     problems: [
@@ -990,8 +1031,16 @@ export const landings = [
         a: 'Yes, and it is usually the better choice. Most schools start with students, attendance and fees, then add exams, timetable and transport once staff are comfortable.',
       },
       {
-        q: 'Can parents use it on their phones?',
-        a: 'Yes. The portal works on any phone browser, and a native Android app for teachers and parents is being built on the same API.',
+        q: 'Can it replace our registers or the software we use now?',
+        a: 'Yes. Students, guardians and staff can be imported in bulk from Excel, so registers only have to be typed into a sheet once. Moving data out of older software is quoted separately, once I have seen the data.',
+      },
+      {
+        q: 'Can parents pay fees online with Razorpay?',
+        a: 'Yes, as part of your build. Vidyalay has online fee payment through a gateway, switched off until a school connects one. Razorpay is the gateway I have connected in other products, and the account is opened in the school’s name.',
+      },
+      {
+        q: 'Do parents get an app or a portal?',
+        a: 'A portal today. It works on any phone browser, and a native Android app for teachers and parents is being built on the same API.',
       },
     ],
     related: ['/solutions/school-bus-tracking-software', '/services/web-application-development', '/work/vidyalay'],
@@ -1061,13 +1110,15 @@ export const landings = [
     slug: 'restaurant-pos-software',
     crumb: 'Restaurant POS',
     serviceType: 'Restaurant POS software development',
-    title: 'Restaurant POS Software Developer | KOT, QR Ordering & Billing',
+    title: 'Restaurant POS Software Developer in Ahmedabad | KOT & QR Ordering',
     description:
-      'Custom restaurant POS software from Ahmedabad: table billing, KOT and a live kitchen display, QR code ordering from guests’ phones, GST bills and thermal printing.',
+      'Custom restaurant POS software from a developer in Ahmedabad: table billing, KOT, live kitchen display, QR ordering from guests’ phones, GST bills and thermal printing.',
     label: 'Solution · Restaurants',
     h1: 'Restaurant POS that gets the order to the *kitchen* in a second.',
     intro:
       'Table billing, kitchen tickets, QR ordering and GST bills in one browser app that runs on the phones, tablets and PCs already in the restaurant.',
+    opening:
+      'I build custom restaurant POS software in Ahmedabad for cafés and restaurants that have outgrown generic billing apps. Aapnu Kathiyawad POS — table billing, KOT, a live kitchen screen and QR ordering — shows the system running in a real kitchen.',
     answer:
       'Pragnesh Kalotara builds custom restaurant POS software in Ahmedabad, Gujarat. His Aapnu Kathiyawad POS covers table billing with KOT, a live kitchen display, QR code ordering by guests without an app or login, four staff roles, GST invoices with a UPI QR, and printing straight to a LAN thermal printer over ESC/POS.',
     problems: [
@@ -1095,12 +1146,16 @@ export const landings = [
     weeks: '4–8',
     faqs: [
       {
-        q: 'Can guests order from their table with a QR code?',
+        q: 'Custom restaurant POS or a ready-made billing app: which should I choose?',
+        a: 'If a ready-made app fits how you take orders and print bills, it is quicker to start with, and I will say so. A custom POS makes sense when your tables, kitchen steps, staff roles or reports do not fit it, or when you want to own the code and the data.',
+      },
+      {
+        q: 'Can guests order with a QR code without downloading an app?',
         a: 'Yes. Each table gets its own QR code. Guests scan it, order from their phone without installing an app or signing in, and track the order, while the ticket goes straight to the kitchen display.',
       },
       {
-        q: 'Does the POS work with my thermal printer?',
-        a: 'Bills print through the browser, through the RawBT Android app, or straight to a LAN thermal printer over ESC/POS. The printer model is checked before the quote.',
+        q: 'Does it print GST bills on my thermal printer?',
+        a: 'Yes, once the printer is checked. GST invoices carry a UPI QR, and bills print through the browser, through the RawBT Android app, or straight to a LAN thermal printer over ESC/POS. The printer model is checked before the quote.',
       },
       {
         q: 'Does it suit a café, a cloud kitchen or several outlets?',
@@ -1176,15 +1231,16 @@ export const landings = [
     slug: 'freelance-developer-ahmedabad',
     crumb: 'Freelance developer in Ahmedabad',
     serviceType: 'Freelance software development',
-    title: 'Hire a Freelance Developer in Ahmedabad | Pragnesh Kalotara',
+    title: 'Freelance Full Stack Developer in Ahmedabad | Pragnesh Kalotara',
     description:
       'Hire a freelance developer in Ahmedabad directly: languages, availability, how the work runs, how you get a fixed quote and how to check me before you pay.',
     label: 'Hire · Ahmedabad & Gujarat',
-    h1: 'Hire a freelance developer in *Ahmedabad.*',
+    h1: 'Freelance Full Stack Developer in *Ahmedabad.*',
     intro:
-      'For businesses in Ahmedabad, Gandhinagar and the rest of Gujarat who want one accountable developer. Calls in Gujarati, Hindi or English, whichever suits you.',
+      'Work directly with a freelance full stack developer in Ahmedabad: one accountable person for businesses here, in Gandhinagar and in the rest of Gujarat. Calls in Gujarati, Hindi or English, whichever suits you.',
     answer:
       `Pragnesh Kalotara is a freelance full-stack developer in Ahmedabad, Gujarat, and a software engineer with ${profile.yearsExperience} years of production experience, a team lead since 2025. You can hire him directly for websites, web applications, Android apps, Windows software and backends. The first 30-minute call is free, and a fixed written quote follows within 48 hours.`,
+    more: 'I build any software, mobile app or website. Two examples are [native Android apps](/services/android-app-development) and [restaurant POS software](/solutions/restaurant-pos-software). If yours is something else, [tell me what you need](/contact).',
     problems: [
       'You need one good developer, and the quotes you get are for a whole team.',
       'You are worried about paying in advance and then hearing nothing.',
@@ -1256,6 +1312,7 @@ export const landings = [
       'For founders and businesses in the UK, Europe, the US, the Middle East and Australia who want senior full-stack work from one person they can talk to directly.',
     answer:
       'Pragnesh Kalotara is an independent full-stack developer in Ahmedabad, India, who works remotely with clients abroad. He quotes and invoices in USD, EUR or INR, overlaps with UK and EU mornings and US evenings, and works in English. Projects run on a fixed quote, weekly demos and milestone payments.',
+    more: 'If you only need a backend or an API, you can [hire a Node.js developer from India](/services/api-development) on the same terms.',
     problems: [
       'The local quotes are more than a first version should cost.',
       'You keep talking to a sales person instead of the developer.',
@@ -1353,7 +1410,6 @@ export const landings = [
 //   extra    [{ heading, text, items? }] sections shown after the proof
 const decisions = {
   'services/website-development': {
-    updated: '2026-12-23',
     role: 'I plan the page structure, write the code, set up the search basics and deploy the site to your hosting account. Photos and copy come from you; anything still missing is marked as a placeholder until it arrives.',
     example: {
       project: 'president-hotel',
@@ -1361,7 +1417,7 @@ const decisions = {
     },
     limits: [
       'I do not write long marketing copy or take product photographs.',
-      'No WordPress, Wix or Shopify builds: there are none in the portfolio, so I do not quote for them.',
+      'No WordPress or Wix builds: there are none in the portfolio, so I do not quote for them.',
       'Nobody can promise a ranking. The technical groundwork can be promised, and is.',
     ],
     contact: 'Website',
@@ -1403,7 +1459,6 @@ const decisions = {
     contact: 'Web app / SaaS',
   },
   'services/saas-development': {
-    updated: '2026-12-23',
     role: 'Multi-tenant design, subscriptions and billing, roles, the admin console, deployment and handover. Product strategy and selling the product stay with you.',
     example: {
       project: 'tripkoz',
@@ -1416,7 +1471,6 @@ const decisions = {
     contact: 'Web app / SaaS',
   },
   'services/mobile-app-development': {
-    updated: '2026-12-23',
     role: 'The app, its API and the admin panel, by one developer, with the Play Store release done in your own account.',
     example: {
       project: 'tripkoz',
@@ -1429,12 +1483,18 @@ const decisions = {
     contact: 'Mobile app',
   },
   'services/android-app-development': {
-    updated: '2026-12-23',
+    showUpdated: true,
     role: 'Kotlin app architecture, Compose screens, maps and notifications, and the backend the app talks to.',
     example: {
       project: 'tripkoz',
       text: 'The TripKoz Android app switches between a driver mode and a parent mode by account role. The driver’s phone uploads live location, which the NestJS backend broadcasts to parents over Socket.io and Redis.',
     },
+    extra: [
+      {
+        heading: 'Working with an Android app developer in Ahmedabad',
+        text: 'You deal with one developer, in Gujarati, Hindi or English. The [TripKoz case study](/work/tripkoz) shows one app with a driver mode and a guardian mode, and the [API and backend page](/services/api-development) covers the server side. [Tell me what your app has to do](/contact), and we start with the part your users need first.',
+      },
+    ],
     limits: [
       'No Flutter or React Native projects are in the portfolio, so I do not quote for them.',
       `${statusText('tripkoz', 'Android app')} The link is added to the case study once it is public.`,
@@ -1442,7 +1502,6 @@ const decisions = {
     contact: 'Mobile app',
   },
   'services/desktop-software-development': {
-    updated: '2026-12-23',
     role: 'The Windows app, its installer and auto-update, the local database, and the online admin console where the business needs one.',
     example: {
       project: 'genzkrp',
@@ -1473,13 +1532,17 @@ const decisions = {
     contact: 'Not sure yet',
   },
   'services/api-development': {
-    updated: '2026-12-24',
+    showUpdated: true,
     role: 'API design, authentication and roles, queues, real-time updates and third-party integrations, with documentation so other developers can build on it. Client work I do alone; the team projects on this page were built with colleagues while I was employed, and each case study states my part.',
     example: {
       project: 'bazaartop',
       text: 'BazaarTop, my own product, moves a seller up the board only when a signed Razorpay webhook arrives. The signature is checked on the raw request, and the payment and the total are updated in one database transaction, so a repeated delivery is credited once.',
     },
     extra: [
+      {
+        heading: 'When you hire a Node.js developer from India',
+        text: 'Not every backend on this page was solo work. BeSecure and Telep-Eco were built with colleagues while I was employed, and the [case studies](/work) say which part was mine. Working hours and payment from abroad are on the [remote developer page](/hire/remote-developer-india), or [tell me about your API](/contact).',
+      },
       {
         heading: 'Public code you can open',
         text: 'Two of my personal reference builds show how I put a backend together. They are small, not client work and not load-tested:',
@@ -1507,7 +1570,6 @@ const decisions = {
     contact: 'API / backend',
   },
   'services/ai-development': {
-    updated: '2026-12-23',
     role: 'I build the software around the model: inputs, validation, logging, costs and the screen people use. I do not train models.',
     example: {
       project: 'genzkrp',
@@ -1548,18 +1610,24 @@ const decisions = {
       text: 'A Next.js 14 store and back office for a ghee brand, in one TypeScript app with 26 database models: pack-size variants, coupons, COD or online checkout, 7-stage order tracking and batch-wise lab reports. Online payment is simulated until the client connects their gateway.',
     },
     limits: [
-      'No Shopify, WooCommerce or Magento builds are in the portfolio, so I build custom stores only.',
+      'No WooCommerce or Magento builds are in the portfolio: what I build is a custom online store.',
       'Marketplace listings, product photography and ads stay with you or your agency.',
     ],
     contact: 'Website',
   },
   'services/appointment-booking-system-development': {
-    updated: '2026-12-23',
+    showUpdated: true,
     role: 'The booking rules, the server checks that enforce them, the booking screens and the admin dashboard, built alone.',
     example: {
       project: 'vedhasaya',
       text: 'A clinic website and outpatient booking system for a pain and spine specialist in Ahmedabad: 14 working days of live slots, weekly shift templates, holiday blocking, a booking questionnaire and an admin dashboard, with a CMS for treatments, FAQs and SEO.',
     },
+    extra: [
+      {
+        heading: 'Choosing a clinic booking system developer in India',
+        text: 'Booking is often the first part of something larger. If the same clinic also needs an OPD queue, prescriptions or a bed board, see [hospital management software](/solutions/hospital-management-software). If appointments are enough, [send me your timings](/contact): doctors, breaks and holidays are all I need to start.',
+      },
+    ],
     limits: [
       'Video consultations and telemedicine are not in the portfolio.',
       'Two-way sync with Google or Outlook calendars is scoped and quoted per project.',
@@ -1579,7 +1647,6 @@ const decisions = {
     contact: 'Website',
   },
   'solutions/hospital-management-software': {
-    updated: '2026-12-23',
     role: 'Aarav Hospital was built alone for a children’s hospital. HMS Enterprise was team work, where I contributed to the backend.',
     example: {
       project: 'aarav-hospital',
@@ -1589,27 +1656,50 @@ const decisions = {
     contact: 'Web app / SaaS',
   },
   'solutions/pharmacy-management-software': {
-    updated: '2026-12-23',
+    showUpdated: true,
     role: 'PharmaDesk was designed, built and is run by me: the Windows app each store installs and the web console that manages every shop.',
     example: {
       project: 'pharmadesk',
       text: 'Each medical store installs a Windows app for GST billing, batch-wise stock and expiry alerts, connected to a server database; every shop is managed from one web console.',
     },
+    extra: [
+      {
+        heading: 'Hiring a pharmacy software developer in Gujarat',
+        text: 'I work from Ahmedabad and talk with store owners in Gujarati, Hindi or English. What PharmaDesk does today is in the [PharmaDesk case study](/work/pharmadesk). If your store needs something different, [tell me how your counter works](/contact) and I quote a custom build.',
+      },
+    ],
     limits: ['The current version of PharmaDesk cannot bill without internet. Offline billing would need a separate design, quoted separately.'],
     contact: 'Desktop software',
   },
   'solutions/school-management-software': {
-    updated: '2026-12-23',
+    showUpdated: true,
     role: 'Vidyalay is built alone: database, API, web portal and the Android app now in development.',
     example: {
       project: 'vidyalay',
       text: 'One portal for a group of schools: admissions, attendance, fees (with an optional payment gateway), exams and report cards, timetable, library, transport and parent messaging, with an audit log of every change.',
     },
+    extra: [
+      {
+        heading: 'Fees and receipts',
+        text: 'Vidyalay keeps fee structures, payments, receipts and dues in one place, so the office can see who still has to pay. Online payment is built in and switched off by default: a school turns it on with a payment gateway account in its own name.',
+      },
+      {
+        heading: 'Transport, with live bus tracking',
+        text: 'Vidyalay has a transport routes module. For a live map, arrival times and boarding alerts there is TripKoz, a separate product. See [school bus tracking software](/solutions/school-bus-tracking-software) or the [TripKoz case study](/work/tripkoz).',
+      },
+      {
+        heading: 'Moving from registers and Excel',
+        text: 'Students, guardians and staff are imported in bulk from Excel, and can be exported the same way. Paper registers are typed into a sheet first. Data from older software is looked at before it is quoted.',
+      },
+      {
+        heading: 'Training and support after launch',
+        text: 'Your staff can try the software every week while it is built, so launch day is not their first look at it. The training they need is agreed in the quote. Fixes are free for the first 30 days after launch, and an optional monthly care plan covers updates, backups and small changes.',
+      },
+    ],
     limits: [`Vidyalay’s web portal is the finished part. ${statusText('vidyalay', 'Android app')}`],
     contact: 'Web app / SaaS',
   },
   'solutions/school-bus-tracking-software': {
-    updated: '2026-12-24',
     role: 'TripKoz is built alone: backend, web console, and the Android app for drivers and guardians.',
     example: {
       project: 'tripkoz',
@@ -1619,11 +1709,18 @@ const decisions = {
     contact: 'Mobile app',
   },
   'solutions/restaurant-pos-software': {
+    showUpdated: true,
     role: 'Aapnu Kathiyawad POS was built alone: billing, the kitchen display, QR ordering, printing and reports.',
     example: {
       project: 'aapnu-kathiyawad',
       text: 'A point of sale for one restaurant, opened in a browser on any phone, tablet or PC in the shop: 14 screens from billing to the QR menu, four staff roles and three ways to print a bill. ' + publicNote('aapnu-kathiyawad'),
     },
+    extra: [
+      {
+        heading: 'Choosing a restaurant POS software developer in Ahmedabad',
+        text: 'Ask to see the billing, the kitchen screen and a printed bill before you decide. The [Aapnu Kathiyawad case study](/work/aapnu-kathiyawad) describes each of them. Then [tell me how your counter and kitchen work](/contact), in Gujarati, Hindi or English.',
+      },
+    ],
     limits: [
       'Orders from food-delivery apps are not integrated in the portfolio; they depend on each app’s partner access.',
       'Raw-material inventory and recipe costing are scoped separately.',
@@ -1643,7 +1740,6 @@ const decisions = {
     contact: 'Website',
   },
   'hire/freelance-developer-ahmedabad': {
-    updated: '2026-12-23',
     role: 'You hire me directly: one developer from the first call to launch, with no agency or marketplace in between.',
     example: [
       {
@@ -1676,7 +1772,6 @@ const decisions = {
     contact: 'Not sure yet',
   },
   'hire/remote-developer-india': {
-    updated: '2026-12-23',
     role: 'A direct contract with the developer who writes the code, from Ahmedabad, India, with no agency layer.',
     example: {
       project: 'tripkoz',
@@ -1723,6 +1818,7 @@ const decisions = {
 //   items    cards: { title, text, rows: [[name, value]], list: [line], note, link: { to, label } };
 //            with `example: true` the text sums the rows up, so it comes after them
 //   steps    the same cards in a fixed order, numbered; `seen` names the project behind the step
+//   table    { head, rows }: a plain table under the heading
 //   project  a project id: what is finished today, and the honest next step (statusOf, caseAction)
 // `close` is a sentence under the cards. {availability} in a text becomes the note from site.js for
 // the day the page is opened. Made-up examples must say that they are made up.
@@ -1853,6 +1949,48 @@ const guides = {
         'Vedhasaya checks every slot on the server, in Indian time. Where many people book at the same second, the database can also refuse overlapping bookings by itself, as in my personal [co-working build](/work/experiments). No system prevents every mix-up, so staff can still confirm or cancel a booking in the dashboard.',
     },
   ],
+  'solutions/school-management-software': [
+    {
+      label: 'Module checklist',
+      title: 'School management software in India, *module* by module.',
+      intro: 'Every module in this list is built in the Vidyalay web portal. Tick the ones your school needs first; the rest can wait.',
+      table: {
+        head: ['Module', 'What it covers', 'Who mostly uses it'],
+        rows: [
+          ['Admissions and records', 'Students, guardians and staff, with bulk import and export in Excel', 'Office'],
+          ['Attendance', 'Daily attendance for students and staff, leave requests and approvals', 'Teachers, office'],
+          ['Fees', 'Fee structures, receipts, dues and optional online payment', 'Office, parents'],
+          ['Exams and report cards', 'Marks entry, report cards, promotions and certificates', 'Teachers, office'],
+          ['Timetable and homework', 'Timetable, homework, study material and the school calendar', 'Teachers, parents'],
+          ['Communication', 'Circulars, a photo gallery and messages inside the portal', 'Everyone'],
+          ['Library and transport', 'The school library and the transport routes', 'Office'],
+          ['Audit log', 'Every change, with roles and device sessions', 'Admin'],
+        ],
+      },
+    },
+    {
+      label: 'Roles',
+      title: 'One portal, *three* views.',
+      intro: 'The role on the account decides what opens, and the server checks the permission on every signed-in request. This is a typical split; yours is agreed in the scope.',
+      items: [
+        {
+          title: 'Admin and office',
+          text: 'For the people who run the school day.',
+          list: ['Admissions, student and staff records', 'Fee structures, receipts and dues', 'Circulars, promotions and certificates', 'The audit log'],
+        },
+        {
+          title: 'Teachers',
+          text: 'For the classroom.',
+          list: ['Daily attendance', 'Marks entry', 'Homework and study material', 'Leave requests'],
+        },
+        {
+          title: 'Parents',
+          text: 'For their own child only.',
+          list: ['Attendance', 'Fee dues and receipts', 'Report cards', 'Circulars and messages'],
+        },
+      ],
+    },
+  ],
   'solutions/school-bus-tracking-software': [
     {
       label: 'Inside TripKoz',
@@ -1938,12 +2076,13 @@ const guides = {
   ],
 }
 
-// The date the decision sections were added to every page (sitemap <lastmod>). A page that changed
-// later has its own `updated` in `decisions`.
-const DECISIONS_ADDED = '2026-12-07'
+// The day all of these pages last changed (sitemap <lastmod>). On 30 December 2026 every service and
+// industry page got links to the first call and the case studies, and the hiring pages new links. A
+// page that changes later gets its own `updated` in `decisions`.
+const LANDINGS_UPDATED = '2026-12-30'
 for (const l of landings) {
   const id = `${l.section}/${l.slug}`
-  Object.assign(l, { updated: DECISIONS_ADDED }, decisions[id], { guides: guides[id] || [] })
+  Object.assign(l, { updated: LANDINGS_UPDATED }, decisions[id], { guides: guides[id] || [] })
   l.examples = [l.example].flat()
 }
 

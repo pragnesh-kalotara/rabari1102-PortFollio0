@@ -1,15 +1,16 @@
 # Pragnesh Kalotara
 
-> Independent full-stack software developer in Ahmedabad, Gujarat, India. Builds business websites, web applications and SaaS, Android apps, Windows desktop software, backends/APIs and AI automation for clients in India and abroad. 3.8 years of production experience, team lead since 2025. Portfolio: 26 portfolio entries: 16 solo client projects (one entry groups six small business websites), 6 team contributions from employed roles, and 4 of my own: two products (BazaarTop, deployment paused; Velocity, pre-launch) and one entry grouping six personal experiments.
+> Independent full-stack software developer in Ahmedabad, Gujarat, India. Builds business websites, web applications and SaaS, Android apps, Windows desktop software, backends/APIs and AI automation for clients in India and abroad. 3.9 years of production experience, team lead since 2025. Portfolio: 26 portfolio entries: 16 solo client projects (one entry groups six small business websites), 6 team contributions from employed roles, and 4 of my own: two products (BazaarTop, deployment paused; Velocity, pre-launch) and one entry grouping six personal experiments.
 
+- What I can build: any software, mobile app or website a business needs. The industries in the portfolio (restaurants, clinics, schools, pharmacies and others) are examples, not limits.
 - Location: Ahmedabad, Gujarat, India (IST, UTC+5:30). Works remotely with clients worldwide; no offices elsewhere.
 - Hire directly: free 30-minute call, fixed written quote within 48 hours, payment 30% / 40% / 30% by milestone, code in the client's GitHub from day one.
 - Languages: English, Hindi and Gujarati. Invoices in INR, USD or EUR.
 - Contact: pkb110201@gmail.com · +91 74360 61528 (phone and WhatsApp) · https://www.thepragnesh.in/contact
 - Profiles: https://www.linkedin.com/in/pragnesh-kalotara/ · https://github.com/pragnesh-kalotara
 - Employment (separate from the freelance work): Team Lead & Senior Full-Stack Developer at Pelicans Technologies since 1 Oct 2026. Earlier roles and dates: https://www.thepragnesh.in/about
-- Availability: Taking 2 new projects for December 2026 (stated until 2026-12-31).
-- Facts last updated: 2026-12-24
+- Availability: Available for new projects — free 30-minute call, reply within 24 hours.
+- Facts last updated: 2026-12-30
 
 ## Main pages
 - [Pragnesh Kalotara](https://www.thepragnesh.in/)
@@ -26,25 +27,25 @@
 - [Web Application Developer: Dashboards, Portals & CRMs](https://www.thepragnesh.in/services/web-application-development)
 - [Hire a SaaS Developer from India: MVP & SaaS Outsourcing](https://www.thepragnesh.in/services/saas-development)
 - [Freelance Mobile App Developer for Hire, Remote from India](https://www.thepragnesh.in/services/mobile-app-development)
-- [Freelance Android Developer for Hire, Remote from India](https://www.thepragnesh.in/services/android-app-development)
+- [Android App Developer in Ahmedabad](https://www.thepragnesh.in/services/android-app-development)
 - [Desktop Software Developer: Windows Billing & Automation](https://www.thepragnesh.in/services/desktop-software-development)
 - [Custom Software Developer in Ahmedabad for Small Business](https://www.thepragnesh.in/services/custom-software-development)
-- [Freelance Node.js & NestJS Developer](https://www.thepragnesh.in/services/api-development)
+- [Hire a Node.js Developer from India (Remote)](https://www.thepragnesh.in/services/api-development)
 - [AI Automation Developer: Chatbots, RAG & Workflow Tools](https://www.thepragnesh.in/services/ai-development)
 - [E-commerce Website Developer](https://www.thepragnesh.in/services/ecommerce-website-development)
-- [Online Appointment Booking System Developer](https://www.thepragnesh.in/services/appointment-booking-system-development)
+- [Clinic Booking System Developer in India](https://www.thepragnesh.in/services/appointment-booking-system-development)
 - [Multilingual Website Developer](https://www.thepragnesh.in/services/multilingual-website-development)
 
 ## Industry solutions
 - [Hospital Management Software Developer](https://www.thepragnesh.in/solutions/hospital-management-software)
-- [Pharmacy Billing Software Developer](https://www.thepragnesh.in/solutions/pharmacy-management-software)
-- [School Management Software Developer](https://www.thepragnesh.in/solutions/school-management-software)
+- [Pharmacy Software Developer in Gujarat](https://www.thepragnesh.in/solutions/pharmacy-management-software)
+- [School Management Software Developer in India](https://www.thepragnesh.in/solutions/school-management-software)
 - [School Bus Tracking App Developer](https://www.thepragnesh.in/solutions/school-bus-tracking-software)
-- [Restaurant POS Software Developer](https://www.thepragnesh.in/solutions/restaurant-pos-software)
+- [Restaurant POS Software Developer in Ahmedabad](https://www.thepragnesh.in/solutions/restaurant-pos-software)
 - [Real Estate Website Developer](https://www.thepragnesh.in/solutions/real-estate-website-development)
 
 ## Hiring
-- [Hire a Freelance Developer in Ahmedabad](https://www.thepragnesh.in/hire/freelance-developer-ahmedabad)
+- [Freelance Full Stack Developer in Ahmedabad](https://www.thepragnesh.in/hire/freelance-developer-ahmedabad)
 - [Hire a Remote Full-Stack Developer from India](https://www.thepragnesh.in/hire/remote-developer-india)
 
 ## Portfolio at a glance
@@ -124,7 +125,7 @@ Booking systems have [a page of their own](https://www.thepragnesh.in/services/a
 
 Not included:
 - I do not write long marketing copy or take product photographs.
-- No WordPress, Wix or Shopify builds: there are none in the portfolio, so I do not quote for them.
+- No WordPress or Wix builds: there are none in the portfolio, so I do not quote for them.
 - Nobody can promise a ranking. The technical groundwork can be promised, and is.
 
 Q: What is the difference between a small website, a catalogue and a booking system?
@@ -348,18 +349,23 @@ Built before:
 
 Example, TripKoz: The TripKoz Android app switches between a driver mode and a parent mode by account role. The driver’s phone uploads live location, which the NestJS backend broadcasts to parents over Socket.io and Redis.
 
+Working with an Android app developer in Ahmedabad: You deal with one developer, in Gujarati, Hindi or English. The [TripKoz case study](https://www.thepragnesh.in/work/tripkoz) shows one app with a driver mode and a guardian mode, and the [API and backend page](https://www.thepragnesh.in/services/api-development) covers the server side. [Tell me what your app has to do](https://www.thepragnesh.in/contact), and we start with the part your users need first.
+
 
 Not included:
 - No Flutter or React Native projects are in the portfolio, so I do not quote for them.
 - The TripKoz Android app is not on the Play Store yet. It is built, and its release is being prepared. The link is added to the case study once it is public.
 
-Q: Why native Kotlin instead of Flutter or React Native?
-A: Native Kotlin gives direct access to location, background work and notifications, which tracking and field apps depend on. Flutter and React Native suit other apps; my mobile portfolio is native Android, so that is what I quote for.
+Q: Native Kotlin or a cross-platform app: which should I choose?
+A: I build native Kotlin instead of Flutter or React Native. Native Kotlin gives direct access to location, background work and notifications, which tracking and field apps depend on. Flutter and React Native suit other apps; my mobile portfolio is native Android, so that is what I quote for.
 
 Q: Can the same code run on iPhone later?
 A: Partly. Kotlin Multiplatform can share business logic and, with Compose Multiplatform, screens. An iPhone version of TripKoz is in progress, not released. Whether it suits your app is settled in the quote.
 
-Q: Who owns the Play Store listing?
+Q: Can you build the backend for the app too?
+A: Yes. The app, its API and the admin panel come from the same developer. For TripKoz I built both the Android app and the NestJS backend that sends the live location of the bus to parents, so one person answers for the whole path.
+
+Q: Who owns the Play Store listing and the code?
 A: You do. The app is published under your own Google Play developer account. I handle the build, signing and listing, and you keep full ownership of the listing and the code.
 
 ## Desktop software (https://www.thepragnesh.in/services/desktop-software-development)
@@ -467,6 +473,8 @@ How two systems get connected. A payment, a message or a reading from a device g
 5. Answer fast, work later: Slow work, such as sending a batch of messages or writing a report, goes into a queue, so the other system gets its reply at once.; Kirana Desk: BullMQ queues, my own product
 6. Log, retry, hand over: What was sent is logged and can be sent again. You get the documentation, and the code in your own repository.; Aarav Hospital: WhatsApp log and retry, built alone
 
+When you hire a Node.js developer from India: Not every backend on this page was solo work. BeSecure and Telep-Eco were built with colleagues while I was employed, and the [case studies](https://www.thepragnesh.in/work) say which part was mine. Working hours and payment from abroad are on the [remote developer page](https://www.thepragnesh.in/hire/remote-developer-india), or [tell me about your API](https://www.thepragnesh.in/contact).
+
 Public code you can open: Two of my personal reference builds show how I put a backend together. They are small, not client work and not load-tested:
 - [TelemetryOS](https://github.com/pragnesh-kalotara/TelemetryOS): device messages over MQTT and Kafka, a rule engine, anomaly detection and live alerts
 - [VoxDesk](https://github.com/pragnesh-kalotara/voxdesk): phone calls through Twilio, with transcription, a summary and an automatic support ticket
@@ -491,6 +499,15 @@ A: It is counted once. Payment gateways and messaging services repeat a message 
 
 Q: Do you only build backends, or the frontend too?
 A: Both. Backend is my core, and I build the React, Next.js, Android or desktop app on top of it, so one person is accountable for the whole product.
+
+Q: How do your hours overlap with the UK and the US?
+A: I work in Indian time (UTC+5:30). UK and EU mornings fall in my afternoon, and US mornings fall in my evening, so a call is at a reasonable hour on both sides.
+
+Q: Do I own the code, and when do I get access to the repository?
+A: The code is written in your own repository, so you have access from day one. The intellectual property is assigned to you in writing on the final payment.
+
+Q: Do you work for a fixed quote or by the hour?
+A: A project gets a fixed written quote, paid in three milestones. For ongoing work you can book a set number of hours each week or a monthly retainer, agreed in writing.
 
 Q: Which of these projects did you build alone?
 A: TripKoz, BazaarTop and Kirana Desk. BeSecure and Telep-Eco were built with colleagues while I was employed, and their case studies say what my part was. DataPilot, TelemetryOS and VoxDesk are personal reference builds with public code.
@@ -569,11 +586,11 @@ Example, Ganga Dairy Farm: A Next.js 14 store and back office for a ghee brand, 
 
 
 Not included:
-- No Shopify, WooCommerce or Magento builds are in the portfolio, so I build custom stores only.
+- No WooCommerce or Magento builds are in the portfolio: what I build is a custom online store.
 - Marketplace listings, product photography and ads stay with you or your agency.
 
 Q: Custom online store or a hosted platform: which should I choose?
-A: If a standard store that runs this week is enough, a hosted platform is quicker, and I will say so. A custom store makes sense when you need rules of your own (pack-size variants, batch reports, wholesale prices), want to own the code and the customer data, or want no monthly app fees. There are no Shopify or WooCommerce builds in my portfolio, so I build custom stores only.
+A: If a standard store that runs this week is enough, a hosted platform is quicker, and I will say so. A custom store makes sense when you need rules of your own (pack-size variants, batch reports, wholesale prices), want to own the code and the customer data, or want no monthly app fees. There are no WooCommerce builds in my portfolio: what I build is a custom online store.
 
 Q: Which payment gateway can my store use?
 A: Razorpay is the gateway shown in my case studies (checkout, subscriptions and signed webhooks). I also connect Stripe, PayPal and Indian UPI gateways such as Cashfree, PhonePe and Paytm, scoped in the quote. The account is opened in your name, so payouts go straight to you. On Ganga Dairy Farm, online payment is simulated until the client connects their gateway.
@@ -611,6 +628,8 @@ Holidays, breaks and two people at once. Most of the work in a booking system is
 - Two people, one slot: The server decides, because the page on a phone can be a few minutes old.; 10:40 is free: Asha and Ravi both have it open on their phones; Asha books first: The server looks again, finds 10:40 free and saves it; Ravi books a moment later: The server finds it taken, says so and shows him what is still free
 Vedhasaya checks every slot on the server, in Indian time. Where many people book at the same second, the database can also refuse overlapping bookings by itself, as in my personal [co-working build](https://www.thepragnesh.in/work/experiments). No system prevents every mix-up, so staff can still confirm or cancel a booking in the dashboard.
 
+Choosing a clinic booking system developer in India: Booking is often the first part of something larger. If the same clinic also needs an OPD queue, prescriptions or a bed board, see [hospital management software](https://www.thepragnesh.in/solutions/hospital-management-software). If appointments are enough, [send me your timings](https://www.thepragnesh.in/contact): doctors, breaks and holidays are all I need to start.
+
 
 Not included:
 - Video consultations and telemedicine are not in the portfolio.
@@ -625,8 +644,11 @@ A: Staff block a date once in the admin dashboard, and the booking page then off
 Q: Should I use a ready-made booking tool or a custom booking system?
 A: If a ready-made scheduling tool fits how you work, it is cheaper, and I will tell you so. A custom system makes sense when the rules are your own (several doctors, rooms or branches, questionnaires, treatment pages), when you want your own branding and data, or when it must connect to software you already run.
 
-Q: Can it handle several doctors, staff or rooms?
-A: Yes. Each doctor, staff member or room gets its own weekly template and blocked dates, and the server checks each request against them before it saves the booking.
+Q: Can patients book without creating an account?
+A: Yes, if you want it that way. The booking page can ask for a name, a phone number and the questions your clinic needs, and nothing more. Patient accounts can be added when you need them, and are part of the quote.
+
+Q: Can it handle several doctors, rooms or branches?
+A: Yes, as part of your build; Vedhasaya itself was made for one specialist. Each doctor, staff member, room or branch gets its own weekly template and blocked dates, and the server checks each request against them before it saves the booking.
 
 Q: Can customers pay when they book?
 A: Yes, through a payment gateway opened in your name; Razorpay is the one in my shipped work. Payment at booking is optional and is set per service.
@@ -722,6 +744,8 @@ Built before:
 
 Example, PharmaDesk: Each medical store installs a Windows app for GST billing, batch-wise stock and expiry alerts, connected to a server database; every shop is managed from one web console.
 
+Hiring a pharmacy software developer in Gujarat: I work from Ahmedabad and talk with store owners in Gujarati, Hindi or English. What PharmaDesk does today is in the [PharmaDesk case study](https://www.thepragnesh.in/work/pharmadesk). If your store needs something different, [tell me how your counter works](https://www.thepragnesh.in/contact) and I quote a custom build.
+
 
 Not included:
 - The current version of PharmaDesk cannot bill without internet. Offline billing would need a separate design, quoted separately.
@@ -729,8 +753,14 @@ Not included:
 Q: How do I get pharmacy billing software made for my store?
 A: Start with a free call where you show me your current billing and stock process. You get a written scope and fixed price within 48 hours, a working build to try every week, and the final software installed on your counter PCs.
 
-Q: Does it work without internet?
-A: Not in its current form. PharmaDesk runs on the counter PC, but each shop’s data lives in its own database on the server, so billing needs an internet connection. Offline billing would need a separate design, so if your store must keep billing through outages, say so on the first call.
+Q: Does it handle GST billing and the Schedule H register?
+A: Yes. PharmaDesk makes GST bills at the counter, keeps a Schedule H / H1 register, and prepares GST returns with a Tally export. In a custom build, the registers and reports are the ones your store needs.
+
+Q: How does it track batches and expiry dates?
+A: Stock is kept by batch, each with its expiry date. When you bill, the batch that expires first is used first (FEFO: first expiry, first out), and expiry alerts show the stock to act on.
+
+Q: Desktop or cloud: what happens if the internet goes down?
+A: PharmaDesk is a mix of both: it runs on the counter PC, but each shop’s data lives in its own database on the server, so billing needs an internet connection. Offline billing would need a separate design, so if your store must keep billing through outages, say so on the first call.
 
 Q: Can we use PharmaDesk itself, or do you build a new one?
 A: PharmaDesk is an existing product that I run for medical stores, and a custom build starts from your own process. Using PharmaDesk itself is a separate agreement: ask me for its terms. A custom build is quoted like any other project, and its code and accounts are yours.
@@ -755,6 +785,29 @@ Built before:
 
 Example, Vidyalay: One portal for a group of schools: admissions, attendance, fees (with an optional payment gateway), exams and report cards, timetable, library, transport and parent messaging, with an audit log of every change.
 
+School management software in India, module by module. Every module in this list is built in the Vidyalay web portal. Tick the ones your school needs first; the rest can wait.
+- Admissions and records: Students, guardians and staff, with bulk import and export in Excel; Office
+- Attendance: Daily attendance for students and staff, leave requests and approvals; Teachers, office
+- Fees: Fee structures, receipts, dues and optional online payment; Office, parents
+- Exams and report cards: Marks entry, report cards, promotions and certificates; Teachers, office
+- Timetable and homework: Timetable, homework, study material and the school calendar; Teachers, parents
+- Communication: Circulars, a photo gallery and messages inside the portal; Everyone
+- Library and transport: The school library and the transport routes; Office
+- Audit log: Every change, with roles and device sessions; Admin
+
+One portal, three views. The role on the account decides what opens, and the server checks the permission on every signed-in request. This is a typical split; yours is agreed in the scope.
+- Admin and office: For the people who run the school day.; Admissions, student and staff records; Fee structures, receipts and dues; Circulars, promotions and certificates; The audit log
+- Teachers: For the classroom.; Daily attendance; Marks entry; Homework and study material; Leave requests
+- Parents: For their own child only.; Attendance; Fee dues and receipts; Report cards; Circulars and messages
+
+Fees and receipts: Vidyalay keeps fee structures, payments, receipts and dues in one place, so the office can see who still has to pay. Online payment is built in and switched off by default: a school turns it on with a payment gateway account in its own name.
+
+Transport, with live bus tracking: Vidyalay has a transport routes module. For a live map, arrival times and boarding alerts there is TripKoz, a separate product. See [school bus tracking software](https://www.thepragnesh.in/solutions/school-bus-tracking-software) or the [TripKoz case study](https://www.thepragnesh.in/work/tripkoz).
+
+Moving from registers and Excel: Students, guardians and staff are imported in bulk from Excel, and can be exported the same way. Paper registers are typed into a sheet first. Data from older software is looked at before it is quoted.
+
+Training and support after launch: Your staff can try the software every week while it is built, so launch day is not their first look at it. The training they need is agreed in the quote. Fixes are free for the first 30 days after launch, and an optional monthly care plan covers updates, backups and small changes.
+
 
 Not included:
 - Vidyalay’s web portal is the finished part. Vidyalay’s Android app is still in development. Its design system and network layer are done; the feature screens are being built.
@@ -762,8 +815,14 @@ Not included:
 Q: Can we start with only a few modules?
 A: Yes, and it is usually the better choice. Most schools start with students, attendance and fees, then add exams, timetable and transport once staff are comfortable.
 
-Q: Can parents use it on their phones?
-A: Yes. The portal works on any phone browser, and a native Android app for teachers and parents is being built on the same API.
+Q: Can it replace our registers or the software we use now?
+A: Yes. Students, guardians and staff can be imported in bulk from Excel, so registers only have to be typed into a sheet once. Moving data out of older software is quoted separately, once I have seen the data.
+
+Q: Can parents pay fees online with Razorpay?
+A: Yes, as part of your build. Vidyalay has online fee payment through a gateway, switched off until a school connects one. Razorpay is the gateway I have connected in other products, and the account is opened in the school’s name.
+
+Q: Do parents get an app or a portal?
+A: A portal today. It works on any phone browser, and a native Android app for teachers and parents is being built on the same API.
 
 ## Bus & fleet tracking (https://www.thepragnesh.in/solutions/school-bus-tracking-software)
 Pragnesh Kalotara built TripKoz, a school bus and fleet tracking product: a NestJS API with 30+ modules, a Next.js console for the office and one Android app that opens in driver or guardian mode, depending on the account. The bus moves on the map in real time over Socket.io, and subscriptions are billed through Razorpay. The TripKoz Android app is not on the Play Store yet. What each person sees, screen by screen, is in the [TripKoz case study](https://www.thepragnesh.in/work/tripkoz).
@@ -836,16 +895,21 @@ Built before:
 
 Example, Aapnu Kathiyawad POS: A point of sale for one restaurant, opened in a browser on any phone, tablet or PC in the shop: 14 screens from billing to the QR menu, four staff roles and three ways to print a bill. Its public site is offline at the moment.
 
+Choosing a restaurant POS software developer in Ahmedabad: Ask to see the billing, the kitchen screen and a printed bill before you decide. The [Aapnu Kathiyawad case study](https://www.thepragnesh.in/work/aapnu-kathiyawad) describes each of them. Then [tell me how your counter and kitchen work](https://www.thepragnesh.in/contact), in Gujarati, Hindi or English.
+
 
 Not included:
 - Orders from food-delivery apps are not integrated in the portfolio; they depend on each app’s partner access.
 - Raw-material inventory and recipe costing are scoped separately.
 
-Q: Can guests order from their table with a QR code?
+Q: Custom restaurant POS or a ready-made billing app: which should I choose?
+A: If a ready-made app fits how you take orders and print bills, it is quicker to start with, and I will say so. A custom POS makes sense when your tables, kitchen steps, staff roles or reports do not fit it, or when you want to own the code and the data.
+
+Q: Can guests order with a QR code without downloading an app?
 A: Yes. Each table gets its own QR code. Guests scan it, order from their phone without installing an app or signing in, and track the order, while the ticket goes straight to the kitchen display.
 
-Q: Does the POS work with my thermal printer?
-A: Bills print through the browser, through the RawBT Android app, or straight to a LAN thermal printer over ESC/POS. The printer model is checked before the quote.
+Q: Does it print GST bills on my thermal printer?
+A: Yes, once the printer is checked. GST invoices carry a UPI QR, and bills print through the browser, through the RawBT Android app, or straight to a LAN thermal printer over ESC/POS. The printer model is checked before the quote.
 
 Q: Does it suit a café, a cloud kitchen or several outlets?
 A: Aapnu Kathiyawad is built for one restaurant, and a café uses the same screens. Several outlets with central menus and reports, or a cloud kitchen taking delivery-app orders, need extra work that is scoped and quoted separately; delivery-app orders depend on access to those apps’ partner APIs.
@@ -891,7 +955,7 @@ Q: Do you build property listing portals?
 A: My shipped real-estate work is a project website for one builder. A listing portal with search, agents and lead management is a web application, and is scoped and quoted as one.
 
 ## Freelance developer in Ahmedabad (https://www.thepragnesh.in/hire/freelance-developer-ahmedabad)
-Pragnesh Kalotara is a freelance full-stack developer in Ahmedabad, Gujarat, and a software engineer with 3.8 years of production experience, a team lead since 2025. You can hire him directly for websites, web applications, Android apps, Windows software and backends. The first 30-minute call is free, and a fixed written quote follows within 48 hours.
+Pragnesh Kalotara is a freelance full-stack developer in Ahmedabad, Gujarat, and a software engineer with 3.9 years of production experience, a team lead since 2025. You can hire him directly for websites, web applications, Android apps, Windows software and backends. The first 30-minute call is free, and a fixed written quote follows within 48 hours. I build any software, mobile app or website. Two examples are [native Android apps](https://www.thepragnesh.in/services/android-app-development) and [restaurant POS software](https://www.thepragnesh.in/solutions/restaurant-pos-software). If yours is something else, [tell me what you need](https://www.thepragnesh.in/contact).
 
 My role: You hire me directly: one developer from the first call to launch, with no agency or marketplace in between.
 
@@ -914,7 +978,7 @@ Example, President Hotel & Resort: Elsewhere in Gujarat: one website for a hotel
 
 What to know before you call.
 - Languages and contact: Gujarati, Hindi or English; Phone, WhatsApp or email, answered by me; A reply within 24 hours; [Contact details](https://www.thepragnesh.in/contact)
-- Availability: Taking 2 new projects for December 2026.; The start date is agreed on the first call and written into the quote; I work in Indian time (IST)
+- Availability: Available for new projects — free 30-minute call, reply within 24 hours.; The start date is agreed on the first call and written into the quote; I work in Indian time (IST)
 - How the work runs: A project with a fixed quote, part-time hours each week or a monthly retainer; Remote from Ahmedabad, by video call and WhatsApp; A live link to try every week; Code in your GitHub from day one; servers, domain and store accounts in your name
 - From call to quote: A free 30-minute call, where you explain the idea in your own words; A written quote within 48 hours; Nothing starts, and nothing is due, before you have agreed to it
 
@@ -962,7 +1026,7 @@ Q: Do you work only with clients in Ahmedabad?
 A: No. I work with clients across Gujarat (Gandhinagar, Surat, Vadodara, Rajkot and smaller towns), the rest of India and abroad, all remotely by video call.
 
 ## Remote developer from India (https://www.thepragnesh.in/hire/remote-developer-india)
-Pragnesh Kalotara is an independent full-stack developer in Ahmedabad, India, who works remotely with clients abroad. He quotes and invoices in USD, EUR or INR, overlaps with UK and EU mornings and US evenings, and works in English. Projects run on a fixed quote, weekly demos and milestone payments.
+Pragnesh Kalotara is an independent full-stack developer in Ahmedabad, India, who works remotely with clients abroad. He quotes and invoices in USD, EUR or INR, overlaps with UK and EU mornings and US evenings, and works in English. Projects run on a fixed quote, weekly demos and milestone payments. If you only need a backend or an API, you can [hire a Node.js developer from India](https://www.thepragnesh.in/services/api-development) on the same terms.
 
 My role: A direct contract with the developer who writes the code, from Ahmedabad, India, with no agency layer.
 
@@ -1216,7 +1280,7 @@ Stack: Angular, Node.js, Express, TypeScript, JWT, MongoDB, AWS S3
 
 ## Frequently asked questions
 Q: Who is Pragnesh Kalotara?
-A: Pragnesh Kalotara is an independent full-stack software developer based in Ahmedabad, Gujarat, India. He has 3.8 years of experience building production software in product companies, has been a team lead since 2025, and builds complete web, mobile, desktop and backend products for his own clients.
+A: Pragnesh Kalotara is an independent full-stack software developer based in Ahmedabad, Gujarat, India. He has 3.9 years of experience building production software in product companies, has been a team lead since 2025, and builds complete web, mobile, desktop and backend products for his own clients.
 
 Q: Where is he located?
 A: In Ahmedabad, Gujarat, India (IST, UTC+5:30). He works with clients across Gujarat and India by video call, and remotely with clients abroad.

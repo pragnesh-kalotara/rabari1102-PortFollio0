@@ -24,11 +24,11 @@ export const heroCopy = {
   // What a client reads first, next to the button: who I am, what I build and for whom.
   statement: {
     lead: `I’m ${profile.name}, a ${profile.role.toLowerCase()} in ${profile.town}.`,
-    text: 'I build web apps, Android apps and business software for clinics, schools and local businesses. You work directly with me from the first call to launch.',
+    text: 'I can build any software, mobile app or website your business needs — restaurants, clinics, schools and pharmacies are examples from my portfolio, not limits. You work directly with me from the first call to launch.',
   },
 }
 
-// Scene two: the toolbox. Being here is not an offer: no project uses WordPress, Shopify, WooCommerce,
+// Scene two: the toolbox. Being here is not an offer: no project uses WordPress, WooCommerce,
 // Flutter or React Native, and the service pages say that I do not quote for them (`limits`, landing.js).
 // `mark` is the short monogram drawn on the tile, `hue` its glow.
 // The first fourteen float as big tiles (on a phone, the first twelve); every name in `toolbelt`
@@ -41,7 +41,7 @@ export const universeTools = [
   { name: 'Node.js', hue: '#5fa04e' },
   { name: 'Three.js', hue: '#efede6' },
   { name: 'Blender', hue: '#e87d0d' },
-  { name: 'Shopify', hue: '#95bf47' },
+  { name: 'Electron', hue: '#9feaf9' },
   { name: 'Next.js', hue: '#efede6' },
   { name: 'WordPress', hue: '#3c9fd6' },
   { name: 'PostgreSQL', hue: '#699eca' },
@@ -55,7 +55,7 @@ export const toolbelt = [
   'FastAPI', 'Figma', 'Firebase', 'Flutter', 'Git', 'GitHub Actions', 'Google Cloud', 'Google Gemini', 'GraphQL',
   'GSAP', 'HTML5', 'Java', 'JavaScript', 'Jest', 'Jetpack Compose', 'Kotlin', 'Kubernetes', 'LangChain', 'Laravel',
   'Linux', 'MongoDB', 'MQTT', 'MySQL', 'NestJS', 'Next.js', 'NGINX', 'Node.js', 'PHP', 'PostgreSQL', 'Postman',
-  'Prisma', 'Python', 'Razorpay', 'React', 'React Native', 'Redis', 'Redux', 'Sass', 'Shopify', 'Socket.io',
+  'Prisma', 'Python', 'Razorpay', 'React', 'React Native', 'Redis', 'Redux', 'Sass', 'Socket.io',
   'Spring Boot', 'SQLite', 'Stripe', 'Supabase', 'Swagger', 'Tailwind CSS', 'Three.js', 'TypeScript', 'Vercel',
   'Vite', 'WebGL', 'WooCommerce', 'WordPress',
 ]

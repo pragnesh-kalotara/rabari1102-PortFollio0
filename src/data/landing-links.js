@@ -47,7 +47,7 @@ export const landingLinks = [
   { section: 'solutions', slug: 'real-estate-website-development', crumb: 'Real-estate websites', label: 'Solution · Real estate', projects: ['aurra-green', 'allmarc'],
     about: 'For builders and property developers launching a residential project, in Gujarat or abroad, who want buyers to walk through a home online before they visit.' },
   { section: 'hire', slug: 'freelance-developer-ahmedabad', crumb: 'Freelance developer in Ahmedabad', label: 'Hire · Ahmedabad & Gujarat', projects: ['vedhasaya', 'aurra-green', 'president-hotel', 'krishna-stone', 'pharmadesk', 'aarav-hospital'],
-    about: 'For businesses in Ahmedabad, Gandhinagar and the rest of Gujarat who want one accountable developer.' },
+    about: 'Work directly with a freelance full stack developer in Ahmedabad: one accountable person for businesses here, in Gandhinagar and in the rest of Gujarat.' },
   { section: 'hire', slug: 'remote-developer-india', crumb: 'Remote developer from India', label: 'Hire · International', projects: ['tripkoz', 'bazaartop', 'kirana-desk', 'besecure'],
     about: 'For founders and businesses in the UK, Europe, the US, the Middle East and Australia who want senior full-stack work from one person they can talk to directly.' },
 ]
@@ -58,6 +58,19 @@ export const blogLive = false
 export const landingPath = (l) => `/${l.section}/${l.slug}`
 export const landingsIn = (section) => landingLinks.filter((l) => l.section === section)
 export const landingsForProject = (id) => landingLinks.filter((l) => l.projects.includes(id))
+// On a case study a link may use its own words instead of the page's short name.
+const caseWords = {
+  'aapnu-kathiyawad': { 'restaurant-pos-software': 'Restaurant POS software developer in Ahmedabad' },
+  pharmadesk: { 'pharmacy-management-software': 'Pharmacy billing software for Gujarat medical stores' },
+  vedhasaya: { 'appointment-booking-system-development': 'Clinic booking system developer in India' },
+  'aarav-hospital': { 'appointment-booking-system-development': 'Clinic booking system developer in India' },
+  vidyalay: { 'school-management-software': 'School management software developer in India' },
+  tripkoz: {
+    'school-management-software': 'School management software developer in India',
+    'android-app-development': 'Android app developer in Ahmedabad',
+  },
+}
+export const caseLinkText = (id, l) => caseWords[id]?.[l.slug] || l.crumb
 export const findLink = (path) => landingLinks.find((l) => landingPath(l) === path)
 
 // The service on /services that each landing page expands on (by services.js id).

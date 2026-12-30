@@ -3,7 +3,8 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { SITE, allPaths, canonical, headHtml, headTags, jsonLd, metaFor } from '../../src/seo/routes.js'
 import { projects } from '../../src/data/projects.js'
-import { landings } from '../../src/data/landing.js'
+import { landingPath, landings } from '../../src/data/landing.js'
+import { homeFaqs } from '../../src/data/home-faqs.js'
 import { publishedPosts } from '../../src/data/posts.js'
 
 const STATIC = ['/', '/work', '/services', '/solutions', '/faq', '/about', '/contact', '/privacy']
@@ -42,13 +43,28 @@ test('draft articles are not published', () => {
   for (const p of allPaths()) assert.ok(!p.startsWith('/blog') || publishedPosts().length, p)
 })
 
+// The owner chose these summaries word for word (30 December 2026), longer than a search result shows:
+// Google cuts them after about 160 characters. Every other page keeps to 165.
+const LONG_DESCRIPTIONS = {
+  '/': 215,
+  '/services/android-app-development': 180,
+  '/services/api-development': 180,
+  '/services/appointment-booking-system-development': 180,
+  '/solutions/pharmacy-management-software': 185,
+  '/solutions/restaurant-pos-software': 180,
+  '/solutions/school-management-software': 190,
+}
+
 test('titles and descriptions are unique and a sensible length', () => {
   const metas = allPaths().map(metaFor)
   assert.equal(new Set(metas.map((m) => m.title)).size, metas.length)
   assert.equal(new Set(metas.map((m) => m.description)).size, metas.length)
   for (const m of metas) {
     assert.ok(m.title.length >= 20 && m.title.length <= 70, `${m.path} title is ${m.title.length} chars`)
-    assert.ok(m.description.length >= 70 && m.description.length <= 165, `${m.path} description is ${m.description.length} chars`)
+    assert.ok(
+      m.description.length >= 70 && m.description.length <= (LONG_DESCRIPTIONS[m.path] || 165),
+      `${m.path} description is ${m.description.length} chars`,
+    )
   }
 })
 
@@ -108,7 +124,18 @@ test('unknown URLs are "not found": noindex and no canonical', () => {
 
 test('structured data describes the page and only uses supported types', () => {
   const types = (path) => jsonLd(metaFor(path))['@graph'].map((g) => g['@type'])
-  assert.deepEqual(types('/'), ['Person', 'WebSite', 'WebPage'])
+  assert.deepEqual(types('/'), ['Person', 'WebSite', 'WebPage', 'ProfessionalService', 'FAQPage'])
+  const home = jsonLd(metaFor('/'))['@graph']
+  assert.equal(home.find((g) => g['@type'] === 'ProfessionalService').founder['@id'], home[0]['@id'])
+  assert.deepEqual(
+    home.find((g) => g['@type'] === 'FAQPage').mainEntity.map((x) => [x.name, x.acceptedAnswer.text]),
+    homeFaqs.map((f) => [f.q, f.a]),
+  )
+  for (const l of landings) {
+    const service = jsonLd(metaFor(landingPath(l)))['@graph'].find((g) => g['@type'] === 'Service')
+    assert.equal(service.description, l.description, l.slug)
+    assert.equal(service.provider['@id'], `${SITE}/#pragnesh`, l.slug)
+  }
   assert.deepEqual(types('/services/saas-development'), ['Person', 'WebSite', 'BreadcrumbList', 'WebPage', 'Service', 'FAQPage'])
   assert.deepEqual(types('/faq'), ['Person', 'WebSite', 'BreadcrumbList', 'FAQPage'])
   assert.deepEqual(types('/about'), ['Person', 'WebSite', 'BreadcrumbList', 'ProfilePage'])

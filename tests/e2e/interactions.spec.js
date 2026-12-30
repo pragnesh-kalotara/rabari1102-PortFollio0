@@ -288,6 +288,13 @@ test.describe('lists that keep one item open', () => {
     const headings = page.locator('.cs-panel__head button')
     await headings.first().focus()
     for (let i = 1; i < (await headings.count()); i++) {
+      // The open panel may hold links; they come before the next heading.
+      const links = page.locator('.cs-panel.is-on .cs-panel__body a')
+      for (let k = 0, n = await links.count(); k < n; k++) {
+        await page.keyboard.press('Tab')
+        await expect(links.nth(k)).toBeFocused()
+        await expect(links.nth(k)).toBeInViewport({ ratio: 1 })
+      }
       await page.keyboard.press('Tab')
       await expect(headings.nth(i)).toBeFocused()
       await expect(headings.nth(i)).toBeInViewport({ ratio: 1 })

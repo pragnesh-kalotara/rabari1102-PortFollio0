@@ -10,6 +10,7 @@ import { HERO_FIGURE_SIZES, figureImage } from '../lib/images.js'
 import { sceneFigures } from '../data/cinema.js'
 import { services } from '../data/services.js'
 import { allFaqs } from '../data/faq.js'
+import { homeFaqs } from '../data/home-faqs.js'
 import { getLanding, landingPath, landings } from '../data/landing.js'
 import { getPost, publishedPosts } from '../data/posts.js'
 import { shareImage } from './share.js'
@@ -28,17 +29,20 @@ const PROJECTS_UPDATED = '2026-12-07'
 // case study, how the Windows software keeps its data, and what using an existing product means.
 // Service pages carry their own date (`updated` in src/data/landing.js).
 const CONTENT_UPDATED = '2026-12-23'
+// 30 Dec 2026: the home page's statement, answers and links, and the availability line there and on
+// /contact.
+const HOME_UPDATED = '2026-12-30'
 const stats = portfolioStats()
 
 const pages = {
   '/': {
     title: `${NAME} | Freelance Full-Stack Developer in Ahmedabad`,
-    description: `${NAME} is a freelance full-stack developer in Ahmedabad who builds web apps, Android apps and business software for clinics, schools and local businesses.`,
+    description: `${NAME} is a freelance full-stack developer in Ahmedabad who builds any software, mobile app or website a business needs — web apps, Android apps and custom business software, directly with the developer.`,
     type: 'WebPage',
     crumb: 'Home',
     priority: '1.0',
     changefreq: 'weekly',
-    updated: CONTENT_UPDATED,
+    updated: HOME_UPDATED,
   },
   '/work': {
     title: `Portfolio: ${stats.entries} software case studies | ${NAME}`,
@@ -97,7 +101,7 @@ const pages = {
     crumb: 'Contact',
     priority: '0.8',
     changefreq: 'yearly',
-    updated: CONTENT_UPDATED,
+    updated: HOME_UPDATED,
   },
   '/privacy': {
     title: `Privacy policy | ${NAME}`,
@@ -229,6 +233,8 @@ const currentJob = experience.find((e) => e.current)
 
 const areaServed = [{ '@type': 'City', name: 'Ahmedabad' }, { '@type': 'State', name: 'Gujarat' }, { '@type': 'Country', name: 'India' }, 'Worldwide (remote)']
 
+const questions = (faqs) => faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } }))
+
 // schema.org JSON-LD for a page. Only facts that appear on the site itself.
 export function jsonLd(meta) {
   const person = {
@@ -307,8 +313,24 @@ export function jsonLd(meta) {
   }
   graph.push(page)
 
+  if (meta.path === '/') {
+    graph.push(
+      {
+        '@type': 'ProfessionalService',
+        '@id': `${SITE}/#service`,
+        name: NAME,
+        url: SITE,
+        areaServed,
+        currenciesAccepted: 'INR, USD, EUR',
+        founder: { '@id': PERSON_ID },
+        sameAs: [profile.linkedin, profile.github],
+      },
+      { '@type': 'FAQPage', '@id': `${url}#faq`, mainEntity: questions(homeFaqs), isPartOf: { '@id': page['@id'] } },
+    )
+  }
+
   if (meta.path === '/faq') {
-    page.mainEntity = allFaqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } }))
+    page.mainEntity = questions(allFaqs)
     delete page.about
   }
 
@@ -331,7 +353,7 @@ export function jsonLd(meta) {
       '@id': `${url}#service`,
       name: l.crumb,
       serviceType: l.serviceType,
-      description: l.answer,
+      description: meta.description,
       url,
       provider: { '@id': PERSON_ID },
       areaServed,
@@ -341,7 +363,7 @@ export function jsonLd(meta) {
       graph.push({
         '@type': 'FAQPage',
         '@id': `${url}#faq`,
-        mainEntity: l.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+        mainEntity: questions(l.faqs),
         isPartOf: { '@id': page['@id'] },
       })
     }

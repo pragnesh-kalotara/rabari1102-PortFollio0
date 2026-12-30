@@ -76,7 +76,7 @@ test('the part only one page has is complete, and its links work', () => {
   for (const l of landings) {
     for (const g of l.guides) {
       assert.ok(g.label && g.title, `${l.slug}: a guide needs a label and a title`)
-      assert.ok((g.items || g.steps)?.length >= 2 || getProject(g.project)?.status?.length, `${l.slug}: "${g.title}" is empty`)
+      assert.ok((g.items || g.steps || g.table?.rows)?.length >= 2 || getProject(g.project)?.status?.length, `${l.slug}: "${g.title}" is empty`)
       for (const c of [...(g.items || []), ...(g.steps || [])]) {
         assert.ok(c.title && (c.text || c.rows || c.list), `${l.slug}: "${g.title}" has an empty card`)
         if (c.link) assert.ok(pages.has(c.link.to) || known.has(c.link.to), `${l.slug} → ${c.link.to}`)

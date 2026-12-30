@@ -51,7 +51,7 @@ Pictures: only eight projects have a real screenshot (listed in `proof.test.mjs`
 
 **Open questions for the owner:**
 - The screenshot of TripKoz shows the product's own advertising text. The case study does not repeat it. Check that every line of it can be shown to be true, or replace the picture.
-- The toolbox scene of the home page shows WordPress, Shopify, WooCommerce, Flutter and React Native, and `/about` lists React Native. No project uses them, and the service pages say "so I do not quote for them". The scene was left as it is: tools you know and work you offer are two different things, but only you can say whether you know them.
+- The toolbox scene of the home page shows WordPress, WooCommerce, Flutter and React Native, and `/about` lists React Native. No project uses them, and the service pages say "so I do not quote for them". The scene was left as it is: tools you know and work you offer are two different things, but only you can say whether you know them.
 
 ## Claims deliberately removed while drafting
 

@@ -19,6 +19,11 @@ export const services = [
     ],
     audience: 'Schools, clinics, operators and founders launching a SaaS product',
     blurb: 'Dashboards, portals, booking systems, CRMs, multi-tenant SaaS with subscriptions and payments.',
+    // Shown on the service's card on the home page.
+    links: [
+      { label: 'restaurant POS software', to: '/solutions/restaurant-pos-software' },
+      { label: 'school management software', to: '/solutions/school-management-software' },
+    ],
     stack: ['React', 'Next.js', 'NestJS', 'PostgreSQL', 'Razorpay / Stripe'],
     weeks: '4–8',
     examples: ['tripkoz', 'vidyalay', 'aarav-hospital'],

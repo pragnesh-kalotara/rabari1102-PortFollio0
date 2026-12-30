@@ -5,12 +5,14 @@ import { availabilityOn, profile } from '../../src/data/site.js'
 import { caseAction, getProject, projects, statusOf } from '../../src/data/projects.js'
 import { SITE, ready, watchErrors } from './helpers.js'
 
-// ── The last day of the stated availability ─────────────────────────────────
-// The clock is set to the last second of that day in India and to the second after it, seen from
-// three time zones. The HTML was written on an earlier day, so React has to change the line without
-// a hydration error.
-const last = Date.parse(`${profile.availableUntil}T23:59:59+05:30`)
+// ── Availability, and the day changing ──────────────────────────────────────
+// The clock is set to the last second of a day in India and to the second after it, seen from three
+// time zones: the last day of the availability line if it has one, or else New Year's Eve, when the
+// line has to stay and the year in the footer changes. The HTML was written on an earlier day, so
+// React has to change what depends on the date without a hydration error.
+const last = Date.parse(`${profile.availableUntil || `${new Date().getUTCFullYear() + 1}-12-31`}T23:59:59+05:30`)
 const dayOf = (t) => new Date(t + 5.5 * 36e5).toISOString().slice(0, 10)
+const yearOf = (t) => new RegExp(`© ?${dayOf(t).slice(0, 4)}`)
 
 for (const timezoneId of ['Asia/Kolkata', 'America/Los_Angeles', 'Pacific/Kiritimati']) {
   for (const [name, now] of [
@@ -22,14 +24,14 @@ for (const timezoneId of ['Asia/Kolkata', 'America/Los_Angeles', 'Pacific/Kiriti
       const errors = watchErrors(page)
       await page.clock.setFixedTime(now)
       const { open, text } = availabilityOn(dayOf(now))
-      expect(open).toBe(now === last)
+      expect(open).toBe(!profile.availableUntil || now === last)
       const other = open ? profile.availabilityLater : profile.availability
       for (const path of ['/', '/contact', '/hire/freelance-developer-ahmedabad']) {
         await page.goto(path)
         await ready(page)
         await expect(page.locator('main').getByText(text).first(), path).toBeVisible()
         await expect(page.getByText(other), path).toHaveCount(0)
-        await expect(page.getByText(new RegExp(`© ?${dayOf(now).slice(0, 4)}`)).first(), path).toBeAttached()
+        await expect(page.getByText(yearOf(now)).first(), path).toBeAttached()
       }
       expect(errors, errors.join('\n')).toEqual([])
       await page.close()
@@ -42,10 +44,13 @@ test('a tab left open over the last night catches up when the visitor returns', 
   await page.goto('/contact')
   await ready(page)
   await expect(page.getByText(profile.availability).first()).toBeVisible()
+  await expect(page.getByText(yearOf(last)).first()).toBeAttached()
   await page.clock.setFixedTime(last + 1000)
   await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')))
-  await expect(page.getByText(profile.availabilityLater).first()).toBeVisible()
-  await expect(page.getByText(profile.availability)).toHaveCount(0)
+  await expect(page.getByText(yearOf(profile.availableUntil ? last : last + 1000)).first()).toBeAttached()
+  const { text } = availabilityOn(dayOf(last + 1000))
+  await expect(page.getByText(text).first()).toBeVisible()
+  if (profile.availableUntil) await expect(page.getByText(profile.availability)).toHaveCount(0)
 })
 
 // ── One head per page, however it was reached ───────────────────────────────
