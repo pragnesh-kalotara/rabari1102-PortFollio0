@@ -893,7 +893,7 @@ Built before:
 - The waiter’s phone rings when food is ready for their table
 - Voids need a reason, so the owner sees what was cancelled and why
 
-Example, Aapnu Kathiyawad POS: A point of sale for one restaurant, opened in a browser on any phone, tablet or PC in the shop: 14 screens from billing to the QR menu, four staff roles and three ways to print a bill. Its public site is offline at the moment.
+Example, Aapnu Kathiyawad POS: A point of sale for one restaurant, opened in a browser on any phone, tablet or PC in the shop: 14 screens from billing to the QR menu, four staff roles and three ways to print a bill.
 
 Choosing a restaurant POS software developer in Ahmedabad: Ask to see the billing, the kitchen screen and a printed bill before you decide. The [Aapnu Kathiyawad case study](https://www.thepragnesh.in/work/aapnu-kathiyawad) describes each of them. Then [tell me how your counter and kitchen work](https://www.thepragnesh.in/contact), in Gujarati, Hindi or English.
 
@@ -915,7 +915,7 @@ Q: Does it suit a café, a cloud kitchen or several outlets?
 A: Aapnu Kathiyawad is built for one restaurant, and a café uses the same screens. Several outlets with central menus and reports, or a cloud kitchen taking delivery-app orders, need extra work that is scoped and quoted separately; delivery-app orders depend on access to those apps’ partner APIs.
 
 Q: Can I see the POS working?
-A: Its public site is offline at the moment. The case study shows what every screen does, and I can walk you through it on a free call.
+A: The case study shows what every screen does, and I can walk you through it on a free call.
 
 ## Real-estate websites (https://www.thepragnesh.in/solutions/real-estate-website-development)
 Pragnesh Kalotara builds real estate websites with interactive 3D walkthroughs in Ahmedabad, Gujarat. On Aurra Green, a tower of 3 BHK flats in Vasna, buyers hover the tower to see each floor as available, booked or sold, then walk through a furnished flat in 3D, room by room, on a site with no server to run.
@@ -1185,7 +1185,6 @@ Stack: Next.js 16, React 19, TypeScript, Tailwind CSS 4, Motion, Static export, 
 ### Aapnu Kathiyawad POS (https://www.thepragnesh.in/work/aapnu-kathiyawad)
 Client project · built solo. Restaurant · Hospitality, 2026.
 A complete point of sale for one restaurant: billing, kitchen tickets, tables, QR ordering by guests, GST bills and reports, opened in a browser on any phone, tablet or PC in the shop.
-Public site: Its address is offline at the moment, so there is no link to open.
 Stack: React, Vite, Tailwind CSS 4, React Router, Node.js, Express, ESC/POS printing, PostgreSQL, Neon, Vercel
 
 ### Velocity (https://www.thepragnesh.in/work/velocity)

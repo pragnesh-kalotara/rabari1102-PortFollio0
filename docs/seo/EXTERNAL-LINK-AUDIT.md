@@ -10,7 +10,7 @@ Checked with `curl` from this machine and with `npm run check:demos`, which comp
 | BazaarTop (own product) | https://www.bazaartop.in | 402 | paused | same | NEEDS OWNER INPUT |
 | President Hotel | https://presidenthotel.vercel.app | 402 | paused | same | NEEDS OWNER INPUT |
 | Krishna Stone Suppliers | https://krishnastonesupplyers.in | 402. The `www.` host also fails TLS verification (curl error 60). | paused | same | NEEDS OWNER INPUT (the client's TLS certificate on `www`) |
-| Aapnu Kathiyawad POS | https://aapnu-kathiyavadi.vercel.app | 404 | offline | same | NEEDS OWNER INPUT |
+| Aapnu Kathiyawad POS | none | not linked, the owner's choice of 30 December 2026 | none | No link and no note about a public site | PASS |
 | Ganga Dairy Farm, Utkal Samaj backend | Vercel deployments | 402 | no `liveUrl` published | not linked | PASS |
 | Dhara weds Pranjal, civil-hazel, vadwala-dham-digital-sanctuary, co-work-space-three, dudhrej-vadwala-app, bhawani-gold, photo-storage-ten | Vercel deployments | 404 | no `liveUrl` published | not linked | PASS |
 

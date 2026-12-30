@@ -526,9 +526,7 @@ export const projects = [
     platform: 'web',
     accent: '#C8553D',
     categories: ['saas'],
-    liveUrl: 'https://aapnu-kathiyavadi.vercel.app',
-    liveStatus: 'offline', // Vercel answers 404: DEPLOYMENT_NOT_FOUND
-    liveChecked: '2026-12-07',
+    // No liveUrl: it is a restaurant's own system, and the owner chose on 30 December 2026 not to link it.
     summary:
       'A complete point of sale for one restaurant: billing, kitchen tickets, tables, QR ordering by guests, GST bills and reports, opened in a browser on any phone, tablet or PC in the shop.',
     problem:
