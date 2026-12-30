@@ -62,7 +62,7 @@ test('nothing is blocked while moving around, searching and writing a brief', as
   const errors = watchErrors(page)
   await page.goto('/')
   await ready(page)
-  for (const name of ['Work', 'Services', 'About', 'Contact']) {
+  for (const name of ['Work', 'Services', 'Technologies', 'About', 'Contact']) {
     await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name, exact: true }).click()
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
     await page.waitForLoadState('networkidle')

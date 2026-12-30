@@ -37,7 +37,6 @@ export const profile = {
   whatsapp: digits,
   github: 'https://github.com/pragnesh-kalotara',
   linkedin: 'https://www.linkedin.com/in/pragnesh-kalotara/',
-  resume: 'https://drive.google.com/file/d/1_IHmO_vryoPm7FxL2Gb22nzxygXhOrw9/view?usp=sharing',
   // Availability: the note in the opening, beside the contact form, on the local hiring page and in
   // llms.txt. It is shown while `available` is true; set that to false and `availabilityLater` takes
   // its place. This line names no month, so it has no end date. For a line that does ("2 projects for
@@ -127,12 +126,6 @@ export const verifyChecks = [
     cta: 'Open GitHub',
   },
   {
-    key: 'resume',
-    title: 'My CV, unedited',
-    text: 'Roles, dates and projects on one page. Compare it with what you read here.',
-    cta: 'Read the CV',
-  },
-  {
     key: 'phone',
     title: 'A phone number that I answer',
     text: 'Call or WhatsApp. Same number, same person, no call centre in between.',
@@ -149,7 +142,6 @@ export const verifyChecks = [
 export const verifyLinks = {
   linkedin: profile.linkedin,
   github: profile.github,
-  resume: profile.resume,
   phone: `https://wa.me/${profile.whatsapp}`,
   call: '/contact',
 }

@@ -12,8 +12,8 @@
 import { landingLinks, landingPath } from './landing-links.js'
 import { toolbelt, universeTools } from './cinema.js'
 import { categories, kindOf, platformLabels, projects } from './projects.js'
-import { toolbox } from './services.js'
 import { profile } from './site.js'
+import { technologyNames } from './technologies.js'
 
 const list = (text) => text.split(',').map((s) => s.trim())
 
@@ -26,6 +26,13 @@ const pages = [
     called: list('Portfolio, projects, case studies, case study, examples, past work, clients, proof'),
   },
   { to: '/services', label: 'Services', hint: 'What I build', called: list('What I do, what do you do, all services, process, how it works') },
+  {
+    to: '/technologies',
+    label: 'Technologies',
+    hint: 'Every tool, and the projects it was used in',
+    called: list('Technology, tech stack, stack, skills, toolbox, tools and frameworks, programming languages'),
+    mentions: technologyNames,
+  },
   { to: '/solutions', label: 'Industries', hint: 'Software by industry', called: list('Solutions, sectors, industry solutions') },
   {
     to: '/faq',
@@ -38,9 +45,8 @@ const pages = [
   {
     to: '/about',
     label: 'About',
-    hint: 'Experience, skills and toolbox',
-    called: list('Experience, background, who is Pragnesh, who are you, skills, toolbox, tech stack, team lead, career, job history'),
-    mentions: toolbox.flatMap((g) => g.items),
+    hint: 'Experience and how I work',
+    called: list('Experience, background, who is Pragnesh, who are you, team lead, career, job history'),
   },
   {
     to: '/contact',
@@ -54,7 +60,7 @@ const pages = [
     to: '/#universe',
     label: 'Tools',
     hint: 'The whole toolbox, on the home page',
-    called: list('Toolbox, technologies, tech stack'),
+    called: list('Toolbox, tools'),
     mentions: [...universeTools.map((t) => t.name), ...toolbelt],
   },
   { to: '/privacy', label: 'Privacy', hint: 'What this website collects', called: list('Privacy policy, data protection, cookies, analytics, delete my data') },
@@ -196,7 +202,6 @@ const direct = [
   { href: `https://wa.me/${profile.whatsapp}`, label: 'Message on WhatsApp', hint: 'Opens WhatsApp', icon: 'whatsapp', called: list('WhatsApp, chat, message, text me') },
   { href: `mailto:${profile.email}`, label: 'Send an email', hint: profile.email, icon: 'mail', called: list('Email, e-mail, mail, Gmail') },
   { href: profile.phoneHref, label: 'Call me', hint: profile.phone, icon: 'phone', called: list('Call, phone, phone number, mobile number, telephone') },
-  { href: profile.resume, label: 'Open the CV', hint: 'Opens Google Drive', icon: 'file', called: list('CV, resume, résumé, curriculum vitae, biodata') },
   { href: profile.github, label: 'GitHub profile', hint: 'Public code', icon: 'out', called: list('GitHub, open source, repositories, source code') },
   { href: profile.linkedin, label: 'LinkedIn profile', hint: 'Experience', icon: 'out', called: list('LinkedIn') },
 ]

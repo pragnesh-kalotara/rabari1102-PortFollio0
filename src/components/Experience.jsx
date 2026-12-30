@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { ArrowUpRight, Plus } from 'lucide-react'
+import { Plus } from 'lucide-react'
 import SectionHead from './ui/SectionHead'
 import Reveal from './ui/Reveal'
 import { LinkedinIcon } from './ui/Icons'
@@ -21,9 +21,6 @@ export default function Experience() {
             intro={`${profile.yearsExperience} years in product companies, team lead since 2025. That is where I learned to ship on time, review code properly and keep clients in the loop. Now you get that, without the company around it.`}
           />
           <Reveal className="exp-links" delay={0.2}>
-            <a href={profile.resume} target="_blank" rel="noreferrer" className="btn btn-ghost">
-              Read the CV <ArrowUpRight size={17} />
-            </a>
             <a href={profile.linkedin} target="_blank" rel="noreferrer" className="btn btn-ghost">
               <LinkedinIcon width={16} height={16} /> Check it on LinkedIn
             </a>

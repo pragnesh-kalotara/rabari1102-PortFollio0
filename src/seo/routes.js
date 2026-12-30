@@ -32,12 +32,14 @@ const CONTENT_UPDATED = '2026-12-23'
 // 30 Dec 2026: the home page's statement, answers and links, and the availability line there and on
 // /contact.
 const HOME_UPDATED = '2026-12-30'
+// 30 Dec 2026: the technologies page.
+const TECH_UPDATED = '2026-12-30'
 const stats = portfolioStats()
 
 const pages = {
   '/': {
     title: `${NAME} | Freelance Full-Stack Developer in Ahmedabad`,
-    description: `${NAME} is a freelance full-stack developer in Ahmedabad who builds any software, mobile app or website a business needs — web apps, Android apps and custom business software, directly with the developer.`,
+    description: `${NAME} is a freelance full-stack developer in Ahmedabad who builds any software, mobile app or website a business needs, directly with you.`,
     type: 'WebPage',
     crumb: 'Home',
     priority: '1.0',
@@ -63,6 +65,15 @@ const pages = {
     changefreq: 'monthly',
     updated: CONTENT_UPDATED,
   },
+  '/technologies': {
+    title: `Technologies I work with | ${NAME}`,
+    description: 'Every technology in my portfolio, from React, NestJS and PostgreSQL to Kotlin and Electron, each one next to the projects it was used in.',
+    type: 'CollectionPage',
+    crumb: 'Technologies',
+    priority: '0.8',
+    changefreq: 'monthly',
+    updated: TECH_UPDATED,
+  },
   '/solutions': {
     title: 'Custom software for schools, hospitals, pharmacies & fleets',
     description:
@@ -85,13 +96,12 @@ const pages = {
   },
   '/about': {
     title: `About ${NAME}: software engineer in Ahmedabad`,
-    description:
-      `Who I am and how I work: ${profile.yearsExperience} years building production software, team lead since 2025, backend at the core. My experience, my toolbox and how AI fits into my work.`,
+    description: `Who I am and how I work: ${profile.yearsExperience} years building production software, team lead since 2025, backend at the core. My experience and how AI fits into my work.`,
     type: 'ProfilePage',
     crumb: 'About',
     priority: '0.8',
     changefreq: 'monthly',
-    updated: PROJECTS_UPDATED,
+    updated: TECH_UPDATED,
   },
   '/contact': {
     title: `Contact: discuss your project | ${NAME}`,
@@ -246,7 +256,11 @@ export function jsonLd(meta) {
     jobTitle: profile.jobTitle,
     // The current employer, kept apart from the freelance work (src/data/experience.js).
     ...(currentJob ? { worksFor: { '@type': 'Organization', name: currentJob.company } } : {}),
-    workLocation: { '@type': 'Place', name: 'Ahmedabad, Gujarat, India', address: { '@type': 'PostalAddress', addressLocality: 'Ahmedabad', addressRegion: 'Gujarat', addressCountry: 'IN' } },
+    workLocation: {
+      '@type': 'Place',
+      name: 'Ahmedabad, Gujarat, India',
+      address: { '@type': 'PostalAddress', addressLocality: 'Ahmedabad', addressRegion: 'Gujarat', addressCountry: 'IN' },
+    },
     email: profile.email,
     telephone: profile.phoneHref.replace('tel:', ''),
     address: { '@type': 'PostalAddress', addressLocality: 'Ahmedabad', addressRegion: 'Gujarat', addressCountry: 'IN' },

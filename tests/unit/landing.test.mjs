@@ -71,7 +71,7 @@ const linksIn = (value) => [...JSON.stringify(value).matchAll(/\[[^\]]+\]\(([^)]
 test('the part only one page has is complete, and its links work', () => {
   const pages = new Set(allPaths())
   // Outside this site: only my public code, and what a visitor can check about me.
-  const known = new Set(projects.flatMap((p) => (p.links || []).map((x) => x.url)).concat(profile.github, profile.linkedin, profile.resume))
+  const known = new Set(projects.flatMap((p) => (p.links || []).map((x) => x.url)).concat(profile.github, profile.linkedin))
   assert.ok(landings.filter((l) => l.guides.length).length >= 5)
   for (const l of landings) {
     for (const g of l.guides) {

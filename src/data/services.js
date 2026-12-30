@@ -178,7 +178,7 @@ export const faqs = [
   },
   {
     q: 'Do you work with clients outside India?',
-    a: 'Yes. I work in English and Hindi / Gujarati, overlap with UK and EU mornings and US evenings, and invoice in USD, EUR or INR. Payment from abroad is by international bank transfer (SWIFT), PayPal or Payoneer, and US clients get a signed W-8BEN form on request.',
+    a: 'Yes. I work in English and Hindi / Gujarati, overlap with UK, EU and US mornings, and invoice in USD, EUR or INR. Payment from abroad is by international bank transfer (SWIFT), PayPal or Payoneer, and US clients get a signed W-8BEN form on request.',
   },
   {
     q: 'What happens after launch?',
@@ -188,15 +188,4 @@ export const faqs = [
     q: 'Can you fix or finish an app someone else started?',
     a: 'Usually, yes. I start with a paid audit of a few days, tell you honestly what is worth keeping, then quote the rest.',
   },
-]
-
-export const toolbox = [
-  { group: 'Web', items: ['React', 'Next.js', 'TypeScript', 'Tailwind', 'Redux Toolkit', 'TanStack Query', 'Vite', 'Three.js', 'GSAP', 'Angular'] },
-  { group: 'Mobile', items: ['Kotlin', 'Jetpack Compose', 'Hilt', 'Retrofit', 'Google Maps SDK', 'React Native', 'FCM'] },
-  { group: 'Desktop', items: ['Electron', 'Java (Swing / FlatLaf)', 'SQLite', 'Auto-update', 'Installers'] },
-  { group: 'Backend', items: ['Node.js', 'NestJS', 'Express', 'Python', 'BullMQ', 'Socket.io', 'MQTT', 'Kafka', 'OpenAPI'] },
-  { group: 'Data', items: ['PostgreSQL', 'MongoDB', 'MySQL', 'Redis', 'Prisma', 'Drizzle', 'TypeORM', 'DynamoDB'] },
-  { group: 'Cloud', items: ['AWS (S3, Lambda, SQS, SES)', 'Vercel', 'Render', 'Neon', 'Docker', 'NGINX'] },
-  { group: 'Payments & comms', items: ['Razorpay', 'Stripe', 'Twilio', 'SAML / OAuth 2.0', 'Email & SMS'] },
-  { group: 'AI in my workflow', items: ['Claude Code', 'Cursor', 'ChatGPT', 'Gemini', 'OpenAI API', 'RAG'] },
 ]

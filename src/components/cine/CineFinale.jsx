@@ -85,9 +85,6 @@ export default function CineFinale() {
           <a href={profile.linkedin} target="_blank" rel="me noopener noreferrer">
             LinkedIn
           </a>
-          <a href={profile.resume} target="_blank" rel="noopener noreferrer">
-            Résumé
-          </a>
         </nav>
         <small>
           © {year} {profile.name}

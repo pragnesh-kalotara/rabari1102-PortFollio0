@@ -16,6 +16,7 @@
 - [Pragnesh Kalotara](https://www.thepragnesh.in/)
 - [About Pragnesh Kalotara: software engineer in Ahmedabad](https://www.thepragnesh.in/about)
 - [Software development services](https://www.thepragnesh.in/services)
+- [Technologies I work with](https://www.thepragnesh.in/technologies)
 - [Portfolio: 26 software case studies](https://www.thepragnesh.in/work)
 - [FAQ: hiring a freelance developer](https://www.thepragnesh.in/faq)
 - [Contact: discuss your project](https://www.thepragnesh.in/contact)

@@ -52,7 +52,6 @@ test('capitals, accents, punctuation, spacing and plurals make no difference', (
     ['clinic', 'clinics', 'Clinics?'],
     ['pharmacy', 'pharmacies'],
     ['hire me', 'Hire me!', 'hire, me'],
-    ['resume', 'résumé'],
     ['ai & automation', 'AI and automation', 'ai/automation'],
   ]
   for (const [first, ...others] of same) {

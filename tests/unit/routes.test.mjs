@@ -7,7 +7,7 @@ import { landingPath, landings } from '../../src/data/landing.js'
 import { homeFaqs } from '../../src/data/home-faqs.js'
 import { publishedPosts } from '../../src/data/posts.js'
 
-const STATIC = ['/', '/work', '/services', '/solutions', '/faq', '/about', '/contact', '/privacy']
+const STATIC = ['/', '/work', '/services', '/technologies', '/solutions', '/faq', '/about', '/contact', '/privacy']
 
 test('there is a URL for every page, landing page and project', () => {
   const paths = allPaths()
@@ -43,28 +43,13 @@ test('draft articles are not published', () => {
   for (const p of allPaths()) assert.ok(!p.startsWith('/blog') || publishedPosts().length, p)
 })
 
-// The owner chose these summaries word for word (30 December 2026), longer than a search result shows:
-// Google cuts them after about 160 characters. Every other page keeps to 165.
-const LONG_DESCRIPTIONS = {
-  '/': 215,
-  '/services/android-app-development': 180,
-  '/services/api-development': 180,
-  '/services/appointment-booking-system-development': 180,
-  '/solutions/pharmacy-management-software': 185,
-  '/solutions/restaurant-pos-software': 180,
-  '/solutions/school-management-software': 190,
-}
-
 test('titles and descriptions are unique and a sensible length', () => {
   const metas = allPaths().map(metaFor)
   assert.equal(new Set(metas.map((m) => m.title)).size, metas.length)
   assert.equal(new Set(metas.map((m) => m.description)).size, metas.length)
   for (const m of metas) {
     assert.ok(m.title.length >= 20 && m.title.length <= 70, `${m.path} title is ${m.title.length} chars`)
-    assert.ok(
-      m.description.length >= 70 && m.description.length <= (LONG_DESCRIPTIONS[m.path] || 165),
-      `${m.path} description is ${m.description.length} chars`,
-    )
+    assert.ok(m.description.length >= 70 && m.description.length <= 165, `${m.path} description is ${m.description.length} chars`)
   }
 })
 

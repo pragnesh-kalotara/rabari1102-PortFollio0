@@ -16,6 +16,7 @@
 - [Pragnesh Kalotara](https://www.thepragnesh.in/)
 - [About Pragnesh Kalotara: software engineer in Ahmedabad](https://www.thepragnesh.in/about)
 - [Software development services](https://www.thepragnesh.in/services)
+- [Technologies I work with](https://www.thepragnesh.in/technologies)
 - [Portfolio: 26 software case studies](https://www.thepragnesh.in/work)
 - [FAQ: hiring a freelance developer](https://www.thepragnesh.in/faq)
 - [Contact: discuss your project](https://www.thepragnesh.in/contact)
@@ -985,7 +986,6 @@ What to know before you call.
 What to check before you pay. None of this depends on taking my word for it.
 - My work history, with dates: Five companies since January 2023, as a team lead since 2025. Colleagues and employers are right there to ask.; [Open LinkedIn](https://www.linkedin.com/in/pragnesh-kalotara/)
 - My code, in public: Repositories, commits and activity, including three personal builds: DataPilot, TelemetryOS and VoxDesk.; [Open GitHub](https://github.com/pragnesh-kalotara)
-- My CV, unedited: Roles, dates and projects on one page. Compare it with what you read here.; [Read the CV](https://drive.google.com/file/d/1_IHmO_vryoPm7FxL2Gb22nzxygXhOrw9/view?usp=sharing)
 - Case studies that say who did what: Each one says whether I worked alone or in a team, and whether its picture is a screenshot or an interface preview.; [Read the case studies](https://www.thepragnesh.in/work)
 - My face, before any money: The first 30 minutes are a free video call. You see who you are hiring and I walk you through a product I have shipped. No public demo is online at the moment, so I show the software on the call instead.; [Ask for a call](https://www.thepragnesh.in/contact)
 - Payment in steps: 30% to start, 40% at the halfway demo, 30% on launch. You pay the next part after you have seen the last one working.; [More about payment and ownership](https://www.thepragnesh.in/faq)
@@ -1026,7 +1026,7 @@ Q: Do you work only with clients in Ahmedabad?
 A: No. I work with clients across Gujarat (Gandhinagar, Surat, Vadodara, Rajkot and smaller towns), the rest of India and abroad, all remotely by video call.
 
 ## Remote developer from India (https://www.thepragnesh.in/hire/remote-developer-india)
-Pragnesh Kalotara is an independent full-stack developer in Ahmedabad, India, who works remotely with clients abroad. He quotes and invoices in USD, EUR or INR, overlaps with UK and EU mornings and US evenings, and works in English. Projects run on a fixed quote, weekly demos and milestone payments. If you only need a backend or an API, you can [hire a Node.js developer from India](https://www.thepragnesh.in/services/api-development) on the same terms.
+Pragnesh Kalotara is an independent full-stack developer in Ahmedabad, India, who works remotely with clients abroad. He quotes and invoices in USD, EUR or INR, overlaps with UK, EU and US mornings, and works in English. Projects run on a fixed quote, weekly demos and milestone payments. If you only need a backend or an API, you can [hire a Node.js developer from India](https://www.thepragnesh.in/services/api-development) on the same terms.
 
 My role: A direct contract with the developer who writes the code, from Ahmedabad, India, with no agency layer.
 
@@ -1080,7 +1080,7 @@ Q: Is it safe to outsource software development to India?
 A: It is safe when the protections do not depend on trust: a written scope, milestone payments instead of 100% upfront, the code in your own GitHub from day one and a live link every week. Check the developer’s public work history and code, and ask to see working software on a call, before you start.
 
 Q: How do I manage a remote developer in a different time zone?
-A: India is UTC+5:30. I overlap with UK and EU mornings and US evenings, so you can have a call at a reasonable hour and see progress overnight. A weekly demo and a short written update keep everyone on the same page without daily meetings.
+A: India is UTC+5:30. I overlap with UK, EU and US mornings, so you can have a call at a reasonable hour and see progress overnight. A weekly demo and a short written update keep everyone on the same page without daily meetings.
 
 Q: Offshore or nearshore development: which should I choose?
 A: Nearshore means a developer in a neighbouring time zone; offshore means further away, such as India. Offshore works well when there is a few hours of overlap and progress is visible every week. If you need someone in your office or on your exact hours every day, nearshore is the better fit.
@@ -1379,7 +1379,7 @@ Q: Can you fix or take over an existing codebase, finish an unfinished app or re
 A: Usually, yes. I start with a paid audit of a few days, tell you honestly what is worth keeping, then quote the rest.
 
 Q: Do you work with clients outside India?
-A: Yes. I work in English and Hindi / Gujarati, overlap with UK and EU mornings and US evenings, and invoice in USD, EUR or INR. Payment from abroad is by international bank transfer (SWIFT), PayPal or Payoneer, and US clients get a signed W-8BEN form on request.
+A: Yes. I work in English and Hindi / Gujarati, overlap with UK, EU and US mornings, and invoice in USD, EUR or INR. Payment from abroad is by international bank transfer (SWIFT), PayPal or Payoneer, and US clients get a signed W-8BEN form on request.
 
 Q: Do you offer a monthly retainer or part-time work?
 A: Yes. After launch, or for a product that is already running, you can book a monthly retainer for ongoing changes and support, or part-time hours each week alongside your own team. Both are agreed in writing, with the hours and the response times stated.

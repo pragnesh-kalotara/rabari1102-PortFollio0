@@ -398,7 +398,7 @@ export const landings = [
     serviceType: 'Native Android app development',
     title: 'Android App Developer in Ahmedabad | Freelance Kotlin Developer',
     description:
-      'Freelance Android app developer in Ahmedabad building native Kotlin apps with their backend: live GPS, push alerts, payments and Play Store release under your account.',
+      'Freelance Android app developer in Ahmedabad: native Kotlin apps with their backend, live GPS, push alerts, payments and release under your Play Store account.',
     label: 'Service · Android apps',
     h1: 'Native Android apps in *Kotlin,* built with their backend.',
     intro:
@@ -566,7 +566,7 @@ export const landings = [
     serviceType: 'Backend and API development',
     title: 'Hire a Node.js Developer from India (Remote) | NestJS APIs',
     description:
-      'Hire a remote Node.js and NestJS developer from India for REST APIs, payments, webhooks, queues and real-time backends — documented, tested and delivered in your own repository.',
+      'Hire a remote Node.js and NestJS developer from India: REST APIs, payments, webhooks, queues and real-time backends, documented, tested and in your repository.',
     label: 'Service · Backend & APIs',
     h1: 'Node.js & NestJS *backends* and APIs.',
     intro:
@@ -754,7 +754,7 @@ export const landings = [
     serviceType: 'Online appointment booking system development',
     title: 'Clinic Booking System Developer in India | Online Appointments',
     description:
-      'Clinic appointment booking systems built in India: live slots, doctor schedules, breaks and holidays, and an admin dashboard — as built for Vedhasaya Pain & Spine Center.',
+      'Clinic appointment booking systems built in India: live slots, doctor schedules, breaks, holidays and an admin dashboard, as built for Vedhasaya.',
     label: 'Service · Booking systems',
     h1: 'Appointment booking that follows your *real* schedule.',
     intro:
@@ -933,7 +933,7 @@ export const landings = [
     serviceType: 'Pharmacy billing and stock software development',
     title: 'Pharmacy Software Developer in Gujarat | GST Billing & Expiry Alerts',
     description:
-      'Pharmacy billing and stock software for medical stores in Gujarat: GST billing, batch-wise inventory, FEFO, expiry alerts and Schedule H registers, built by a developer in Ahmedabad.',
+      'Pharmacy billing and stock software for medical stores in Gujarat: GST billing, batch-wise inventory, FEFO, expiry alerts and Schedule H registers.',
     label: 'Solution · Pharmacy',
     h1: 'Pharmacy billing that *catches* expiry early.',
     intro:
@@ -995,7 +995,7 @@ export const landings = [
     serviceType: 'School management software development',
     title: 'School Management Software Developer in India | ERP, Fees & Attendance',
     description:
-      'Custom school management software for schools in India: admissions, student records, attendance, fees, exams, report cards and transport — built by an independent developer in Ahmedabad.',
+      'Custom school management software for schools in India: admissions, attendance, fees, exams, report cards and transport, by a developer in Ahmedabad.',
     label: 'Solution · Education',
     h1: 'One portal that *runs* the school.',
     intro:
@@ -1112,7 +1112,7 @@ export const landings = [
     serviceType: 'Restaurant POS software development',
     title: 'Restaurant POS Software Developer in Ahmedabad | KOT & QR Ordering',
     description:
-      'Custom restaurant POS software from a developer in Ahmedabad: table billing, KOT, live kitchen display, QR ordering from guests’ phones, GST bills and thermal printing.',
+      'Custom restaurant POS software from a developer in Ahmedabad: table billing, KOT, live kitchen display, QR ordering, GST bills and thermal printing.',
     label: 'Solution · Restaurants',
     h1: 'Restaurant POS that gets the order to the *kitchen* in a second.',
     intro:
@@ -1311,7 +1311,7 @@ export const landings = [
     intro:
       'For founders and businesses in the UK, Europe, the US, the Middle East and Australia who want senior full-stack work from one person they can talk to directly.',
     answer:
-      'Pragnesh Kalotara is an independent full-stack developer in Ahmedabad, India, who works remotely with clients abroad. He quotes and invoices in USD, EUR or INR, overlaps with UK and EU mornings and US evenings, and works in English. Projects run on a fixed quote, weekly demos and milestone payments.',
+      'Pragnesh Kalotara is an independent full-stack developer in Ahmedabad, India, who works remotely with clients abroad. He quotes and invoices in USD, EUR or INR, overlaps with UK, EU and US mornings, and works in English. Projects run on a fixed quote, weekly demos and milestone payments.',
     more: 'If you only need a backend or an API, you can [hire a Node.js developer from India](/services/api-development) on the same terms.',
     problems: [
       'The local quotes are more than a first version should cost.',
@@ -1350,7 +1350,7 @@ export const landings = [
       },
       {
         q: 'How do I manage a remote developer in a different time zone?',
-        a: 'India is UTC+5:30. I overlap with UK and EU mornings and US evenings, so you can have a call at a reasonable hour and see progress overnight. A weekly demo and a short written update keep everyone on the same page without daily meetings.',
+        a: 'India is UTC+5:30. I overlap with UK, EU and US mornings, so you can have a call at a reasonable hour and see progress overnight. A weekly demo and a short written update keep everyone on the same page without daily meetings.',
       },
       {
         q: 'Offshore or nearshore development: which should I choose?',
@@ -2059,7 +2059,6 @@ const guides = {
       items: [
         check('linkedin'),
         { ...check('github'), text: 'Repositories, commits and activity, including three personal builds: DataPilot, TelemetryOS and VoxDesk.' },
-        check('resume'),
         {
           title: 'Case studies that say who did what',
           text: 'Each one says whether I worked alone or in a team, and whether its picture is a screenshot or an interface preview.',

@@ -130,7 +130,7 @@ const summary = `# ${profile.name}
 - Facts last updated: ${updatedOn}
 
 ## Main pages
-${['/', '/about', '/services', '/work', '/faq', '/contact'].map((p) => `- ${link(p)}`).join('\n')}
+${['/', '/about', '/services', '/technologies', '/work', '/faq', '/contact'].map((p) => `- ${link(p)}`).join('\n')}
 
 ## Services
 ${landingsIn('services')

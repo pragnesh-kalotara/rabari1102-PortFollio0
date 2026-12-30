@@ -6,7 +6,7 @@ import { WhatsappIcon } from './ui/Icons'
 import { askMe, searchIndex } from '../data/search-index'
 import { prepare, search } from '../lib/search'
 
-const ICONS = { page: FileText, service: Wrench, project: ArrowUpRight, out: ArrowUpRight, whatsapp: WhatsappIcon, mail: Mail, phone: Phone, file: FileText }
+const ICONS = { page: FileText, service: Wrench, project: ArrowUpRight, out: ArrowUpRight, whatsapp: WhatsappIcon, mail: Mail, phone: Phone }
 const prepared = prepare(searchIndex)
 
 // The rows for what is typed. Nothing typed: everything there is, in groups. Otherwise the best match

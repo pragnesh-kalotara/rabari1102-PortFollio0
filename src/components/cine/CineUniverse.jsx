@@ -1,4 +1,5 @@
 import { useMemo, useRef } from 'react'
+import { Link } from 'react-router-dom'
 import Figure from './Figure'
 import { toolbelt, universeTools } from '../../data/cinema'
 import { logos } from '../../data/logos'
@@ -131,7 +132,9 @@ export default function CineUniverse() {
       {/* The toolbelt: every technology, A to Z, running along the lit floor in two lanes.
           The second copy of each lane only closes the loop, so it is hidden from screen readers. */}
       <div className="cine-belt">
-        <p className="cine-belt__label">And the rest of the toolbox · A to Z</p>
+        <p className="cine-belt__label">
+          And the rest of the toolbox · <Link to="/technologies">See where I used them</Link>
+        </p>
         <ul className="cine-belt__list sr-only" aria-label="The rest of the toolbox, A to Z">
           {toolbelt.map((n) => (
             <li key={n}>{n}</li>
