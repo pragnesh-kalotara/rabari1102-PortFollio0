@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { ArrowUpRight, Check, Copy, FileText, Mail, Phone } from 'lucide-react'
+import { ArrowUpRight, Check, Copy, Mail, Phone } from 'lucide-react'
 import Reveal from '../ui/Reveal'
 import { GithubIcon, LinkedinIcon, WhatsappIcon } from '../ui/Icons'
 import { availabilityOn, profile } from '../../data/site'
@@ -80,9 +80,6 @@ export default function Channels() {
         </a>
         <a className="channel is-small" href={profile.github} target="_blank" rel="noreferrer">
           <GithubIcon /> GitHub
-        </a>
-        <a className="channel is-small" href={profile.resume} target="_blank" rel="noreferrer">
-          <FileText size={18} /> CV
         </a>
       </div>
       <p className="avail">{availability.text}.</p>

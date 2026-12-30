@@ -119,17 +119,18 @@ const summary = `# ${profile.name}
 
 > Independent full-stack software developer in Ahmedabad, Gujarat, India. Builds business websites, web applications and SaaS, Android apps, Windows desktop software, backends/APIs and AI automation for clients in India and abroad. ${profile.yearsExperience} years of production experience, team lead since 2025. Portfolio: ${glance}.
 
+- What I can build: any software, mobile app or website a business needs. The industries in the portfolio (restaurants, clinics, schools, pharmacies and others) are examples, not limits.
 - Location: Ahmedabad, Gujarat, India (IST, UTC+5:30). Works remotely with clients worldwide; no offices elsewhere.
 - Hire directly: free 30-minute call, fixed written quote within 48 hours, payment 30% / 40% / 30% by milestone, code in the client's GitHub from day one.
 - Languages: ${profile.languages}. Invoices in INR, USD or EUR.
 - Contact: ${profile.email} · ${profile.phone} (phone and WhatsApp) · ${SITE}/contact
 - Profiles: ${profile.linkedin} · ${profile.github}
 - Employment (separate from the freelance work): ${job ? `${job.role} at ${job.company} since ${job.period.split(' – ')[0]}` : 'not stated'}. Earlier roles and dates: ${SITE}/about
-- Availability: ${availability.open ? `${availability.text} (stated until ${profile.availableUntil})` : 'ask for the next start date'}.
+- Availability: ${availability.open ? `${availability.text}${profile.availableUntil ? ` (stated until ${profile.availableUntil})` : ''}` : 'ask for the next start date'}.
 - Facts last updated: ${updatedOn}
 
 ## Main pages
-${['/', '/about', '/services', '/work', '/faq', '/contact'].map((p) => `- ${link(p)}`).join('\n')}
+${['/', '/about', '/services', '/technologies', '/work', '/faq', '/contact'].map((p) => `- ${link(p)}`).join('\n')}
 
 ## Services
 ${landingsIn('services')
@@ -167,6 +168,7 @@ const guideText = (g) =>
       return `${g.steps ? `${i + 1}.` : '-'} ${c.title}: ${parts.filter(Boolean).join('; ')}`
     }),
     ...(g.project ? statusOf(getProject(g.project)).map(([part, state]) => `- ${part}: ${state}`) : []),
+    ...(g.table?.rows || []).map(([name, ...cells]) => `- ${name}: ${cells.join('; ')}`),
     g.close,
   ]
     .filter(Boolean)

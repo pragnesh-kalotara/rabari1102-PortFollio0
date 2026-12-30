@@ -19,6 +19,7 @@ import {
 import { landings, landingPath } from '../../src/data/landing.js'
 import { services } from '../../src/data/services.js'
 import { faqGroups } from '../../src/data/faq.js'
+import { homeFaqs } from '../../src/data/home-faqs.js'
 import * as cinema from '../../src/data/cinema.js'
 import * as site from '../../src/data/site.js'
 import { posts } from '../../src/data/posts.js'
@@ -34,6 +35,7 @@ const sources = {
   projects,
   services,
   faqGroups,
+  homeFaqs,
   cinema: { ...cinema },
   site: { ...site },
   posts,

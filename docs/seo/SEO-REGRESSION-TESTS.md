@@ -22,7 +22,7 @@ The results of the last complete run are in [HANDOFF-REPORT.md](HANDOFF-REPORT.m
 | `routes.test.mjs` | An address for every page and project; titles and descriptions used once, complete and without placeholders; the www host; canonicals; unknown addresses not indexable; only supported structured data; breadcrumbs; drafts unpublished; dates. |
 | `landing.test.mjs` | The short and the full list of service pages agree. Every page states my role, a real example and its limits. **Specialist claims stay within the evidence:** React Native, Flutter, Spring Boot, WordPress, Shopify and n8n claims fail the test. No prices. |
 | `proof.test.mjs` | **One fact, said one way.** Reads every text of the site, the generated heads and the llms files for: working offline, what is released, who owns what, sample data, live links, and pictures that are drawn and not screenshots. |
-| `facts.test.mjs` | Experience in years from the dates of the jobs. Availability on both sides of 31 December, Indian time. Links that are not live stay out of the llms files. The Person in the structured data. |
+| `facts.test.mjs` | Experience in years from the dates of the jobs. The availability line names no month unless it has an end date, and a dated one ends on its day, Indian time. Links that are not live stay out of the llms files. The Person in the structured data. |
 | `content.test.mjs` | Project ids, counts, and the kinds of work kept apart: client, team, own. |
 | `search.test.mjs` | The quick search: every question in the brief leads to the right page first; spelling, punctuation and scripts; every page can be found; unknown words. |
 | `brief.test.mjs` | The text of the brief, the WhatsApp and email links it becomes, long and non-Latin text. |

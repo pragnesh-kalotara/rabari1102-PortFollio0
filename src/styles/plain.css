@@ -34,7 +34,7 @@ html:not(.js) .cine-rail__now {
     display: none;
   }
 }
-@media (max-width: 560px) {
+@media (max-width: 767px) {
   /* the logo stands for the name, which is still read out */
   html:not(.js) .nav :is(.logo-name, .logo-role) {
     position: absolute;
@@ -42,6 +42,16 @@ html:not(.js) .cine-rail__now {
     height: 1px;
     overflow: hidden;
     clip: rect(0 0 0 0);
+  }
+  /* five links on one line, down to the narrowest phone */
+  html:not(.js) .nav-links {
+    gap: 2vw;
+  }
+  html:not(.js) .nav-links a {
+    font-size: clamp(0.66rem, 3.3vw, 0.95rem);
+  }
+  html:not(.js) .nav-links sup {
+    display: none;
   }
 }
 

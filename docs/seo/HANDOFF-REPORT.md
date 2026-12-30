@@ -18,7 +18,7 @@ Nothing outside this repository was touched: no profile, no account, no message,
 
 **3. Consistent proof**
 - PharmaDesk needs internet for billing, and every page, the structured data and the text files now say so.
-- Release status, availability and project facts are each written in one place. From 1 January 2027, Indian time, a neutral sentence replaces the December availability by itself.
+- Release status, availability and project facts are each written in one place. From 1 January 2027, Indian time, a neutral sentence replaces the December availability by itself. (Since 30 December 2026 the line has no month and no end date.)
 - Every case study says what is finished, what can be seen today and what the next step is. Owning software built for you and using an existing product are kept apart.
 - DataPilot, TelemetryOS and VoxDesk are linked. Fifteen pages have their own share card.
 - The drawn previews showed invented web addresses in their browser bars. Those were removed.

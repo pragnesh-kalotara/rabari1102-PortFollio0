@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { Fragment, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
 import { services } from '../../data/services'
@@ -232,6 +232,18 @@ export default function CineServices() {
                       <li key={t}>{t}</li>
                     ))}
                   </ul>
+                  {s.links && (
+                    <p className="cs-blurb cs-links">
+                      For example:{' '}
+                      {s.links.map((l, k) => (
+                        <Fragment key={l.to}>
+                          {k > 0 && ' and '}
+                          <Link to={l.to}>{l.label}</Link>
+                        </Fragment>
+                      ))}
+                      .
+                    </p>
+                  )}
                   <p className="cs-meta">
                     Typically <b>{s.weeks} weeks</b>
                   </p>

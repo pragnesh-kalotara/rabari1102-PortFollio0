@@ -26,6 +26,7 @@ npm run indexnow   # list URLs changed since the last IndexNow submission (add -
 | `/work` | `src/pages/WorkPage.jsx` |
 | `/work/<id>` | `src/pages/ProjectPage.jsx` |
 | `/services` | `src/pages/ServicesPage.jsx` |
+| `/technologies` | `src/pages/TechnologiesPage.jsx` (data: `src/data/technologies.js`) |
 | `/about` | `src/pages/AboutPage.jsx` |
 | `/contact` | `src/pages/ContactPage.jsx` |
 | `/services/<slug>`, `/solutions/<slug>`, `/hire/<slug>` | `src/pages/LandingPage.jsx` (data: `src/data/landing.js`) |
@@ -46,7 +47,8 @@ All content lives in `src/data`, so you rarely need to touch a component.
 | --- | --- |
 | `src/data/site.js` | Name, contact details, links, hero headline, credibility figures, biography, the "Verify me" checklist, testimonials |
 | `src/data/projects.js` | Every project: its description, what is finished and what is not (`status`), whether its site is up (`liveStatus`), public code (`links`), and which four are featured on the home page |
-| `src/data/services.js` | Services and how long they take, process, payment split, FAQ, toolbox |
+| `src/data/services.js` | Services and how long they take, process, payment split, FAQ |
+| `src/data/technologies.js` | The technologies page. Which project used what is read from `stack` in `projects.js` and `technologies` in `experience.js`; this file gives each tool its group. `npm test` fails when a project names a tool that is missing here |
 | `src/data/experience.js` | Job history |
 | `src/data/landing.js` | The service, industry and hiring pages (keep `src/data/landing-links.js` in step; a unit test checks it) |
 | `src/data/faq.js` | The FAQ page |

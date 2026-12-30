@@ -52,7 +52,6 @@ test('capitals, accents, punctuation, spacing and plurals make no difference', (
     ['clinic', 'clinics', 'Clinics?'],
     ['pharmacy', 'pharmacies'],
     ['hire me', 'Hire me!', 'hire, me'],
-    ['resume', 'résumé'],
     ['ai & automation', 'AI and automation', 'ai/automation'],
   ]
   for (const [first, ...others] of same) {
@@ -112,7 +111,6 @@ test('a name I do not work with leads to the page that says so', () => {
   for (const [name, page] of [
     ['WordPress', '/services/website-development'],
     ['Wix', '/services/website-development'],
-    ['Shopify', '/services/ecommerce-website-development'],
     ['WooCommerce', '/services/ecommerce-website-development'],
     ['Magento', '/services/ecommerce-website-development'],
     ['Flutter', '/services/android-app-development'],

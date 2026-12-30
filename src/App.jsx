@@ -28,6 +28,7 @@ import { getProject } from './data/projects'
 // do not download them. Each one is loaded before render (see preloadRoute).
 const LandingPage = loadable(() => import('./pages/LandingPage'))
 const SolutionsPage = loadable(() => import('./pages/SolutionsPage'))
+const TechnologiesPage = loadable(() => import('./pages/TechnologiesPage'))
 const FaqPage = loadable(() => import('./pages/FaqPage'))
 const PrivacyPage = loadable(() => import('./pages/PrivacyPage'))
 const BlogIndex = loadable(() => import('./pages/BlogPages').then((m) => ({ default: m.BlogIndex })))
@@ -36,6 +37,7 @@ const BlogPost = loadable(() => import('./pages/BlogPages').then((m) => ({ defau
 const split = [
   [/^\/(services|solutions|hire)\/[^/]+$/, LandingPage],
   [/^\/solutions$/, SolutionsPage],
+  [/^\/technologies$/, TechnologiesPage],
   [/^\/faq$/, FaqPage],
   [/^\/privacy$/, PrivacyPage],
   [/^\/blog$/, BlogIndex],
@@ -105,6 +107,7 @@ const NAMES = {
   '/': 'Home',
   '/work': 'Work',
   '/services': 'Services',
+  '/technologies': 'Technologies',
   '/solutions': 'Solutions',
   '/faq': 'FAQ',
   '/about': 'About',
@@ -115,9 +118,9 @@ const NAMES = {
 // The word shown on the page-change shutter.
 const nameOf = (pathname) =>
   NAMES[pathname] || findLink(pathname)?.crumb || getProject(pathname.replace('/work/', ''))?.title || (pathname.startsWith('/blog/') ? 'Blog' : 'Not found')
-// The slate on the shutter: the five main pages are numbered scenes, a project is a case study,
+// The slate on the shutter: the main pages are numbered scenes, a project is a case study,
 // and every other real page is a feature.
-const ORDER = ['/', '/work', '/services', '/about', '/contact']
+const ORDER = ['/', '/work', '/services', '/technologies', '/about', '/contact']
 const sceneOf = (pathname) => {
   const n = ORDER.indexOf(pathname)
   if (n >= 0) return `Scene ${String(n + 1).padStart(2, '0')} / ${String(ORDER.length).padStart(2, '0')}`
@@ -143,6 +146,7 @@ const PAGES = (
     <Route path="/about" element={<AboutPage />} />
     <Route path="/contact" element={<ContactPage />} />
     <Route path="/pricing" element={<Navigate to="/services" replace />} />
+    <Route path="/technologies" element={<TechnologiesPage />} />
     <Route path="/faq" element={<FaqPage />} />
     <Route path="/privacy" element={<PrivacyPage />} />
     <Route path="/solutions" element={<SolutionsPage />} />

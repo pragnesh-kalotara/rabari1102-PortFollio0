@@ -413,10 +413,17 @@
   transform: translateY(-4.25px) rotate(-45deg);
 }
 
-@media (max-width: 1180px) {
+@media (max-width: 1300px) {
   .nav-clock,
   .nav-search kbd {
     display: none;
+  }
+}
+
+/* Five links, the search and the button on one line, down to where the menu takes over. */
+@media (max-width: 1060px) {
+  .nav-links {
+    gap: 15px;
   }
 }
 

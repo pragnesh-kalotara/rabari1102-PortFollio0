@@ -2,7 +2,7 @@ import { Link, useParams } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
 import PageHead from '../components/ui/PageHead'
 import Reveal from '../components/ui/Reveal'
-import { PageCards, ProjectCards, RichText } from '../components/landing/Blocks'
+import { DataTable, PageCards, ProjectCards, RichText } from '../components/landing/Blocks'
 import GroupLabel from '../components/landing/GroupLabel'
 import NotFound from './NotFound'
 import { getPost, headingId, publishedPosts, readingMinutes } from '../data/posts'
@@ -72,37 +72,7 @@ function Block({ b }) {
         <code data-lang={b.lang}>{b.code}</code>
       </pre>
     )
-  if (b.table)
-    return (
-      <div className="table-wrap">
-        <table className="price-table">
-          <thead>
-            <tr>
-              {b.table.head.map((h) => (
-                <th scope="col" key={h}>
-                  {h}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {b.table.rows.map((r) => (
-              <tr key={r.join()}>
-                {r.map((c, i) =>
-                  i === 0 ? (
-                    <th scope="row" key={i}>
-                      {c}
-                    </th>
-                  ) : (
-                    <td key={i}>{c}</td>
-                  ),
-                )}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    )
+  if (b.table) return <DataTable table={b.table} />
   return null
 }
 

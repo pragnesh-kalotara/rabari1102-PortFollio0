@@ -37,14 +37,14 @@ export const profile = {
   whatsapp: digits,
   github: 'https://github.com/pragnesh-kalotara',
   linkedin: 'https://www.linkedin.com/in/pragnesh-kalotara/',
-  resume: 'https://drive.google.com/file/d/1_IHmO_vryoPm7FxL2Gb22nzxygXhOrw9/view?usp=sharing',
   // Availability: the note in the opening, beside the contact form, on the local hiring page and in
-  // llms.txt. `availability` is shown up to and including `availableUntil` (YYYY-MM-DD, a day in
-  // India) and only while `available` is true. After that day `availabilityLater` takes its place by
-  // itself. Write the month and year into `availability`, and update it together with the date.
-  availability: 'Taking 2 new projects for December 2026',
+  // llms.txt. It is shown while `available` is true; set that to false and `availabilityLater` takes
+  // its place. This line names no month, so it has no end date. For a line that does ("2 projects for
+  // March"), write its last day into `availableUntil` (YYYY-MM-DD, a day in India): after that day
+  // `availabilityLater` takes over by itself.
+  availability: 'Available for new projects — free 30-minute call, reply within 24 hours',
   available: true,
-  availableUntil: '2026-12-31',
+  availableUntil: '',
   availabilityLater: 'Ask me for the next start date',
   // Optional: a real photo of you (put the file in /public and set e.g. '/pragnesh.jpg').
   // A face is the single strongest trust signal on a freelancer site. Leave '' to hide it.
@@ -57,10 +57,11 @@ export const profile = {
 }
 
 // What the site says about taking on work on a day in India ('YYYY-MM-DD'). Components pass
-// useToday() (src/lib/hooks.js), so the note changes on the right day without a new build.
-export function availabilityOn(day = BUILD_DAY) {
-  const open = Boolean(profile.available && profile.availability && (!profile.availableUntil || day <= profile.availableUntil))
-  return { open, text: open ? profile.availability : profile.availabilityLater }
+// useToday() (src/lib/hooks.js), so a note with an end date changes on the right day without a new
+// build. `note` is only for the tests.
+export function availabilityOn(day = BUILD_DAY, note = profile) {
+  const open = Boolean(note.available && note.availability && (!note.availableUntil || day <= note.availableUntil))
+  return { open, text: open ? note.availability : note.availabilityLater }
 }
 export const isAvailable = (now = Date.now()) => availabilityOn(dayInIndia(now)).open
 
@@ -125,12 +126,6 @@ export const verifyChecks = [
     cta: 'Open GitHub',
   },
   {
-    key: 'resume',
-    title: 'My CV, unedited',
-    text: 'Roles, dates and projects on one page. Compare it with what you read here.',
-    cta: 'Read the CV',
-  },
-  {
     key: 'phone',
     title: 'A phone number that I answer',
     text: 'Call or WhatsApp. Same number, same person, no call centre in between.',
@@ -147,7 +142,6 @@ export const verifyChecks = [
 export const verifyLinks = {
   linkedin: profile.linkedin,
   github: profile.github,
-  resume: profile.resume,
   phone: `https://wa.me/${profile.whatsapp}`,
   call: '/contact',
 }

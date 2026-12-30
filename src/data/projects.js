@@ -18,6 +18,7 @@
 //                                   Only 'live' links are shown anywhere (Live badge, demo button,
 //                                   project schema, llms.txt); see liveLink(). A paused or offline
 //                                   link stays here so it can be switched back on in one place.
+//   updated: 'YYYY-MM-DD'           the day the page last changed (sitemap), when it changed on its own
 //   description                     the page's summary for search results and shared links: one or two
 //                                   whole sentences, shown nowhere on the page. Never cut off.
 //   walkthrough: '/walkthroughs/…'  a real recorded walkthrough in /public (video) that the client has
@@ -53,6 +54,7 @@ export const repos = {
 export const projects = [
   {
     id: 'tripkoz',
+    updated: '2026-12-30',
     image: '/shots/tripkoz.webp',
     topic: 'school bus tracking app',
     kind: 'freelance',
@@ -106,6 +108,7 @@ export const projects = [
   },
   {
     id: 'vidyalay',
+    updated: '2026-12-30',
     image: '/shots/vidyalay.webp',
     topic: 'school management software',
     kind: 'freelance',
@@ -153,6 +156,7 @@ export const projects = [
   },
   {
     id: 'pharmadesk',
+    updated: '2026-12-30',
     image: '/shots/pharmadesk.webp',
     topic: 'pharmacy billing software',
     kind: 'freelance',
@@ -249,6 +253,7 @@ export const projects = [
   },
   {
     id: 'aarav-hospital',
+    updated: '2026-12-30',
     image: '/shots/aarav-hospital.webp',
     topic: 'hospital management software',
     kind: 'freelance',
@@ -507,6 +512,7 @@ export const projects = [
   },
   {
     id: 'aapnu-kathiyawad',
+    updated: '2026-12-30',
     image: '/shots/aapnu-kathiyawad.webp',
     topic: 'restaurant billing and kitchen orders',
     kind: 'freelance',
@@ -804,6 +810,7 @@ export const projects = [
   },
   {
     id: 'vedhasaya',
+    updated: '2026-12-30',
     image: '/shots/vedhasaya.webp',
     imageKind: 'illustration',
     topic: 'clinic booking system',

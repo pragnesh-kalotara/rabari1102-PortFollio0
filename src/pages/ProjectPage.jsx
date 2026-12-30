@@ -8,7 +8,7 @@ import Kinetic from '../components/fx/Kinetic'
 import CaseAction from '../components/CaseAction'
 import NotFound from './NotFound'
 import { getProject, isSolo, kindOf, liveLink, platformLabels, projects, relatedProjects } from '../data/projects'
-import { landingPath, landingsForProject } from '../data/landing-links'
+import { caseLinkText, landingPath, landingsForProject } from '../data/landing-links'
 
 export default function ProjectPage() {
   const { id } = useParams()
@@ -206,7 +206,7 @@ function ProjectView({ project }) {
               {landingsForProject(project.id).map((l) => (
                 <li key={landingPath(l)}>
                   <Link to={landingPath(l)} className="chip">
-                    {l.crumb} <ArrowUpRight size={13} />
+                    {caseLinkText(project.id, l)} <ArrowUpRight size={13} />
                   </Link>
                 </li>
               ))}

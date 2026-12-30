@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
 import PageHead from '../components/ui/PageHead'
 import Reveal from '../components/ui/Reveal'
@@ -6,7 +7,6 @@ import { AboutFacts } from '../components/AboutTeaser'
 import { AiHonesty } from '../components/AiHonesty'
 import Experience from '../components/Experience'
 import Verify from '../components/Verify'
-import Toolbox from '../components/Toolbox'
 import Island from '../components/ui/Island'
 import { LinkedinIcon, GithubIcon } from '../components/ui/Icons'
 import { about, profile } from '../data/site'
@@ -33,9 +33,6 @@ export default function AboutPage() {
               <a href={profile.github} target="_blank" rel="noreferrer" className="btn btn-ghost">
                 <GithubIcon width={16} height={16} /> GitHub
               </a>
-              <a href={profile.resume} target="_blank" rel="noreferrer" className="btn btn-ghost">
-                Read the CV <ArrowUpRight size={16} />
-              </a>
             </div>
           </div>
           <div className="about-body">
@@ -45,7 +42,7 @@ export default function AboutPage() {
               </Reveal>
             ))}
             <Reveal className="section-cta">
-              {/* The evidence is on this page, just below: LinkedIn, GitHub, the CV, a phone number and a call. */}
+              {/* The evidence is on this page, just below: LinkedIn, GitHub, a phone number and a call. */}
               <a href="#verify" className="link-arrow">
                 Do not take my word for it: verify me
                 <span className="round-arrow">
@@ -74,9 +71,23 @@ export default function AboutPage() {
       <Island>
         <Experience />
       </Island>
-      <Island>
-        <Toolbox />
-      </Island>
+      <section className="section" id="stack">
+        <div className="container">
+          <SectionHead
+            label="Technical expertise"
+            title={'The right tool, *not* the trendy one.'}
+            intro="I pick the stack for your budget and your team. Every technology has its place on one page, next to the projects I used it in."
+          />
+          <Reveal className="section-cta">
+            <Link to="/technologies" className="link-arrow">
+              See all technologies
+              <span className="round-arrow">
+                <ArrowUpRight size={17} />
+              </span>
+            </Link>
+          </Reveal>
+        </div>
+      </section>
     </main>
   )
 }

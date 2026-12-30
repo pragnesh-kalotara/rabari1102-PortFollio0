@@ -288,6 +288,13 @@ test.describe('lists that keep one item open', () => {
     const headings = page.locator('.cs-panel__head button')
     await headings.first().focus()
     for (let i = 1; i < (await headings.count()); i++) {
+      // The open panel may hold links; they come before the next heading.
+      const links = page.locator('.cs-panel.is-on .cs-panel__body a')
+      for (let k = 0, n = await links.count(); k < n; k++) {
+        await page.keyboard.press('Tab')
+        await expect(links.nth(k)).toBeFocused()
+        await expect(links.nth(k)).toBeInViewport({ ratio: 1 })
+      }
       await page.keyboard.press('Tab')
       await expect(headings.nth(i)).toBeFocused()
       await expect(headings.nth(i)).toBeInViewport({ ratio: 1 })
@@ -573,7 +580,6 @@ test('the About page "verify me" link leads to the evidence on the same page', a
   await expect(verify).toBeInViewport()
   await expect(verify.getByRole('link', { name: /Open LinkedIn/ })).toBeVisible()
   await expect(verify.getByRole('link', { name: /Open GitHub/ })).toBeVisible()
-  await expect(verify.getByRole('link', { name: /Read the CV/ })).toBeVisible()
 })
 
 test('a service page states my role, a real example and its limits, and carries the service into the contact form', async ({ page }) => {

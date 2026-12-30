@@ -8,7 +8,7 @@ These points need your knowledge, your accounts or your decision. **None of them
 
 | # | What | Where | Until then |
 | --- | --- | --- | --- |
-| 1 | **Your availability ends on 31 December 2026.** Write the new month and date if you are taking work in January. | `availability` and `availableUntil` in `src/data/site.js` | From 1 January, Indian time, every page says "Ask me for the next start date" by itself. |
+| 1 | Nothing to do now: since 30 December 2026 the availability line has no month and no end date. If you stop taking work, set `available` to `false`; to name a month again, fill in `availableUntil` too. | `availability`, `available` and `availableUntil` in `src/data/site.js` | The line stays as it is. |
 | 2 | **Terms for using your own products.** What does it cost to use TripKoz, PharmaDesk or GenzKRP? Who holds the data? What does support include? What happens when someone stops paying? | You, in writing, before the first call about one of them | The site says: "Using it is a separate agreement from having software built: ask me for its terms." It names no charge and no right. |
 | 3 | **Check the TripKoz screenshot.** It shows the product's own advertising text. Can every line of it be shown to be true? If not, replace the picture. The case study does not repeat it. | `public/shots/tripkoz.webp`, then `python scripts/gen-images.py tripkoz` | The picture stays as it is. |
 | 4 | **Five project sites do not open:** tripkoz.com, bazaartop.in, the President Hotel site, the Krishna Stone site and the Aapnu Kathiyawad site. Four were paused at Vercel and one was gone when they were last checked, on 7 December. They cannot be reached from where this work was done. | Bring them back, run `npm run check:demos`, then set `liveStatus: 'live'` and `liveChecked` in `src/data/projects.js` | The case studies say so and offer a walkthrough instead of a link. |
@@ -18,7 +18,6 @@ These points need your knowledge, your accounts or your decision. **None of them
 
 | # | Question | Where it is used |
 | --- | --- | --- |
-| 6 | The home page's toolbox scene shows WordPress, Shopify, WooCommerce, Flutter and React Native among your tools, and /about lists React Native. The service pages say that none of them is in the portfolio, "so I do not quote for them". Keep them as tools you know, or take them out? | `universeTools` and `toolbelt` in `src/data/cinema.js`, `toolbox` in `src/data/services.js` |
 | 7 | Your title at Binstellar: "Team Lead & Full-Stack Developer (NestJS / React)". Its first line still says "Serving as…", and that job ended on 30 September 2026. | `src/data/experience.js` |
 | 8 | Do you work for agencies under their name, with their client knowing it? | The FAQ of `/hire/remote-developer-india` |
 | 9 | Do you start with a short paid audit before you take over someone else's code? | `/faq`, `/services`, `/services/web-application-development`, `/services/custom-software-development` |
@@ -29,7 +28,6 @@ These points need your knowledge, your accounts or your decision. **None of them
 
 - [ ] **GitHub** showed the location "Ahemdabad" and the time zone UTC−12:00. Correct both under Settings → Public profile: **Ahmedabad, India** and **(GMT+05:30)**. Write your name as **Pragnesh Kalotara**.
 - [ ] **LinkedIn:** open https://www.linkedin.com/in/pragnesh-kalotara/ while signed out. Does it open, and are the current job and the dates right? The site sends people there to check you.
-- [ ] **CV** (Google Drive): same dates, titles and years as `/about`. The site counts 3.8 years from the dates of your jobs, and that figure grows by itself.
 - [ ] **Everywhere:** the same name, city and role. That is what separates you from others called Pragnesh.
 
 **Short text (about 160 characters):**

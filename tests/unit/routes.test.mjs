@@ -3,10 +3,11 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { SITE, allPaths, canonical, headHtml, headTags, jsonLd, metaFor } from '../../src/seo/routes.js'
 import { projects } from '../../src/data/projects.js'
-import { landings } from '../../src/data/landing.js'
+import { landingPath, landings } from '../../src/data/landing.js'
+import { homeFaqs } from '../../src/data/home-faqs.js'
 import { publishedPosts } from '../../src/data/posts.js'
 
-const STATIC = ['/', '/work', '/services', '/solutions', '/faq', '/about', '/contact', '/privacy']
+const STATIC = ['/', '/work', '/services', '/technologies', '/solutions', '/faq', '/about', '/contact', '/privacy']
 
 test('there is a URL for every page, landing page and project', () => {
   const paths = allPaths()
@@ -108,7 +109,18 @@ test('unknown URLs are "not found": noindex and no canonical', () => {
 
 test('structured data describes the page and only uses supported types', () => {
   const types = (path) => jsonLd(metaFor(path))['@graph'].map((g) => g['@type'])
-  assert.deepEqual(types('/'), ['Person', 'WebSite', 'WebPage'])
+  assert.deepEqual(types('/'), ['Person', 'WebSite', 'WebPage', 'ProfessionalService', 'FAQPage'])
+  const home = jsonLd(metaFor('/'))['@graph']
+  assert.equal(home.find((g) => g['@type'] === 'ProfessionalService').founder['@id'], home[0]['@id'])
+  assert.deepEqual(
+    home.find((g) => g['@type'] === 'FAQPage').mainEntity.map((x) => [x.name, x.acceptedAnswer.text]),
+    homeFaqs.map((f) => [f.q, f.a]),
+  )
+  for (const l of landings) {
+    const service = jsonLd(metaFor(landingPath(l)))['@graph'].find((g) => g['@type'] === 'Service')
+    assert.equal(service.description, l.description, l.slug)
+    assert.equal(service.provider['@id'], `${SITE}/#pragnesh`, l.slug)
+  }
   assert.deepEqual(types('/services/saas-development'), ['Person', 'WebSite', 'BreadcrumbList', 'WebPage', 'Service', 'FAQPage'])
   assert.deepEqual(types('/faq'), ['Person', 'WebSite', 'BreadcrumbList', 'FAQPage'])
   assert.deepEqual(types('/about'), ['Person', 'WebSite', 'BreadcrumbList', 'ProfilePage'])

@@ -4,8 +4,8 @@ import { KINDS, SCREENS, SCRIPTS, hiddenWords, pastTheEdge, ready } from './help
 // The page without its script: JavaScript is off, the script fails, or it comes too late. Everything
 // has to be there to read, and every control on screen has to do something (src/styles/plain.css).
 
-const PAGES = { ...KINDS, faq: '/faq', about: '/about' }
-const NAV = ['Work', 'Services', 'About', 'Contact']
+const PAGES = { ...KINDS, faq: '/faq', about: '/about', technologies: '/technologies' }
+const NAV = ['Work', 'Services', 'Technologies', 'About', 'Contact']
 
 // Entrances are CSS: put each at its end. (Waiting happens on this side, because a page without
 // JavaScript has no timers.)
@@ -21,6 +21,8 @@ async function endEntrances(page) {
 async function expectPlain(page) {
   await expect(page.locator('html')).not.toHaveClass(/\bjs\b/)
   await endEntrances(page)
+  // <details> opens without a script: what is in it can be read too.
+  for (const more of await page.locator('main summary').all()) await more.click()
   expect(await hiddenWords(page)).toEqual([])
   expect(await pastTheEdge(page)).toEqual([])
   const header = page.locator('header.nav')

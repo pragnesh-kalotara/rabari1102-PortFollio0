@@ -10,6 +10,7 @@ import { landings } from '../../src/data/landing.js'
 import { jsonLd, metaFor } from '../../src/seo/routes.js'
 
 const DAY = 864e5
+const MONTH = /\b20\d\d\b|January|February|March|April|May|June|July|August|September|October|November|December/
 
 test('experience merges overlapping jobs and skips gaps', () => {
   const spans = employmentSpans(Date.parse('2026-12-07'))
@@ -27,12 +28,13 @@ test('every job period can be read and exactly one job is current', () => {
   assert.equal(profile.yearsExperience, String(experienceYears(Date.parse(BUILD_DAY))))
 })
 
-test('availability disappears after its date', () => {
+test('the availability line is true on any day, or has an end date', () => {
   if (!profile.available) return
-  assert.match(profile.availableUntil, /^\d{4}-\d{2}-\d{2}$/, 'availableUntil must be set when available is true')
-  const end = Date.parse(`${profile.availableUntil}T12:00:00+05:30`)
-  assert.equal(isAvailable(end), true)
-  assert.equal(isAvailable(end + 2 * DAY), false)
+  assert.equal(isAvailable(), true)
+  if (profile.availableUntil) return assert.match(profile.availableUntil, /^\d{4}-\d{2}-\d{2}$/)
+  // Without an end date it must not name a month or a year, or it would go stale.
+  assert.doesNotMatch(profile.availability, MONTH)
+  assert.deepEqual(availabilityOn('2030-01-01'), { open: true, text: profile.availability })
 })
 
 test('the day changes at midnight in India, wherever the visitor or the build is', () => {
@@ -47,13 +49,21 @@ test('the day changes at midnight in India, wherever the visitor or the build is
   assert.equal(at('2027-02-28T19:00:00Z'), '2027-03-01')
 })
 
-test('after the last day the availability line is neutral, without a stale month', () => {
-  const last = Date.parse(`${profile.availableUntil}T23:59:59+05:30`)
-  assert.deepEqual(availabilityOn(dayInIndia(last)), { open: true, text: profile.availability })
-  const next = availabilityOn(dayInIndia(last + 1000))
+test('after the last day a dated availability line is neutral, without a stale month', () => {
+  const note = {
+    available: true,
+    availability: 'Taking 2 new projects for March 2027',
+    availableUntil: '2027-03-31',
+    availabilityLater: profile.availabilityLater,
+  }
+  const last = Date.parse(`${note.availableUntil}T23:59:59+05:30`)
+  assert.deepEqual(availabilityOn(dayInIndia(last), note), { open: true, text: note.availability })
+  const next = availabilityOn(dayInIndia(last + 1000), note)
   assert.deepEqual(next, { open: false, text: profile.availabilityLater })
-  assert.doesNotMatch(next.text, /\d|January|February|March|April|May|June|July|August|September|October|November|December/)
-  // The month in the text and the date it ends on belong together: changing one means changing both.
+  assert.doesNotMatch(next.text, MONTH)
+  assert.equal(availabilityOn('2027-03-01', { ...note, available: false }).text, profile.availabilityLater)
+  // The month in the site's own text and the date it ends on belong together: changing one means changing both.
+  if (!profile.availableUntil) return
   const month = new Intl.DateTimeFormat('en', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(profile.availableUntil))
   assert.ok(profile.availability.includes(month), `"${profile.availability}" ends in ${month}`)
 })

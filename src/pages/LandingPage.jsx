@@ -14,6 +14,8 @@ import { process, payment } from '../data/services'
 import { profile } from '../data/site'
 import { setPendingBrief } from '../lib/brief'
 
+const longDate = (iso) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
+
 const parents = {
   services: { to: '/services', label: 'Services' },
   solutions: { to: '/solutions', label: 'Solutions' },
@@ -40,7 +42,7 @@ export default function LandingPage() {
 
   return (
     <main id="main" className="landing">
-      <PageHead crumbs={crumbs} label={l.label} title={l.h1} intro={l.intro}>
+      <PageHead crumbs={crumbs} label={l.label} title={l.h1} intro={l.opening || l.intro}>
         <div className="hero-ctas">
           <Link to="/contact" className="btn btn-primary btn-lg" onClick={startEnquiry}>
             Discuss your project <ArrowUpRight size={18} />
@@ -55,9 +57,15 @@ export default function LandingPage() {
               In short
             </GroupLabel>
             <p className="lp-answer">{l.answer}</p>
+            {l.opening && <p className="lp-more">{l.intro}</p>}
             {l.more && (
               <p className="lp-more">
                 <RichText text={l.more} />
+              </p>
+            )}
+            {l.showUpdated && (
+              <p className="lp-more mono">
+                Last updated: <time dateTime={l.updated}>{longDate(l.updated)}</time>
               </p>
             )}
           </div>
@@ -213,6 +221,15 @@ export default function LandingPage() {
               {section === 'hire' ? 'Tell me about your project' : `Ask about ${l.crumb}`} <ArrowUpRight size={16} />
             </Link>
           </p>
+          {section !== 'hire' && (
+            <p className="lp-more">
+              Start with a{' '}
+              <Link to="/contact" onClick={startEnquiry}>
+                free 30-minute call
+              </Link>
+              , or <Link to="/work">see the case studies</Link>.
+            </p>
+          )}
         </div>
       </section>
 
