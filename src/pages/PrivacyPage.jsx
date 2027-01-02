@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import PageHead from '../components/ui/PageHead'
-import { profile } from '../data/site'
+import { PRIVACY_EMAIL, profile } from '../data/site'
 import { EMAIL_FORM } from '../lib/brief'
 import { ANALYTICS } from '../lib/track'
 
@@ -10,7 +10,7 @@ export default function PrivacyPage() {
     <main id="main">
       <PageHead
         crumbs={[{ to: '/', label: 'Home' }, { label: 'Privacy' }]}
-        label="Privacy policy · last updated 23 December 2026"
+        label="Privacy policy · last updated 2 January 2027"
         title={'Your data, *briefly.*'}
         intro="This site collects as little as possible. Here is exactly what, why and how to have it removed."
       />
@@ -18,7 +18,7 @@ export default function PrivacyPage() {
         <div className="container prose">
           <h2>Who is responsible</h2>
           <p>
-            {profile.name}, an independent software developer in {profile.city}. Contact: <a href={`mailto:${profile.email}`}>{profile.email}</a>.
+            {profile.name}, an independent software developer in {profile.city}. Contact: <a href={`mailto:${PRIVACY_EMAIL}`}>{PRIVACY_EMAIL}</a>.
           </p>
           <h2>What is collected</h2>
           <ul>
@@ -61,6 +61,20 @@ export default function PrivacyPage() {
             Your enquiry is used only to reply to you and, if we work together, to run the project. It is not sold, shared for marketing or added to a mailing
             list. It is kept only as long as needed for that, and you can ask for it to be deleted at any time.
           </p>
+          <h2>Business contacts I approach first</h2>
+          <p>
+            Sometimes I research a company from its own public website and write to a business email address it publishes (for example a partnerships or hello
+            inbox) to offer development services. I record the company name, the published address, the page I found it on, the date, and why I thought the
+            offer was relevant.
+          </p>
+          <p>
+            I do this to offer services to businesses that may need them (legitimate interests). I do not buy lists, guess addresses, or add anyone to a mailing
+            list. I keep the record only while the approach is live, plus a minimal suppression note if you object, so I do not contact you again.
+          </p>
+          <p>
+            You can object to marketing at any time — reply 'stop' and I will end all marketing to you and suppress the address. You can also ask what I hold
+            about you, or ask for it to be corrected or deleted, by emailing <a href={`mailto:${PRIVACY_EMAIL}`}>{PRIVACY_EMAIL}</a>.
+          </p>
           <h2>Services involved</h2>
           <p>
             The site is hosted on a server at Hostinger.{' '}
@@ -72,7 +86,7 @@ export default function PrivacyPage() {
           <h2>Your rights</h2>
           <p>
             You can ask what I hold about you, ask for it to be corrected or deleted, or withdraw consent at any time, by emailing{' '}
-            <a href={`mailto:${profile.email}`}>{profile.email}</a>. I will act on the request and confirm by email.
+            <a href={`mailto:${PRIVACY_EMAIL}`}>{PRIVACY_EMAIL}</a>. I will act on the request and confirm by email.
           </p>
           <p>
             <Link to="/contact">Back to contact</Link>

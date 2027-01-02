@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowUpRight, Search } from 'lucide-react'
-import { profile } from '../data/site'
+import { emailFor, profile } from '../data/site'
 import { projects } from '../data/projects'
 import LogoMark from './LogoMark'
 import { useClock } from '../lib/hooks'
@@ -177,8 +177,8 @@ export default function Nav() {
               <Link to="/contact" className="btn btn-primary btn-lg">
                 Discuss a project <ArrowUpRight size={18} />
               </Link>
-              <a href={`mailto:${profile.email}`} className="mobile-mail">
-                {profile.email}
+              <a href={`mailto:${emailFor(pathname)}`} className="mobile-mail">
+                {emailFor(pathname)}
               </a>
             </motion.div>
           </motion.div>

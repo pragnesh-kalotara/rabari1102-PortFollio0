@@ -2,7 +2,7 @@
 // made-up details, and window.open is replaced before the page loads, so no message, call or email
 // can leave the test.
 import { expect, test } from '@playwright/test'
-import { profile } from '../../src/data/site.js'
+import { emailFor, profile } from '../../src/data/site.js'
 import { briefText } from '../../src/lib/brief.js'
 import { metaFor, paths, ready } from './helpers.js'
 
@@ -46,7 +46,7 @@ test('every page carries working WhatsApp, phone and email links in its initial 
   for (const path of [...paths, '/this-page-does-not-exist']) {
     const html = await (await request.get(path)).text()
     expect(html, path).toContain(`href="${WHATSAPP}"`)
-    expect(html, path).toContain(`href="mailto:${profile.email}`)
+    expect(html, path).toContain(`href="mailto:${emailFor(path)}`)
     // The home page has no footer: its closing shot offers WhatsApp and email.
     if (path !== '/') expect(html, path).toContain(`href="${profile.phoneHref}"`)
   }

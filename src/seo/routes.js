@@ -4,7 +4,7 @@
 // RSS feed and llms.txt are generated from it (scripts/gen-sitemap.mjs).
 // Plain JavaScript on purpose, so Node scripts can import it directly.
 import { getProject, isSolo, liveLink, portfolioStats, projectTopic, projects } from '../data/projects.js'
-import { SITE_URL, profile } from '../data/site.js'
+import { SITE_URL, emailFor, profile } from '../data/site.js'
 import { experience } from '../data/experience.js'
 import { HERO_FIGURE_SIZES, figureImage } from '../lib/images.js'
 import { sceneFigures } from '../data/cinema.js'
@@ -34,6 +34,8 @@ const CONTENT_UPDATED = '2026-12-23'
 const HOME_UPDATED = '2026-12-30'
 // 30 Dec 2026: the technologies page.
 const TECH_UPDATED = '2026-12-30'
+// 2 Jan 2027: the privacy page's contact address, and the section on businesses I write to first.
+const PRIVACY_UPDATED = '2027-01-02'
 const stats = portfolioStats()
 
 const pages = {
@@ -121,7 +123,7 @@ const pages = {
     crumb: 'Privacy',
     priority: '0.2',
     changefreq: 'yearly',
-    updated: CONTENT_UPDATED,
+    updated: PRIVACY_UPDATED,
   },
 }
 
@@ -261,7 +263,7 @@ export function jsonLd(meta) {
       name: 'Ahmedabad, Gujarat, India',
       address: { '@type': 'PostalAddress', addressLocality: 'Ahmedabad', addressRegion: 'Gujarat', addressCountry: 'IN' },
     },
-    email: profile.email,
+    email: emailFor(meta.path),
     telephone: profile.phoneHref.replace('tel:', ''),
     address: { '@type': 'PostalAddress', addressLocality: 'Ahmedabad', addressRegion: 'Gujarat', addressCountry: 'IN' },
     sameAs: [profile.linkedin, profile.github],

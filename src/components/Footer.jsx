@@ -3,7 +3,7 @@ import { ArrowUp, ArrowUpRight } from 'lucide-react'
 import Kinetic from './fx/Kinetic'
 import { MotionSwitch } from './fx/MotionOffer'
 import { WhatsappIcon } from './ui/Icons'
-import { profile } from '../data/site'
+import { emailFor, profile } from '../data/site'
 import { useClock, useToday } from '../lib/hooks'
 import { blogLive, landingPath, landingsIn } from '../data/landing-links'
 
@@ -49,7 +49,7 @@ const cols = [
     links: [
       { href: `https://wa.me/${profile.whatsapp}`, label: 'WhatsApp' },
       { href: profile.phoneHref, label: profile.phone, same: true },
-      { href: `mailto:${profile.email}`, label: 'Email', same: true },
+      { email: true, label: 'Email', same: true },
     ],
   },
 ]
@@ -62,6 +62,7 @@ export default function Footer() {
   const today = useToday()
   // The home page and /contact already end on the contact form, so the invitation is not repeated.
   const { pathname } = useLocation()
+  const email = emailFor(pathname)
   const invite = pathname !== '/' && pathname !== '/contact'
   return (
     <footer className="footer">
@@ -74,8 +75,8 @@ export default function Footer() {
             </p>
             <Kinetic as="h2" text={'Have a product in mind?\n*Let’s* *build* *it.*'} className="footer-title" />
             <div className="footer-reach">
-              <a href={`mailto:${profile.email}`} className="footer-mail" data-cursor="Write">
-                {profile.email}
+              <a href={`mailto:${email}`} className="footer-mail" data-cursor="Write">
+                {email}
                 <ArrowUpRight size={34} strokeWidth={1.2} aria-hidden="true" />
               </a>
               <div className="footer-btns">
@@ -102,7 +103,7 @@ export default function Footer() {
                       {l.to ? (
                         <Link to={l.to}>{l.label}</Link>
                       ) : (
-                        <a href={l.href} {...(l.same ? {} : { target: '_blank', rel: 'noreferrer' })}>
+                        <a href={l.email ? `mailto:${email}` : l.href} {...(l.same ? {} : { target: '_blank', rel: 'noreferrer' })}>
                           {l.label}
                         </a>
                       )}

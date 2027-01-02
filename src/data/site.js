@@ -56,6 +56,11 @@ export const profile = {
   portrait: '/pragnesh-kalotara.jpg',
 }
 
+// The email address shown on a page. The privacy page has its own, for data requests and objections,
+// in its text and in the menu and footer around it; every other page shows `profile.email`.
+export const PRIVACY_EMAIL = 'hello@thepragnesh.in'
+export const emailFor = (path) => (path === '/privacy' ? PRIVACY_EMAIL : profile.email)
+
 // What the site says about taking on work on a day in India ('YYYY-MM-DD'). Components pass
 // useToday() (src/lib/hooks.js), so a note with an end date changes on the right day without a new
 // build. `note` is only for the tests.
